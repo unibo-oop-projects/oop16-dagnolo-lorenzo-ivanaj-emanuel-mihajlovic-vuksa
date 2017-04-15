@@ -1,3 +1,4 @@
+package GUIpackage;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 
