@@ -1,4 +1,4 @@
-package hotelmaster.hotelstructure;
+package hotelmaster.pricing;
 
 /**
  * A builder for PriceDescriber.

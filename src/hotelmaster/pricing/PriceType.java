@@ -1,4 +1,4 @@
-package hotelmaster.hotelstructure;
+package hotelmaster.pricing;
 
 /**
  * Defines the various types of prices.

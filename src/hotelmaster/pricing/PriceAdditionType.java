@@ -1,4 +1,4 @@
-package hotelmaster.hotelstructure;
+package hotelmaster.pricing;
 
 /**
  * The way in which a price will be factored in the sum total. In order to

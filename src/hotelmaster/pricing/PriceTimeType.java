@@ -1,4 +1,4 @@
-package hotelmaster.hotelstructure;
+package hotelmaster.pricing;
 /**
  * Specifies whether the price is a one-time cost or a daily expense.
  */

@@ -1,4 +1,4 @@
-package hotelmaster.hotelstructure;
+package hotelmaster.pricing;
 
 /**
  * Builds a new Price from scratch through the Builder Pattern.

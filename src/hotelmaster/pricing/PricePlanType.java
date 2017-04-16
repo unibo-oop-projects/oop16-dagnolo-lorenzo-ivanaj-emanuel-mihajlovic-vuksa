@@ -1,4 +1,4 @@
-package hotelmaster.hotelstructure;
+package hotelmaster.pricing;
 
 /**
  * Defines how many times a certain price will be counted, based on different
