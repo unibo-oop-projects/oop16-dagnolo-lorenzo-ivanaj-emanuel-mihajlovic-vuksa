@@ -1,0 +1,94 @@
+package GUIpackage;
+
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JPasswordField;
+import javax.swing.JTextField;
+
+public class logIn {
+
+	private JFrame frame;
+	private JPanel northPanel;
+	private JPanel pannelloDati;
+	private JPanel southPanel;
+	private JButton log;
+	private JTextField text;
+	private JTextField text2;
+	private JPasswordField pass;
+	private JLabel labelUtente;
+	private JLabel labelPw;
+	private JLabel titolo;
+	private String rispMail;
+	private String password;
+	private sceltaOpzione scelta;
+	
+	public logIn() {
+		this.frame = new JFrame("Hotel Master");
+		this.frame.setSize(600, 300);
+		this.frame.setMinimumSize(new Dimension(500, 300));
+		this.frame.setMaximumSize(new Dimension(800,800));
+		this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		String mail = "ciaooo";
+		String pw = "asd99asd";
+		this.log = new JButton("Login");
+		this.northPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+		this.northPanel.setBackground(Color.cyan);
+		this.pannelloDati = new JPanel(new GridLayout(4,1));
+		this.southPanel = new JPanel();
+		this.titolo = new JLabel("LOGIN");
+		Font font = new Font("Baskerville", Font.HANGING_BASELINE, 80);
+		this.titolo.setFont(font);
+		this.northPanel.add(this.titolo);
+		this.text = new JTextField(20);
+		this.text.setBackground(Color.yellow);
+		this.labelUtente = new JLabel("Inserisci nome utente");
+		this.pass = new JPasswordField(20);
+		this.pass.setBackground(Color.yellow);
+		this.labelPw = new JLabel("Inserisci password");
+		this.pannelloDati.add(this.labelUtente);
+		this.pannelloDati.add(this.text);
+		this.pannelloDati.add(this.labelPw);
+		this.pannelloDati.add(this.pass);
+		this.southPanel.add(this.log);
+		
+		this.log.addActionListener(e -> {
+			//QUI SOTTO MI COLLEGO ALLA MAIL DEL DATABSE
+			this.password = new String(this.pass.getPassword());
+			this.text.selectAll();
+			this.rispMail = this.text.getText();
+			
+			if(this.text.getText().equals(mail) && this.password.equals(pw)) {
+				this.frame.setVisible(false);
+				this.scelta = new sceltaOpzione();
+			}else {
+				JOptionPane.showMessageDialog(frame,
+					    "Opsss, qualcosa è andato storto, riprova per favore",
+					    "Errore login",
+					    JOptionPane.ERROR_MESSAGE);
+			}
+			
+		});
+		
+		this.frame.getContentPane().add(this.northPanel, BorderLayout.NORTH);
+		this.frame.getContentPane().add(this.pannelloDati);
+		this.frame.getContentPane().add(this.log, BorderLayout.SOUTH);
+		this.frame.setVisible(true);
+	}
+	
+	public static void main(String[] args) {
+		
+		new logIn();
+
+	}
+
+}
