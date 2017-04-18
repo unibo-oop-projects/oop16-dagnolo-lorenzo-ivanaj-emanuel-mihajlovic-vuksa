@@ -1,11 +1,17 @@
 package GUIpackage;
-
+/**
+ * Interfaccia di login, la mail  e la password sono provvisorie e succssivamente saranno scambiate con i dati
+ * nel database, se la mail o la password è sbagliata comparira un JOptionPane di errore altrimenti si aprira 
+ * la classe di sceltaOpzione.java
+ * 
+ * */
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.Toolkit;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -38,8 +44,14 @@ public class logIn {
 		this.frame.setMinimumSize(new Dimension(500, 300));
 		this.frame.setMaximumSize(new Dimension(800,800));
 		this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		Dimension screenSize = Toolkit.getDefaultToolkit ( ).getScreenSize ( );
+
+		frame.setLocation ( ( screenSize.width / 2 ) - ( frame.getWidth ( ) / 2 ), (
+		screenSize.height / 2 ) - ( frame.getHeight ( ) / 2 ) );
+		//PASSWORD E MAIL PROVVISORIE
 		String mail = "ciaooo";
-		String pw = "asd99asd";
+		String pw = "ciao";
+		
 		this.log = new JButton("Login");
 		this.northPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
 		this.northPanel.setBackground(Color.cyan);
