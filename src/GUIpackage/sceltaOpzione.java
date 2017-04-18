@@ -1,6 +1,7 @@
 package GUIpackage;
 import java.awt.Dimension;
 import java.awt.GridLayout;
+import java.awt.Toolkit;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -14,10 +15,14 @@ public class sceltaOpzione {
 	private JButton registrazione;
 	private JButton modifica;
 	private JButton pagamento;
-	
+	private sceltaCamere camere;
 	public sceltaOpzione() {
 		frame = new JFrame("Hotel Master");
 		frame.setMinimumSize(new Dimension(500, 500));
+		Dimension screenSize = Toolkit.getDefaultToolkit ( ).getScreenSize ( );
+
+		frame.setLocation ( ( screenSize.width / 2 ) - ( frame.getWidth ( ) / 2 ), (
+		screenSize.height / 2 ) - ( frame.getHeight ( ) / 2 ) );
 		panel = new JPanel(new GridLayout(4,1));
 		prenotazione = new JButton("Prenotazione");
 		registrazione = new JButton("Registrazione");
@@ -31,6 +36,7 @@ public class sceltaOpzione {
 		
 		prenotazione.addActionListener(a -> {
 			frame.setVisible(false);
+			camere = new sceltaCamere();
 		});
 		
 		registrazione.addActionListener(b -> {
