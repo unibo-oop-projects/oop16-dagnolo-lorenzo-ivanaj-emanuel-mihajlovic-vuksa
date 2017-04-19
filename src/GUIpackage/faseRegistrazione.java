@@ -30,7 +30,7 @@ public class faseRegistrazione {
 	private JLabel tipoDiSoggiorno;
 	private JLabel label_durataDelSoggiorno;
 	private JLabel titolo;
-	private JButton continua;
+	private JButton conferma;
 	private JButton indietro;
 	private JTextField nome;;
 	private JTextField cognome;
@@ -41,121 +41,151 @@ public class faseRegistrazione {
 	private JTextField telefono;
 	private JComboBox tipoPensione;
 	private JComboBox durataSoggiorno;
+	private sceltaCamere scelta;
+	private logIn log;
+	private String document;
+	private String name;
+	private String surname;
+	private String Birthday;
+	private String birthPlace;
+	private String docNumber;
+	private String telNumber;
+	private String daysOfHoliday;
+	private String boardType;
 	
 	public faseRegistrazione() {
 		this.frame = new JFrame("Hotel Master");
-		frame.setMinimumSize(new Dimension(500, 500));
+		this.frame.setMinimumSize(new Dimension(500, 500));
+		this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.nord = new JPanel(new FlowLayout(FlowLayout.CENTER));
-		pannelloPrenotazione = new JPanel(new GridLayout(0,4,90,120));
-		sud = new JPanel();
-		sud.setBackground(Color.BLACK);
-		continua = new JButton("Continua");
-		indietro = new JButton("Indietro");
-		sud.add(continua);
-		sud.add(indietro);
-		final Integer [] strDurataSoggiorno = new Integer []{ 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40 };
+		this.pannelloPrenotazione = new JPanel(new GridLayout(0,4,90,120));
+		this.sud = new JPanel();
+		this.sud.setBackground(Color.BLACK);
+		this.conferma = new JButton("Conferma");
+		this.indietro = new JButton("Indietro");
+		this.sud.add(indietro);
+		this.sud.add(conferma);
+		final Integer [] strDurataSoggiorno = new Integer []{ 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40 };
 		final String [] strPensione = new String []{" Si ", " No "};
-		final String [] strTipoDiSoggiorno = new String []{" ",
+		final String [] strTipoDiSoggiorno = new String []{"",
 													" Pensione Completa ",
 													" Mezza Pensione ",
 													" Solo Stanza"};
-			this.titolo = new JLabel("Documenti");
-			Font font = new Font("Baskerville", Font.HANGING_BASELINE, 40);
+			this.titolo = new JLabel("Registrazione");
+			Font font = new Font("Baskerville", Font.HANGING_BASELINE, 70);
 			this.titolo.setFont(font);
 			this.nord.add(this.titolo);
 		//INSERISCO NOME
-				label_nome = new JLabel("Inserisci nome ");
-				label_nome.setBorder(BorderFactory.createEmptyBorder(0,40,0,0));
-				nome = new JTextField(20);
-				nome.setBackground(Color.yellow);
-				String name = nome.getText();
+			this.label_nome = new JLabel("Inserisci nome* ");
+				this.label_nome.setBorder(BorderFactory.createEmptyBorder(0,40,0,0));
+				this.nome = new JTextField(20);
+				this.nome.setBackground(Color.yellow);
 
 				//INSERISCO COGNOME
-				label_cognome = new JLabel("Inserisci Cognome ");
-				label_cognome.setBorder(BorderFactory.createEmptyBorder(0,40,0,0));
-				cognome = new JTextField(20);
-				String surname = cognome.getText();
-				cognome.setBackground(Color.yellow);
+				this.label_cognome = new JLabel("Inserisci Cognome* ");
+				this.label_cognome.setBorder(BorderFactory.createEmptyBorder(0,40,0,0));
+				this.cognome = new JTextField(20);
+				this.cognome.setBackground(Color.yellow);
 				
 				//INSERISCO LA DATA
-				label_data = new JLabel("Inserisci data di nascita ");
-				label_data.setBorder(BorderFactory.createEmptyBorder(0,40,0,0));
-				data = new JTextField(20);
-				String date = cognome.getText();
-				data.setBackground(Color.yellow);
+				this.label_data = new JLabel("Inserisci data di nascita ");
+				this.label_data.setBorder(BorderFactory.createEmptyBorder(0,40,0,0));
+				this.data = new JTextField(20);
+				this.data.setBackground(Color.yellow);
 				
 				//INSERISCO IL LUOGO DI NASCITA
-				label_luogo = new JLabel("Inserisci luogo di nascita ");
-				label_luogo.setBorder(BorderFactory.createEmptyBorder(0,40,0,0));
-				luogo = new JTextField(20);
-				String state = cognome.getText();
-				luogo.setBackground(Color.yellow);
+				this.label_luogo = new JLabel("Inserisci luogo di nascita ");
+				this.label_luogo.setBorder(BorderFactory.createEmptyBorder(0,40,0,0));
+				this.luogo = new JTextField(20);
+				
+				this.luogo.setBackground(Color.yellow);
 				
 				//INSERISCO IL TIPO DI DOCUMENTO
-				label_documento = new JLabel("Inserisci tipo di documento ");
-				label_documento.setBorder(BorderFactory.createEmptyBorder(0,40,0,0));
-				documento = new JTextField(20);
-				String document = cognome.getText();
-				documento.setBackground(Color.yellow);
+				this.label_documento = new JLabel("Inserisci tipo di documento* ");
+				this.label_documento.setBorder(BorderFactory.createEmptyBorder(0,40,0,0));
+				this.documento = new JTextField(20);
+				this.documento.setBackground(Color.yellow);
 				
 				//Inserisco numero documento
-				label_numeroDocumento = new JLabel("Inserisci numero del documento ");
-				label_numeroDocumento.setBorder(BorderFactory.createEmptyBorder(0,40,0,0));
-				numeroDocumento = new JTextField(20);
-				String documentNumber = cognome.getText();
-				numeroDocumento.setBackground(Color.yellow);
+				this.label_numeroDocumento = new JLabel("Inserisci numero documento* ");
+				this.label_numeroDocumento.setBorder(BorderFactory.createEmptyBorder(0,40,0,0));
+				this.numeroDocumento = new JTextField(20);
+				this.numeroDocumento.setBackground(Color.yellow);
 				
 				//Inserisco numero telefono
-				label_telefono = new JLabel("Inserisci Numero di telefono ");
-				label_telefono.setBorder(BorderFactory.createEmptyBorder(0,40,0,0));
-				telefono = new JTextField(20);
-				String telefonNumber = telefono.getText();
-				telefono.setBackground(Color.yellow);
+				this.label_telefono = new JLabel("Inserisci Numero di telefono ");
+				this.label_telefono.setBorder(BorderFactory.createEmptyBorder(0,40,0,0));
+				this.telefono = new JTextField(20);
+				this.telefono.setBackground(Color.yellow);
 				
-				tipoDiSoggiorno = new JLabel("Scegli il tipo di soggiorno");
-				tipoDiSoggiorno.setBorder(BorderFactory.createEmptyBorder(0,40,0,0));
-				tipoPensione = new JComboBox<>(strTipoDiSoggiorno);
-				tipoPensione.setBackground(Color.yellow);
+				this.tipoDiSoggiorno = new JLabel("Scegli il tipo di soggiorno*");
+				this.tipoDiSoggiorno.setBorder(BorderFactory.createEmptyBorder(0,40,0,0));
+				this.tipoPensione = new JComboBox<>(strTipoDiSoggiorno);
+				this.tipoPensione.setBackground(Color.yellow);
 				
 				//tipoPensione.addActionListener(b ->
-				label_durataDelSoggiorno = new JLabel("Scegli la durata del soggiorno");
-				label_durataDelSoggiorno.setBorder(BorderFactory.createEmptyBorder(0,40,0,0));
-				durataSoggiorno = new JComboBox<>(strDurataSoggiorno);
-				durataSoggiorno.setBackground(Color.yellow);
+				this.label_durataDelSoggiorno = new JLabel("Scegli la durata del soggiorno");
+				this.label_durataDelSoggiorno.setBorder(BorderFactory.createEmptyBorder(0,40,0,0));
+				this.durataSoggiorno = new JComboBox<>(strDurataSoggiorno);
+				this.durataSoggiorno.setBackground(Color.yellow);
 				
-				continua.addActionListener(a -> {
-					
+				this.conferma.addActionListener(a -> {
+					//PRESI TUTTI I PARAMETRI IN VARIABILI DI TIPO STRING
+					this.name = this.nome.getText();
+					this.surname = this.cognome.getText();
+					this.Birthday = this.data.getText();
+					this.birthPlace = this.luogo.getText();
+					this.document = this.documento.getText();
+					this.docNumber = this.numeroDocumento.getText();
+					this.telNumber = this.telefono.getText();
+					this.boardType = (String)this.tipoPensione.getSelectedItem();
+					if(this.numeroDocumento.getText().length() == 0 || this.documento.getText().length() == 0 ||
+					   this.boardType == "" || this.nome.getText().length() == 0 || this.cognome.getText().length() == 0) {
+						JOptionPane.showMessageDialog(frame,
+							    "Completa tutti i campi con *",
+							    "Errore registrazione",
+							    JOptionPane.ERROR_MESSAGE);
+					}else {
+					int risp = JOptionPane.showConfirmDialog(this.frame,"Sei sicuro di voler confermare?",
+								"Conferma", JOptionPane.YES_OPTION);
+					if(risp == JOptionPane.YES_OPTION) {
+						this.frame.setVisible(false);
+						//d = new frameCamere();
+						this.scelta = new sceltaCamere();
+					}
+				}
 				});
 				
-				indietro.addActionListener(lb -> {
-					frame.setVisible(false);
+				this.indietro.addActionListener(lb -> {
+					this.frame.setVisible(false);
 					//d = new frameCamere();
+					this.scelta = new sceltaCamere();
 				});
 				//pannelloPrenotazione.add
-				pannelloPrenotazione.add(label_nome);
-				pannelloPrenotazione.add(nome);
-				pannelloPrenotazione.add(label_cognome);
-				pannelloPrenotazione.add(cognome);
-				pannelloPrenotazione.add(label_data);
-				pannelloPrenotazione.add(data);
-				pannelloPrenotazione.add(label_luogo);
-				pannelloPrenotazione.add(luogo);
-				pannelloPrenotazione.add(label_documento);
-				pannelloPrenotazione.add(documento);
-				pannelloPrenotazione.add(label_numeroDocumento);
-				pannelloPrenotazione.add(numeroDocumento);
-				pannelloPrenotazione.add(label_telefono);
-				pannelloPrenotazione.add(telefono);
-				pannelloPrenotazione.add(tipoDiSoggiorno);
-				pannelloPrenotazione.add(tipoPensione);
-				pannelloPrenotazione.add(label_durataDelSoggiorno);
-				pannelloPrenotazione.add(durataSoggiorno);
+				this.pannelloPrenotazione.add(label_nome);
+				this.pannelloPrenotazione.add(nome);
+				this.pannelloPrenotazione.add(label_cognome);
+				this.pannelloPrenotazione.add(cognome);
+				this.pannelloPrenotazione.add(label_data);
+				this.pannelloPrenotazione.add(data);
+				this.pannelloPrenotazione.add(label_luogo);
+				this.pannelloPrenotazione.add(luogo);
+				this.pannelloPrenotazione.add(label_documento);
+				this.pannelloPrenotazione.add(documento);
+				this.pannelloPrenotazione.add(label_numeroDocumento);
+				this.pannelloPrenotazione.add(numeroDocumento);
+				this.pannelloPrenotazione.add(label_telefono);
+				this.pannelloPrenotazione.add(telefono);
+				this.pannelloPrenotazione.add(tipoDiSoggiorno);
+				this.pannelloPrenotazione.add(tipoPensione);
+				this.pannelloPrenotazione.add(label_durataDelSoggiorno);
+				this.pannelloPrenotazione.add(durataSoggiorno);
 				
-				frame.getContentPane().add(this.nord, BorderLayout.NORTH);
-				frame.getContentPane().add(sud, new BorderLayout().SOUTH);
-				frame.getContentPane().add(pannelloPrenotazione);
-				frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
-				frame.setVisible(true);
+				this.frame.getContentPane().add(this.nord, BorderLayout.NORTH);
+				this.frame.getContentPane().add(sud, new BorderLayout().SOUTH);
+				this.frame.getContentPane().add(pannelloPrenotazione);
+				this.frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
+				this.frame.setVisible(true);
 	}
 	
 	public static void main(String[] args) {
