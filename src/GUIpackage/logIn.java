@@ -21,6 +21,9 @@ import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 
+import adminpackage.opzioni;
+import hotelmaster.login.LoginManager;
+
 public class logIn {
 
 	private JFrame frame;
@@ -37,20 +40,23 @@ public class logIn {
 	private String rispMail;
 	private String password;
 	private sceltaOpzione scelta;
+	private LoginManager logManager;
+	private opzioni opz;
 	
 	public logIn() {
 		this.frame = new JFrame("Hotel Master");
 		this.frame.setSize(600, 300);
 		this.frame.setMinimumSize(new Dimension(500, 300));
-		this.frame.setMaximumSize(new Dimension(800,800));
 		this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		Dimension screenSize = Toolkit.getDefaultToolkit ( ).getScreenSize ( );
 
 		frame.setLocation ( ( screenSize.width / 2 ) - ( frame.getWidth ( ) / 2 ), (
 		screenSize.height / 2 ) - ( frame.getHeight ( ) / 2 ) );
 		//PASSWORD E MAIL PROVVISORIE
-		String mail = "ciaooo";
+		String mail = "ciao";
 		String pw = "ciao";
+		String mailAdmin = "hello";
+		String pwAdmin = "hello";
 		
 		this.log = new JButton("Login");
 		this.northPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
@@ -79,10 +85,16 @@ public class logIn {
 			this.text.selectAll();
 			this.rispMail = this.text.getText();
 			
-			if(this.text.getText().equals(mail) && this.password.equals(pw)) {
+			/*if(this.logManager.login(this.text.getText(), this.password)){
+			
+			}*/
+			if(this.rispMail.equals(mail) && this.password.equals(pw)) {
 				this.frame.setVisible(false);
 				this.scelta = new sceltaOpzione();
-			}else {
+			}else if(this.rispMail.equals(mailAdmin) && this.password.equals(pwAdmin)) {
+					this.frame.setVisible(false);
+					this.opz = new opzioni();
+				}else {
 				JOptionPane.showMessageDialog(frame,
 					    "Opsss, qualcosa è andato storto, riprova per favore",
 					    "Errore login",
