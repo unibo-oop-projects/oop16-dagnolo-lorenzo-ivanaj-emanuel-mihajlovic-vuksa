@@ -5,10 +5,13 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.Toolkit;
+import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.*;
+
+import sun.util.calendar.JulianCalendar;
 
 public class sceltaCamere {
 
@@ -28,6 +31,9 @@ public class sceltaCamere {
 	private final Integer [] str;
 	private logIn log;
 	private sceltaOpzione scelta;
+	private faseRegistrazione faseregistrazione;
+	private Integer numAdulti;
+	private Integer numRagazzi;
 	
 	public sceltaCamere() {
 		this.frame = new JFrame("Hotel Master");
@@ -45,7 +51,15 @@ public class sceltaCamere {
 		this.label_numero_Ragazzi = new JLabel("Numero ragazzi");
 		this.label_numero_Ragazzi.setBorder(BorderFactory.createEmptyBorder(0,100,0,0));
 		this.boxAdulti = new JComboBox<Integer>(str);
+		this.boxAdulti.addActionListener(a -> {
+			this.numAdulti = (Integer) this.boxAdulti.getSelectedItem();
+			System.out.println(this.numAdulti);
+		});
 		this.boxRagazzi = new JComboBox<Integer>(str);
+		this.boxRagazzi.addActionListener(b -> {
+			this.numRagazzi = (Integer) this.boxRagazzi.getSelectedItem();
+			System.out.println(this.numRagazzi);
+		});
 		this.scroll = new JScrollPane(this.pannelloBottoni);
 		button = new ArrayList<>();
 		for(int i = 1;i <= 200;i++) {
@@ -53,7 +67,8 @@ public class sceltaCamere {
 			button.add(b);
 			b.setBackground(Color.GREEN);
 			b.addActionListener(a -> {
-				
+				this.frame.setVisible(false);
+				faseregistrazione = new faseRegistrazione();
 			});
 			this.pannelloBottoni.add(b);
 		}
