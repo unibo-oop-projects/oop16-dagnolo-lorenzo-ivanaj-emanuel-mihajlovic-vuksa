@@ -1,23 +1,24 @@
 package adminpackage;
-
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.Toolkit;
-
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-
 import GUIpackage.logIn;
 import GUIpackage.sceltaCamere;
-
+/**
+ * Qui l'admin crea un nuovo account inserendo una mail e una password. Se non inserisce niente oppure
+ * inserisce i dati solo in una textfield e nell'altra no, e preme il bottone
+ * conferma, uscira una JOption di errore. Il bottone indietro torna al frame opzioni mentre il bottone esci ti fa 
+ * tornare alla schermata di login
+ * */
 public class newAccount {
-
 	private JFrame frame;
 	private JPanel panel;
 	private JPanel southpanel;
@@ -93,11 +94,7 @@ public class newAccount {
 		this.frame.getContentPane().add(this.southpanel, BorderLayout.SOUTH);
 		this.frame.setVisible(true);
 	}
-	
-	public static void main(String[] args) {
-		
+	public static void main(String[] args) {	
 		new newAccount();
-
 	}
-
 }
