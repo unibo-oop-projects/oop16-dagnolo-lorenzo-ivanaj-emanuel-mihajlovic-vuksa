@@ -42,28 +42,26 @@ public class logIn {
 	private sceltaOpzione scelta;
 	private LoginManager logManager;
 	private opzioni opz;
-	
+	private Dimension screenSize;
 	public logIn() {
-		this.frame = new JFrame("Hotel Master");
+		this.frame = new JFrame("Login");
 		this.frame.setSize(600, 300);
 		this.frame.setMinimumSize(new Dimension(500, 300));
 		this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		Dimension screenSize = Toolkit.getDefaultToolkit ( ).getScreenSize ( );
-
-		frame.setLocation ( ( screenSize.width / 2 ) - ( frame.getWidth ( ) / 2 ), (
-		screenSize.height / 2 ) - ( frame.getHeight ( ) / 2 ) );
+		this.screenSize = Toolkit.getDefaultToolkit ( ).getScreenSize ( );
+		this.frame.setLocation ( ( this.screenSize.width / 2 ) - ( this.frame.getWidth ( ) / 2 ), (
+		this.screenSize.height / 2 ) - ( this.frame.getHeight ( ) / 2 ) );
 		//PASSWORD E MAIL PROVVISORIE
 		String mail = "ciao";
 		String pw = "ciao";
 		String mailAdmin = "hello";
-		String pwAdmin = "hello";
-		
+		String pwAdmin = "hello";		
 		this.log = new JButton("Login");
 		this.northPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
 		this.northPanel.setBackground(Color.cyan);
 		this.pannelloDati = new JPanel(new GridLayout(4,1));
 		this.southPanel = new JPanel();
-		this.titolo = new JLabel("LOGIN");
+		this.titolo = new JLabel("Hotel Master");
 		Font font = new Font("Baskerville", Font.HANGING_BASELINE, 80);
 		this.titolo.setFont(font);
 		this.northPanel.add(this.titolo);
@@ -78,15 +76,12 @@ public class logIn {
 		this.pannelloDati.add(this.labelPw);
 		this.pannelloDati.add(this.pass);
 		this.southPanel.add(this.log);
-		
 		this.log.addActionListener(e -> {
 			//QUI SOTTO MI COLLEGO ALLA MAIL DEL DATABSE
 			this.password = new String(this.pass.getPassword());
 			this.text.selectAll();
 			this.rispMail = this.text.getText();
-			
 			/*if(this.logManager.login(this.text.getText(), this.password)){
-			
 			}*/
 			if(this.rispMail.equals(mail) && this.password.equals(pw)) {
 				this.frame.setVisible(false);
@@ -100,19 +95,13 @@ public class logIn {
 					    "Errore login",
 					    JOptionPane.ERROR_MESSAGE);
 			}
-			
 		});
-		
 		this.frame.getContentPane().add(this.northPanel, BorderLayout.NORTH);
 		this.frame.getContentPane().add(this.pannelloDati);
 		this.frame.getContentPane().add(this.log, BorderLayout.SOUTH);
 		this.frame.setVisible(true);
 	}
-	
-	public static void main(String[] args) {
-		
+	public static void main(String[] args) {	
 		new logIn();
-
 	}
-
 }
