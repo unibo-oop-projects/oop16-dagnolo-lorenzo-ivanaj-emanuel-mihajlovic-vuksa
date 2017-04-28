@@ -11,8 +11,9 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.Image;
 import java.awt.Toolkit;
-
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -20,12 +21,9 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
-
-import adminpackage.opzioni;
+import adminpackage.Opzioni;
 import hotelmaster.login.LoginManager;
-
-public class logIn {
-
+public class LogIn {
 	private JFrame frame;
 	private JPanel northPanel;
 	private JPanel pannelloDati;
@@ -39,18 +37,20 @@ public class logIn {
 	private JLabel titolo;
 	private String rispMail;
 	private String password;
-	private sceltaOpzione scelta;
+	private SceltaOpzione scelta;
 	private LoginManager logManager;
-	private opzioni opz;
+	private Opzioni opz;
 	private Dimension screenSize;
-	public logIn() {
+	private Image logg;
+	public LogIn() {
 		this.frame = new JFrame("Login");
-		this.frame.setSize(600, 300);
+		this.frame.setSize(700, 300);
 		this.frame.setMinimumSize(new Dimension(500, 300));
 		this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		this.screenSize = Toolkit.getDefaultToolkit ( ).getScreenSize ( );
+		this.screenSize = Toolkit.getDefaultToolkit ( ).getScreenSize ();
 		this.frame.setLocation ( ( this.screenSize.width / 2 ) - ( this.frame.getWidth ( ) / 2 ), (
 		this.screenSize.height / 2 ) - ( this.frame.getHeight ( ) / 2 ) );
+		this.logg = new ImageIcon(this.getClass().getResource("/log.png")).getImage();
 		//PASSWORD E MAIL PROVVISORIE
 		String mail = "ciao";
 		String pw = "ciao";
@@ -62,6 +62,7 @@ public class logIn {
 		this.pannelloDati = new JPanel(new GridLayout(4,1));
 		this.southPanel = new JPanel();
 		this.titolo = new JLabel("Hotel Master");
+		this.titolo.setIcon(new ImageIcon(this.logg));
 		Font font = new Font("Baskerville", Font.HANGING_BASELINE, 80);
 		this.titolo.setFont(font);
 		this.northPanel.add(this.titolo);
@@ -85,10 +86,10 @@ public class logIn {
 			}*/
 			if(this.rispMail.equals(mail) && this.password.equals(pw)) {
 				this.frame.setVisible(false);
-				this.scelta = new sceltaOpzione();
+				this.scelta = new SceltaOpzione();
 			}else if(this.rispMail.equals(mailAdmin) && this.password.equals(pwAdmin)) {
 					this.frame.setVisible(false);
-					this.opz = new opzioni();
+					this.opz = new Opzioni();
 				}else {
 				JOptionPane.showMessageDialog(frame,
 					    "Opsss, qualcosa è andato storto, riprova per favore",
@@ -99,9 +100,10 @@ public class logIn {
 		this.frame.getContentPane().add(this.northPanel, BorderLayout.NORTH);
 		this.frame.getContentPane().add(this.pannelloDati);
 		this.frame.getContentPane().add(this.log, BorderLayout.SOUTH);
+		this.frame.setResizable(false);
 		this.frame.setVisible(true);
 	}
 	public static void main(String[] args) {	
-		new logIn();
+		new LogIn();
 	}
 }
