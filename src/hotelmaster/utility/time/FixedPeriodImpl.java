@@ -1,4 +1,4 @@
-package hmutility.time;
+package hotelmaster.utility.time;
 
 import java.time.LocalDate;
 import java.time.Period;

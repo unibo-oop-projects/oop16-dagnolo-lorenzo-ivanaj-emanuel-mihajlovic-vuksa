@@ -1,9 +1,20 @@
 package hotelmaster.pricing;
 
-import hmutility.numbers.Percentage;
+import hotelmaster.utility.numbers.Percentage;
 
-public class RoomTypePriceDescriber extends PriceDescriber<Percentage> {
+/**
+ * The price for a room's type.
+ */
+public class RoomTypePriceDescriber extends PriceDescriber {
 
+    /**
+     * Create a new RoomTypePriceDescriber.
+     * 
+     * @param description
+     *            a short description
+     * @param price
+     *            the price
+     */
     public RoomTypePriceDescriber(final String description, final Percentage price) {
         super(description, price);
         // TODO Auto-generated constructor stub

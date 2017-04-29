@@ -1,4 +1,4 @@
-package hmutility.numbers;
+package hotelmaster.utility.numbers;
 
 /**
  * Defines a single numeric price.

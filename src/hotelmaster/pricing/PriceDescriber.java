@@ -1,23 +1,36 @@
 package hotelmaster.pricing;
 
-import hmutility.numbers.Price;
+import hotelmaster.utility.numbers.Price;
 
-// is this a real error?
-public abstract class PriceDescriber<T extends Price> {
+/**
+ * The base class describing a price. This class should never be instanced, and
+ * only used as superclass for specialized types of prices.
+ */
+public class PriceDescriber {
 
     private final String description;
-    private final T price;
+    private final Price price;
 
-    PriceDescriber(final String description, final T price) {
+    PriceDescriber(final String description, final Price price) {
         this.description = description;
         this.price = price;
     }
 
+    /**
+     * Gets the description of the price describer.
+     * 
+     * @return thet description
+     */
     public String getDescription() {
         return description;
     }
 
-    public T getValue() {
+    /**
+     * Gets the price of the price describer.
+     * 
+     * @return the price
+     */
+    public Price getPrice() {
         return price;
     }
 

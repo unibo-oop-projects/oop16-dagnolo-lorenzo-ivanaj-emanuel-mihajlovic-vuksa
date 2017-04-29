@@ -1,4 +1,4 @@
-package hmutility.numbers;
+package hotelmaster.utility.numbers;
 
 /**
  * An additive price.
@@ -23,7 +23,9 @@ public class Additive implements Price {
 
     /**
      * Instantiates a new Additive from a double value.
-     * @param value the value of the price
+     * 
+     * @param value
+     *            the value of the price
      * @return the instanced Additive
      */
     public static Additive ofValue(final double value) {
