@@ -13,7 +13,7 @@ public final class DatabaseConnectionImpl implements DatabaseConnection {
     private static DatabaseConnectionImpl db;
     private Connection conn = null;
     private final String url = "jdbc:sqlite:";
-    private final String dbName = "hotelmaster";
+    private final String dbName = "hotelmaster.db";
     private final String driver = "org.sqlite.JDBC";
 
     private DatabaseConnectionImpl() {
@@ -25,13 +25,12 @@ public final class DatabaseConnectionImpl implements DatabaseConnection {
             System.err.println(e.getMessage());
         }
     }
-    @Override
-    public DatabaseConnection getSingleton() {
-        return staticSingleton();
-    }
 
-    private static DatabaseConnection staticSingleton() {
-         if (db == null) {
+    /**
+     * @return the Singleton of this class.
+     */
+    public static DatabaseConnectionImpl getSingleton() {
+       if (db == null) {
             db = new DatabaseConnectionImpl();
         }
          return db;

@@ -6,10 +6,6 @@ import java.sql.Connection;
  *
  */
 public interface DatabaseConnection {
-    /**
-     * @return the Singleton to the DatabaseConnection class.
-     */
-    DatabaseConnection getSingleton();
 
     /**
      * @return the connection to the database
