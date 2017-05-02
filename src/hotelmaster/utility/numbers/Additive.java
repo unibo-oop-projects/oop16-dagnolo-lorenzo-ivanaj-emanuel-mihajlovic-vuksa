@@ -1,24 +1,20 @@
 package hotelmaster.utility.numbers;
 
+import java.util.function.BiFunction;
+
 /**
  * An additive price.
  */
-public class Additive implements Price {
-
-    private final double value;
+public class Additive extends Price {
+    private static final BiFunction<Double, Double, Double> SUM = (priceVal, inputVal) -> (priceVal * inputVal);
 
     Additive(final double value) {
-        this.value = value;
-    }
-
-    @Override
-    public double applyTo(final double value) {
-        return value + this.value;
+        super(value, SUM);
     }
 
     @Override
     public String toString() {
-        return Double.toString(value);
+        return Double.toString(this.getValue());
     }
 
     /**

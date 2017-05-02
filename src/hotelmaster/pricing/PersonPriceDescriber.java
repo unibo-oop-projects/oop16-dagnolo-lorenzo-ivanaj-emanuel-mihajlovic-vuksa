@@ -1,6 +1,6 @@
 package hotelmaster.pricing;
 
-import hotelmaster.utility.numbers.Additive;
+import hotelmaster.utility.numbers.Percentage;
 
 /**
  * The price for a type of person.
@@ -15,7 +15,7 @@ public class PersonPriceDescriber extends PriceDescriber {
      * @param price
      *            the price
      */
-    public PersonPriceDescriber(final String description, final Additive price) {
+    public PersonPriceDescriber(final String description, final Percentage price) {
         super(description, price);
         // TODO Auto-generated constructor stub
     }

@@ -30,18 +30,40 @@ public interface FixedPeriod {
     Period getDuration();
 
     /**
-     * Instantiate a new FixedPeriod from a beginning date and an end date.
-     * Beginning date must be before the end date.
+     * Get the duration in days. This is a commodity method equivalent to
+     * ChronoUnit.DAYS.between(instance.getBeginning(), instance.getEnd()).
      * 
-     * @param beginning
+     * @return the long value
+     */
+    long getAmountOfDays();
+
+    /**
+     * Checks whether this FixedPeriod instance overlaps with a given
+     * FixedPeriod.
+     * 
+     * @param other
+     *            the other FixedPeriod to be checked
+     * 
+     * @return the boolean
+     */
+    boolean overlaps(final FixedPeriod other);
+
+    /**
+     * Instantiate a new FixedPeriod from a beginning date and an end date.
+     * Beginning date must be before the end date, and the dates must be
+     * different.
+     * 
+     * @param beginningInclusive
      *            the beginning of the FixedPeriod
-     * @param end
+     * @param endExclusive
      *            the end of the FixedPeriod
      * @return the new instanced FixedPeriod
      * @throws IllegalArgumentException
-     *             the beginning date is after the end date
+     *             the beginning date is after the end date, and the dates must
+     *             be different
      */
-    static FixedPeriod of(final LocalDate beginning, final LocalDate end) throws IllegalArgumentException {
-        return new FixedPeriodImpl(beginning, end);
+    static FixedPeriod of(final LocalDate beginningInclusive, final LocalDate endExclusive)
+            throws IllegalArgumentException {
+        return new FixedPeriodImpl(beginningInclusive, endExclusive);
     }
 }

@@ -1,37 +1,30 @@
 package hotelmaster.utility.numbers;
 
+import java.util.function.BiFunction;
+
 /**
  * A percentage price.
  */
-public class Percentage implements Price {
+public class Percentage extends Price {
+    private static final BiFunction<Double, Double, Double> PRODUCT = (priceVal, inputVal) -> (priceVal * inputVal);
 
-    private final double value;
-
-    Percentage(final double value) throws IllegalArgumentException {
-        if (value < 0.0 || value > 1.0) {
-            throw new IllegalArgumentException("Value must be between 0 and 1.");
-        }
-        this.value = value;
-    }
-
-    @Override
-    public double applyTo(final double value) {
-        return value * this.value;
+    Percentage(final double value) {
+        super(value, PRODUCT);
     }
 
     @Override
     public String toString() {
-        return this.value * 100.0 + "%";
+        return this.getValue() * 100.0 + "%";
     }
 
     /**
      * Instantiates a new Percentage from a double value.
-     * @param value the value of the price. Must be between 0 and 1
+     * 
+     * @param value
+     *            the value of the price.
      * @return the instanced Percentage
-     * @throws IllegalArgumentException the price must be between 0 and 1 
      */
-    public static Percentage ofValue(final double value) throws IllegalArgumentException {
+    public static Percentage ofValue(final double value) {
         return new Percentage(value);
     }
-
 }
