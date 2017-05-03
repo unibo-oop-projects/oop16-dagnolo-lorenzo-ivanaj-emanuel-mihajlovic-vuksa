@@ -39,7 +39,7 @@ public class FixedPeriodImpl implements FixedPeriod {
     }
 
     @Override
-    public long getAmountOfDays() {
+    public long getTotalDays() {
         return ChronoUnit.DAYS.between(beginning, end);
     }
 
@@ -48,6 +48,6 @@ public class FixedPeriodImpl implements FixedPeriod {
         final LocalDate earliestBeginning = this.getBeginning().isBefore(other.getBeginning()) ? this.getBeginning()
                 : other.getBeginning();
         final LocalDate latestEnd = this.getEnd().isAfter(other.getEnd()) ? this.getEnd() : other.getEnd();
-        return FixedPeriod.of(earliestBeginning, latestEnd).getAmountOfDays() <= this.getAmountOfDays() + other.getAmountOfDays();
+        return FixedPeriod.of(earliestBeginning, latestEnd).getTotalDays() <= this.getTotalDays() + other.getTotalDays();
     }
 }

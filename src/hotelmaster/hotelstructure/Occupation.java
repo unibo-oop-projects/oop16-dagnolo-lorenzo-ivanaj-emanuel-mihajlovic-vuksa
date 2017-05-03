@@ -1,0 +1,26 @@
+package hotelmaster.hotelstructure;
+
+import java.util.Map;
+
+import hotelmaster.pricing.PersonPriceDescriber;
+
+/**
+ * Represents a room's occupation, linked to a stay and containing a certain amount of people.
+ */
+public interface Occupation {
+
+    /**
+     * Returns the stay relevant to this occupation.
+     * 
+     * @return the stay
+     */
+    Stay getStay();
+
+    /**
+     * Returns all the people present in the room.
+     * 
+     * @return a Map linking a type of person to the amount of people of that
+     *         type that are currently in the room.
+     */
+    Map<PersonPriceDescriber, Integer> getPeople();
+}

@@ -1,46 +1,40 @@
 package hotelmaster.hotelstructure;
 
-import hotelmaster.pricing.RoomTypePriceDescriber;
-import hotelmaster.pricing.RoomExtraPriceDescriber;
-import java.util.Optional;
 import java.util.Set;
 
+import hotelmaster.pricing.RoomExtraPriceDescriber;
+import hotelmaster.pricing.RoomTypePriceDescriber;
+
 /**
- * A room in a hotel.
+ * A room identified by an ID, a certain type of room and its extras (if there
+ * are any).
  */
 public interface Room {
-
     /**
-     * Get the unique identifier of the room, made up by floor number and room number in its floor.
-     * @return the integer
+     * Returns the ID of the room.
+     * 
+     * @return the ID
      */
-    int getID();
+    RoomID getID();
 
     /**
-     * Get the floor on which the room is.
-     * @return the integer
-     */
-    int getFloor();
-
-    /**
-     * Get the type of the room.
+     * Returns the type of the room.
+     * 
      * @return the type
      */
     RoomTypePriceDescriber getType();
 
     /**
-     * Get the extras in the room, if existing.
-     * @return an optional containing the possible set of room extras
+     * Returns the extras associated with the room.
+     * 
+     * @return the extras
      */
-    Optional<Set<RoomExtraPriceDescriber>> getExtras();
+    Set<RoomExtraPriceDescriber> getExtras();
 
     /**
-     * Instantiate a new factory for creating rooms.
-     * @param floors the amount of floors for the new rooms
-     * @param roomsPerFloor the amount of rooms for each floor
-     * @return the RoomFactory
+     * Returns the occupations of this room.
+     * 
+     * @return the occupations
      */
-    static RoomFactory getFactory(final int floors, final int roomsPerFloor) {
-        return new RoomFactoryImpl(floors, roomsPerFloor);
-    }
+    Set<Occupation> getTimeTable();
 }

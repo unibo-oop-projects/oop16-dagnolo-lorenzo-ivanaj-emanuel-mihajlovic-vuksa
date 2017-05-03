@@ -13,12 +13,12 @@ public class Price {
     private final BiFunction<Double, Double, Double> applier;
 
     /**
-     * In order to apply a price, a BiFunction is required. When applying the
-     * BiFunction, the first parameter is the value of the price while the
-     * second parameter is the value the price is being applied to.
+     * In order to apply a price, a BiFunction is required.
      * 
      * @param value
+     *            the value parameter of the price
      * @param applier
+     *            the function which applies the price
      */
     Price(final double value, final BiFunction<Double, Double, Double> applier) {
         this.value = value;
