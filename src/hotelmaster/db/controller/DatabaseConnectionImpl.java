@@ -42,8 +42,8 @@ public final class DatabaseConnectionImpl implements DatabaseConnection {
     }
 
     @Override
-    public void closeConnection() {
-        if (this.conn != null) {
+    public void closeConnection() throws SQLException {
+        if (this.conn != null && !this.conn.isClosed()) {
             try {
                 this.conn.close();
             } catch (SQLException e) {

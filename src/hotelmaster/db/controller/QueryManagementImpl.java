@@ -40,18 +40,30 @@ public class QueryManagementImpl implements QueryManagement {
     }
 
     @Override
-    public ResultSet selectPrepared(final String query) throws SQLException {
+    public ResultSet selectPrepared() throws SQLException {
         ResultSet rs;
-        rs = this.pstmt.executeQuery(query);
-        this.pstmt.close();
+        rs = this.pstmt.executeQuery();
         return rs;
+    }
+
+    @Override
+    public void closePreparedStmt() throws SQLException {
+        if (this.pstmt != null && !this.pstmt.isClosed()) {
+            this.pstmt.close();
+        }
+    }
+
+    @Override
+    public void closeStmt() throws SQLException {
+        if (this.stmt != null && !this.stmt.isClosed()){
+            this.stmt.close();
+        }
     }
 
     @Override
     public ResultSet selectNotPrepared(final String query) throws SQLException {
         ResultSet rs;
         rs = this.stmt.executeQuery(query);
-        this.stmt.close();
         return rs;
     }
 

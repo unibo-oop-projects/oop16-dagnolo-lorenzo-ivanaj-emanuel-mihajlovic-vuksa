@@ -2,6 +2,8 @@ package hotelmaster.database.admin;
 
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Optional;
+
 import hotelmaster.pricing.RoomTypePriceDescriber;
 import hotelmaster.utility.numbers.Percentage;
 
@@ -19,23 +21,31 @@ public interface RoomTypeDB {
 
     /**
      * Removes a type of room.
-     * @param type the type that has to be removed
+     * @param description the type of room that has to be removed
      * @throws SQLException if a database access error occurs
      */
-    void removeTypeOfRoom(RoomTypePriceDescriber type) throws SQLException;
+    void removeTypeOfRoom(String description) throws SQLException;
 
     /**
      * Get all the types of room available.
      * @return a List of room types
      * @throws SQLException if a database access error occurs
      */
-    List<RoomTypePriceDescriber> getTypesOfRoom() throws SQLException;
+    Optional<List<RoomTypePriceDescriber>> getTypesOfRoom() throws SQLException;
 
     /**
      * Modify all the prices of room types.
      * @param perc the percentage to be applied to the old prices
      * @throws SQLException if a database access error occurs
      */
-    void modifyPriceTypeOfRoom(Percentage perc) throws SQLException;
+    void modifyAllPrices(Percentage perc) throws SQLException;
+
+    /**
+     * Get the RoomTypePriceDescriber associated with the description.
+     * @param description the description of the room type
+     * @return the RoomTypePriceDescriber associated with the description
+     * @throws SQLException if a database access error occurs
+     */
+    Optional<RoomTypePriceDescriber> getRoomType(String description) throws SQLException;
 
 }
