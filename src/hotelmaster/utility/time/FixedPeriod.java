@@ -35,7 +35,7 @@ public interface FixedPeriod {
      * 
      * @return the long value
      */
-    long getAmountOfDays();
+    long getTotalDays();
 
     /**
      * Checks whether this FixedPeriod instance overlaps with a given

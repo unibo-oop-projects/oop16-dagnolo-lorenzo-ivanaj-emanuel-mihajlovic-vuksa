@@ -42,11 +42,10 @@ public interface QueryManagement {
 
     /**
      * Performs a SELECT operation when using a PreparedStatement.
-     * @param query the query to be executed
      * @return a ResultSet
      * @throws SQLException if a database access error occurs
      */
-    ResultSet selectPrepared(String query) throws SQLException;
+    ResultSet selectPrepared() throws SQLException;
 
     /**
      * Performs a SELECT operation when using a Statement.
@@ -76,5 +75,17 @@ public interface QueryManagement {
      * @throws SQLException if a database access error occurs
      */
     void delete() throws SQLException;
+
+    /**
+     * Close the Statement.
+     * @throws SQLException if a database access error occurs
+     */
+    void closeStmt() throws SQLException;
+
+    /**
+     * Close the PreparedStatement.
+     * @throws SQLException if a database access error occurs
+     */
+    void closePreparedStmt() throws SQLException;
 
 }

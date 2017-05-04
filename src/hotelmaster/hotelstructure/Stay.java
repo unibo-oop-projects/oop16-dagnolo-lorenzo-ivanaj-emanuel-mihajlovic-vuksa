@@ -1,18 +1,34 @@
 package hotelmaster.hotelstructure;
 
-import java.util.Optional;
+import java.util.List;
 import java.util.Set;
-import hmutility.time.FixedPeriod;
+
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.pricing.StayTypePriceDescriber;
 
-// TODO: decide where to keep the period which defines the stay's duration
-
+/**
+ * A stay defined in a certain period of time. Contains the rooms, stay extras
+ * and stay type linked to it.
+ */
 public interface Stay {
-
+    /**
+     * Returns the type of the stay.
+     * 
+     * @return the type
+     */
     StayTypePriceDescriber getType();
 
-    Optional<Set<StayExtraPriceDescriber>> getExtras();
+    /**
+     * Returns the extras of the stay, if there are any.
+     * 
+     * @return the extras
+     */
+    Set<StayExtraPriceDescriber> getExtras();
 
-    Set<OccupiedRoom> getRooms();
+    /**
+     * Returns the rooms linked to the stay.
+     * 
+     * @return the rooms
+     */
+    List<Occupation> getRooms();
 }
