@@ -1,24 +1,29 @@
 package adminpackage;
+
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
+import java.awt.Image;
 import java.awt.Toolkit;
+
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-import GUIpackage.logIn;
-import GUIpackage.sceltaCamere;
+import GUIpackage.LogIn;
+import GUIpackage.SceltaCamere;
+
 /* *
  * Qui l'admin crea un nuovo account inserendo una mail e una password. Se non inserisce niente oppure
  * inserisce i dati solo in una textfield e nell'altra no, e preme il bottone
  * conferma, uscira una JOption di errore. Il bottone indietro torna al frame opzioni mentre il bottone esci ti fa 
  * tornare alla schermata di login
  * */
-public class newAccount {
+public class NewAccount {
 	private JFrame frame;
 	private JPanel panel;
 	private JPanel southpanel;
@@ -33,61 +38,69 @@ public class newAccount {
 	private Dimension screenSize;
 	private String rispMail;
 	private String rispPw;
-	private opzioni opz;
-	private logIn log;
-	public newAccount() {
+	private Opzioni opz;
+	private LogIn log;
+	private Image adduser;
+	private Image backIcon;
+	private Image exitIcon;
+
+	public NewAccount() {
 		this.frame = new JFrame("Hotel Master - Crea Account");
-		this.frame.setSize(new Dimension(500,200));
-		this.screenSize = Toolkit.getDefaultToolkit ( ).getScreenSize ( );
-		this.frame.setLocation ( ( screenSize.width / 2 ) - ( this.frame.getWidth ( ) / 2 ), (
-		this.screenSize.height / 2 ) - ( this.frame.getHeight ( ) / 2 ) );
+		this.frame.setSize(new Dimension(500, 200));
+		this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+		this.frame.setLocation((screenSize.width / 2) - (this.frame.getWidth() / 2),
+				(this.screenSize.height / 2) - (this.frame.getHeight() / 2));
 		this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		this.panel = new JPanel(new GridLayout(2,2));
+		this.panel = new JPanel(new GridLayout(2, 2));
 		this.panel.setBackground(Color.CYAN);
 		this.southpanel = new JPanel();
 		this.southpanel.setBackground(Color.CYAN);
 		this.centerPanel = new JPanel();
 		this.centerPanel.setBackground(Color.CYAN);
+		this.adduser = new ImageIcon(this.getClass().getResource("/addUser.png")).getImage();
+		this.backIcon = new ImageIcon(this.getClass().getResource("/back.png")).getImage();
+		this.exitIcon = new ImageIcon(this.getClass().getResource("/exit.png")).getImage();
 		this.textMail = new JTextField(20);
 		this.textMail.setBackground(Color.YELLOW);
 		this.labelMail = new JLabel("Inserisci nome utente da creare");
 		this.textPw = new JTextField(20);
 		this.textPw.setBackground(Color.YELLOW);
 		this.labelPw = new JLabel("Inserisci una password");
-		this.conferma = new JButton("Conferma");
-		this.indietro = new JButton("Indietro");
-		this.esci = new JButton("Esci");
+		this.conferma = new JButton("");
+		this.conferma.setIcon(new ImageIcon(this.adduser));
+		this.indietro = new JButton("");
+		this.indietro.setIcon(new ImageIcon(this.backIcon));
+		this.esci = new JButton("");
+		this.esci.setIcon(new ImageIcon(this.exitIcon));
 		this.conferma.addActionListener(a -> {
-			this.rispMail =(String) this.textMail.getText();
-			this.rispPw =(String) this.textPw.getText();
-			if(this.textMail.getText().length() == 0 || this.textPw.getText().length() == 0) {
-				JOptionPane.showMessageDialog(frame,
-					    "Opsss, qualcosa è andato storto, riprova per favore",
-					    "Errore creazione account",
-					    JOptionPane.ERROR_MESSAGE);
-			}else{
-				int risp = JOptionPane.showConfirmDialog(this.frame,"Vuoi confermare la creazione di questo account",
+			this.rispMail = (String) this.textMail.getText();
+			this.rispPw = (String) this.textPw.getText();
+			if (this.textMail.getText().length() == 0 || this.textPw.getText().length() == 0) {
+				JOptionPane.showMessageDialog(frame, "Opsss, qualcosa è andato storto, riprova per favore",
+						"Errore creazione account", JOptionPane.ERROR_MESSAGE);
+			} else {
+				int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi confermare la creazione di questo account",
 						"Conferma", JOptionPane.YES_OPTION);
-				if(risp == JOptionPane.YES_OPTION) {
-				this.frame.setVisible(false);
-				this.opz = new opzioni();
+				if (risp == JOptionPane.YES_OPTION) {
+					this.frame.setVisible(false);
+					this.opz = new Opzioni();
 				}
 			}
 		});
 		this.indietro.addActionListener(b -> {
-			int risp = JOptionPane.showConfirmDialog(this.frame,"Sei sicuro di volere tornare indietro?",
-					"Uscita", JOptionPane.YES_OPTION);
-			if(risp == JOptionPane.YES_OPTION) {
-			this.frame.setVisible(false);
-			this.opz = new opzioni();
+			int risp = JOptionPane.showConfirmDialog(this.frame, "Sei sicuro di volere tornare indietro?", "Uscita",
+					JOptionPane.YES_OPTION);
+			if (risp == JOptionPane.YES_OPTION) {
+				this.frame.setVisible(false);
+				this.opz = new Opzioni();
 			}
 		});
 		this.esci.addActionListener(c -> {
-			int risp = JOptionPane.showConfirmDialog(this.frame,"Sei sicuro di volere uscire?",
-					"Uscita", JOptionPane.YES_OPTION);
-			if(risp == JOptionPane.YES_OPTION) {
-			this.frame.setVisible(false);
-			this.log = new logIn();
+			int risp = JOptionPane.showConfirmDialog(this.frame, "Sei sicuro di volere uscire?", "Uscita",
+					JOptionPane.YES_OPTION);
+			if (risp == JOptionPane.YES_OPTION) {
+				this.frame.setVisible(false);
+				this.log = new LogIn();
 			}
 		});
 		this.southpanel.add(this.indietro);
@@ -100,9 +113,11 @@ public class newAccount {
 		this.frame.getContentPane().add(this.centerPanel);
 		this.frame.getContentPane().add(this.panel, BorderLayout.NORTH);
 		this.frame.getContentPane().add(this.southpanel, BorderLayout.SOUTH);
+		this.frame.setResizable(false);
 		this.frame.setVisible(true);
 	}
-	public static void main(String[] args) {	
-		new newAccount();
+
+	public static void main(String[] args) {
+		new NewAccount();
 	}
 }
