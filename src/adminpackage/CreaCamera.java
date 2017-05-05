@@ -1,4 +1,5 @@
 package adminpackage;
+
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -13,36 +14,54 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JTextField;
 
-import GUIpackage.logIn;
-public class creaCamera {
+import GUIpackage.LogIn;
+
+public class CreaCamera {
 	private JFrame frame;
 	private JPanel panel;
 	private JPanel southpanel;
+	private JPanel northPanel;
 	private JButton indietro;
 	private JButton esci;
 	private JButton crea;
 	private JLabel label;
+	private JLabel labelCamere;
+	private JLabel labelPiani;
+	private JTextField numeroCamere;
+	private JTextField numeroPiani;
 	private Image okIcon;
 	private Image backIcon;
 	private Image exitIcon;
 	private Dimension screenSize;
-	private logIn log;
-	private opzioni opz;
+	private LogIn log;
+	private Opzioni opz;
 	private Integer cont = 0;
 	private int temp;
-	public creaCamera() {
+	private String rispostaCamere;
+	private String rispostaPiani;
+	private Integer rispCamere;
+	private Integer rispPiani;
+	private Integer contatore = 0;
+
+	public CreaCamera() {
 		this.frame = new JFrame("Hotel Master - Crea camera");
 		this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		this.frame.setSize(500, 200);
-		this.screenSize = Toolkit.getDefaultToolkit ( ).getScreenSize ( );
-		this.frame.setLocation ( ( screenSize.width / 2 ) - ( this.frame.getWidth ( ) / 2 ), (
-		this.screenSize.height / 2 ) - ( this.frame.getHeight ( ) / 2 ) );
-		this.panel = new JPanel(new GridLayout(1,3));
+		this.frame.setSize(700, 200);
+		this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+		this.frame.setLocation((screenSize.width / 2) - (this.frame.getWidth() / 2),
+				(this.screenSize.height / 2) - (this.frame.getHeight() / 2));
+		this.panel = new JPanel(new GridLayout(1, 3));
 		this.southpanel = new JPanel();
 		this.okIcon = new ImageIcon(this.getClass().getResource("/add.png")).getImage();
 		this.backIcon = new ImageIcon(this.getClass().getResource("/back.png")).getImage();
 		this.exitIcon = new ImageIcon(this.getClass().getResource("/exit.png")).getImage();
+		this.labelCamere = new JLabel("Inserisci numero di camere da creare");
+		this.labelPiani = new JLabel("Inserisci numero di piani dell'albergo");
+		this.numeroCamere = new JTextField(3);
+		this.numeroPiani = new JTextField(3);
+		this.northPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
 		this.crea = new JButton("");
 		this.crea.setIcon(new ImageIcon(okIcon));
 		this.indietro = new JButton("");
@@ -51,43 +70,49 @@ public class creaCamera {
 		this.esci.setIcon(new ImageIcon(exitIcon));
 		this.label = new JLabel();
 		this.crea.addActionListener(a -> {
-			int temp;
-			int risp = JOptionPane.showConfirmDialog(this.frame,"Vuoi confermare la creazione di una nuova camera?",
+			this.rispostaCamere = this.numeroCamere.getText();
+			this.rispCamere = Integer.parseInt(this.rispostaCamere);
+			this.rispostaPiani = this.numeroPiani.getText();
+			this.rispPiani = Integer.parseInt(this.rispostaPiani);
+			int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi confermare la creazione di una nuova camera?",
 					"Conferma", JOptionPane.YES_OPTION);
-			if(risp == JOptionPane.YES_OPTION) {
-				this.temp++;
-				System.out.println(this.temp);
-				this.label.setText(""+this.temp);
+			if (risp == JOptionPane.YES_OPTION) {
+				this.label.setText("Numero camere: " + this.rispCamere + " - Numero Piani: " + this.rispPiani);
 			}
 		});
-		
 		this.indietro.addActionListener(b -> {
-			int risp = JOptionPane.showConfirmDialog(this.frame,"Sei sicuro di volere tornare indietro?",
-					"Uscita", JOptionPane.YES_OPTION);
-			if(risp == JOptionPane.YES_OPTION) {
-			this.frame.setVisible(false);
-			this.opz = new opzioni();
+			int risp = JOptionPane.showConfirmDialog(this.frame, "Sei sicuro di volere tornare indietro?", "Uscita",
+					JOptionPane.YES_OPTION);
+			if (risp == JOptionPane.YES_OPTION) {
+				this.frame.setVisible(false);
+				this.opz = new Opzioni();
 			}
 		});
-		
+
 		this.esci.addActionListener(c -> {
-			int risp = JOptionPane.showConfirmDialog(this.frame,"Sei sicuro di volere disconnettere?",
-					"Uscita", JOptionPane.YES_OPTION);
-			if(risp == JOptionPane.YES_OPTION) {
-			this.frame.setVisible(false);
-			this.log = new logIn();
+			int risp = JOptionPane.showConfirmDialog(this.frame, "Sei sicuro di volere disconnettere?", "Uscita",
+					JOptionPane.YES_OPTION);
+			if (risp == JOptionPane.YES_OPTION) {
+				this.frame.setVisible(false);
+				this.log = new LogIn();
 			}
 		});
+		this.northPanel.add(this.labelCamere);
+		this.northPanel.add(this.numeroCamere);
+		this.northPanel.add(this.labelPiani);
+		this.northPanel.add(this.numeroPiani);
 		this.southpanel.add(this.label);
 		this.panel.add(this.indietro);
 		this.panel.add(this.esci);
 		this.panel.add(this.crea);
+		this.frame.getContentPane().add(this.northPanel, BorderLayout.NORTH);
 		this.frame.getContentPane().add(this.southpanel, BorderLayout.SOUTH);
 		this.frame.getContentPane().add(this.panel);
-		
+		this.frame.setResizable(false);
 		this.frame.setVisible(true);
 	}
+
 	public static void main(String[] args) {
-		new creaCamera();
+		new CreaCamera();
 	}
 }

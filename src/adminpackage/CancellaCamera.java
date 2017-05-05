@@ -1,4 +1,5 @@
 package adminpackage;
+
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -15,8 +16,9 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-import GUIpackage.logIn;
-public class cancellaCamera {
+import GUIpackage.LogIn;
+
+public class CancellaCamera {
 	private JFrame frame;
 	private JPanel panel;
 	private JPanel southpanel;
@@ -31,18 +33,19 @@ public class cancellaCamera {
 	private Image backIcon;
 	private Image exitIcon;
 	private Dimension screenSize;
-	private logIn log;
-	private opzioni opz;
+	private LogIn log;
+	private Opzioni opz;
 	private Integer risp;
 	private String conversione;
-	public cancellaCamera() {
+
+	public CancellaCamera() {
 		this.frame = new JFrame("Hotel Master - Crea camera");
 		this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.frame.setSize(500, 200);
-		this.screenSize = Toolkit.getDefaultToolkit ( ).getScreenSize ( );
-		this.frame.setLocation ( ( screenSize.width / 2 ) - ( this.frame.getWidth ( ) / 2 ), (
-		this.screenSize.height / 2 ) - ( this.frame.getHeight ( ) / 2 ) );
-		this.panel = new JPanel(new GridLayout(1,3));
+		this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+		this.frame.setLocation((screenSize.width / 2) - (this.frame.getWidth() / 2),
+				(this.screenSize.height / 2) - (this.frame.getHeight() / 2));
+		this.panel = new JPanel(new GridLayout(1, 3));
 		this.southpanel = new JPanel();
 		this.northPanel = new JPanel();
 		this.labeltext = new JLabel("Inserisci numero della camera da eliminare");
@@ -56,36 +59,35 @@ public class cancellaCamera {
 		this.indietro.setIcon(new ImageIcon(backIcon));
 		this.esci = new JButton("");
 		this.esci.setIcon(new ImageIcon(exitIcon));
-		
+
 		this.cancella.addActionListener(a -> {
 			this.conversione = this.text.getText();
 			this.risp = Integer.parseInt(this.conversione);
-			if(this.risp < 1 || this.risp > 200 || this.risp.equals(0) || this.risp.equals(0)) {
-				JOptionPane.showMessageDialog(this.frame,
-					    "Inserisci un numero di camera compreso tra 1 e 200!",
-					    "Errore cancellazione camera",
-					    JOptionPane.ERROR_MESSAGE);
+			if (this.risp < 1 || this.risp > 200 || this.risp.equals(0) || this.risp.equals(0)) {
+				JOptionPane.showMessageDialog(this.frame, "Inserisci un numero di camera compreso tra 1 e 200!",
+						"Errore cancellazione camera", JOptionPane.ERROR_MESSAGE);
 				this.text.setBackground(Color.RED);
-			}else {
+			} else {
 				this.text.setBackground(Color.GREEN);
-				JOptionPane.showConfirmDialog(this.frame,"Vuoi confermare la cancellazzione della camera "+this.risp+"?",
-					"Conferma", JOptionPane.YES_OPTION);
+				JOptionPane.showConfirmDialog(this.frame,
+						"Vuoi confermare la cancellazzione della camera " + this.risp + "?", "Conferma",
+						JOptionPane.YES_OPTION);
 			}
 		});
 		this.indietro.addActionListener(b -> {
-			int risp = JOptionPane.showConfirmDialog(this.frame,"Sei sicuro di volere tornare indietro?",
-					"Uscita", JOptionPane.YES_OPTION);
-			if(risp == JOptionPane.YES_OPTION) {
-			this.frame.setVisible(false);
-			this.opz = new opzioni();
+			int risp = JOptionPane.showConfirmDialog(this.frame, "Sei sicuro di volere tornare indietro?", "Uscita",
+					JOptionPane.YES_OPTION);
+			if (risp == JOptionPane.YES_OPTION) {
+				this.frame.setVisible(false);
+				this.opz = new Opzioni();
 			}
 		});
 		this.esci.addActionListener(c -> {
-			int risp = JOptionPane.showConfirmDialog(this.frame,"Sei sicuro di volere disconnettere?",
-					"Uscita", JOptionPane.YES_OPTION);
-			if(risp == JOptionPane.YES_OPTION) {
-			this.frame.setVisible(false);
-			this.log = new logIn();
+			int risp = JOptionPane.showConfirmDialog(this.frame, "Sei sicuro di volere disconnettere?", "Uscita",
+					JOptionPane.YES_OPTION);
+			if (risp == JOptionPane.YES_OPTION) {
+				this.frame.setVisible(false);
+				this.log = new LogIn();
 			}
 		});
 		this.label = new JLabel("Numero camere totali: ");
@@ -100,7 +102,8 @@ public class cancellaCamera {
 		this.frame.getContentPane().add(this.panel);
 		this.frame.setVisible(true);
 	}
+
 	public static void main(String[] args) {
-		new cancellaCamera();
+		new CancellaCamera();
 	}
 }

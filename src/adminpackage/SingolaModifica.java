@@ -1,4 +1,5 @@
 package adminpackage;
+
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.GridLayout;
@@ -13,6 +14,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+
 public class SingolaModifica {
 	private JFrame frame;
 	private JPanel panel;
@@ -38,14 +40,15 @@ public class SingolaModifica {
 	private Opzioni opz;
 	private TipoLettoSingolo tipolettosingolo;
 	private TipoLettoMatrimoniale tipolettomatrimoniale;
+
 	public SingolaModifica() {
 		this.frame = new JFrame("Modifica singola camera");
 		this.frame.setSize(500, 400);
-		this.screenSize = Toolkit.getDefaultToolkit ( ).getScreenSize ( );
-		this.frame.setLocation ( ( screenSize.width / 2 ) - ( this.frame.getWidth ( ) / 2 ), (
-		this.screenSize.height / 2 ) - ( this.frame.getHeight ( ) / 2 ) );
+		this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+		this.frame.setLocation((screenSize.width / 2) - (this.frame.getWidth() / 2),
+				(this.screenSize.height / 2) - (this.frame.getHeight() / 2));
 		this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		this.panel = new JPanel(new GridLayout(5,2));
+		this.panel = new JPanel(new GridLayout(5, 2));
 		this.panel.setVisible(false);
 		this.northPanel = new JPanel();
 		this.southPanel = new JPanel();
@@ -82,38 +85,54 @@ public class SingolaModifica {
 		this.conferma.addActionListener(b -> {
 			this.conversione = this.text.getText();
 			this.risp = Integer.parseInt(this.conversione);
-			int risp = JOptionPane.showConfirmDialog(this.frame,"Vuoi modificare la camera "+this.risp+" ?",
+			if(this.risp < 1 || this.risp > 200){
+				JOptionPane.showMessageDialog(frame,
+					    "Numero di camera non valida, inserisci un numero di camera valido",
+					    "Errore login",
+					    JOptionPane.ERROR_MESSAGE);
+			}else{
+			int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi modificare la camera " + this.risp + " ?",
 					"Conferma", JOptionPane.YES_OPTION);
-			if(risp == JOptionPane.YES_OPTION){
-			this.southPanel.add(this.Completa);
-			this.panel.setVisible(true);
+			if (risp == JOptionPane.YES_OPTION) {
+				this.southPanel.add(this.Completa);
+				this.panel.setVisible(true);
 			}
+		}
 		});
 		this.Completa.addActionListener(c -> {
-			int risp = JOptionPane.showConfirmDialog(this.frame,"Vuoi confermare le modifiche della camera "+this.risp+" ?",
-					"Conferma", JOptionPane.YES_OPTION);
-			if(risp == JOptionPane.YES_OPTION) {
-				if(this.balcone.isSelected()) {
+			int risp = JOptionPane.showConfirmDialog(this.frame,
+					"Vuoi confermare le modifiche della camera " + this.risp + " ?", "Conferma",
+					JOptionPane.YES_OPTION);
+			if (risp == JOptionPane.YES_OPTION) {
+				if (this.balcone.isSelected()) {
 					System.out.println("Balcone");
-				}if(this.vista_mare.isSelected()) {
+				}
+				if (this.vista_mare.isSelected()) {
 					System.out.println("Vista mare");
-				}if(this.televisione.isSelected()) {
+				}
+				if (this.televisione.isSelected()) {
 					System.out.println("televisione");
-				}if(this.frigorifero.isSelected()) {
+				}
+				if (this.frigorifero.isSelected()) {
 					System.out.println("frigorifero");
-				}if(this.minibar.isSelected()) {
+				}
+				if (this.minibar.isSelected()) {
 					System.out.println("minibar");
-				}if(this.guardaroba.isSelected()) {
+				}
+				if (this.guardaroba.isSelected()) {
 					System.out.println("guardaroba");
-				}if(this.lettoSingolo.isSelected()) {
+				}
+				if (this.lettoSingolo.isSelected()) {
 					System.out.println("letto singolo");
-				}if(this.lettoMatrimoniale.isSelected()) {
+				}
+				if (this.lettoMatrimoniale.isSelected()) {
 					System.out.println("letto matrimoniale");
-				}if(this.computer.isSelected()) {
+				}
+				if (this.computer.isSelected()) {
 					System.out.println("computer");
 				}
-			this.frame.setVisible(false);
-			this.opz = new Opzioni();
+				this.frame.setVisible(false);
+				this.opz = new Opzioni();
 			}
 		});
 		this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
@@ -134,6 +153,7 @@ public class SingolaModifica {
 		this.frame.setResizable(false);
 		this.frame.setVisible(true);
 	}
+
 	public static void main(String[] args) {
 		new SingolaModifica();
 	}
