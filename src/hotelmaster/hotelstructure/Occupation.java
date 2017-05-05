@@ -5,7 +5,8 @@ import java.util.Map;
 import hotelmaster.pricing.PersonPriceDescriber;
 
 /**
- * Represents a room's occupation, linked to a stay and containing a certain amount of people.
+ * Represents a room's occupation, linked to a stay and containing a certain
+ * amount of people.
  */
 public interface Occupation {
 
@@ -15,6 +16,13 @@ public interface Occupation {
      * @return the stay
      */
     Stay getStay();
+
+    /**
+     * Returns the room relevant to this occupation.
+     * 
+     * @return the room
+     */
+    Room getRoom();
 
     /**
      * Returns all the people present in the room.

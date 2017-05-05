@@ -10,11 +10,11 @@ public enum AccountLevel {
     /**
      * Administrator account.
      */
-    Admin(0),
+    ADMIN(0),
     /**
      * Secretary account.
      */
-    Secretary(1);
+    SECRETARY(1);
 
     private int value;
 

@@ -3,8 +3,8 @@ package hotelmaster.pricing;
 import hotelmaster.utility.numbers.Price;
 
 /**
- * The base class describing a price. This class should never be instanced, and
- * only used as superclass for specialized types of prices.
+ * The base class describing a price. This class should never be instanced,
+ * instead it should be only used as superclass for specialized types of prices.
  */
 public class PriceDescriber {
 
