@@ -6,10 +6,10 @@ import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
 
 /**
- * A room identified by an ID, a certain type of room and its extras (if there
- * are any).
+ * A room identified by an ID. Contains its type, extras and currently reserved
+ * stays through a set of Occupations.
  */
-public interface Room {
+public interface Room extends Comparable<Room> {
     /**
      * Returns the ID of the room.
      * 

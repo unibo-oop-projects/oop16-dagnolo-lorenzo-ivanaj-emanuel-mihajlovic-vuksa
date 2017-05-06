@@ -6,7 +6,7 @@ package hotelmaster.hotelstructure;
  * across different floors there might be multiple rooms of number "1", but on
  * one single floor there may be only one.
  */
-public interface RoomID {
+public interface RoomID extends Comparable<RoomID> {
     /**
      * Returns the floor of the room of this identifier.
      * 

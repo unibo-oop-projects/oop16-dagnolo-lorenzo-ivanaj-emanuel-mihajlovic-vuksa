@@ -83,7 +83,7 @@ public interface HotelEditor {
      * 
      * @return the HotelEditor
      */
-    static HotelEditor fromNew() {
+    static HotelEditor fromBlank() {
         // TODO: return an implementation of HotelEditor
         return null;
     }

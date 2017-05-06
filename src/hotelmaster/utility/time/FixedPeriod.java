@@ -4,9 +4,10 @@ import java.time.LocalDate;
 import java.time.Period;
 
 /**
- * A period of time with fixed beginning and end.
+ * A period of time with fixed beginning and end. The comparison between two
+ * instances should prioritize the beginning date.
  */
-public interface FixedPeriod {
+public interface FixedPeriod extends Comparable<FixedPeriod> {
 
     /**
      * Get the beginning date of the period.

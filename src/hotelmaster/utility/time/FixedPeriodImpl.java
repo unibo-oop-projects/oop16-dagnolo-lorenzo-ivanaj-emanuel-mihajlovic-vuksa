@@ -58,4 +58,48 @@ public class FixedPeriodImpl implements FixedPeriod {
         return FixedPeriod.of(earliestBeginning, latestEnd).getTotalDays() <= this.getTotalDays()
                 + other.getTotalDays();
     }
+
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((beginning == null) ? 0 : beginning.hashCode());
+        result = prime * result + ((end == null) ? 0 : end.hashCode());
+        return result;
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (!(obj instanceof FixedPeriodImpl)) {
+            return false;
+        }
+        final FixedPeriodImpl other = (FixedPeriodImpl) obj;
+        if (beginning == null) {
+            if (other.beginning != null) {
+                return false;
+            }
+        } else if (!beginning.equals(other.beginning)) {
+            return false;
+        }
+        if (end == null) {
+            if (other.end != null) {
+                return false;
+            }
+        } else if (!end.equals(other.end)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public int compareTo(final FixedPeriod other) {
+        return this.beginning != other.getBeginning() ? this.beginning.compareTo(other.getBeginning())
+                : this.end.compareTo(other.getEnd());
+    }
 }

@@ -92,16 +92,4 @@ public interface StayBuilder {
      *             the functions haven't been properly called
      */
     void complete() throws IllegalStateException;
-
-    /**
-     * Returns an instanced StayBuilder for the given Hotel.
-     * 
-     * @param hotel
-     *            the hotel
-     * @return the StayBuilder instance
-     */
-    static StayBuilder forHotel(Hotel hotel) {
-        // TODO: return an implementation of Reservation
-        return null;
-    }
 }

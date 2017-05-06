@@ -1,5 +1,6 @@
 package hotelmaster.hotelstructure;
 
+import hotelmaster.exceptions.PriceDescriberException;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
 
@@ -15,10 +16,10 @@ public interface RoomTemplate {
      * @param roomType
      *            the type of the room
      * @return this instance of RoomTemplate
-     * @throws IllegalArgumentException
+     * @throws PriceDescriberException
      *             the roomType does not exist in the hotel
      */
-    RoomTemplate setRoomType(RoomTypePriceDescriber roomType) throws IllegalArgumentException;
+    RoomTemplate setRoomType(RoomTypePriceDescriber roomType) throws PriceDescriberException;
 
     /**
      * Add an extra to this room.
@@ -26,8 +27,11 @@ public interface RoomTemplate {
      * @param roomExtra
      *            the extra for the room
      * @return this instance of RoomTemplate
-     * @throws IllegalArgumentException
+     * @throws PriceDescriberException
      *             the roomExtra does not exist in the hotel
+     * @throws IllegalArgumentException
+     *             roomExtra has already been added to the extras
      */
-    RoomTemplate addRoomExtra(RoomExtraPriceDescriber roomExtra) throws IllegalArgumentException;
+    RoomTemplate addRoomExtra(RoomExtraPriceDescriber roomExtra)
+            throws PriceDescriberException, IllegalArgumentException;
 }
