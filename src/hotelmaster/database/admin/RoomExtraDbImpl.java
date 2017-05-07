@@ -14,22 +14,28 @@ import hotelmaster.pricing.Additive;
 /**
  * Manages the extras of a room within the database.
  */
-public class RoomExtraDbImpl extends QueryManagementImpl implements RoomExtraDB  {
+public class RoomExtraDbImpl implements RoomExtraDB  {
+    /**
+     * 
+     */
+    public RoomExtraDbImpl() { }
+
+    private final QueryManagementImpl manager = new QueryManagementImpl();
 
     @Override
     public int getID(final RoomExtraPriceDescriber rm) throws SQLException {
         String roomextra = "SELECT idExtra FROM ExtraCamera WHERE descrizione = ?";
-        ResultSet rs = prepareQuery(roomextra).description(1, rm.getDescription()).selectPrepared();
+        ResultSet rs = manager.prepareQuery(roomextra).description(1, rm.getDescription()).selectPrepared();
         int value = rs.getInt(1);
         rs.close();
-        closePreparedStmt();
+        manager.closePreparedStmt();
         return value;
     }
 
     @Override
     public void createRoomExtra(final RoomExtraPriceDescriber extra) throws SQLException {
         String query = "INSERT INTO ExtraCamera (descrizione, prezzo) VALUES (?,?)";
-        prepareQuery(query).description(1, extra.getDescription())
+        manager.prepareQuery(query).description(1, extra.getDescription())
                            .price(2, extra.getPrice().getValue())
                            .update();
     }
@@ -37,7 +43,7 @@ public class RoomExtraDbImpl extends QueryManagementImpl implements RoomExtraDB 
     @Override
     public void removeRoomExtra(final RoomExtraPriceDescriber extra) throws SQLException {
         String query = "DELETE FROM ExtraCamera WHERE descrizione = ?";
-        prepareQuery(query).description(1, extra.getDescription())
+        manager.prepareQuery(query).description(1, extra.getDescription())
                            .delete();
     }
 
@@ -45,13 +51,13 @@ public class RoomExtraDbImpl extends QueryManagementImpl implements RoomExtraDB 
     public Optional<Set<RoomExtraPriceDescriber>> getRoomExtras() throws SQLException { 
         String query = "SELECT descrizione,prezzo FROM ExtraCamera";
         Set<RoomExtraPriceDescriber> extras = new HashSet<>();
-        ResultSet rs = createQuery().selectNotPrepared(query);
+        ResultSet rs = manager.createQuery().selectNotPrepared(query);
 
         while (rs.next()) {
             extras.add(new RoomExtraPriceDescriber(rs.getString(1), Additive.ofValue(rs.getDouble(2)))); 
         }
         rs.close();
-        closeStmt();
+        manager.closeStmt();
 
         return (extras == null ? Optional.empty() : Optional.of(Collections.unmodifiableSet(extras)));
     }
@@ -59,7 +65,7 @@ public class RoomExtraDbImpl extends QueryManagementImpl implements RoomExtraDB 
     @Override
     public void modifyPriceOfRoomExtra(final RoomExtraPriceDescriber extra, final Additive newPrice) throws SQLException {
         String query = "UPDATE ExtraCamera SET prezzo = ? WHERE descrizione = ? ";
-        prepareQuery(query).price(1, newPrice.getValue())
+        manager.prepareQuery(query).price(1, newPrice.getValue())
                            .description(2, extra.getDescription())
                            .update();
     }
@@ -68,12 +74,12 @@ public class RoomExtraDbImpl extends QueryManagementImpl implements RoomExtraDB 
     public Optional<RoomExtraPriceDescriber> getExtraByDescription(final RoomExtraPriceDescriber extra) throws SQLException {
         String query = "SELECT descrizione,prezzo FROM ExtraCamera WHERE descrizione = ?";
         RoomExtraPriceDescriber rm = null;
-        ResultSet rs = prepareQuery(query).description(1, extra.getDescription())
+        ResultSet rs = manager.prepareQuery(query).description(1, extra.getDescription())
                                           .selectPrepared();
         if (rs.next()) {
             rm = new RoomExtraPriceDescriber(rs.getString(1), Additive.ofValue(rs.getDouble(2)));
         }
-        closePreparedStmt();
+        manager.closePreparedStmt();
 
         return (rm == null ? Optional.empty() : Optional.of(rm));
     }
