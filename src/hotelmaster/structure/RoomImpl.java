@@ -72,7 +72,7 @@ public class RoomImpl implements ModifiableRoom {
 
     @Override
     public void setType(final RoomTypePriceDescriber type) throws PriceDescriberException {
-        if (!hotel.getRoomTypes().contains(type)) {
+        if (!hotel.hasPriceDescriber(type)) {
             throw new PriceDescriberException("The hotel has no such room type");
         }
         this.type = type;
@@ -80,7 +80,7 @@ public class RoomImpl implements ModifiableRoom {
 
     @Override
     public void addExtra(final RoomExtraPriceDescriber extra) throws PriceDescriberException, IllegalArgumentException {
-        if (!hotel.getRoomExtras().contains(extra)) {
+        if (!hotel.hasPriceDescriber(extra)) {
             throw new PriceDescriberException("The hotel has no such room extras");
         }
         if (!extras.add(extra)) {

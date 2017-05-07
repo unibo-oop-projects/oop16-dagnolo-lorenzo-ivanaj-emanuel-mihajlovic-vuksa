@@ -27,7 +27,7 @@ public class RoomTemplateImpl implements RoomTemplate {
 
     @Override
     public RoomTemplate setRoomType(final RoomTypePriceDescriber roomType) throws PriceDescriberException {
-        if (!hotel.getRoomTypes().contains(roomType)) {
+        if (!hotel.hasPriceDescriber(roomType)) {
             throw new PriceDescriberException("Hotel does not contain the given RoomType");
         }
         this.type = roomType;
@@ -37,7 +37,7 @@ public class RoomTemplateImpl implements RoomTemplate {
     @Override
     public RoomTemplate addRoomExtra(final RoomExtraPriceDescriber roomExtra)
             throws PriceDescriberException, IllegalArgumentException {
-        if (!hotel.getRoomExtras().contains(roomExtra)) {
+        if (!hotel.hasPriceDescriber(roomExtra)) {
             throw new PriceDescriberException("Hotel does not contain the given RoomType");
         }
         if (!this.extras.add(roomExtra)) {

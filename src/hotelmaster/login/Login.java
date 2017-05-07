@@ -2,7 +2,6 @@ package hotelmaster.login;
 
 import java.util.Optional;
 
-// TODO: Create, delete account
 /**
  * Allows validation by username and password from an abstract account source.
  */
@@ -51,7 +50,7 @@ public interface Login {
      * @param newPassword
      *            the new password
      * @throws IllegalArgumentException
-     *             the username of the account
+     *             such account doesn't exist
      */
     void changePassword(String username, String oldPassword, String newPassword) throws IllegalArgumentException;
 }

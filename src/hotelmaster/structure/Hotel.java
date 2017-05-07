@@ -2,11 +2,7 @@ package hotelmaster.structure;
 
 import java.util.Set;
 
-import hotelmaster.pricing.PersonPriceDescriber;
-import hotelmaster.pricing.RoomExtraPriceDescriber;
-import hotelmaster.pricing.RoomTypePriceDescriber;
-import hotelmaster.pricing.StayExtraPriceDescriber;
-import hotelmaster.pricing.StayTypePriceDescriber;
+import hotelmaster.pricing.PriceDescriber;
 import hotelmaster.reservations.Stay;
 import hotelmaster.reservations.StayBuilder;
 import hotelmaster.reservations.StayManager;
@@ -24,44 +20,24 @@ public interface Hotel {
     int getFloors();
 
     /**
-     * Returns the prices for people in the hotel. This is a snapshot of the
-     * prices of when the function is called.
+     * Returns the PriceDescribers of a certain given type.
      * 
-     * @return the prices for people
+     * @param priceType
+     *            the type of the price describers to be returned
+     * @return the PriceDescribers
      */
-    Set<PersonPriceDescriber> getPersonPrices();
+    Set<PriceDescriber> getPricesOf(Class<? extends PriceDescriber> priceType);
 
     /**
-     * Returns the prices for room types in the hotel. This is a snapshot of the
-     * prices of when the function is called.
+     * Returns whether this hotel has a given PriceDescriber.
      * 
-     * @return the prices for types of rooms
+     * @param price
+     *            the PriceDescriber
+     * @return the existence of the PriceDescriber
+     * @throws IllegalArgumentException
+     *             the hotel does not support the given type of PriceDescriber
      */
-    Set<RoomTypePriceDescriber> getRoomTypes();
-
-    /**
-     * Returns the prices for room extras in the hotel. This is a snapshot of
-     * the prices of when the function is called.
-     * 
-     * @return the prices for extras of rooms
-     */
-    Set<RoomExtraPriceDescriber> getRoomExtras();
-
-    /**
-     * Returns the prices for stay types in the hotel. This is a snapshot of the
-     * prices of when the function is called.
-     * 
-     * @return the prices for types of stays
-     */
-    Set<StayTypePriceDescriber> getStayTypes();
-
-    /**
-     * Returns the prices for stay extras in the hotel. This is a snapshot of
-     * the prices of when the function is called.
-     * 
-     * @return the prices for extras of stays
-     */
-    Set<StayExtraPriceDescriber> getStayExtras();
+    boolean hasPriceDescriber(PriceDescriber price) throws IllegalArgumentException;
 
     /**
      * Returns all the rooms in the hotel. This is a snapshot of the rooms of
