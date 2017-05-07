@@ -55,7 +55,7 @@ public class QueryManagementImpl implements QueryManagement {
 
     @Override
     public void closeStmt() throws SQLException {
-        if (this.stmt != null && !this.stmt.isClosed()){
+        if (this.stmt != null && !this.stmt.isClosed()) {
             this.stmt.close();
         }
     }
