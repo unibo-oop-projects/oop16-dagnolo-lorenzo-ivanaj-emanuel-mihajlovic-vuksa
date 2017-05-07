@@ -22,6 +22,7 @@ import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import adminpackage.Opzioni;
+import hotelmaster.login.Login;
 import hotelmaster.login.LoginManager;
 public class LogIn {
 	private JFrame frame;
@@ -38,7 +39,7 @@ public class LogIn {
 	private String rispMail;
 	private String password;
 	private SceltaOpzione scelta;
-	private LoginManager logManager;
+	private Login logManager;
 	private Opzioni opz;
 	private Dimension screenSize;
 	private Image logg;
@@ -50,7 +51,7 @@ public class LogIn {
 		this.screenSize = Toolkit.getDefaultToolkit ( ).getScreenSize ();
 		this.frame.setLocation ( ( this.screenSize.width / 2 ) - ( this.frame.getWidth ( ) / 2 ), (
 		this.screenSize.height / 2 ) - ( this.frame.getHeight ( ) / 2 ) );
-		this.logg = new ImageIcon(this.getClass().getResource("/log.png")).getImage();
+		this.logg = new ImageIcon(this.getClass().getResource("/icons/log.png")).getImage();
 		//PASSWORD E MAIL PROVVISORIE
 		String mail = "ciao";
 		String pw = "ciao";
