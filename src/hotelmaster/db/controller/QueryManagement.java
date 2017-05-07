@@ -2,6 +2,7 @@ package hotelmaster.db.controller;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+
 /**
  * Manages the interaction with the database when working with data.
  */

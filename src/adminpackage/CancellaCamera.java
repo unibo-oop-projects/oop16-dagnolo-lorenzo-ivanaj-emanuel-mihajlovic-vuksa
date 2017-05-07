@@ -50,9 +50,9 @@ public class CancellaCamera {
 		this.northPanel = new JPanel();
 		this.labeltext = new JLabel("Inserisci numero della camera da eliminare");
 		this.text = new JTextField(3);
-		this.deleteIcon = new ImageIcon(this.getClass().getResource("/delete.png")).getImage();
-		this.backIcon = new ImageIcon(this.getClass().getResource("/back.png")).getImage();
-		this.exitIcon = new ImageIcon(this.getClass().getResource("/exit.png")).getImage();
+		this.deleteIcon = new ImageIcon(this.getClass().getResource("/icons/delete.png")).getImage();
+		this.backIcon = new ImageIcon(this.getClass().getResource("/icons/back.png")).getImage();
+		this.exitIcon = new ImageIcon(this.getClass().getResource("/icons/exit.png")).getImage();
 		this.cancella = new JButton("");
 		this.cancella.setIcon(new ImageIcon(deleteIcon));
 		this.indietro = new JButton("");
