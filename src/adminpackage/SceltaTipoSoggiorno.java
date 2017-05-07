@@ -28,21 +28,22 @@ public class SceltaTipoSoggiorno {
 	private Image back;
 	private BoxModificaPrezzoSoggiorno boxprezzo;
 	private TipoDiPensioneDaCancellare tipodipensionedacancellare;
+	private TipoSoggiorno tiposogg;
 
 	public SceltaTipoSoggiorno() {
 
 		this.frame = new JFrame("Scelta del tipo di pensione");
+		this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.frame.setSize(new Dimension(400, 300));
 		this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 		this.frame.setLocation((this.screenSize.width / 2) - (this.frame.getWidth() / 2),
 				(this.screenSize.height / 2) - (this.frame.getHeight() / 2));
 
-		this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.panel = new JPanel(new GridLayout(2, 1));
 		this.southPanel = new JPanel();
 		this.southPanel.setBackground(Color.CYAN);
 		this.ok = new ImageIcon(this.getClass().getResource("/icons/ok.png")).getImage();
-		this.back = new ImageIcon(this.getClass().getResource("/icons/back.png")).getImage();
+		this.back = new ImageIcon(this.getClass().getResource("/icons/exit.png")).getImage();
 		this.conferma = new JButton("");
 		this.conferma.setIcon(new ImageIcon(this.ok));
 		this.annulla = new JButton("");
@@ -65,12 +66,20 @@ public class SceltaTipoSoggiorno {
 				}
 
 			} else if (this.cancella.isSelected()) {
-				int risp = JOptionPane.showConfirmDialog(this.frame,
-						"Vuoi cancellare un tipo di soggiorno?", "Conferma", JOptionPane.YES_OPTION);
+				int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi cancellare un tipo di soggiorno?",
+						"Conferma", JOptionPane.YES_OPTION);
 				if (risp == JOptionPane.YES_OPTION) {
 					this.frame.setVisible(false);
 					this.tipodipensionedacancellare = new TipoDiPensioneDaCancellare();
 				}
+			}
+		});
+		this.annulla.addActionListener(b -> {
+			int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi tornare indietro?", "Conferma",
+					JOptionPane.YES_OPTION);
+			if (risp == JOptionPane.YES_OPTION) {
+				this.frame.setVisible(false);
+				this.tiposogg = new TipoSoggiorno();
 			}
 		});
 		this.panel.add(this.prezzo);
