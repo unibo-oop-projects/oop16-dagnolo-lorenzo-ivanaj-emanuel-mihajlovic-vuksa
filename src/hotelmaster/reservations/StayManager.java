@@ -1,4 +1,4 @@
-package hotelmaster.hotelstructure;
+package hotelmaster.reservations;
 
 import java.time.LocalDate;
 

@@ -1,4 +1,4 @@
-package hotelmaster.hotelstructure;
+package hotelmaster.structure;
 
 /**
  * The identifier of a room. A room is defined by the floor it is in and a

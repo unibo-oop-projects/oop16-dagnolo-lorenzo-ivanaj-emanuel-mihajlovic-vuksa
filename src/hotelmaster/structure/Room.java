@@ -1,15 +1,17 @@
-package hotelmaster.hotelstructure;
+package hotelmaster.structure;
 
 import java.util.Set;
 
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
+import hotelmaster.reservations.Occupation;
 
 /**
  * A room identified by an ID. Contains its type, extras and currently reserved
  * stays through a set of Occupations.
  */
 public interface Room extends Comparable<Room> {
+
     /**
      * Returns the ID of the room.
      * 

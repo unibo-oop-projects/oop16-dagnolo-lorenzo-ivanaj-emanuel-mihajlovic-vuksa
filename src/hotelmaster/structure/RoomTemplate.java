@@ -1,4 +1,4 @@
-package hotelmaster.hotelstructure;
+package hotelmaster.structure;
 
 import hotelmaster.exceptions.PriceDescriberException;
 import hotelmaster.pricing.RoomExtraPriceDescriber;

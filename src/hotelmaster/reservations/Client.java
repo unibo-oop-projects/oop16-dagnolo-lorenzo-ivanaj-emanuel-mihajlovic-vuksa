@@ -1,7 +1,9 @@
-package hotelmaster.hotelstructure;
+package hotelmaster.reservations;
 
 import java.time.LocalDate;
 import java.util.Map;
+
+import hotelmaster.structure.DocumentType;
 
 /**
  * The ID of a client responsible for a stay.

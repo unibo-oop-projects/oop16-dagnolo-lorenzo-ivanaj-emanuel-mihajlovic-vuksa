@@ -1,4 +1,4 @@
-package hotelmaster.hotelstructure;
+package hotelmaster.reservations;
 
 import java.util.Map;
 
@@ -6,6 +6,7 @@ import hotelmaster.exceptions.PriceDescriberException;
 import hotelmaster.pricing.PersonPriceDescriber;
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.pricing.StayTypePriceDescriber;
+import hotelmaster.structure.Room;
 import hotelmaster.utility.time.FixedPeriod;
 
 /**

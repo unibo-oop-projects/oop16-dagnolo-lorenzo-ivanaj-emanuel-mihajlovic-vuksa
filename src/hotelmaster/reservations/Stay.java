@@ -1,4 +1,4 @@
-package hotelmaster.hotelstructure;
+package hotelmaster.reservations;
 
 import java.util.Set;
 
@@ -10,7 +10,7 @@ import hotelmaster.utility.time.FixedPeriod;
  * A stay defined in a certain period of time. Contains the rooms, stay extras
  * and stay type linked to it.
  */
-public interface Stay {
+public interface Stay extends Comparable<Stay> {
 
     /**
      * Get the nominative associated to this stay.

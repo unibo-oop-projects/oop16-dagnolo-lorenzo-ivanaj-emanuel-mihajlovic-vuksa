@@ -1,14 +1,15 @@
-package hotelmaster.hotelstructure;
+package hotelmaster.reservations;
 
 import java.util.Map;
 
 import hotelmaster.pricing.PersonPriceDescriber;
+import hotelmaster.structure.Room;
 
 /**
  * Represents a room's occupation, linked to a stay and containing a certain
  * amount of people.
  */
-public interface Occupation {
+public interface Occupation extends Comparable<Occupation> {
 
     /**
      * Returns the stay relevant to this occupation.

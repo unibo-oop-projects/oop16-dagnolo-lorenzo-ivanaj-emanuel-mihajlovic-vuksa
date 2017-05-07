@@ -1,8 +1,5 @@
 package hotelmaster.pricing;
 
-import hotelmaster.utility.numbers.Additive;
-import hotelmaster.utility.numbers.Percentage;
-
 /**
  * The price for the stay's type.
  */

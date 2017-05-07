@@ -1,4 +1,4 @@
-package hotelmaster.utility.numbers;
+package hotelmaster.pricing;
 
 import java.util.function.BiFunction;
 

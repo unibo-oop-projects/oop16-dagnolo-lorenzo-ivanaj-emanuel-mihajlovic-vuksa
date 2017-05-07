@@ -52,11 +52,23 @@ public class FixedPeriodImpl implements FixedPeriod {
          * days is equal to or longer than this overlapped length, then the
          * FixedPeriod objects overlap with each other.
          */
+        if (this.equals(other)) {
+            return true;
+        }
         final LocalDate earliestBeginning = this.getBeginning().isBefore(other.getBeginning()) ? this.getBeginning()
                 : other.getBeginning();
         final LocalDate latestEnd = this.getEnd().isAfter(other.getEnd()) ? this.getEnd() : other.getEnd();
         return FixedPeriod.of(earliestBeginning, latestEnd).getTotalDays() <= this.getTotalDays()
                 + other.getTotalDays();
+    }
+
+    @Override
+    public int compareTo(final FixedPeriod other) {
+        if (this.equals(other)) {
+            return 0;
+        }
+        return !this.beginning.equals(other.getBeginning()) ? this.beginning.compareTo(other.getBeginning())
+                : this.end.compareTo(other.getEnd());
     }
 
     @Override
@@ -95,11 +107,5 @@ public class FixedPeriodImpl implements FixedPeriod {
             return false;
         }
         return true;
-    }
-
-    @Override
-    public int compareTo(final FixedPeriod other) {
-        return this.beginning != other.getBeginning() ? this.beginning.compareTo(other.getBeginning())
-                : this.end.compareTo(other.getEnd());
     }
 }

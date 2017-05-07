@@ -1,7 +1,5 @@
 package hotelmaster.pricing;
 
-import hotelmaster.utility.numbers.Additive;
-
 /**
  * The price for a stay's extra.
  */

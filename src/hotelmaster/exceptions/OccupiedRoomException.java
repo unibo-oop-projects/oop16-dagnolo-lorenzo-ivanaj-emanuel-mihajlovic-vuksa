@@ -1,8 +1,7 @@
 package hotelmaster.exceptions;
 
 /**
- * A room is occupied during the FixedPeriod time of the stay which is being
- * built.
+ * Two stays' dates for a room are conflicting.
  */
 public class OccupiedRoomException extends HotelMasterException {
 

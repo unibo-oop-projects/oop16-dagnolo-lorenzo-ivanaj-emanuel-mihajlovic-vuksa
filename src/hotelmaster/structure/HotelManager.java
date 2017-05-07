@@ -1,13 +1,13 @@
-package hotelmaster.hotelstructure;
+package hotelmaster.structure;
 
-import hotelmaster.exceptions.ConflictingStayException;
+import hotelmaster.exceptions.RoomRemovalException;
 import hotelmaster.exceptions.PriceDescriberException;
 import hotelmaster.pricing.PriceDescriber;
 
 /**
  * Allows adding/removing rooms, floors and prices from a hotel.
  */
-public interface HotelEditor {
+public interface HotelManager {
 
     /**
      * Adds a price describer, if it doesn't already exist.
@@ -57,11 +57,11 @@ public interface HotelEditor {
      *            the amount of rooms to add
      * @param template
      *            the template room
-     * @throws ConflictingStayException
+     * @throws RoomRemovalException
      *             the template isn't finalized, the floor doesn't exist or the
      *             amount value is less than 1
      */
-    void addRooms(int floor, int amount, RoomTemplate template) throws ConflictingStayException;
+    void addRooms(int floor, int amount, RoomTemplate template) throws RoomRemovalException;
 
     /**
      * Returns a blank RoomTemplate linked to this hotel's room extras and
@@ -83,7 +83,7 @@ public interface HotelEditor {
      * 
      * @return the HotelEditor
      */
-    static HotelEditor fromBlank() {
+    static HotelManager fromBlank() {
         // TODO: return an implementation of HotelEditor
         return null;
     }
@@ -95,7 +95,7 @@ public interface HotelEditor {
      *            the hotel from which to create a HotelEditor
      * @return the HotelEditor
      */
-    static HotelEditor fromExisting(Hotel hotel) {
+    static HotelManager fromExisting(Hotel hotel) {
         // TODO: return an implementation of HotelEditor
         return null;
     }

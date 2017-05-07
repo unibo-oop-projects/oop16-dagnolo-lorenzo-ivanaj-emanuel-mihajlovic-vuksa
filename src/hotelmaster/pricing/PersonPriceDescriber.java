@@ -1,7 +1,5 @@
 package hotelmaster.pricing;
 
-import hotelmaster.utility.numbers.Percentage;
-
 /**
  * The price for a type of person.
  */

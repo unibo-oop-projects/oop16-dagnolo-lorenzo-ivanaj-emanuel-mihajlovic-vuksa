@@ -1,4 +1,4 @@
-package hotelmaster.hotelstructure;
+package hotelmaster.structure;
 
 import java.util.Set;
 
@@ -7,6 +7,9 @@ import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.pricing.StayTypePriceDescriber;
+import hotelmaster.reservations.Stay;
+import hotelmaster.reservations.StayBuilder;
+import hotelmaster.reservations.StayManager;
 
 /**
  * The hotel containing all of its prices, rooms and stays.

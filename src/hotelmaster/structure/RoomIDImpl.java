@@ -1,4 +1,4 @@
-package hotelmaster.hotelstructure;
+package hotelmaster.structure;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
