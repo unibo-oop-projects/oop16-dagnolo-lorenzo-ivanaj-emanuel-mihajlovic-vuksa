@@ -27,6 +27,7 @@ public class SceltaTipoSoggiorno {
 	private Image ok;
 	private Image back;
 	private BoxModificaPrezzoSoggiorno boxprezzo;
+	private TipoDiPensioneDaCancellare tipodipensionedacancellare;
 
 	public SceltaTipoSoggiorno() {
 
@@ -64,7 +65,12 @@ public class SceltaTipoSoggiorno {
 				}
 
 			} else if (this.cancella.isSelected()) {
-				// TO COMPILE
+				int risp = JOptionPane.showConfirmDialog(this.frame,
+						"Vuoi cancellare un tipo di soggiorno?", "Conferma", JOptionPane.YES_OPTION);
+				if (risp == JOptionPane.YES_OPTION) {
+					this.frame.setVisible(false);
+					this.tipodipensionedacancellare = new TipoDiPensioneDaCancellare();
+				}
 			}
 		});
 		this.panel.add(this.prezzo);
