@@ -30,7 +30,7 @@ public class Opzioni {
 	private CancellaAccount cancella;
 	private CancellaCamera cancellaCamera;
 	private LogIn log;
-	private CreaCamera crea;
+	private SceltaCreazioneCamera crea;
 	private Modifica modifica;
 
 	public Opzioni() {
@@ -43,7 +43,7 @@ public class Opzioni {
 		this.panel = new JPanel(new GridLayout(4, 2));
 		this.southPanel = new JPanel();
 		this.southPanel.setBackground(Color.CYAN);
-		this.creaCamera = new JButton("Crea nuova camera");
+		this.creaCamera = new JButton("Crea camera/e");
 		this.creaCamera.setBackground(Color.CYAN);
 		this.cancellacamera = new JButton("Cancella camera");
 		this.cancellacamera.setBackground(Color.CYAN);
@@ -81,7 +81,7 @@ public class Opzioni {
 
 		this.creaCamera.addActionListener(c -> {
 			this.frame.setVisible(false);
-			crea = new CreaCamera();
+			this.crea = new SceltaCreazioneCamera();
 		});
 
 		this.cancellacamera.addActionListener(d -> {
