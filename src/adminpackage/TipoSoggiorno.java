@@ -37,21 +37,21 @@ public class TipoSoggiorno {
 	private Integer rispPrezzoSogg;
 	private GridBagConstraints grid;
 	private Image ok;
-	private Image back;
 	private Dimension screenSize;
 	private Opzioni opz;
 	private SceltaTipoSoggiorno sceltaopz;
+	private Image exit;
 
 	public TipoSoggiorno() {
 		this.frame = new JFrame("Modifica - Tipo soggiorno");
 		this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.frame.setSize(new Dimension(600, 300));
 		this.ok = new ImageIcon(this.getClass().getResource("/icons/ok.png")).getImage();
-		this.back = new ImageIcon(this.getClass().getResource("/icons/back.png")).getImage();
+		this.exit = new ImageIcon(this.getClass().getResource("/icons/exit.png")).getImage();
 		this.conferma = new JButton("");
 		this.conferma.setIcon(new ImageIcon(this.ok));
 		this.annulla = new JButton("");
-		this.annulla.setIcon(new ImageIcon(this.back));
+		this.annulla.setIcon(new ImageIcon(this.exit));
 		this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 		this.frame.setLocation((this.screenSize.width / 2) - (this.frame.getWidth() / 2),
 				(this.screenSize.height / 2) - (this.frame.getHeight() / 2));
@@ -115,7 +115,13 @@ public class TipoSoggiorno {
 				this.opz = new Opzioni();
 			}
 		});
-
+		this.annulla.addActionListener(b -> {
+			int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi confermare di uscire?", "Conferma",
+					JOptionPane.YES_OPTION);
+			if (risp == JOptionPane.YES_OPTION)
+				this.frame.setVisible(false);
+			this.opz = new Opzioni();
+		});
 		this.panel.setBackground(Color.CYAN);
 		this.southPanel.setBackground(Color.CYAN);
 		this.southPanel.add(this.annulla);
