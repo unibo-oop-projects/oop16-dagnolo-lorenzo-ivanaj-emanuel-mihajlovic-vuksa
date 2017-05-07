@@ -3,15 +3,24 @@ package hotelmaster.database.admin;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import hotelmaster.pricing.RoomTypePriceDescriber;
-import hotelmaster.utility.numbers.Percentage;
+import hotelmaster.pricing.Additive;
+import hotelmaster.pricing.Percentage;
 
 /**
  * Types of Room within the Database.
  */
 public interface RoomTypeDB {
 
+    /**
+     * Get the ID associated with the database.
+     * @param rm the {@link RoomTypePriceDescriber}
+     * @return the Primary Key of this Room Type
+     * @throws SQLException if a database access error occurs
+     */
+    int getID(RoomTypePriceDescriber rm) throws SQLException;
     /**
      * Create a new type of room.
      * @param type the type of room
@@ -21,17 +30,17 @@ public interface RoomTypeDB {
 
     /**
      * Removes a type of room.
-     * @param description the type of room that has to be removed
+     * @param type the type of room that has to be removed
      * @throws SQLException if a database access error occurs
      */
-    void removeTypeOfRoom(String description) throws SQLException;
+    void removeTypeOfRoom(RoomTypePriceDescriber type) throws SQLException;
 
     /**
      * Get all the types of room available.
      * @return a List of room types
      * @throws SQLException if a database access error occurs
      */
-    Optional<List<RoomTypePriceDescriber>> getTypesOfRoom() throws SQLException;
+    Optional<Set<RoomTypePriceDescriber>> getTypesOfRoom() throws SQLException;
 
     /**
      * Modify all the prices of room types.
@@ -42,10 +51,18 @@ public interface RoomTypeDB {
 
     /**
      * Get the RoomTypePriceDescriber associated with the description.
-     * @param description the description of the room type
+     * @param type the type of the room 
      * @return the RoomTypePriceDescriber associated with the description
      * @throws SQLException if a database access error occurs
      */
-    Optional<RoomTypePriceDescriber> getRoomType(String description) throws SQLException;
+    Optional<RoomTypePriceDescriber> getRoomType(RoomTypePriceDescriber type) throws SQLException;
+
+    /**
+     * Modify the price of one type of room.
+     * @param type the type which price has to be modified.
+     * @param newPrice the new price of this type
+     * @throws SQLException if a database access error occurs
+     */
+    void modifyPrice(RoomTypePriceDescriber type, Additive newPrice) throws SQLException;
 
 }
