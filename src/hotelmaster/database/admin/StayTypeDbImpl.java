@@ -1,18 +1,12 @@
 package hotelmaster.database.admin;
 
-import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Optional;
-import java.util.Set;
-
 import hotelmaster.db.controller.QueryManagementImpl;
 import hotelmaster.pricing.StayTypePriceDescriber;
 import hotelmaster.pricing.Percentage;
 
 /**
- * Manages the types of stay within the database.
+ * Manages the operations with the types of stay (administrator level).
  */
 public class StayTypeDbImpl implements StayTypeDB {
 
@@ -46,18 +40,4 @@ public class StayTypeDbImpl implements StayTypeDB {
                            .update();
     }
 
-    @Override
-    public Optional<Set<StayTypePriceDescriber>> getAllStayTypes() throws SQLException {
-        String query = "SELECT descrizione, prezzo FROM Pensione";
-        ResultSet rs = manager.createQuery().selectNotPrepared(query);
-        Set<StayTypePriceDescriber> stays = new HashSet<>();
-
-        while (rs.next()) {
-            stays.add(new StayTypePriceDescriber(rs.getString(1), Percentage.ofValue(rs.getDouble(2))));
-        }
-        rs.close();
-        manager.closeStmt();
-
-        return (stays == null ? Optional.empty() : Optional.of(Collections.unmodifiableSet(stays)));
-    }
 }

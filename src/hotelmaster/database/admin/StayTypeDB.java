@@ -1,14 +1,12 @@
 package hotelmaster.database.admin;
 
 import java.sql.SQLException;
-import java.util.Optional;
-import java.util.Set;
 
 import hotelmaster.pricing.Percentage;
 import hotelmaster.pricing.StayTypePriceDescriber;
 
 /**
- * Manages the types of stay within the database.
+ * Manages the operations with the types of stay (administrator level).
  */
 public interface StayTypeDB {
 
@@ -33,12 +31,5 @@ public interface StayTypeDB {
      * @throws SQLException if a database access error occurs
      */
     void modifyPriceOfStay(StayTypePriceDescriber type, Percentage newPrice) throws SQLException;
-
-    /**
-     * Get all the {@link StayTypePriceDescriber} available.
-     * @return a Set of {@link StayTypePriceDescriber} available
-     * @throws SQLException if a database access error occurs
-     */
-    Optional<Set<StayTypePriceDescriber>> getAllStayTypes() throws SQLException;
 
 }

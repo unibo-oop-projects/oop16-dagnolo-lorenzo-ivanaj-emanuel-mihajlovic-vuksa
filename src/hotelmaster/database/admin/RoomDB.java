@@ -1,13 +1,11 @@
 package hotelmaster.database.admin;
 
 import java.sql.SQLException;
-import java.util.Optional;
-
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
 import hotelmaster.structure.Room;
 /**
- * Manages the Rooms within the database.
+ * Manages the operations on the rooms (administrator level).
  */
 public interface RoomDB {
 
@@ -40,13 +38,5 @@ public interface RoomDB {
      * @throws SQLException if a database access error occurs
      */
     void removeRoom(Room r) throws SQLException;
-
-    /**
-     * Get a room identified by its number and the number of the floor.
-     * @param r the room
-     * @return the room
-     * @throws SQLException if a database access error occurs
-     */
-    Optional<Room> getRoom(Room r) throws SQLException;
 
 }
