@@ -1,26 +1,16 @@
 package hotelmaster.database.admin;
 
 import java.sql.SQLException;
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
 
 import hotelmaster.pricing.RoomTypePriceDescriber;
 import hotelmaster.pricing.Additive;
 import hotelmaster.pricing.Percentage;
 
 /**
- * Types of Room within the Database.
+ * Manages the operations with room types (administrator level).
  */
 public interface RoomTypeDB {
 
-    /**
-     * Get the ID associated with the database.
-     * @param rm the {@link RoomTypePriceDescriber}
-     * @return the Primary Key of this Room Type
-     * @throws SQLException if a database access error occurs
-     */
-    int getID(RoomTypePriceDescriber rm) throws SQLException;
     /**
      * Create a new type of room.
      * @param type the type of room
@@ -36,26 +26,11 @@ public interface RoomTypeDB {
     void removeTypeOfRoom(RoomTypePriceDescriber type) throws SQLException;
 
     /**
-     * Get all the types of room available.
-     * @return a List of room types
-     * @throws SQLException if a database access error occurs
-     */
-    Optional<Set<RoomTypePriceDescriber>> getTypesOfRoom() throws SQLException;
-
-    /**
      * Modify all the prices of room types.
      * @param perc the percentage to be applied to the old prices
      * @throws SQLException if a database access error occurs
      */
     void modifyAllPrices(Percentage perc) throws SQLException;
-
-    /**
-     * Get the RoomTypePriceDescriber associated with the description.
-     * @param type the type of the room 
-     * @return the RoomTypePriceDescriber associated with the description
-     * @throws SQLException if a database access error occurs
-     */
-    Optional<RoomTypePriceDescriber> getRoomType(RoomTypePriceDescriber type) throws SQLException;
 
     /**
      * Modify the price of one type of room.

@@ -9,6 +9,10 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.Toolkit;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.util.Locale;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -20,15 +24,17 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.border.Border;
 
+import com.toedter.calendar.JDateChooser;
+
 /**
- * - Questa è la fase di registrazione o prenotazione, dove il segretario
+ * - Questa e la fase di registrazione o prenotazione, dove il segretario
  * inserisce i dati relativi al capo famiglia 1)Ci sono alcuni campi obbligatori
  * che se non vengono completati compare una JOption error che ti avvisa appunto
  * del fatto che non sono stati completati. 2)Ogni tipo di documento ha un certo
  * numero di caratteri, e quindi, se il numero di caratteri non corrisponde al
  * rispettivo documento, appare una JOption che avvisa che ce stato un errore
  * esempio: Passaporto: 9 caratteri (fra lettere e numeri) patente: 10 caratteri
- * (fra lettere e numeri) tessera sanitaria: 16 caratteri " " carta d'identità
+ * (fra lettere e numeri) tessera sanitaria: 16 caratteri " " carta d'identita
  * (tradizionale): 7 caratteri carta d'identità (elettronica): 9 caratteri
  * permesso di soggiorno: 10 caratteri
  */
@@ -77,29 +83,42 @@ public class FaseRegistrazione {
 	private Integer daysOfHoliday;
 	private String giorniSogg;
 	private String boardType;
-	private String rispgg;
-	private String rispmm;
-	private String rispaa;
-	private String rispgguscita;
-	private String rispmmuscita;
-	private String rispaauscita;
-	private Integer rispGg;
-	private Integer rispMm;
-	private Integer rispAa;
-	private Integer rispGgUscita;
-	private Integer rispMmUscita;
-	private Integer rispAaUscita;
 	private GridBagConstraints grid;
 	private GridBagConstraints grid2;
 	private Font font;
 	private Dimension screenSize;
-
+	private JDateChooser dateEnter;
+	private JDateChooser dateExit;
+	private DateFormat dataGgIngresso;
+	private DateFormat dataMmIngresso;
+	private DateFormat dataAaIngresso;
+	private DateFormat dataGgUscita;
+	private DateFormat dataMmUscita;
+	private DateFormat dataAaUscita;
+	private Integer ggIngresso;
+	private Integer mmIngresso;
+	private Integer aaIngresso;
+	private Integer ggUscita;
+	private Integer mmUscita;
+	private Integer aaUscita;
+	private String rispggEn;
+	private String rispmmEn;
+	private String rispaaEn;
+	private String rispggEx;
+	private String rispmmEx;
+	private String rispaaEx;
+	private LocalDate ing;
+	private LocalDate ex;
+	private JTextField text;
 	public FaseRegistrazione() {
 		this.frame = new JFrame("Hotel Master - Registrazione/Prenotazione");
 		this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.pannelloPrenotazione = new JPanel(new GridBagLayout());
+		this.pannelloPrenotazione.setBackground(Color.cyan);
 		this.nord = new JPanel(new FlowLayout(FlowLayout.CENTER));
+		this.nord.setBackground(Color.cyan);
 		this.sud = new JPanel();
+		this.sud.setBackground(Color.CYAN);
 		this.esci = new JButton("Esci");
 		this.continua = new JButton("Continua");
 		this.sud.add(this.esci);
@@ -210,78 +229,50 @@ public class FaseRegistrazione {
 		this.grid.gridy = 3;
 		this.grid.insets = new Insets(10, 10, 10, 10);
 		this.pannelloPrenotazione.add(this.durataSoggiorno, this.grid);
-		this.gg = new JLabel("Inserisci data di ingresso");
+		this.gg = new JLabel("Inserisci data di ingresso*");
 		this.gg.setBorder(BorderFactory.createEmptyBorder(0, 40, 0, 0));
 		this.grid.gridx = 0;
 		this.grid.gridy = 4;
 		this.grid.insets = new Insets(80, 10, 10, 10);
 		this.pannelloPrenotazione.add(this.gg, this.grid);
-		this.giorno = new JTextField(2);
-		this.giorno.setBackground(Color.YELLOW);
+		this.dateEnter = new JDateChooser();
+		this.dateEnter.setBackground(Color.YELLOW);
+		this.dateEnter.setDateFormatString("dd/MM/yyyy");
+		this.dateEnter.setFont(new Font("Tahoma", Font.PLAIN, 15));
+		this.dateEnter.setLocale(Locale.ITALY);
+		this.dateEnter.setPreferredSize(new Dimension(130, 20));
 		this.grid.gridx = 1;
 		this.grid.gridy = 4;
-		this.grid.insets = new Insets(80, 10, 10, 10);
-		this.pannelloPrenotazione.add(this.giorno, this.grid);
-		this.slash = new JLabel("/");
-		this.slash.setBorder(BorderFactory.createEmptyBorder(0, 45, 0, 0));
-		this.grid.gridx = 1;
-		this.grid.gridy = 4;
-		this.grid.insets = new Insets(80, 10, 10, 10);
-		this.pannelloPrenotazione.add(this.slash, this.grid);
-		this.mese = new JTextField(2);
-		this.mese.setBackground(Color.YELLOW);
-		this.grid2.gridx = 1;
-		this.grid2.insets = new Insets(80, 100, 10, 10);
-		this.grid2.gridy = 4;
-		this.pannelloPrenotazione.add(this.mese, this.grid2);
-		this.slash = new JLabel("/");
-		this.slash.setBorder(BorderFactory.createEmptyBorder(0, 135, 0, 0));
-		this.grid.gridx = 1;
-		this.grid.gridy = 4;
-		this.grid.insets = new Insets(80, 10, 10, 10);
-		this.pannelloPrenotazione.add(this.slash, this.grid);
-		this.anno = new JTextField(4);
-		this.anno.setBackground(Color.yellow);
-		this.grid2.gridx = 1;
-		this.grid2.insets = new Insets(80, 210, 10, 10);
-		this.grid2.gridy = 4;
-		this.pannelloPrenotazione.add(this.anno, this.grid2);
-		this.uscita = new JLabel("Inserisci data di uscita");
+		this.pannelloPrenotazione.add(this.dateEnter, this.grid);
+		this.uscita = new JLabel("Inserisci data di uscita*");
 		this.uscita.setBorder(BorderFactory.createEmptyBorder(0, 40, 0, 0));
-		this.grid.gridx = 0;
-		this.grid.gridy = 5;
-		this.grid.insets = new Insets(10, 10, 10, 10);
+		this.grid.gridx = 2;
+		this.grid.gridy = 4;
+		this.grid.insets = new Insets(80, 10, 10, 10);
 		this.pannelloPrenotazione.add(this.uscita, this.grid);
-		this.giornoUscita = new JTextField(2);
-		this.giornoUscita.setBackground(Color.YELLOW);
-		this.grid.gridx = 1;
-		this.grid.gridy = 5;
-		this.grid.insets = new Insets(10, 10, 10, 10);
-		this.pannelloPrenotazione.add(this.giornoUscita, this.grid);
-		this.slash = new JLabel("/");
-		this.slash.setBorder(BorderFactory.createEmptyBorder(0, 45, 0, 0));
-		this.grid.gridx = 1;
-		this.grid.gridy = 5;
-		this.grid.insets = new Insets(10, 10, 10, 10);
-		this.pannelloPrenotazione.add(this.slash, this.grid);
-		this.meseUscita = new JTextField(2);
-		this.meseUscita.setBackground(Color.YELLOW);
-		this.grid2.gridx = 1;
-		this.grid2.insets = new Insets(10, 100, 10, 10);
-		this.grid2.gridy = 5;
-		this.pannelloPrenotazione.add(this.meseUscita, this.grid2);
-		this.slash = new JLabel("/");
-		this.slash.setBorder(BorderFactory.createEmptyBorder(0, 135, 0, 0));
-		this.grid.gridx = 1;
-		this.grid.gridy = 5;
-		this.grid.insets = new Insets(10, 10, 10, 10);
-		this.pannelloPrenotazione.add(this.slash, this.grid);
-		this.annoUscita = new JTextField(4);
-		this.annoUscita.setBackground(Color.yellow);
-		this.grid2.gridx = 1;
-		this.grid2.insets = new Insets(10, 210, 10, 10);
-		this.grid2.gridy = 5;
+		this.dateExit = new JDateChooser();
+		this.dateExit.setDateFormatString("dd/MM/yyyy");
+		this.dateExit.setFont(new Font("Tahoma", Font.PLAIN, 15));
+		this.dateExit.setLocale(Locale.ITALY);
+		this.dateExit.setPreferredSize(new Dimension(130, 20));
+		this.grid.gridx = 3;
+		this.grid.gridy = 4;
+		this.pannelloPrenotazione.add(this.dateExit, this.grid);
+		/*getDayOfMonth (LocalDate) per fare un controllo in input*/
 		this.continua.addActionListener(a -> {
+			this.dataGgIngresso = new SimpleDateFormat("dd");
+			this.dataMmIngresso = new SimpleDateFormat("mm");
+			this.dataAaIngresso = new SimpleDateFormat("yyyy");
+			this.dataGgUscita = new SimpleDateFormat("dd");
+			this.dataMmUscita = new SimpleDateFormat("mm");
+			this.dataAaUscita = new SimpleDateFormat("yyyy");
+			this.rispggEn = this.dataGgIngresso.format(this.dateEnter.getDate());
+			this.rispmmEn = this.dataMmIngresso.format(this.dateEnter.getDate());
+			this.rispaaEn = this.dataAaIngresso.format(this.dateEnter.getDate());
+			this.rispggEx = this.dataGgUscita.format(this.dateExit.getDate());
+			this.rispmmEx = this.dataMmUscita.format(this.dateExit.getDate());
+			this.rispaaEx = this.dataAaUscita.format(this.dateExit.getDate());
+			System.out.println("A");
 			this.name = this.nome.getText();
 			this.surname = this.cognome.getText();
 			this.birthPlace = this.luogo.getText();
@@ -290,18 +281,6 @@ public class FaseRegistrazione {
 			this.telNumber = this.telefono.getText();
 			this.boardType = (String) this.tipoPensione.getSelectedItem();
 			this.giorniSogg = this.durataSoggiorno.getText();
-			this.rispgg = this.giorno.getText();
-			this.rispGg = Integer.parseInt(this.rispgg);
-			this.rispmm = this.mese.getText();
-			this.rispMm = Integer.parseInt(this.rispmm);
-			this.rispaa = this.anno.getText();
-			this.rispAa = Integer.parseInt(this.rispaa);
-			this.rispgguscita = this.giornoUscita.getText();
-			this.rispGgUscita = Integer.parseInt(this.rispgguscita);
-			this.rispmmuscita = this.meseUscita.getText();
-			this.rispMmUscita = Integer.parseInt(this.rispmmuscita);
-			this.rispaauscita = this.anno.getText();
-			this.rispAaUscita = Integer.parseInt(this.rispaauscita);
 			if (this.numeroDocumento.getText().length() == 0 || this.document == "" || this.boardType == ""
 					|| this.nome.getText().length() == 0 || this.cognome.getText().length() == 0) {
 				JOptionPane.showMessageDialog(this.frame, "Completa tutti i campi con *", "Errore registrazione",
@@ -318,18 +297,18 @@ public class FaseRegistrazione {
 				JOptionPane.showMessageDialog(this.frame, "Inserisci un numero di passaporto valido",
 						"Errore registrazione", JOptionPane.ERROR_MESSAGE);
 			} else if (this.numeroDocumento.getText().length() < 7
-					&& this.documento.getSelectedItem() == "Carta d'identità"
+					&& this.documento.getSelectedItem() == "Carta d'identita�"
 					|| this.numeroDocumento.getText().length() > 7
-							&& this.documento.getSelectedItem() == "Carta d'identità") {
+							&& this.documento.getSelectedItem() == "Carta d'identita�") {
 				this.numeroDocumento.setBackground(Color.RED);
-				JOptionPane.showMessageDialog(this.frame, "Inserisci un numero di carta d'identità valido",
+				JOptionPane.showMessageDialog(this.frame, "Inserisci un numero di carta d'identita� valido",
 						"Errore registrazione", JOptionPane.ERROR_MESSAGE);
 			} else if (this.numeroDocumento.getText().length() < 9
-					&& this.documento.getSelectedItem() == "Carta d'identità elettronica"
+					&& this.documento.getSelectedItem() == "Carta d'identita� elettronica"
 					|| this.numeroDocumento.getText().length() > 9
-							&& this.documento.getSelectedItem() == "Carta d'identità elettronica") {
+							&& this.documento.getSelectedItem() == "Carta d'identita elettronica") {
 				this.numeroDocumento.setBackground(Color.RED);
-				JOptionPane.showMessageDialog(this.frame, "Inserisci un numero di carta d'identità elettronica valido",
+				JOptionPane.showMessageDialog(this.frame, "Inserisci un numero di carta d'identita� elettronica valido",
 						"Errore registrazione", JOptionPane.ERROR_MESSAGE);
 			} else if (this.numeroDocumento.getText().length() < 10 && this.documento.getSelectedItem() == "Patente"
 					|| this.numeroDocumento.getText().length() > 10 && this.documento.getSelectedItem() == "Patente") {
@@ -350,18 +329,7 @@ public class FaseRegistrazione {
 				this.numeroDocumento.setBackground(Color.RED);
 				JOptionPane.showMessageDialog(this.frame, "Inserisci un numero di tessera sanitara valido",
 						"Errore registrazione", JOptionPane.ERROR_MESSAGE);
-			} else if (this.rispGg.equals(this.rispGgUscita) && this.rispMm.equals(this.rispMmUscita)) {
-				this.documento.setBackground(Color.YELLOW);
-				int risp2 = JOptionPane.showConfirmDialog(this.frame,
-						"Stai confermando un ingresso e un'uscita nello stesso giorno!", "Conferma",
-						JOptionPane.OK_OPTION);
-				if (risp2 == JOptionPane.OK_OPTION) {
-					this.frame.setVisible(false);
-					// d = new frameCamere();
-					this.scelta = new SceltaCamere();
-				}
-				// CONTROLLO SE L'USCITA È MINORE DELL'INGRESSO
-			} else {
+			}else {
 				this.documento.setBackground(Color.YELLOW);
 				int risp = JOptionPane.showConfirmDialog(this.frame, "Sei sicuro di voler confermare?", "Conferma",
 						JOptionPane.YES_OPTION);
@@ -381,7 +349,7 @@ public class FaseRegistrazione {
 			}
 		});
 
-		this.pannelloPrenotazione.add(this.annoUscita, this.grid2);
+	//	this.pannelloPrenotazione.add(this.annoUscita, this.grid2);
 		this.frame.getContentPane().add(this.sud, BorderLayout.SOUTH);
 		this.frame.getContentPane().add(this.nord, BorderLayout.NORTH);
 		this.frame.getContentPane().add(this.pannelloPrenotazione, BorderLayout.WEST);
