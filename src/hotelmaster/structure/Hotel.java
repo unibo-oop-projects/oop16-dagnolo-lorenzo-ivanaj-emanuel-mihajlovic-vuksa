@@ -3,12 +3,13 @@ package hotelmaster.structure;
 import java.util.Set;
 
 import hotelmaster.pricing.PriceDescriber;
+import hotelmaster.reservations.Client;
 import hotelmaster.reservations.Stay;
 import hotelmaster.reservations.StayBuilder;
 import hotelmaster.reservations.StayManager;
 
 /**
- * The hotel containing all of its prices, rooms and stays.
+ * The hotel containing all of its {@link PriceDescriber}s, {@link Room}s and {@link Stay}s.
  */
 public interface Hotel {
 
@@ -20,40 +21,49 @@ public interface Hotel {
     int getFloors();
 
     /**
-     * Returns the PriceDescribers of a certain given type.
+     * Returns the PriceDescribers of a certain given type. This Set may not be
+     * modified.
      * 
+     * @param <T>
+     *            the type of the price describer
      * @param priceType
      *            the type of the price describers to be returned
-     * @return the PriceDescribers
+     * @return the PriceDescribers in an unmodifiable set
      */
-    Set<PriceDescriber> getPricesOf(Class<? extends PriceDescriber> priceType);
+    <T extends PriceDescriber> Set<T> getPriceView(Class<T> priceType);
 
     /**
      * Returns whether this hotel has a given PriceDescriber.
      * 
+     * @param <T>
+     *            the type of the price describer
      * @param price
      *            the PriceDescriber
      * @return the existence of the PriceDescriber
-     * @throws IllegalArgumentException
-     *             the hotel does not support the given type of PriceDescriber
      */
-    boolean hasPriceDescriber(PriceDescriber price) throws IllegalArgumentException;
+    <T extends PriceDescriber> boolean hasPriceDescriber(T price);
 
     /**
-     * Returns all the rooms in the hotel. This is a snapshot of the rooms of
-     * when the function is called.
+     * Returns all the rooms in the hotel. This Set may not be modified.
      * 
-     * @return the set of rooms
+     * @return the unmodifiable set of rooms
      */
-    Set<Room> getRooms();
+    Set<Room> getRoomView();
 
     /**
-     * Returns all the stays in the hotel. This is a snapshot of the stays of
-     * when the function is called.
+     * Returns all the stays in the hotel. This Set may not be modified.
      * 
-     * @return the set of stays
+     * @return the unmodifiable set of stays
      */
-    Set<Stay> getStays();
+    Set<Stay> getStayView();
+
+    /**
+     * Returns all the clients which are or have been in the hotel. This Set may
+     * not be modified.
+     * 
+     * @return the unmodifiable set of clients
+     */
+    Set<Client> getClientView();
 
     /**
      * Returns a new StayBuilder instance associated with this hotel.
@@ -63,7 +73,7 @@ public interface Hotel {
     StayBuilder getStayBuilder();
 
     /**
-     * Returns the StayManager associated with this hotel and the given stay.
+     * Returns the {@link StayManager} associated with this hotel and the given stay.
      * 
      * @param stay
      *            the stay to be modified
@@ -72,4 +82,14 @@ public interface Hotel {
      *             the stay does not exist in the hotel
      */
     StayManager getStayManager(Stay stay) throws IllegalArgumentException;
+
+    /**
+     * Instances an empty Hotel.
+     * 
+     * @return the new Hotel instance
+     */
+    static Hotel create() {
+        // TODO: return a blank hotel instance
+        return null;
+    }
 }

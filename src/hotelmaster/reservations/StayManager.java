@@ -5,13 +5,14 @@ import java.time.LocalDate;
 import hotelmaster.exceptions.OccupiedRoomException;
 
 /**
- * Allows the management of one single stay.
+ * Allows the management of one single {@link Stay}.
  */
 public interface StayManager {
 
     /**
      * Concludes the stay, removing it from the hotel and returning its total
-     * cost.
+     * cost. If the end date is not today's date, it is set to today's date and
+     * the price is calculated as such.
      * 
      * @return the cost of the removed stay
      */

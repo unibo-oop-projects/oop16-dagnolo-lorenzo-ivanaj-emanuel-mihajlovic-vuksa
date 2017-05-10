@@ -3,7 +3,7 @@ package hotelmaster.pricing;
 /**
  * The price for a room's extra.
  */
-public class RoomExtraPriceDescriber extends PriceDescriber {
+public class RoomExtraPriceDescriber extends RoomPriceDescriber {
 
     /**
      * Create a new RoomExtraPriceDescriber for a certain room extra.

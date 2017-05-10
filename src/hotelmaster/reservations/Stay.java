@@ -7,10 +7,18 @@ import hotelmaster.pricing.StayTypePriceDescriber;
 import hotelmaster.utility.time.FixedPeriod;
 
 /**
- * A stay defined in a certain period of time. Contains the rooms, stay extras
- * and stay type linked to it.
+ * A stay defined during a certain {@link FixedPeriod}. Contains the {@link Room}s,
+ * {@link StayExtraPriceDescriber}s and {@link StayTypericeDescriber} linked to
+ * it.
  */
 public interface Stay extends Comparable<Stay> {
+
+    /**
+     * Returns whether the stay is in effect or not at today's date.
+     * 
+     * @return the state of the stay
+     */
+    boolean isActive();
 
     /**
      * Get the nominative associated to this stay.

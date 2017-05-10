@@ -35,8 +35,11 @@ public enum DocumentType {
 
     /**
      * Private enum constructor.
-     * @param description a string description of this document 
-     * @param fieldLength the required amount of characters for this document
+     * 
+     * @param description
+     *            a string description of this document
+     * @param fieldLength
+     *            the required amount of characters for this document
      */
     DocumentType(final String description, final int fieldLength) {
         this.description = description;
@@ -45,6 +48,7 @@ public enum DocumentType {
 
     /**
      * Returns the required amount of characters for this type of document.
+     * 
      * @return the amount of characters
      */
     public int getFieldLength() {

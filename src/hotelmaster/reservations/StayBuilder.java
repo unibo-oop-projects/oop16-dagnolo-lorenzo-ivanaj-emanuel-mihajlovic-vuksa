@@ -22,7 +22,7 @@ public interface StayBuilder {
      * Adds a room to this stay. Must set the start and end dates and the
      * parameters related to the client before calling. Once this function is
      * successfully called, the parameters that have been previously set are
-     * locked. Only "build" and this function can be called from then on.
+     * locked. Only "complete" and this function can be called from then on.
      * 
      * @param room
      *            the room to be added

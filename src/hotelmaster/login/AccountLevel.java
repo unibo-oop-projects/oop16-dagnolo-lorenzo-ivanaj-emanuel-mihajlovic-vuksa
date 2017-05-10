@@ -32,7 +32,12 @@ public enum AccountLevel {
         this.value = value;
     }
 
-    int getIntValue() {
+    /**
+     * Get the int value of the AccountLevel.
+     * 
+     * @return the int value
+     */
+    public int getIntValue() {
         return value;
     }
 
