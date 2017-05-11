@@ -3,6 +3,7 @@ package hotelmaster.database.admin;
 import java.sql.SQLException;
 import java.util.Map;
 
+import hotelmaster.exceptions.AccountException;
 import hotelmaster.login.AccountLevel;
 
 /**
@@ -14,17 +15,16 @@ public interface AccountManagerDB {
      * Add a new secretary account.
      * @param username the username 
      * @param password the password
-     * @throws SQLException if the username already exits
+     * @throws AccountException if the username already exits
      */
-    void addUserAccount(String username, String password) throws SQLException;
+    void addUserAccount(String username, String password) throws AccountException;
 
     /**
      * Remove an existing secretary account.
      * @param username the username
-     * @param password the password
      * @throws SQLException if a database access error occurs
      */
-    void removeUserAccount(String username, String password) throws SQLException;
+    void removeUserAccount(String username) throws SQLException;
 
     /**
      * Get all the existing account in the database.
