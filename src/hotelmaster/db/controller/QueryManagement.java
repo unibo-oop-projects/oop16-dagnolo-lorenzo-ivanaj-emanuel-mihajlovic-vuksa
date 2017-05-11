@@ -1,7 +1,10 @@
 package hotelmaster.db.controller;
 
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
+import java.time.LocalDate;
 
 /**
  * Manages the interaction with the database when working with data.
@@ -9,16 +12,23 @@ import java.sql.SQLException;
 public interface QueryManagement {
 
     /**
-     * Insert a integer value in the PreparedStatement.
+     * Insert a integer value in the {@link PreparedStatement}.
      * @param index the index of argument in the query
      * @param value the value to be inserted
      * @return the class itself
      * @throws SQLException if parameters doesnt'correspond
      */
     QueryManagement intValue(int index, int value) throws SQLException;
-
     /**
-     * Insert a price in the PreparedStatement.
+     * Insert a String from a LocalDate in the {@link PreparedStatement}.
+     * @param index the index
+     * @param date the {@link LocalDate}
+     * @return the class itself
+     * @throws SQLException if a database access error occurs
+     */
+    QueryManagement date(int index, LocalDate date) throws SQLException;
+    /**
+     * Insert a price in the {@link PreparedStatement}.
      * @param index the index of argument in the query
      * @param value the value to be inserted
      * @return the class itself
@@ -27,7 +37,7 @@ public interface QueryManagement {
     QueryManagement price(int index, double value) throws SQLException;
 
     /**
-     * Insert a description in the PreparedStatement.
+     * Insert a description in the {@link PreparedStatement}.
      * @param index the index of argument in the query
      * @param value the value to be inserted
      * @return the class itself
@@ -42,14 +52,14 @@ public interface QueryManagement {
     void update() throws SQLException;
 
     /**
-     * Performs a SELECT operation when using a PreparedStatement.
+     * Performs a SELECT operation when using a {@link PreparedStatement}.
      * @return a ResultSet
      * @throws SQLException if a database access error occurs
      */
     ResultSet selectPrepared() throws SQLException;
 
     /**
-     * Performs a SELECT operation when using a Statement.
+     * Performs a SELECT operation when using a {@link Statement}.
      * @param query the query to be executed
      * @return a ResultSet
      * @throws SQLException if a database access error occurs
@@ -57,7 +67,7 @@ public interface QueryManagement {
     ResultSet selectNotPrepared(String query) throws SQLException;
 
     /**
-     * Prepare the query to be created by the PreparedStatement.
+     * Prepare the query to be created by the {@link PreparedStatement}.
      * @param query the query to be executed
      * @return the class itself
      * @throws SQLException if a database access error occurs
@@ -72,7 +82,7 @@ public interface QueryManagement {
     QueryManagement createQuery() throws SQLException;
 
     /**
-     * Performs a DELETE operation when using a PreparedStatement.
+     * Performs a DELETE operation when using a {@link PreparedStatement}.
      * @throws SQLException if a database access error occurs
      */
     void delete() throws SQLException;

@@ -6,6 +6,9 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
 /**
  * Manages the interaction with the database when working with data.
  */
@@ -32,7 +35,12 @@ public class QueryManagementImpl implements QueryManagement {
         this.pstmt.setString(index, value);
         return this;
     }
-
+    @Override
+    public QueryManagement date(final int index, final LocalDate date) throws SQLException {
+        DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        this.pstmt.setString(index, format.format(date));
+        return this;
+    }
     @Override
     public void update() throws SQLException {
         this.pstmt.executeUpdate();
@@ -84,6 +92,5 @@ public class QueryManagementImpl implements QueryManagement {
         this.pstmt.execute();
         this.pstmt.close();
     }
-
 
 }
