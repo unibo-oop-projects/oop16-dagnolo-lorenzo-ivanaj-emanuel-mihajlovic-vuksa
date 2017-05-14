@@ -100,9 +100,9 @@ public interface StayBuilder {
     void complete() throws IllegalStateException;
 
     /**
-     * Instances a new StayBuilder.
+     * Return an instanced StayBuilder.
      * 
-     * @return the new instance
+     * @return the instance
      */
     static StayBuilder create() {
         return new StayBuilderImpl();

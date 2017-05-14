@@ -24,7 +24,8 @@ public interface Hotel {
     boolean addClient(Client client);
 
     /**
-     * Returns the floors in the hotel and the amount of rooms on each floor.
+     * Returns the floors in the hotel and the highest room number in each
+     * floor.
      * 
      * @return the floors in an immutable map
      */
@@ -83,7 +84,7 @@ public interface Hotel {
     HotelManager getHotelManager();
 
     /**
-     * Returns the instance of the hotel, accordingly loaded.
+     * Returns the singleton instance of the hotel, accordingly loaded.
      * 
      * @return the new Hotel instance
      */

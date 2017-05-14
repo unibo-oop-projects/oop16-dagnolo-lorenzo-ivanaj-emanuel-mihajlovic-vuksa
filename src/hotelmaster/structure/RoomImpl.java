@@ -21,10 +21,9 @@ public class RoomImpl implements ModifiableRoom {
     private final Set<RoomExtraPriceDescriber> extras;
     private final Set<Occupation> occupations;
 
-    RoomImpl(final RoomID id, final RoomTypePriceDescriber type, final Set<RoomExtraPriceDescriber> extras) {
-        this.id = id;
-        this.type = type;
-        this.extras = extras;
+    RoomImpl(final int floor, final int numberOnFloor) {
+        this.id = new RoomIDImpl(floor, numberOnFloor);
+        this.extras = new TreeSet<>();
         occupations = new TreeSet<>();
     }
 

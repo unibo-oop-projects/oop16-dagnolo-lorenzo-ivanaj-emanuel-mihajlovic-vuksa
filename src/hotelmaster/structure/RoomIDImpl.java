@@ -1,8 +1,5 @@
 package hotelmaster.structure;
 
-import java.util.Map;
-import java.util.concurrent.atomic.AtomicInteger;
-
 /**
  * Implementation of the interface.
  */
@@ -10,12 +7,10 @@ public class RoomIDImpl implements RoomID {
 
     private final int floor;
     private final int numberOnFloor;
-    private final Map<Integer, AtomicInteger> floors;
 
-    RoomIDImpl(final int floor, final int numberOnFloor, final Map<Integer, AtomicInteger> floors) {
+    RoomIDImpl(final int floor, final int numberOnFloor) {
         this.floor = floor;
         this.numberOnFloor = numberOnFloor;
-        this.floors = floors;
     }
 
     @Override
@@ -31,8 +26,8 @@ public class RoomIDImpl implements RoomID {
     @Override
     public String getFullID() {
         final StringBuilder fullID = new StringBuilder();
-        int roomZeros = (int) Math.log10((double) numberOnFloor / floors.get(numberOnFloor).doubleValue());
-        int floorZeros = (int) Math.log10((double) floor / (double) floors.size());
+        int roomZeros = (int) Math.log10((double) numberOnFloor / Hotel.instance().getFloorView().get(numberOnFloor).doubleValue());
+        int floorZeros = (int) Math.log10((double) floor / (double) Hotel.instance().getFloorView().size());
         final String trailingZero = "0";
         while (floorZeros > 0) {
             floorZeros--;

@@ -13,6 +13,14 @@ import hotelmaster.utility.time.FixedPeriod;
 public interface ModifiableStay extends Stay {
 
     /**
+     * Sets given client as this stay's client.
+     * 
+     * @param client
+     *            the client
+     */
+    void setClient(Client client);
+
+    /**
      * Sets new dates for the stay. The new end date must be after or on today's
      * date, and there must be no overlaps with the reserved rooms' future
      * stays.

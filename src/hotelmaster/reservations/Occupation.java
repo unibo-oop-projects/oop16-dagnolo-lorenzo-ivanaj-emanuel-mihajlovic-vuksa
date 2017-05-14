@@ -26,10 +26,10 @@ public interface Occupation extends Comparable<Occupation> {
     Room getRoom();
 
     /**
-     * Returns all the people present in the room.
+     * Returns all the people present in the room as an immutable map.
      * 
      * @return a Map linking a type of person to the amount of people of that
      *         type that are currently in the room.
      */
-    Map<PersonPriceDescriber, Integer> getPeople();
+    Map<PersonPriceDescriber, Integer> getPeopleView();
 }

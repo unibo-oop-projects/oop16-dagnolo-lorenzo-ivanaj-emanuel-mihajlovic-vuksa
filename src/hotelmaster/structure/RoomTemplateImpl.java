@@ -42,12 +42,8 @@ public class RoomTemplateImpl implements RoomTemplate {
         return this;
     }
 
-    /**
-     * Returns the RoomType, if it has been set.
-     * 
-     * @return an Optional containing the RoomType
-     */
-    protected Optional<RoomTypePriceDescriber> getRoomType() {
+    @Override
+    public Optional<RoomTypePriceDescriber> getRoomType() {
         if (type == null) {
             return Optional.empty();
         } else {
@@ -55,12 +51,8 @@ public class RoomTemplateImpl implements RoomTemplate {
         }
     }
 
-    /**
-     * Returns all the RoomExtra that have been added.
-     * 
-     * @return a set of RoomExtra
-     */
-    protected Set<RoomExtraPriceDescriber> getRoomExtras() {
+    @Override
+    public Set<RoomExtraPriceDescriber> getRoomExtras() {
         return extras;
     }
 }

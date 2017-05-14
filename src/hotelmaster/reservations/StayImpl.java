@@ -2,6 +2,7 @@ package hotelmaster.reservations;
 
 import java.util.Collections;
 import java.util.Set;
+import java.util.TreeSet;
 
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.pricing.StayTypePriceDescriber;
@@ -13,19 +14,15 @@ import hotelmaster.utility.time.FixedPeriod;
 public class StayImpl implements ModifiableStay {
 
     private FixedPeriod dates;
-    private final Client client;
+    private Client client;
     private boolean active;
     private StayTypePriceDescriber type;
     private final Set<StayExtraPriceDescriber> extras;
     private final Set<Occupation> occupations;
 
-    StayImpl(final Client client, final FixedPeriod dates, final StayTypePriceDescriber type,
-            final Set<StayExtraPriceDescriber> extras, final Set<Occupation> occupations) {
-        this.client = client;
-        this.dates = dates;
-        this.type = type;
-        this.extras = extras;
-        this.occupations = occupations;
+    StayImpl() {
+        extras = new TreeSet<>();
+        occupations = new TreeSet<>();
         active = false;
     }
 
@@ -74,6 +71,11 @@ public class StayImpl implements ModifiableStay {
     @Override
     public int compareTo(final Stay o) {
         return this.dates.compareTo(o.getDates());
+    }
+
+    @Override
+    public void setClient(final Client client) {
+        this.client = client;
     }
 
     @Override
@@ -167,5 +169,4 @@ public class StayImpl implements ModifiableStay {
         }
         return true;
     }
-
 }

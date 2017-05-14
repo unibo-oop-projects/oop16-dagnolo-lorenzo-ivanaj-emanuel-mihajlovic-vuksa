@@ -6,7 +6,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import hotelmaster.pricing.PriceDescriber;
 import hotelmaster.reservations.Client;
-import hotelmaster.reservations.Stay;
+import hotelmaster.reservations.ModifiableStay;
 
 /**
  * A modifiable Hotel. All fields are modifiable through getters and modifiable
@@ -28,11 +28,24 @@ public interface ModifiableHotel extends Hotel {
     int removeFloor();
 
     /**
-     * The amount of rooms on each floor.
+     * Returns the floors in the hotel and the highest room number in each
+     * floor.
      * 
-     * @return the unmodifiable map representing the rooms on each floor
+     * @return the map representing the rooms on each floor
      */
     Map<Integer, AtomicInteger> roomsOnFloors();
+
+    /**
+     * Returns the number-on-floor integers of the non-existing rooms for the
+     * given floor.
+     * 
+     * @param floor
+     *            the floor to check for holes
+     * @return the map which has the floors as keys and the sets of ranges as
+     *         values
+     * @throws IllegalArgumentException the given floor does not exist
+     */
+    Set<Integer> getFloorHoles(int floor) throws IllegalArgumentException;
 
     /**
      * Returns a modifiable set of the prices of the given type.
@@ -50,14 +63,14 @@ public interface ModifiableHotel extends Hotel {
      * 
      * @return the set of rooms
      */
-    Set<Room> getRooms();
+    Set<ModifiableRoom> getRooms();
 
     /**
      * Returns a modifiable set of all the stays in the hotel.
      * 
      * @return the set of stays
      */
-    Set<Stay> getStays();
+    Set<ModifiableStay> getStays();
 
     /**
      * Returns a modifiable set of all the clients in the hotel.
@@ -65,4 +78,14 @@ public interface ModifiableHotel extends Hotel {
      * @return the set of clients
      */
     Set<Client> getClients();
+
+    /**
+     * Returns the singleton instance of ModifiableHotel. The instances of Hotel
+     * and ModifiableHotel are the same.
+     * 
+     * @return the ModifiableHotel singleton
+     */
+    static ModifiableHotel instance() {
+        return (ModifiableHotel) Hotel.instance();
+    }
 }

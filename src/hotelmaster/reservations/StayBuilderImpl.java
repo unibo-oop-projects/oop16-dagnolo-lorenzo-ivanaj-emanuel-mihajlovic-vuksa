@@ -1,5 +1,6 @@
 package hotelmaster.reservations;
 
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
@@ -10,18 +11,21 @@ import hotelmaster.pricing.PersonPriceDescriber;
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.pricing.StayTypePriceDescriber;
 import hotelmaster.structure.Hotel;
+import hotelmaster.structure.ModifiableHotel;
+import hotelmaster.structure.ModifiableRoom;
 import hotelmaster.structure.Room;
 import hotelmaster.utility.time.FixedPeriod;
 
 /**
- * The implementation of StayBuilder.
+ * An implementation of StayBuilder which creates the stay in the hotel without
+ * checking whether entities such as Price Describers exist/are active in the
+ * hotel or not.
  */
 public class StayBuilderImpl implements StayBuilder {
 
-    private ModifiableStay stay;
     private StayTypePriceDescriber type;
     private final Set<StayExtraPriceDescriber> extras;
-    private final Set<Occupation> occupations;
+    private final Map<ModifiableRoom, Map<PersonPriceDescriber, Integer>> occupations;
     private Client client;
     private FixedPeriod dates;
     private boolean firstStep;
@@ -29,7 +33,7 @@ public class StayBuilderImpl implements StayBuilder {
 
     StayBuilderImpl() {
         this.extras = new TreeSet<>();
-        this.occupations = new TreeSet<>();
+        this.occupations = new HashMap<>();
         this.firstStep = true;
         this.finalized = false;
     }
@@ -48,7 +52,7 @@ public class StayBuilderImpl implements StayBuilder {
                 throw new MissingEntityException("A given PersonPriceDescriber does not exist in the hotel");
             }
         }
-        this.occupations.add(new OccupationImpl(stay, room, people));
+        this.occupations.put((ModifiableRoom) room, people);
         return this;
     }
 
@@ -93,6 +97,24 @@ public class StayBuilderImpl implements StayBuilder {
 
     @Override
     public void complete() throws IllegalStateException {
+        finalizedCheck();
+        final ModifiableStay stay = new StayImpl();
+        /*
+         * Translates all of the key-value pairs in the map "occupations" to
+         * actual occupations and adds them to the stay and to the relevant room
+         */
+        for (final ModifiableRoom room : occupations.keySet()) {
+            final Occupation occupation = new OccupationImpl(stay, room, occupations.get(room));
+            room.addOccupation(occupation);
+            stay.addOccupation(occupation);
+        }
+        stay.setClient(this.client);
+        stay.setDates(this.dates);
+        stay.setType(this.type);
+        for (final StayExtraPriceDescriber extra : extras) {
+            stay.addExtra(extra);
+        }
+        ModifiableHotel.instance().getStays().add(stay);
         finalized = true;
     }
 
@@ -110,7 +132,8 @@ public class StayBuilderImpl implements StayBuilder {
     }
 
     /**
-     * Throws an {@link IllegalStateException} if .
+     * Throws an {@link IllegalStateException} if the builder isn't in the
+     * second step.
      * 
      * @throws IllegalStateException
      *             the builder isn't in the second step
@@ -120,14 +143,14 @@ public class StayBuilderImpl implements StayBuilder {
         firstStep = occupations.isEmpty() || client == null || dates == null || type == null;
         if (this.firstStep) {
             throw new IllegalStateException("The builder is not in the second step yet");
-        } else {
-            if (this.stay == null) {
-                this.stay = new StayImpl(this.client, this.dates, this.type, this.extras, this.occupations);
-            }
-
         }
     }
 
+    /**
+     * Throws an {@link IllegalStateException} if the builder is finalized.
+     * 
+     * @throws IllegalStateException
+     */
     private void finalizedCheck() throws IllegalStateException {
         if (this.finalized) {
             throw new IllegalStateException("The builder is finalized and may not be used anymore");

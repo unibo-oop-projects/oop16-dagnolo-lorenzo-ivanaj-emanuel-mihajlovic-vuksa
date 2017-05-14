@@ -55,4 +55,18 @@ public interface ModifiableRoom extends Room {
      * @return whether the operation failed or succeeded
      */
     boolean removeExtra(RoomExtraPriceDescriber extra);
+
+    /**
+     * Returns a new instance of room, with the ID set to the appropriate floor
+     * and number-on-floor.
+     * 
+     * @param floor
+     *            the floor on which the room is
+     * @param numberOnFloor
+     *            the number of the room on its floor
+     * @return the instance
+     */
+    static ModifiableRoom blank(final int floor, final int numberOnFloor) {
+        return new RoomImpl(floor, numberOnFloor);
+    }
 }

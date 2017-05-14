@@ -8,6 +8,7 @@ import hotelmaster.exceptions.OccupiedRoomException;
  * The base stay manager, only allowing the alteration of the end-date.
  */
 public interface StayManager {
+
     /**
      * Modifies the end date of a stay. If delayed, there must be no conflicts
      * with already-existing stays for rooms.

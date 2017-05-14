@@ -5,18 +5,20 @@ import java.util.Map;
 import com.google.common.collect.ImmutableMap;
 
 import hotelmaster.pricing.PersonPriceDescriber;
+import hotelmaster.structure.ModifiableRoom;
 import hotelmaster.structure.Room;
 
 /**
  * An implementation of Occupation.
  */
-public class OccupationImpl implements Occupation {
+public class OccupationImpl implements ModifiableOccupation {
 
-    private final Stay stay;
-    private final Room room;
+    private final ModifiableStay stay;
+    private final ModifiableRoom room;
     private final Map<PersonPriceDescriber, Integer> people;
 
-    OccupationImpl(final Stay stay, final Room room, final Map<PersonPriceDescriber, Integer> people) {
+    OccupationImpl(final ModifiableStay stay, final ModifiableRoom room,
+            final Map<PersonPriceDescriber, Integer> people) {
         this.stay = stay;
         this.room = room;
         this.people = people;
@@ -33,13 +35,28 @@ public class OccupationImpl implements Occupation {
     }
 
     @Override
-    public Map<PersonPriceDescriber, Integer> getPeople() {
+    public Map<PersonPriceDescriber, Integer> getPeopleView() {
         return ImmutableMap.copyOf(people);
     }
 
     @Override
     public int compareTo(final Occupation o) {
         return this.stay.getDates().compareTo(o.getStay().getDates());
+    }
+
+    @Override
+    public ModifiableStay getModifiableStay() {
+        return this.stay;
+    }
+
+    @Override
+    public ModifiableRoom getModifiableRoom() {
+        return this.room;
+    }
+
+    @Override
+    public Map<PersonPriceDescriber, Integer> getPeople() {
+        return this.people;
     }
 
     @Override

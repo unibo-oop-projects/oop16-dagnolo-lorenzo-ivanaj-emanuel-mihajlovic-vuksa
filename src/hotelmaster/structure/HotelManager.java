@@ -1,5 +1,6 @@
 package hotelmaster.structure;
 
+import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.exceptions.RoomRemovalException;
 import hotelmaster.pricing.PriceDescriber;
 
@@ -58,11 +59,14 @@ public interface HotelManager {
      *            the amount of rooms to add
      * @param template
      *            the template room
+     * @throws MissingEntityException
+     *             a PriceDescriber in the given RoomTemplate is not in the
+     *             hotel
      * @throws IllegalArgumentException
      *             parameters floor and amount must be positive. floor cannot be
      *             larger than {@link Hotel#getFloorView()}.
      */
-    void addRooms(int floor, int amount, RoomTemplate template) throws IllegalArgumentException;
+    void addRooms(int floor, int amount, RoomTemplate template) throws MissingEntityException, IllegalArgumentException;
 
     /**
      * Removes a room from the hotel. This operation can fail if the room has

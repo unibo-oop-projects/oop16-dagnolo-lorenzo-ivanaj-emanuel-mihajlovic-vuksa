@@ -1,5 +1,8 @@
 package hotelmaster.structure;
 
+import java.util.Optional;
+import java.util.Set;
+
 import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
@@ -34,4 +37,18 @@ public interface RoomTemplate {
      */
     RoomTemplate addRoomExtra(RoomExtraPriceDescriber roomExtra)
             throws MissingEntityException, IllegalArgumentException;
+
+    /**
+     * Returns the RoomType, if it has been set.
+     * 
+     * @return an Optional containing the RoomType
+     */
+    Optional<RoomTypePriceDescriber> getRoomType();
+
+    /**
+     * Returns all the RoomExtra that have been added.
+     * 
+     * @return a set of RoomExtra
+     */
+    Set<RoomExtraPriceDescriber> getRoomExtras();
 }
