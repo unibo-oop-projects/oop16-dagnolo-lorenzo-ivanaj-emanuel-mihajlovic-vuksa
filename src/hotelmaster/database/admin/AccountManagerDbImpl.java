@@ -7,6 +7,7 @@ import java.util.Map;
 
 import hotelmaster.db.controller.QueryManagement;
 import hotelmaster.db.controller.QueryManagementImpl;
+import hotelmaster.exceptions.AccountException;
 import hotelmaster.login.AccountLevel;
 
 /**
@@ -24,19 +25,22 @@ public class AccountManagerDbImpl implements AccountManagerDB {
     }
 
     @Override
-    public void addUserAccount (final String username, final String password) throws SQLException {
+    public void addUserAccount(final String username, final String password) throws AccountException {
         String query = "INSERT INTO Account (tipo, username, password) VALUES (?,?,?)";
-        manager.prepareQuery(query).intValue(1, 0)
-                                   .description(2, username)
-                                   .description(3, password)
-                                   .update();
+        try {
+            manager.prepareQuery(query).intValue(1, 0)
+                                       .description(2, username)
+                                       .description(3, password)
+                                       .update();
+        } catch (SQLException e) {
+            throw new AccountException("The username already exists");
+        }
     }
 
     @Override
-    public void removeUserAccount (final String username, final String password) throws SQLException {
-        final String query = "DELETE FROM Account WHERE username = ? AND password = ? AND tipo = 1";
+    public void removeUserAccount(final String username) throws SQLException {
+        final String query = "DELETE FROM Account WHERE username = ? AND tipo = 1";
         manager.prepareQuery(query).description(1, username)
-                                   .description(2, password)
                                    .delete();
     }
 
