@@ -1,7 +1,7 @@
 package hotelmaster.database.utilities;
 
 import java.sql.SQLException;
-import java.util.Optional;
+import java.util.Set;
 
 import hotelmaster.structure.Room;
 
@@ -11,11 +11,10 @@ import hotelmaster.structure.Room;
 public interface RoomUtilitiesDB {
 
     /**
-     * Get a room identified by its number and the number of the floor.
-     * @param r the room
-     * @return the room
+     * Get all the rooms available.
+     * @return a {@link Set} of rooms
      * @throws SQLException if a database access error occurs
      */
-    Optional<Room> getRoom(Room r) throws SQLException;
+   Set<Room> getRooms() throws SQLException;
 
 }

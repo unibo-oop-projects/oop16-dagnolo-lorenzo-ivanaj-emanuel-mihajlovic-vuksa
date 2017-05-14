@@ -2,6 +2,7 @@ package hotelmaster.database.admin;
 
 import java.sql.SQLException;
 
+import hotelmaster.exceptions.RoomRemovalException;
 import hotelmaster.pricing.Additive;
 import hotelmaster.pricing.StayExtraPriceDescriber;
 
@@ -13,16 +14,16 @@ public interface StayExtraDB {
     /**
      * Insert a new stay extra into the database.
      * @param extra the extra to be inserted
-     * @throws SQLException if a database access error occurs
+     * @throws IllegalArgumentException if the stay extra already exists
      */
-    void createStayExtra(StayExtraPriceDescriber extra) throws SQLException;
+    void createStayExtra(StayExtraPriceDescriber extra) throws IllegalArgumentException;
 
     /**
      * Remove an existing stay extra from the database.
      * @param extra the extra to be removed
-     * @throws SQLException if a database access error occurs
+     * @throws RoomRemovalException if the stay extra cannot be removed
      */
-    void removeStayExtra(StayExtraPriceDescriber extra) throws SQLException;
+    void removeStayExtra(StayExtraPriceDescriber extra) throws RoomRemovalException;
 
     /**
      * Modify the price of an existing extra.

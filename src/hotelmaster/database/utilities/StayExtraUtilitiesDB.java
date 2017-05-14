@@ -24,6 +24,6 @@ public interface StayExtraUtilitiesDB {
      * @return a set of {@link StayExtraPriceDescriber}
      * @throws SQLException if a database access error occurs.
      */
-    Optional<Set<StayExtraPriceDescriber>> getStayExtras() throws SQLException;
+    Set<StayExtraPriceDescriber> getStayExtras() throws SQLException;
 
 }

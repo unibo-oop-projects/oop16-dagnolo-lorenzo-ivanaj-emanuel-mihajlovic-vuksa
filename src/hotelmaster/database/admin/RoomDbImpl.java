@@ -3,9 +3,9 @@ package hotelmaster.database.admin;
 
 import java.sql.SQLException;
 
-import hotelmaster.database.utilities.RoomExtraUtilitiesDbImpl;
-import hotelmaster.database.utilities.RoomTypeUtilitiesDbImpl;
+import hotelmaster.db.controller.QueryManagement;
 import hotelmaster.db.controller.QueryManagementImpl;
+import hotelmaster.exceptions.RoomRemovalException;
 import hotelmaster.structure.Room;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
@@ -14,55 +14,94 @@ import hotelmaster.pricing.RoomTypePriceDescriber;
  */
 public class RoomDbImpl implements RoomDB {
 
+    private final QueryManagement manager;
     /**
      * 
      */
-    public RoomDbImpl() { }
-
-    private final QueryManagementImpl manager = new QueryManagementImpl();
+    public RoomDbImpl() { 
+        this.manager = new QueryManagementImpl();
+    }
 
     @Override
-    public void createRoom(final Room r) throws SQLException {
-        String query = "INSERT INTO Camera (numero, piano, codTipo) VALUES (?,?,?)";
-        manager.prepareQuery(query).intValue(1, r.getID().getNumberOnFloor())
-                           .intValue(2, r.getID().getFloor())
-                           .intValue(3, new RoomTypeUtilitiesDbImpl().getID(r.getType()))
-                           .update();
+    public void createRoom(final Room r) throws IllegalArgumentException, RoomRemovalException {
+        String query = "INSERT INTO Camera (numero, piano, codTipo) VALUES (?,?,"
+                                                                      + "(SELECT idTipo"
+                                                                      + "FROM TipoCamera"
+                                                                      + "WHERE descrizione = ?"
+                                                                      + ")"
+                        + ")";
+        try {
+            manager.prepareQuery(query).intValue(1, r.getID().getNumberOnFloor())
+                               .intValue(2, r.getID().getFloor())
+                               .description(3, r.getType().getDescription())
+                               .update();
+        } catch (SQLException e) {
+           throw new IllegalArgumentException("The room already exixsts", e);
+        }
+
         for (RoomExtraPriceDescriber tp : r.getExtras()) {
-            this.addExtra(r, tp);
+                this.addExtra(r, tp);
         }
     }
 
     @Override
     public void modifyTypeOfRoom(final RoomTypePriceDescriber type, final Room r) throws SQLException {
-        String query = "UPDATE Camera SET codTipo = ? WHERE numero = ? AND piano = ?";
-        manager.prepareQuery(query).intValue(1, new RoomTypeUtilitiesDbImpl().getID(type))
-                           .intValue(2, r.getID().getNumberOnFloor())
-                           .intValue(3, r.getID().getFloor())
-                           .update();
+        String query = "UPDATE Camera SET codTipo = ("
+                                               + "SELECT idTipo"
+                                               + "FROM TipoCamera"
+                                               + "WHERE descrizione = ?"
+                                               + ")"
+                       + " WHERE numero = ? AND piano = ?";
+        manager.prepareQuery(query).description(1, type.getDescription())
+                                   .intValue(2, r.getID().getNumberOnFloor())
+                                   .intValue(3, r.getID().getFloor())
+                                   .update();
     }
 
     @Override
-    public void addExtra(final Room r, final RoomExtraPriceDescriber extra) throws SQLException {
-        String query = "INSERT INTO CameraSupplemento (codCamera, codExtra) VALUES (?,?)";
-        manager.prepareQuery(query).intValue(1, r.getID().getNumberOnFloor())
-                            .intValue(2, new RoomExtraUtilitiesDbImpl().getID(extra))
-                            .update();
-    }
+    public void addExtra(final Room r, final RoomExtraPriceDescriber extra) throws IllegalArgumentException {
+        String query = "INSERT INTO CameraSupplemento (codCamera, codPiano, codExtra) VALUES (?,?,"
+                                                                            + "(SELECT idExtra "
+                                                                            + "FROM ExtraCamera "
+                                                                            + "WHERE descrizione = ?)"
 
-    void removeExtra(final Room r, final RoomExtraPriceDescriber extra) throws SQLException {
-        String query = "DELETE FROM CameraSupplemento WHERE codCamera = ? AND codExtra = ?";
-        manager.prepareQuery(query).intValue(1, r.getID().getNumberOnFloor())
-                           .intValue(2, new RoomExtraUtilitiesDbImpl().getID(extra))
-                           .delete();
+                       + ")";
+        try {
+            manager.prepareQuery(query).intValue(1, r.getID().getNumberOnFloor())
+                                       .intValue(2, r.getID().getFloor())
+                                       .description(3, extra.getDescription())
+                                       .update();
+        } catch (SQLException e) {
+            throw new IllegalArgumentException("The extra is already associated with the room", e);
+        }
+    }
+    @Override
+    public void removeExtra(final Room r, final RoomExtraPriceDescriber extra) throws RoomRemovalException {
+        String query = "DELETE FROM CameraSupplemento WHERE codCamera = ? AND codPiano = ? AND codExtra = "
+                                                                                             + "(SELECT idExtra "
+                                                                                             + "FROM ExtraCamera "
+                                                                                             + "WHERE descrizione = ?"
+                                                                                             + ")";
+        try {
+            manager.prepareQuery(query).intValue(1, r.getID().getNumberOnFloor())
+                                       .intValue(2, r.getID().getFloor())
+                                       .description(3, extra.getDescription())
+                                       .delete();
+        } catch (SQLException e) {
+            throw new RoomRemovalException("This extra cannot be removed from the room", e);
+        }
     }
 
     @Override
-    public void removeRoom(final Room r) throws SQLException {
+    public void removeRoom(final Room r) throws RoomRemovalException {
         String query = "DELETE FROM Camera WHERE numero = ? AND piano = ?";
-        manager.prepareQuery(query).intValue(1, r.getID().getNumberOnFloor())
-                           .intValue(2, r.getID().getFloor())
-                           .delete(); 
+        try {
+            manager.prepareQuery(query).intValue(1, r.getID().getNumberOnFloor())
+                                        .intValue(2, r.getID().getFloor())
+                                        .delete();
+        } catch (SQLException e) {
+           throw new RoomRemovalException("This room cannot be removed", e);
+        } 
     }
 
 } 

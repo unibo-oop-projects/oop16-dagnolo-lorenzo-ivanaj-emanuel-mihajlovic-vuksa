@@ -3,7 +3,7 @@ package hotelmaster.database.admin;
 import java.sql.SQLException;
 
 import hotelmaster.pricing.RoomTypePriceDescriber;
-import hotelmaster.pricing.Additive;
+import hotelmaster.exceptions.RoomRemovalException;
 import hotelmaster.pricing.Percentage;
 
 /**
@@ -14,16 +14,16 @@ public interface RoomTypeDB {
     /**
      * Create a new type of room.
      * @param type the type of room
-     * @throws SQLException if that type already exists
+     * @throws IllegalArgumentException if this type already exists
      */
-    void createTypeOfRoom(RoomTypePriceDescriber type) throws SQLException;
+    void createTypeOfRoom(RoomTypePriceDescriber type) throws IllegalArgumentException;
 
     /**
      * Removes a type of room.
      * @param type the type of room that has to be removed
-     * @throws SQLException if a database access error occurs
+     * @throws RoomRemovalException if the type of room cannot be removed
      */
-    void removeTypeOfRoom(RoomTypePriceDescriber type) throws SQLException;
+    void removeTypeOfRoom(RoomTypePriceDescriber type) throws RoomRemovalException;
 
     /**
      * Modify all the prices of room types.
@@ -35,9 +35,8 @@ public interface RoomTypeDB {
     /**
      * Modify the price of one type of room.
      * @param type the type which price has to be modified.
-     * @param newPrice the new price of this type
      * @throws SQLException if a database access error occurs
      */
-    void modifyPrice(RoomTypePriceDescriber type, Additive newPrice) throws SQLException;
+    void modifyPrice(RoomTypePriceDescriber type) throws SQLException;
 
 }

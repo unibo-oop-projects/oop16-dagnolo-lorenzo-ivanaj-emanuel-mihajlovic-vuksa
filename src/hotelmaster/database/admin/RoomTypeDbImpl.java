@@ -1,9 +1,11 @@
 package hotelmaster.database.admin;
 
 import java.sql.SQLException;
+
+import hotelmaster.db.controller.QueryManagement;
 import hotelmaster.db.controller.QueryManagementImpl;
+import hotelmaster.exceptions.RoomRemovalException;
 import hotelmaster.pricing.RoomTypePriceDescriber;
-import hotelmaster.pricing.Additive;
 import hotelmaster.pricing.Percentage;
 
 /**
@@ -11,28 +13,37 @@ import hotelmaster.pricing.Percentage;
  */
 public class RoomTypeDbImpl implements RoomTypeDB {
 
+    private final QueryManagement manager;
     /**
      * 
      */
-    RoomTypeDbImpl() { }
-
-    private final QueryManagementImpl manager = new QueryManagementImpl();
-
-    @Override
-    public void createTypeOfRoom(final RoomTypePriceDescriber type) throws SQLException {
-       String query = "INSERT INTO TipoCamera (prezzo, descrizione, maxPosti,prezzoAggiuntivo) VALUES (?,?,?,?)";
-       manager.prepareQuery(query).price(1, type.getPrice().getValue()) 
-                          .description(2, type.getDescription())
-                          .intValue(3, type.getMaxPeople()) 
-                          .price(4, type.getMissingPrice().getValue())
-                          .update();
+    RoomTypeDbImpl() {
+        this.manager = new QueryManagementImpl();
     }
 
     @Override
-    public void removeTypeOfRoom(final RoomTypePriceDescriber type) throws SQLException {
+    public void createTypeOfRoom(final RoomTypePriceDescriber type) throws IllegalArgumentException {
+        String query = "INSERT INTO TipoCamera (prezzo, descrizione, maxPosti,prezzoAggiuntivo) VALUES (?,?,?,?)";
+        try {
+            manager.prepareQuery(query).price(1, type.getPrice().getValue()) 
+            .description(2, type.getDescription())
+            .intValue(3, type.getMaxPeople()) 
+            .price(4, type.getMissingPrice().getValue())
+            .update();
+        } catch (SQLException e) {
+            throw new IllegalArgumentException("The type of room already exists", e);
+        }
+    }
+
+    @Override
+    public void removeTypeOfRoom(final RoomTypePriceDescriber type) throws RoomRemovalException {
         String query = "DELETE FROM TipoCamera WHERE descrizione = ?";
-        manager.prepareQuery(query).description(1, type.getDescription())
-                           .delete();
+        try {
+            manager.prepareQuery(query).description(1, type.getDescription())
+                               .delete();
+        } catch (SQLException e) {
+            throw new RoomRemovalException("This type of room cannot be removed", e);
+        }
     }
 
     @Override
@@ -43,9 +54,9 @@ public class RoomTypeDbImpl implements RoomTypeDB {
     }
 
     @Override
-    public void modifyPrice(final RoomTypePriceDescriber type, final Additive newPrice) throws SQLException {
+    public void modifyPrice(final RoomTypePriceDescriber type) throws SQLException {
         String query = "UPDATE TipoCamera SET prezzo = ? WHERE descrizione = ?";
-        manager.prepareQuery(query).price(1, newPrice.getValue())
+        manager.prepareQuery(query).price(1, type.getPrice().getValue())
                            .description(2, type.getDescription())
                            .update();
     }

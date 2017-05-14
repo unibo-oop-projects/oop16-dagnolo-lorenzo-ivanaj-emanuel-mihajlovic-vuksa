@@ -52,7 +52,7 @@ public class PersonPriceUtilitiesDbImpl implements PersonPriceUtilitiesDB {
         rs.close();
         manager.closeStmt();
 
-        return (prices.isEmpty() ? Optional.empty() : Optional.of(prices));  
+        return (prices.isEmpty() ? Optional.empty() : Optional.of(prices));
     }
 
 }

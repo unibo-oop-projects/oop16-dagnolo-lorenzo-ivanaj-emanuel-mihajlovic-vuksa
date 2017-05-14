@@ -17,25 +17,16 @@ import hotelmaster.pricing.RoomExtraPriceDescriber;
  */
 public class RoomExtraUtilitiesDbImpl implements RoomExtraUtilitiesDB {
 
+    private final QueryManagement manager;
     /**
      * 
      */
-    public RoomExtraUtilitiesDbImpl() { }
-
-    private final QueryManagement manager = new QueryManagementImpl();
-
-    @Override
-    public int getID(final RoomExtraPriceDescriber rm) throws SQLException {
-        String roomextra = "SELECT idExtra FROM ExtraCamera WHERE descrizione = ?";
-        ResultSet rs = manager.prepareQuery(roomextra).description(1, rm.getDescription()).selectPrepared();
-        int value = rs.getInt(1);
-        rs.close();
-        manager.closePreparedStmt();
-        return value;
+    public RoomExtraUtilitiesDbImpl() { 
+        this.manager = new QueryManagementImpl();
     }
 
     @Override
-    public Optional<Set<RoomExtraPriceDescriber>> getRoomExtras() throws SQLException { 
+    public Set<RoomExtraPriceDescriber> getRoomExtras() throws SQLException { 
         String query = "SELECT descrizione,prezzo FROM ExtraCamera";
         Set<RoomExtraPriceDescriber> extras = new HashSet<>();
         ResultSet rs = manager.createQuery().selectNotPrepared(query);
@@ -46,7 +37,7 @@ public class RoomExtraUtilitiesDbImpl implements RoomExtraUtilitiesDB {
         rs.close();
         manager.closeStmt();
 
-        return (extras == null ? Optional.empty() : Optional.of(Collections.unmodifiableSet(extras)));
+        return (extras.isEmpty() ? Collections.emptySet() : Collections.unmodifiableSet(extras));
     }
 
     @Override

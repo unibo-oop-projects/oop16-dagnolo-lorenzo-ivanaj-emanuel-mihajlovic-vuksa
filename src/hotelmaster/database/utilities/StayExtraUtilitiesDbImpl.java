@@ -44,7 +44,7 @@ public class StayExtraUtilitiesDbImpl implements StayExtraUtilitiesDB {
     }
 
     @Override
-    public Optional<Set<StayExtraPriceDescriber>> getStayExtras() throws SQLException {
+    public Set<StayExtraPriceDescriber> getStayExtras() throws SQLException {
         final String query = "SELECT descrizione,prezzo,aPersona FROM Supplemento";
         Set<StayExtraPriceDescriber> extras = new HashSet<>();
         ResultSet rs = manager.createQuery().selectNotPrepared(query);
@@ -55,6 +55,6 @@ public class StayExtraUtilitiesDbImpl implements StayExtraUtilitiesDB {
         rs.close();
         manager.closeStmt();
 
-        return (extras == null ? Optional.absent() : Optional.of(Collections.unmodifiableSet(extras)));
+        return (extras.isEmpty() ? Collections.emptySet() : Collections.unmodifiableSet(extras));
     }
 }

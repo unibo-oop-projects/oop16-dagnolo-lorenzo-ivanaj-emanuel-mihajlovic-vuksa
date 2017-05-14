@@ -17,22 +17,12 @@ import hotelmaster.pricing.RoomTypePriceDescriber;
  */
 public class RoomTypeUtilitiesDbImpl implements RoomTypeUtilitiesDB {
 
+    private final QueryManagementImpl manager;
     /**
      * 
      */
-    public RoomTypeUtilitiesDbImpl() { }
-
-    private final QueryManagementImpl manager = new QueryManagementImpl();
-
-    @Override
-    public int getID(final RoomTypePriceDescriber rm) throws SQLException {
-        String typequery = "SELECT idTipo FROM TipoCamera WHERE descrizione = ?";
-        ResultSet rs = manager.prepareQuery(typequery).description(1, rm.getDescription()).selectPrepared();
-        int value = rs.getInt(1);
-        rs.close();
-        manager.closePreparedStmt();
-
-        return value;
+    public RoomTypeUtilitiesDbImpl() {
+        this.manager = new QueryManagementImpl();
     }
 
     @Override
@@ -53,11 +43,10 @@ public class RoomTypeUtilitiesDbImpl implements RoomTypeUtilitiesDB {
     }
 
     @Override
-    public Optional<Set<RoomTypePriceDescriber>> getTypesOfRoom() throws SQLException { 
+    public Set<RoomTypePriceDescriber> getTypesOfRoom() throws SQLException { 
         String query = "SELECT descrizione,prezzo,prezzoAggiuntivo,maxPosti FROM TipoCamera";
         Set<RoomTypePriceDescriber> types = new HashSet<>();
-        ResultSet rs;
-        rs = manager.createQuery().selectNotPrepared(query);
+        ResultSet rs = manager.createQuery().selectNotPrepared(query);
 
         while (rs.next()) {
             types.add(new RoomTypePriceDescriber(rs.getString(1), Additive.ofValue(rs.getDouble(2)), Percentage.ofValue(rs.getDouble(3)), rs.getInt(4)));
@@ -65,7 +54,7 @@ public class RoomTypeUtilitiesDbImpl implements RoomTypeUtilitiesDB {
         rs.close();
         manager.closeStmt();
 
-        return (types.isEmpty() ? Optional.empty() : Optional.of(Collections.unmodifiableSet(types)));
+        return (types.isEmpty() ? Collections.emptySet() : Collections.unmodifiableSet(types));
     }
 
 }
