@@ -9,7 +9,7 @@ import hotelmaster.pricing.PersonPriceDescriber;
 /**
  * Utilities for person prices.
  */
-public interface PersonPriceUtilitiesDB {
+public interface PersonPriceUtilities {
 
 /**
     * Get the {@link PersonPriceDescriber} associated with its description.

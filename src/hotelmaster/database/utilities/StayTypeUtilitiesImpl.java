@@ -4,7 +4,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Collections;
 import java.util.HashSet;
-import java.util.Optional;
 import java.util.Set;
 
 import hotelmaster.db.controller.QueryManagement;
@@ -15,16 +14,18 @@ import hotelmaster.pricing.StayTypePriceDescriber;
 /**
  * Utilities for stay types.
  */
-public class StayTypeUtilitiesDbImpl implements StayTypeUtilitiesDB {
+public class StayTypeUtilitiesImpl implements StayTypeUtilities {
+
+    private final QueryManagement manager;
     /**
      * 
      */
-    public StayTypeUtilitiesDbImpl() { }
-
-    private final QueryManagement manager = new QueryManagementImpl();
+    public StayTypeUtilitiesImpl() { 
+        this.manager = new QueryManagementImpl();
+    }
 
     @Override
-    public Optional<Set<StayTypePriceDescriber>> getAllStayTypes() throws SQLException {
+    public Set<StayTypePriceDescriber> getAllStayTypes() throws SQLException {
         String query = "SELECT descrizione, prezzo FROM Pensione";
         ResultSet rs = manager.createQuery().selectNotPrepared(query);
         Set<StayTypePriceDescriber> stays = new HashSet<>();
@@ -35,6 +36,6 @@ public class StayTypeUtilitiesDbImpl implements StayTypeUtilitiesDB {
         rs.close();
         manager.closeStmt();
 
-        return (stays == null ? Optional.empty() : Optional.of(Collections.unmodifiableSet(stays)));
+        return (stays.isEmpty() ? Collections.emptySet() : Collections.unmodifiableSet(stays));
     }
 }

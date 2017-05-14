@@ -10,13 +10,13 @@ import hotelmaster.exceptions.GuestException;
 /**
  * Manages the operations with guests (secretary level).
  */
-public class GuestDbImpl implements GuestDB {
+public class GuestImpl implements Guest {
     private final QueryManagement manager;
 
     /**
      * 
      */
-    public GuestDbImpl() {
+    public GuestImpl() {
         this.manager = new QueryManagementImpl();
     }
 

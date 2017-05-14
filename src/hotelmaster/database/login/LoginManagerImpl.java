@@ -12,14 +12,14 @@ import hotelmaster.login.AccountLevel;
 /**
  * Manages the login within the database.
  */
-public class LoginManagerDbImpl implements LoginManagerDB {
+public class LoginManagerImpl implements LoginManager {
 
     private final QueryManagement manager;
 
     /**
      * 
      */
-    public LoginManagerDbImpl() {
+    public LoginManagerImpl() {
         this.manager = new QueryManagementImpl();
     }
 

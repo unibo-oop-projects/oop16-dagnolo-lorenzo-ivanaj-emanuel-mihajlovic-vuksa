@@ -13,14 +13,14 @@ import hotelmaster.login.AccountLevel;
 /**
  * Manages the accounts of administrator and secretaries.
  */
-public class AccountManagerDbImpl implements AccountManagerDB {
+public class AccountManagerImpl implements AccountManager {
 
     private final QueryManagement manager;
 
     /**
      * 
      */
-    public AccountManagerDbImpl() {
+    public AccountManagerImpl() {
         this.manager = new QueryManagementImpl();
     }
 

@@ -3,11 +3,11 @@ package hotelmaster.database.admin;
 import java.sql.SQLException;
 
 import hotelmaster.pricing.RoomExtraPriceDescriber;
-import hotelmaster.pricing.Additive;
+import hotelmaster.exceptions.RoomRemovalException;
 /**
  * Manages the operations on room extras (administrator level).
  */
-public interface RoomExtraDB {
+public interface RoomExtra {
 
     /**
      * Insert a new room extra into the database.
@@ -19,16 +19,15 @@ public interface RoomExtraDB {
     /**
      * Remove a room extra from the database.
      * @param extra the extra that has to be removed
-     * @throws SQLException if a database access error occurs
+     * @throws RoomRemovalException 
      */
-    void removeRoomExtra(RoomExtraPriceDescriber extra) throws SQLException;
+    void removeRoomExtra(RoomExtraPriceDescriber extra) throws RoomRemovalException;
 
     /**
      * Set a new price of a specific extra.
      * @param extra the extra that has to be modified.
-     * @param newPrice the new price of the extra.
      * @throws SQLException if a database access error occurs
      */
-    void modifyPriceOfRoomExtra(RoomExtraPriceDescriber extra, Additive newPrice) throws SQLException;
+    void modifyPriceOfRoomExtra(RoomExtraPriceDescriber extra) throws SQLException;
 
 }

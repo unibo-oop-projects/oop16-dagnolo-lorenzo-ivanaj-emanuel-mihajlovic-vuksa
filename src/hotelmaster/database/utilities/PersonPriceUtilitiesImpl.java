@@ -14,14 +14,14 @@ import hotelmaster.pricing.PersonPriceDescriber;
 /**
  * Utilities for person prices.
  */
-public class PersonPriceUtilitiesDbImpl implements PersonPriceUtilitiesDB {
+public class PersonPriceUtilitiesImpl implements PersonPriceUtilities {
 
     private final QueryManagement manager;
 
     /**
      * 
      */
-    public PersonPriceUtilitiesDbImpl() {
+    public PersonPriceUtilitiesImpl() {
         this.manager = new QueryManagementImpl();
     }
 
@@ -52,7 +52,7 @@ public class PersonPriceUtilitiesDbImpl implements PersonPriceUtilitiesDB {
         rs.close();
         manager.closeStmt();
 
-        return (prices.isEmpty() ? Optional.empty() : Optional.of(prices));  
+        return (prices.isEmpty() ? Optional.empty() : Optional.of(prices));
     }
 
 }

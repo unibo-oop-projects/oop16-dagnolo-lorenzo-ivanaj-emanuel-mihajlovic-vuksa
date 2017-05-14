@@ -9,7 +9,7 @@ import hotelmaster.login.AccountLevel;
 /**
  * Manages the login within the database.
  */
-public interface LoginManagerDB {
+public interface LoginManager {
 
     /**
      * Check if username and password correspond.
