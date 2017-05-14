@@ -1,9 +1,10 @@
 package hotelmaster.exceptions;
 
 /**
- * The PriceDescriber already exists in the hotel.
+ * A certain type-entity, such as a PriceDescriber or a Document type, does not
+ * exist in the hotel.
  */
-public class PriceDescriberException extends HotelMasterException {
+public class MissingEntityException extends HotelMasterException {
 
     /**
      * 
@@ -13,7 +14,7 @@ public class PriceDescriberException extends HotelMasterException {
     /**
      * 
      */
-    public PriceDescriberException() {
+    public MissingEntityException() {
         super();
         // TODO Auto-generated constructor stub
     }
@@ -25,7 +26,7 @@ public class PriceDescriberException extends HotelMasterException {
      * @param arg1
      *            cause
      */
-    public PriceDescriberException(final String arg0, final Throwable arg1) {
+    public MissingEntityException(final String arg0, final Throwable arg1) {
         super(arg0, arg1);
         // TODO Auto-generated constructor stub
     }
@@ -35,7 +36,7 @@ public class PriceDescriberException extends HotelMasterException {
      * @param arg0
      *            description
      */
-    public PriceDescriberException(final String arg0) {
+    public MissingEntityException(final String arg0) {
         super(arg0);
         // TODO Auto-generated constructor stub
     }
@@ -45,7 +46,7 @@ public class PriceDescriberException extends HotelMasterException {
      * @param arg0
      *            cause
      */
-    public PriceDescriberException(final Throwable arg0) {
+    public MissingEntityException(final Throwable arg0) {
         super(arg0);
         // TODO Auto-generated constructor stub
     }

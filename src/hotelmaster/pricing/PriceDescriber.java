@@ -1,19 +1,13 @@
 package hotelmaster.pricing;
 
-import java.util.HashSet;
-import java.util.Set;
-
-import com.google.common.collect.ImmutableSet;
-
 /**
  * The base class describing a price. This class should never be instanced,
  * instead it should be only used as superclass for specialized types of prices.
  */
-public class PriceDescriber implements Comparable<PriceDescriber> {
+public abstract class PriceDescriber implements Comparable<PriceDescriber> {
 
     private final String description;
     private final Price price;
-    private static final Set<Class<? extends PriceDescriber>> PRICETYPES = new HashSet<>();
 
     PriceDescriber(final String description, final Price price) {
         this.description = description;
@@ -37,6 +31,15 @@ public class PriceDescriber implements Comparable<PriceDescriber> {
     public Price getPrice() {
         return price;
     }
+
+    /**
+     * Returns whether the given instantiable PriceDescriber is a single-type,
+     * meaning that in the structure it is contained in there is only one
+     * instance of such PriceDescriber.
+     * 
+     * @return whether the given PriceDescriber is single-type or not
+     */
+    public abstract boolean isSingleType();
 
     @Override
     public int hashCode() {
@@ -79,22 +82,5 @@ public class PriceDescriber implements Comparable<PriceDescriber> {
     @Override
     public int compareTo(final PriceDescriber o) {
         return description.compareTo(o.description);
-    }
-
-    /**
-     * Returns the copy of a singleton set containing the existing types of
-     * PriceDescribers.
-     * 
-     * @return the PriceDescriber classes
-     */
-    public static Set<Class<? extends PriceDescriber>> getPriceTypes() {
-        if (PRICETYPES.isEmpty()) {
-            PRICETYPES.add(PersonPriceDescriber.class);
-            PRICETYPES.add(RoomTypePriceDescriber.class);
-            PRICETYPES.add(RoomExtraPriceDescriber.class);
-            PRICETYPES.add(StayTypePriceDescriber.class);
-            PRICETYPES.add(StayExtraPriceDescriber.class);
-        }
-        return ImmutableSet.copyOf(PRICETYPES);
     }
 }

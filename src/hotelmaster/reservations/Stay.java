@@ -7,9 +7,10 @@ import hotelmaster.pricing.StayTypePriceDescriber;
 import hotelmaster.utility.time.FixedPeriod;
 
 /**
- * A stay defined during a certain {@link FixedPeriod}. Contains the {@link Room}s,
- * {@link StayExtraPriceDescriber}s and {@link StayTypericeDescriber} linked to
- * it.
+ * A stay defined during a certain {@link FixedPeriod}. Contains the
+ * {@link Room}s, {@link StayExtraPriceDescriber}s and
+ * {@link StayTypericeDescriber} linked to it. Comparison between stays should
+ * be done through the {@link FixedPeriod}s.
  */
 public interface Stay extends Comparable<Stay> {
 
@@ -61,4 +62,16 @@ public interface Stay extends Comparable<Stay> {
      * @return the price of the stay
      */
     double getTotalPrice();
+
+    /**
+     * Returns the stay manager relevant to this stay. If {@link Stay#isActive}
+     * returns true a {@link ActiveStayManager} will be returned. Otherwise, a
+     * {@link InactiveStayManager} will be returned.
+     * 
+     * @param <T>
+     *            the type of the StayManager.
+     * 
+     * @return the stay manager
+     */
+    <T extends StayManager> T getStayManager();
 }

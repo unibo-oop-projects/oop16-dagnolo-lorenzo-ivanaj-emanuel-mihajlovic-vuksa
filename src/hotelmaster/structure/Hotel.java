@@ -1,24 +1,34 @@
 package hotelmaster.structure;
 
+import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import hotelmaster.pricing.PriceDescriber;
 import hotelmaster.reservations.Client;
 import hotelmaster.reservations.Stay;
-import hotelmaster.reservations.StayBuilder;
-import hotelmaster.reservations.StayManager;
 
 /**
- * The hotel containing all of its {@link PriceDescriber}s, {@link Room}s and {@link Stay}s.
+ * The hotel containing all of its {@link PriceDescriber}s, {@link Room}s,
+ * {@link Stay}s and {@link Client}s.
  */
 public interface Hotel {
 
     /**
-     * Returns the amount of floors in the hotel (counting from 0).
+     * Adds a client to the hotel.
      * 
-     * @return the amount of floors
+     * @param client
+     *            the client to be added
+     * @return whether the operation failed or succeeded
      */
-    int getFloors();
+    boolean addClient(Client client);
+
+    /**
+     * Returns the floors in the hotel and the amount of rooms on each floor.
+     * 
+     * @return the floors in an immutable map
+     */
+    Map<Integer, AtomicInteger> getFloorView();
 
     /**
      * Returns the PriceDescribers of a certain given type. This Set may not be
@@ -66,29 +76,18 @@ public interface Hotel {
     Set<Client> getClientView();
 
     /**
-     * Returns a new StayBuilder instance associated with this hotel.
+     * Returns the {@link HotelManager} associated with this hotel.
      * 
-     * @return the StayBuilder
+     * @return the HotelManager
      */
-    StayBuilder getStayBuilder();
+    HotelManager getHotelManager();
 
     /**
-     * Returns the {@link StayManager} associated with this hotel and the given stay.
-     * 
-     * @param stay
-     *            the stay to be modified
-     * @return the StayManager
-     * @throws IllegalArgumentException
-     *             the stay does not exist in the hotel
-     */
-    StayManager getStayManager(Stay stay) throws IllegalArgumentException;
-
-    /**
-     * Instances an empty Hotel.
+     * Returns the instance of the hotel, accordingly loaded.
      * 
      * @return the new Hotel instance
      */
-    static Hotel create() {
+    static Hotel instance() {
         // TODO: return a blank hotel instance
         return null;
     }

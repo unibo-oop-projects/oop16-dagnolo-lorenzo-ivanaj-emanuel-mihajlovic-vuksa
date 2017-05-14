@@ -18,4 +18,9 @@ public class StayTypePriceDescriber extends PriceDescriber {
         // TODO Auto-generated constructor stub
     }
 
+    @Override
+    public boolean isSingleType() {
+        return true;
+    }
+
 }

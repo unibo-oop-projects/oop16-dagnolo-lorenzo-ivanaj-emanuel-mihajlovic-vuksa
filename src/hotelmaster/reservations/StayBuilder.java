@@ -2,7 +2,8 @@ package hotelmaster.reservations;
 
 import java.util.Map;
 
-import hotelmaster.exceptions.PriceDescriberException;
+import hotelmaster.exceptions.MissingEntityException;
+import hotelmaster.exceptions.OccupiedRoomException;
 import hotelmaster.pricing.PersonPriceDescriber;
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.pricing.StayTypePriceDescriber;
@@ -29,13 +30,15 @@ public interface StayBuilder {
      * @param people
      *            the people in the room
      * @return this StayBuilder instance
-     * @throws PriceDescriberException
+     * @throws MissingEntityException
      *             a given PersonPriceDescriber does not exist in the hotel
      * @throws IllegalStateException
      *             the dates or client-related parameters have not been all set
+     * @throws OccupiedRoomException
+     *             the room is occupied during the set dates
      */
     StayBuilder addRoom(Room room, Map<PersonPriceDescriber, Integer> people)
-            throws PriceDescriberException, IllegalStateException;
+            throws MissingEntityException, IllegalStateException, OccupiedRoomException;
 
     /**
      * Sets the client of this Stay.
@@ -45,11 +48,13 @@ public interface StayBuilder {
      * @return this StayBuilder instance
      * @throws IllegalStateException
      *             the StayBuilder is already past step 1
+     * @throws MissingEntityException
+     *             the given client does not exist in the hotel
      */
-    StayBuilder setClient(Client client) throws IllegalStateException;
+    StayBuilder setClient(Client client) throws IllegalStateException, MissingEntityException;
 
     /**
-     * Sets the dates of this Stay.
+     * Sets the beginning and end dates of this Stay.
      * 
      * @param dates
      *            the dates to be set
@@ -65,12 +70,12 @@ public interface StayBuilder {
      * @param stayType
      *            the stay type to be set.
      * @return this StayBuilder instance
-     * @throws PriceDescriberException
+     * @throws MissingEntityException
      *             the price describer does not exist in the hotel
      * @throws IllegalStateException
      *             the StayBuilder is already past step 1
      */
-    StayBuilder setType(StayTypePriceDescriber stayType) throws PriceDescriberException, IllegalStateException;
+    StayBuilder setType(StayTypePriceDescriber stayType) throws MissingEntityException, IllegalStateException;
 
     /**
      * Adds a stay extra to the already added extras.
@@ -78,12 +83,12 @@ public interface StayBuilder {
      * @param stayExtra
      *            the extra to be added
      * @return this StayBuilder instance
-     * @throws PriceDescriberException
+     * @throws MissingEntityException
      *             the price describer does not exist in the hotel
      * @throws IllegalStateException
      *             the StayBuilder is already past step 1
      */
-    StayBuilder addExtra(StayExtraPriceDescriber stayExtra) throws PriceDescriberException, IllegalStateException;
+    StayBuilder addExtra(StayExtraPriceDescriber stayExtra) throws MissingEntityException, IllegalStateException;
 
     /**
      * Completes the StayBuilder, disabling further function calls and writing
@@ -93,4 +98,13 @@ public interface StayBuilder {
      *             the functions haven't been properly called
      */
     void complete() throws IllegalStateException;
+
+    /**
+     * Instances a new StayBuilder.
+     * 
+     * @return the new instance
+     */
+    static StayBuilder create() {
+        return new StayBuilderImpl();
+    }
 }

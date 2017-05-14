@@ -29,14 +29,14 @@ public interface Room extends Comparable<Room> {
     /**
      * Returns the extras associated with the room.
      * 
-     * @return the extras
+     * @return the extras in a unmodifiable set
      */
     Set<RoomExtraPriceDescriber> getExtras();
 
     /**
      * Returns the occupations of this room.
      * 
-     * @return the occupations
+     * @return the occupations in a unmodifiable set
      */
     Set<Occupation> getTimeTable();
 }

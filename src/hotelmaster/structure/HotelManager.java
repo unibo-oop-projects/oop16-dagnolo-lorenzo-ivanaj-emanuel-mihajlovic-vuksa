@@ -43,12 +43,10 @@ public interface HotelManager {
      * floor is associated with a stay.
      * 
      * @return the number of floors on the hotel after the removal
-     * @throws IllegalStateException
-     *             the hotel has no floors
      * @throws RoomRemovalException
      *             the floor has rooms which are associated to a stay in it
      */
-    int removeFloor() throws IllegalStateException, RoomRemovalException;
+    int removeFloor() throws RoomRemovalException;
 
     /**
      * Adds an amount of rooms to a floor. All of the rooms will be instanced
@@ -60,14 +58,11 @@ public interface HotelManager {
      *            the amount of rooms to add
      * @param template
      *            the template room
-     * @throws RoomRemovalException
-     *             the template isn't finalized, the floor doesn't exist or the
-     *             amount value is less than 1
      * @throws IllegalArgumentException
      *             parameters floor and amount must be positive. floor cannot be
-     *             larger than {@link Hotel#getFloors()}.
+     *             larger than {@link Hotel#getFloorView()}.
      */
-    void addRooms(int floor, int amount, RoomTemplate template) throws RoomRemovalException, IllegalArgumentException;
+    void addRooms(int floor, int amount, RoomTemplate template) throws IllegalArgumentException;
 
     /**
      * Removes a room from the hotel. This operation can fail if the room has
@@ -89,16 +84,4 @@ public interface HotelManager {
      * @return the blank RoomTemplate
      */
     RoomTemplate getBlankRoomTemplate();
-
-    /**
-     * Returns a HotelEditor for an already existing hotel.
-     * 
-     * @param hotel
-     *            the hotel from which to create a HotelEditor
-     * @return the HotelEditor
-     */
-    static HotelManager of(Hotel hotel) {
-        // TODO: return an implementation of HotelEditor
-        return null;
-    }
 }

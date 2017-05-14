@@ -1,5 +1,6 @@
 package hotelmaster.structure;
 
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
@@ -9,15 +10,12 @@ public class RoomIDImpl implements RoomID {
 
     private final int floor;
     private final int numberOnFloor;
-    private final AtomicInteger totalFloors;
-    private final AtomicInteger roomsOnFloor;
+    private final Map<Integer, AtomicInteger> floors;
 
-    RoomIDImpl(final int floor, final int numberOnFloor, final AtomicInteger totalFloors,
-            final AtomicInteger roomsOnFloor) {
+    RoomIDImpl(final int floor, final int numberOnFloor, final Map<Integer, AtomicInteger> floors) {
         this.floor = floor;
         this.numberOnFloor = numberOnFloor;
-        this.totalFloors = totalFloors;
-        this.roomsOnFloor = roomsOnFloor;
+        this.floors = floors;
     }
 
     @Override
@@ -33,8 +31,8 @@ public class RoomIDImpl implements RoomID {
     @Override
     public String getFullID() {
         final StringBuilder fullID = new StringBuilder();
-        int roomZeros = (int) Math.log10((double) numberOnFloor / (double) roomsOnFloor.get());
-        int floorZeros = (int) Math.log10((double) floor / (double) totalFloors.get());
+        int roomZeros = (int) Math.log10((double) numberOnFloor / floors.get(numberOnFloor).doubleValue());
+        int floorZeros = (int) Math.log10((double) floor / (double) floors.size());
         final String trailingZero = "0";
         while (floorZeros > 0) {
             floorZeros--;
@@ -45,6 +43,7 @@ public class RoomIDImpl implements RoomID {
             roomZeros--;
             fullID.append(trailingZero);
         }
+        fullID.append(numberOnFloor);
         return fullID.toString();
     }
 

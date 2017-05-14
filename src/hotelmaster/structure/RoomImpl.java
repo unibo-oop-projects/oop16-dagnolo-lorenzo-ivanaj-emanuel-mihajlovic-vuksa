@@ -5,8 +5,6 @@ import java.util.TreeSet;
 
 import com.google.common.collect.ImmutableSet;
 
-import hotelmaster.exceptions.OccupiedRoomException;
-import hotelmaster.exceptions.PriceDescriberException;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
 import hotelmaster.reservations.Occupation;
@@ -18,15 +16,12 @@ import hotelmaster.reservations.Occupation;
  */
 public class RoomImpl implements ModifiableRoom {
 
-    private final Hotel hotel;
     private final RoomID id;
     private RoomTypePriceDescriber type;
     private final Set<RoomExtraPriceDescriber> extras;
     private final Set<Occupation> occupations;
 
-    RoomImpl(final Hotel hotel, final RoomID id, final RoomTypePriceDescriber type,
-            final Set<RoomExtraPriceDescriber> extras) {
-        this.hotel = hotel;
+    RoomImpl(final RoomID id, final RoomTypePriceDescriber type, final Set<RoomExtraPriceDescriber> extras) {
         this.id = id;
         this.type = type;
         this.extras = extras;
@@ -54,45 +49,28 @@ public class RoomImpl implements ModifiableRoom {
     }
 
     @Override
-    public void addOccupation(final Occupation occ) throws OccupiedRoomException {
-        for (final Occupation other : occupations) {
-            if (occ.getStay().getDates().overlaps(other.getStay().getDates())) {
-                throw new OccupiedRoomException("Conflicting dates between different stays.");
-            }
-        }
-        occupations.add(occ);
+    public boolean addOccupation(final Occupation occ) {
+        return occupations.add(occ);
     }
 
     @Override
-    public void removeOccupation(final Occupation occ) throws IllegalArgumentException {
-        if (!occupations.remove(occ)) {
-            throw new IllegalArgumentException("The occupation does not exist in this room");
-        }
+    public boolean removeOccupation(final Occupation occ) {
+        return occupations.remove(occ);
     }
 
     @Override
-    public void setType(final RoomTypePriceDescriber type) throws PriceDescriberException {
-        if (!hotel.hasPriceDescriber(type)) {
-            throw new PriceDescriberException("The hotel has no such room type");
-        }
+    public void setType(final RoomTypePriceDescriber type) {
         this.type = type;
     }
 
     @Override
-    public void addExtra(final RoomExtraPriceDescriber extra) throws PriceDescriberException, IllegalArgumentException {
-        if (!hotel.hasPriceDescriber(extra)) {
-            throw new PriceDescriberException("The hotel has no such room extras");
-        }
-        if (!extras.add(extra)) {
-            throw new IllegalArgumentException("This room already has that extra");
-        }
+    public boolean addExtra(final RoomExtraPriceDescriber extra) {
+        return extras.add(extra);
     }
 
     @Override
-    public void removeExtra(final RoomExtraPriceDescriber extra) throws IllegalArgumentException {
-        if (!extras.remove(extra)) {
-            throw new IllegalArgumentException("The room does not have the given extra");
-        }
+    public boolean removeExtra(final RoomExtraPriceDescriber extra) {
+        return extras.remove(extra);
     }
 
     @Override

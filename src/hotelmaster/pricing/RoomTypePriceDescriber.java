@@ -50,4 +50,9 @@ public class RoomTypePriceDescriber extends RoomPriceDescriber {
         return this.maxPeople;
     }
 
+    @Override
+    public boolean isSingleType() {
+        return true;
+    }
+
 }

@@ -33,4 +33,9 @@ public class StayExtraPriceDescriber extends PriceDescriber {
         return this.perPerson;
     }
 
+    @Override
+    public boolean isSingleType() {
+        return false;
+    }
+
 }

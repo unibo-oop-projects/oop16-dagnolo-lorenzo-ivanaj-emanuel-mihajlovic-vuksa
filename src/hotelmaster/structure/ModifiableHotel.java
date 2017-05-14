@@ -1,13 +1,16 @@
 package hotelmaster.structure;
 
+import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import hotelmaster.pricing.PriceDescriber;
 import hotelmaster.reservations.Client;
 import hotelmaster.reservations.Stay;
 
 /**
- * A modifiable Hotel. All fields are modifiable through setters.
+ * A modifiable Hotel. All fields are modifiable through getters and modifiable
+ * sets.
  */
 public interface ModifiableHotel extends Hotel {
     /**
@@ -23,6 +26,13 @@ public interface ModifiableHotel extends Hotel {
      * @return the amount of floors in the hotel
      */
     int removeFloor();
+
+    /**
+     * The amount of rooms on each floor.
+     * 
+     * @return the unmodifiable map representing the rooms on each floor
+     */
+    Map<Integer, AtomicInteger> roomsOnFloors();
 
     /**
      * Returns a modifiable set of the prices of the given type.

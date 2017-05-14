@@ -1,7 +1,7 @@
 package hotelmaster.pricing;
 
 /**
- * The price for a type of person.
+ * The price for a type of person. Not single-type.
  */
 public class PersonPriceDescriber extends PriceDescriber {
 
@@ -15,7 +15,10 @@ public class PersonPriceDescriber extends PriceDescriber {
      */
     public PersonPriceDescriber(final String description, final Percentage price) {
         super(description, price);
-        // TODO Auto-generated constructor stub
     }
 
+    @Override
+    public boolean isSingleType() {
+        return false;
+    }
 }

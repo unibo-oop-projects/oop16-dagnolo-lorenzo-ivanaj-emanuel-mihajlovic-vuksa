@@ -15,7 +15,11 @@ public class RoomExtraPriceDescriber extends RoomPriceDescriber {
      */
     public RoomExtraPriceDescriber(final String description, final Additive price) {
         super(description, price);
-        // TODO Auto-generated constructor stub
+    }
+
+    @Override
+    public boolean isSingleType() {
+        return false;
     }
 
 }

@@ -1,7 +1,5 @@
 package hotelmaster.reservations;
 
-import hotelmaster.exceptions.OccupiedRoomException;
-import hotelmaster.exceptions.PriceDescriberException;
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.pricing.StayTypePriceDescriber;
 import hotelmaster.utility.time.FixedPeriod;
@@ -21,61 +19,46 @@ public interface ModifiableStay extends Stay {
      * 
      * @param dates
      *            the new dates
-     * @throws IllegalArgumentException
-     *             the new end date is after today's date
-     * @throws OccupiedRoomException
-     *             the new end date overlaps with another stay's reservation
-     * @throws IllegalStateException
-     *             the stay's beginning date can't be modified because the Stay
-     *             has already begun
      */
-    void setDates(FixedPeriod dates) throws IllegalArgumentException, OccupiedRoomException, IllegalStateException;
+    void setDates(FixedPeriod dates);
 
     /**
      * Sets the type of the stay to a new value.
      * 
      * @param type
      *            the new type
-     * @throws PriceDescriberException
-     *             the given stay type does not exist in the hotel
-     * @throws IllegalStateException
-     *             the stay has already begun
      */
-    void setType(StayTypePriceDescriber type) throws PriceDescriberException, IllegalStateException;
+    void setType(StayTypePriceDescriber type);
 
     /**
      * Adds an extra to the stay's extras.
      * 
      * @param extra
      *            the extra
-     * @throws PriceDescriberException
-     *             the given stay extra does not exist in the hotel
-     * @throws IllegalArgumentException
-     *             the stay already has the given stay extra
-     * @throws IllegalStateException
-     *             the stay has already begun
+     * @return whether the operation failed or succeeded
      */
-    void addExtra(StayExtraPriceDescriber extra)
-            throws PriceDescriberException, IllegalArgumentException, IllegalStateException;
+    boolean addExtra(StayExtraPriceDescriber extra);
 
     /**
      * Removes an extra from the stay's extras.
      * 
      * @param extra
      *            the extra
-     * @throws PriceDescriberException
-     *             the given stay extra does not exist in the hotel
-     * @throws IllegalArgumentException
-     *             the stay does not have the given extra
-     * @throws IllegalStateException
-     *             the stay has already begun
+     * @return whether the operation failed or succeeded
      */
-    void removeExtra(StayExtraPriceDescriber extra)
-            throws PriceDescriberException, IllegalArgumentException, IllegalStateException;
+    boolean removeExtra(StayExtraPriceDescriber extra);
 
     /**
-     * Completely removes the stay and its associated OccupiedRoom instances
-     * from the hotel.
+     * Adds an occupation to this stay.
+     * 
+     * @param occupation
+     *            the occupation to be added
+     * @return whether the operation failed or succeeded
      */
-    void remove();
+    boolean addOccupation(Occupation occupation);
+
+    /**
+     * Activates the stay.
+     */
+    void activate();
 }

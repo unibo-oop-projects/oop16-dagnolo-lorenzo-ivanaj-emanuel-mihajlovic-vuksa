@@ -1,7 +1,5 @@
 package hotelmaster.structure;
 
-import hotelmaster.exceptions.OccupiedRoomException;
-import hotelmaster.exceptions.PriceDescriberException;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
 import hotelmaster.reservations.Occupation;
@@ -17,10 +15,9 @@ public interface ModifiableRoom extends Room {
      * 
      * @param occ
      *            the occupation
-     * @throws OccupiedRoomException
-     *             some Stays' dates are conflicting
+     * @return whether the operation failed or succeeded
      */
-    void addOccupation(Occupation occ) throws OccupiedRoomException;
+    boolean addOccupation(Occupation occ);
 
     /**
      * Removes an occupation from the set of occupations in the Room, if the
@@ -28,20 +25,17 @@ public interface ModifiableRoom extends Room {
      * 
      * @param occ
      *            the occupation
-     * @throws IllegalArgumentException
-     *             the occupation does not exist
+     * @return whether the operation failed or succeeded
      */
-    void removeOccupation(Occupation occ) throws IllegalArgumentException;
+    boolean removeOccupation(Occupation occ);
 
     /**
      * Sets the type of the room.
      * 
      * @param type
      *            the new type. It must exist in the room's hotel
-     * @throws PriceDescriberException
-     *             the type does not exist in the hotel
      */
-    void setType(RoomTypePriceDescriber type) throws PriceDescriberException;
+    void setType(RoomTypePriceDescriber type);
 
     /**
      * Adds an extra to the room.
@@ -49,20 +43,16 @@ public interface ModifiableRoom extends Room {
      * @param extra
      *            the extra to be added. It must exist in the room's hotel and
      *            not be already present in the room's extras
-     * @throws PriceDescriberException
-     *             the extra does not exist in the hotel
-     * @throws IllegalArgumentException
-     *             this room already has the extra
+     * @return whether the operation failed or succeeded
      */
-    void addExtra(RoomExtraPriceDescriber extra) throws PriceDescriberException, IllegalArgumentException;
+    boolean addExtra(RoomExtraPriceDescriber extra);
 
     /**
      * Removes an extra from the room.
      * 
      * @param extra
      *            the extra to be removed
-     * @throws IllegalArgumentException
-     *             this room does not have the extra
+     * @return whether the operation failed or succeeded
      */
-    void removeExtra(RoomExtraPriceDescriber extra) throws IllegalArgumentException;
+    boolean removeExtra(RoomExtraPriceDescriber extra);
 }

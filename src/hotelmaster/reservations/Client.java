@@ -1,14 +1,11 @@
 package hotelmaster.reservations;
 
 import java.time.LocalDate;
-import java.util.Map;
-
-import hotelmaster.structure.DocumentType;
 
 /**
  * The ID of a client responsible for a stay.
  */
-public interface Client {
+public interface Client extends Comparable<Client> {
 
     /**
      * Returns the nominative given by the client.
@@ -25,32 +22,38 @@ public interface Client {
     LocalDate getBirthDate();
 
     /**
-     * Returns every document associated with the client, along with its
-     * DocumentType.
+     * Returns the type of the document that the client used to register the
+     * stay.
      * 
-     * @return the documents
+     * @return this client's document's type
      */
-    Map<DocumentType, String> getDocuments();
+    DocumentType getDocumentType();
+
+    /**
+     * Returns the document of this client.
+     * 
+     * @return this client's document
+     */
+    String getDocument();
 
     /**
      * Creates a new client instance from the given parameters.
      * 
      * @param nominative
      *            the nominative
+     * @param birthDate
+     *            the date of birth
      * @param document
      *            the document string
      * @param documentType
      *            the document type
-     * @param birthDate
-     *            the date of birth
      * @return the instanced Client
      * @throws IllegalArgumentException
      *             the document string's length must be the same as the
      *             documentType.getFieldLength() value
      */
-    static Client createNewClient(final String nominative, final String document, final DocumentType documentType,
-            final LocalDate birthDate) throws IllegalArgumentException {
-        // TODO: return an implementation of Client
-        return null;
+    static Client create(final String nominative, final LocalDate birthDate, final DocumentType documentType,
+            final String document) throws IllegalArgumentException {
+        return new ClientImpl(nominative, birthDate, documentType, document);
     }
 }

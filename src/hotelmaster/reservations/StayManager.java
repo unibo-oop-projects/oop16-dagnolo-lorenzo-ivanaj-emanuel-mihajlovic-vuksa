@@ -5,19 +5,9 @@ import java.time.LocalDate;
 import hotelmaster.exceptions.OccupiedRoomException;
 
 /**
- * Allows the management of one single {@link Stay}.
+ * The base stay manager, only allowing the alteration of the end-date.
  */
 public interface StayManager {
-
-    /**
-     * Concludes the stay, removing it from the hotel and returning its total
-     * cost. If the end date is not today's date, it is set to today's date and
-     * the price is calculated as such.
-     * 
-     * @return the cost of the removed stay
-     */
-    double checkout();
-
     /**
      * Modifies the end date of a stay. If delayed, there must be no conflicts
      * with already-existing stays for rooms.
@@ -31,5 +21,5 @@ public interface StayManager {
      *             of time between the old end date and the new end date of this
      *             stay
      */
-    void modifyEnd(LocalDate endDate) throws IllegalArgumentException, OccupiedRoomException;
+    void setEnd(LocalDate endDate) throws IllegalArgumentException, OccupiedRoomException;
 }

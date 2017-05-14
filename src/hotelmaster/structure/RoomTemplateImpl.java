@@ -4,9 +4,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
 
-import com.google.common.collect.ImmutableSet;
-
-import hotelmaster.exceptions.PriceDescriberException;
+import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
 
@@ -15,20 +13,18 @@ import hotelmaster.pricing.RoomTypePriceDescriber;
  */
 public class RoomTemplateImpl implements RoomTemplate {
 
-    private final Hotel hotel;
     private RoomTypePriceDescriber type;
     private final Set<RoomExtraPriceDescriber> extras;
 
-    RoomTemplateImpl(final Hotel hotel) {
-        this.hotel = hotel;
+    RoomTemplateImpl() {
         this.type = null;
         this.extras = new TreeSet<>();
     }
 
     @Override
-    public RoomTemplate setRoomType(final RoomTypePriceDescriber roomType) throws PriceDescriberException {
-        if (!hotel.hasPriceDescriber(roomType)) {
-            throw new PriceDescriberException("Hotel does not contain the given RoomType");
+    public RoomTemplate setRoomType(final RoomTypePriceDescriber roomType) throws MissingEntityException {
+        if (!Hotel.instance().hasPriceDescriber(roomType)) {
+            throw new MissingEntityException("Hotel does not contain the given RoomType");
         }
         this.type = roomType;
         return this;
@@ -36,9 +32,9 @@ public class RoomTemplateImpl implements RoomTemplate {
 
     @Override
     public RoomTemplate addRoomExtra(final RoomExtraPriceDescriber roomExtra)
-            throws PriceDescriberException, IllegalArgumentException {
-        if (!hotel.hasPriceDescriber(roomExtra)) {
-            throw new PriceDescriberException("Hotel does not contain the given RoomType");
+            throws MissingEntityException, IllegalArgumentException {
+        if (!Hotel.instance().hasPriceDescriber(roomExtra)) {
+            throw new MissingEntityException("Hotel does not contain the given RoomType");
         }
         if (!this.extras.add(roomExtra)) {
             throw new IllegalArgumentException("The RoomExtra has already been added");
@@ -65,6 +61,6 @@ public class RoomTemplateImpl implements RoomTemplate {
      * @return a set of RoomExtra
      */
     protected Set<RoomExtraPriceDescriber> getRoomExtras() {
-        return ImmutableSet.copyOf(extras);
+        return extras;
     }
 }
