@@ -9,7 +9,7 @@ import hotelmaster.login.AccountLevel;
 /**
  * Manages the accounts of administrator and secretaries.
  */
-public interface AccountManagerDB {
+public interface AccountManager {
 
     /**
      * Add a new secretary account.

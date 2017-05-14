@@ -9,7 +9,7 @@ import hotelmaster.pricing.Percentage;
 /**
  * Manages the operations with room types (administrator level).
  */
-public interface RoomTypeDB {
+public interface RoomType {
 
     /**
      * Create a new type of room.

@@ -9,7 +9,7 @@ import hotelmaster.pricing.StayExtraPriceDescriber;
 /**
  * Manages the operations with the types of stay extra (administrator level).
  */
-public interface StayExtraDB {
+public interface StayExtra {
 
     /**
      * Insert a new stay extra into the database.

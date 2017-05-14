@@ -8,7 +8,7 @@ import hotelmaster.pricing.PersonPriceDescriber;
 /**
  * Manages the operations with person prices (administrator level).
  */
-public interface PersonPriceDB {
+public interface PersonPrice {
 
     /**
      * Insert a new person price into the database.

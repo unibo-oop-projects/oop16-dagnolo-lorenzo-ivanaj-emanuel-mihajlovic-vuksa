@@ -15,13 +15,13 @@ import hotelmaster.pricing.RoomTypePriceDescriber;
 /**
  * Utilities for room types.
  */
-public class RoomTypeUtilitiesDbImpl implements RoomTypeUtilitiesDB {
+public class RoomTypeUtilitiesImpl implements RoomTypeUtilities {
 
     private final QueryManagementImpl manager;
     /**
      * 
      */
-    public RoomTypeUtilitiesDbImpl() {
+    public RoomTypeUtilitiesImpl() {
         this.manager = new QueryManagementImpl();
     }
 

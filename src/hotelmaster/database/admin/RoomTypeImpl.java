@@ -11,13 +11,13 @@ import hotelmaster.pricing.Percentage;
 /**
  * Manages the operations with room types (administrator level).
  */
-public class RoomTypeDbImpl implements RoomTypeDB {
+public class RoomTypeImpl implements RoomType {
 
     private final QueryManagement manager;
     /**
      * 
      */
-    RoomTypeDbImpl() {
+    RoomTypeImpl() {
         this.manager = new QueryManagementImpl();
     }
 

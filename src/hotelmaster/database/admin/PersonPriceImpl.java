@@ -9,14 +9,14 @@ import hotelmaster.pricing.PersonPriceDescriber;
 /**
  * Manages the operations with person prices (administrator level).
  */
-public class PersonPriceDbImpl implements PersonPriceDB {
+public class PersonPriceImpl implements PersonPrice {
 
     private final QueryManagementImpl manager;
 
     /**
      * 
      */
-    public PersonPriceDbImpl() { 
+    public PersonPriceImpl() { 
         this.manager = new QueryManagementImpl();
     }
 

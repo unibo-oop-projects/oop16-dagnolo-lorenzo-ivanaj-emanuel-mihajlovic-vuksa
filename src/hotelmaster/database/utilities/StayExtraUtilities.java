@@ -9,7 +9,7 @@ import hotelmaster.pricing.StayExtraPriceDescriber;
 /**
  * Utilities for stay extras.
  */
-public interface StayExtraUtilitiesDB {
+public interface StayExtraUtilities {
 
     /**
      * Get a stay extra associated with its description.

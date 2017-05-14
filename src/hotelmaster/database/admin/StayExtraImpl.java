@@ -11,13 +11,13 @@ import hotelmaster.pricing.StayExtraPriceDescriber;
 /**
  * Manages the operations with the types of stay extra (administrator level).
  */
-public class StayExtraDbImpl implements StayExtraDB {
+public class StayExtraImpl implements StayExtra {
 
     private final QueryManagement manager;
     /**
      * 
      */
-    public StayExtraDbImpl() {
+    public StayExtraImpl() {
         this.manager = new QueryManagementImpl();
     }
 

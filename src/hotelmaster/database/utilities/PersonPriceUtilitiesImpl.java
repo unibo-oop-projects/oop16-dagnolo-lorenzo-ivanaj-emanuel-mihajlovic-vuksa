@@ -14,14 +14,14 @@ import hotelmaster.pricing.PersonPriceDescriber;
 /**
  * Utilities for person prices.
  */
-public class PersonPriceUtilitiesDbImpl implements PersonPriceUtilitiesDB {
+public class PersonPriceUtilitiesImpl implements PersonPriceUtilities {
 
     private final QueryManagement manager;
 
     /**
      * 
      */
-    public PersonPriceUtilitiesDbImpl() {
+    public PersonPriceUtilitiesImpl() {
         this.manager = new QueryManagementImpl();
     }
 

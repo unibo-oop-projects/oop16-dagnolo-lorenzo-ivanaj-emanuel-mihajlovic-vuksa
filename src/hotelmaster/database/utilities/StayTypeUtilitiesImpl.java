@@ -14,13 +14,13 @@ import hotelmaster.pricing.StayTypePriceDescriber;
 /**
  * Utilities for stay types.
  */
-public class StayTypeUtilitiesDbImpl implements StayTypeUtilitiesDB {
+public class StayTypeUtilitiesImpl implements StayTypeUtilities {
 
     private final QueryManagement manager;
     /**
      * 
      */
-    public StayTypeUtilitiesDbImpl() { 
+    public StayTypeUtilitiesImpl() { 
         this.manager = new QueryManagementImpl();
     }
 

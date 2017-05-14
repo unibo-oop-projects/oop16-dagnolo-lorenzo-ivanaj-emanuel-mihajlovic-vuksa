@@ -7,7 +7,7 @@ import hotelmaster.exceptions.RoomRemovalException;
 /**
  * Manages the operations on room extras (administrator level).
  */
-public interface RoomExtraDB {
+public interface RoomExtra {
 
     /**
      * Insert a new room extra into the database.

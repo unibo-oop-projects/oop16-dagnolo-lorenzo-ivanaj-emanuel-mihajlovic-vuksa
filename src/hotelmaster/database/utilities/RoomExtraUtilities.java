@@ -9,7 +9,7 @@ import hotelmaster.pricing.RoomExtraPriceDescriber;
 /**
  * Utilities for room extras.
  */
-public interface RoomExtraUtilitiesDB {
+public interface RoomExtraUtilities {
 
     /**
      * Get all the room extras available within the database.

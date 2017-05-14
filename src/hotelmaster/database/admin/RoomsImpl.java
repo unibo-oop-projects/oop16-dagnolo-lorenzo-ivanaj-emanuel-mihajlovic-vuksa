@@ -12,13 +12,13 @@ import hotelmaster.pricing.RoomTypePriceDescriber;
 /**
  * Manages the operations on the rooms (administrator level).
  */
-public class RoomDbImpl implements RoomDB {
+public class RoomsImpl implements Rooms {
 
     private final QueryManagement manager;
     /**
      * 
      */
-    public RoomDbImpl() { 
+    public RoomsImpl() { 
         this.manager = new QueryManagementImpl();
     }
 

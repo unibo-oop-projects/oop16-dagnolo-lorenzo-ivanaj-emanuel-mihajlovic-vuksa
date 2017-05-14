@@ -13,13 +13,13 @@ import hotelmaster.structure.Room;
 /**
  * Utilities for the rooms.
  */
-public class RoomUtilitiesDbImpl implements RoomUtilitiesDB {
+public class RoomUtilitiesImpl implements RoomUtilities {
 
     private final QueryManagement manager;
     /**
      * 
      */
-    public RoomUtilitiesDbImpl() {
+    public RoomUtilitiesImpl() {
         this.manager = new QueryManagementImpl();
     }
 

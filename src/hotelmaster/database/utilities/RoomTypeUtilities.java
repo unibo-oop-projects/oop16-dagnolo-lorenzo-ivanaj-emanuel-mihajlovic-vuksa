@@ -9,7 +9,7 @@ import hotelmaster.pricing.RoomTypePriceDescriber;
 /**
  * Utilities for room types.
  */
-public interface RoomTypeUtilitiesDB {
+public interface RoomTypeUtilities {
 
     /**
      * Get the RoomTypePriceDescriber associated with the description.

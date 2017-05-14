@@ -10,13 +10,13 @@ import hotelmaster.pricing.StayTypePriceDescriber;
 /**
  * Manages the operations with the types of stay (administrator level).
  */
-public class StayTypeDbImpl implements StayTypeDB {
+public class StayTypeImpl implements StayType {
 
     private final QueryManagement manager;
     /**
      * 
      */
-    public StayTypeDbImpl() { 
+    public StayTypeImpl() { 
         this.manager = new QueryManagementImpl();
     }
 

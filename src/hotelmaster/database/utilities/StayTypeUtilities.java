@@ -8,7 +8,7 @@ import hotelmaster.pricing.StayTypePriceDescriber;
 /**
  * Utilities for stay types.
  */
-public interface StayTypeUtilitiesDB {
+public interface StayTypeUtilities {
 
     /**
      * Get all the {@link StayTypePriceDescriber} available.

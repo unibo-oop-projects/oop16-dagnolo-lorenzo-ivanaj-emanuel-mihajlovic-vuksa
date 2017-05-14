@@ -8,7 +8,7 @@ import hotelmaster.pricing.StayTypePriceDescriber;
 /**
  * Manages the operations with the types of stay (administrator level).
  */
-public interface StayTypeDB {
+public interface StayType {
 
     /**
      * Insert a new {@link StayTypePriceDescriber} into the database.

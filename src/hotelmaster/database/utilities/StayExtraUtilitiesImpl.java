@@ -16,14 +16,14 @@ import hotelmaster.pricing.StayExtraPriceDescriber;
 /**
  * Utilities for stay extras.
  */
-public class StayExtraUtilitiesDbImpl implements StayExtraUtilitiesDB {
+public class StayExtraUtilitiesImpl implements StayExtraUtilities {
 
     private final QueryManagement manager;
 
     /**
      * 
      */
-    public StayExtraUtilitiesDbImpl() {
+    public StayExtraUtilitiesImpl() {
         this.manager = new QueryManagementImpl();
     }
 

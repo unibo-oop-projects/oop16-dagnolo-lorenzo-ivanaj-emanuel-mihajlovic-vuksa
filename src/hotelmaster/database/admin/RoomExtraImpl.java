@@ -10,13 +10,13 @@ import hotelmaster.pricing.RoomExtraPriceDescriber;
 /**
  * Manages the operations on room extras (administrator level).
  */
-public class RoomExtraDbImpl implements RoomExtraDB  {
+public class RoomExtraImpl implements RoomExtra  {
 
     private final QueryManagement manager;
     /**
      * 
      */
-    public RoomExtraDbImpl() {
+    public RoomExtraImpl() {
         this.manager = new QueryManagementImpl();
     }
 

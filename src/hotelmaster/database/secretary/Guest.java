@@ -7,7 +7,7 @@ import hotelmaster.exceptions.GuestException;
 /**
  * Manages the operations with guests (secretary level).
  */
-public interface GuestDB {
+public interface Guest {
     /**
      * Register a new guest for a booking.
      * @param docum the document

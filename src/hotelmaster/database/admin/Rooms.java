@@ -9,7 +9,7 @@ import hotelmaster.structure.Room;
 /**
  * Manages the operations on the rooms (administrator level).
  */
-public interface RoomDB {
+public interface Rooms {
 
     /**
      * Insert a new {@link Room} into the database.

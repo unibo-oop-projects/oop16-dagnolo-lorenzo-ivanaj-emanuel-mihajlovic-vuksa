@@ -8,7 +8,7 @@ import hotelmaster.structure.Room;
 /**
  *  Utilities for the rooms.
  */
-public interface RoomUtilitiesDB {
+public interface RoomUtilities {
 
     /**
      * Get all the rooms available.
