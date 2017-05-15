@@ -12,6 +12,7 @@ import java.awt.Toolkit;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
+import java.time.Month;
 import java.util.Locale;
 
 import javax.swing.BorderFactory;
@@ -25,6 +26,8 @@ import javax.swing.JTextField;
 import javax.swing.border.Border;
 
 import com.toedter.calendar.JDateChooser;
+
+import javafx.util.converter.LocalDateStringConverter;
 
 /**
  * - Questa e la fase di registrazione o prenotazione, dove il segretario
@@ -89,27 +92,28 @@ public class FaseRegistrazione {
 	private Dimension screenSize;
 	private JDateChooser dateEnter;
 	private JDateChooser dateExit;
-	private DateFormat dataGgIngresso;
-	private DateFormat dataMmIngresso;
-	private DateFormat dataAaIngresso;
-	private DateFormat dataGgUscita;
-	private DateFormat dataMmUscita;
-	private DateFormat dataAaUscita;
+	private SimpleDateFormat dataGgIngresso;
+	private SimpleDateFormat dataMmIngresso;
+	private SimpleDateFormat dataAaIngresso;
+	private SimpleDateFormat dataGgUscita;
+	private SimpleDateFormat dataMmUscita;
+	private SimpleDateFormat dataAaUscita;
 	private Integer ggIngresso;
 	private Integer mmIngresso;
 	private Integer aaIngresso;
 	private Integer ggUscita;
 	private Integer mmUscita;
 	private Integer aaUscita;
-	private String rispggEn;
-	private String rispmmEn;
-	private String rispaaEn;
-	private String rispggEx;
-	private String rispmmEx;
-	private String rispaaEx;
+	private Integer rispggEn;
+	private Integer rispmmEn;
+	private Integer rispaaEn;
+	private Integer rispggEx;
+	private Integer rispmmEx;
+	private Integer rispaaEx;
 	private LocalDate ing;
 	private LocalDate ex;
 	private JTextField text;
+
 	public FaseRegistrazione() {
 		this.frame = new JFrame("Hotel Master - Registrazione/Prenotazione");
 		this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -129,6 +133,12 @@ public class FaseRegistrazione {
 				"Patente", "Permesso di soggiorno", "Tessera sanitaria" };
 		final String[] strTipoDiSoggiorno = new String[] { "", " Pensione Completa ", " Mezza Pensione ",
 				" Solo Stanza" };
+		this.dataGgIngresso = new SimpleDateFormat("dd");
+		this.dataMmIngresso = new SimpleDateFormat("MM");
+		this.dataAaIngresso = new SimpleDateFormat("yyyy");
+		this.dataGgUscita = new SimpleDateFormat("dd");
+		this.dataMmUscita = new SimpleDateFormat("MM");
+		this.dataAaUscita = new SimpleDateFormat("yyyy");
 		this.titolo = new JLabel("Registrazione / Prenotazione");
 		this.font = new Font("Baskerville", Font.HANGING_BASELINE, 50);
 		this.titolo.setFont(font);
@@ -258,21 +268,7 @@ public class FaseRegistrazione {
 		this.grid.gridx = 3;
 		this.grid.gridy = 4;
 		this.pannelloPrenotazione.add(this.dateExit, this.grid);
-		/*getDayOfMonth (LocalDate) per fare un controllo in input*/
 		this.continua.addActionListener(a -> {
-			this.dataGgIngresso = new SimpleDateFormat("dd");
-			this.dataMmIngresso = new SimpleDateFormat("mm");
-			this.dataAaIngresso = new SimpleDateFormat("yyyy");
-			this.dataGgUscita = new SimpleDateFormat("dd");
-			this.dataMmUscita = new SimpleDateFormat("mm");
-			this.dataAaUscita = new SimpleDateFormat("yyyy");
-			this.rispggEn = this.dataGgIngresso.format(this.dateEnter.getDate());
-			this.rispmmEn = this.dataMmIngresso.format(this.dateEnter.getDate());
-			this.rispaaEn = this.dataAaIngresso.format(this.dateEnter.getDate());
-			this.rispggEx = this.dataGgUscita.format(this.dateExit.getDate());
-			this.rispmmEx = this.dataMmUscita.format(this.dateExit.getDate());
-			this.rispaaEx = this.dataAaUscita.format(this.dateExit.getDate());
-			System.out.println("A");
 			this.name = this.nome.getText();
 			this.surname = this.cognome.getText();
 			this.birthPlace = this.luogo.getText();
@@ -288,7 +284,7 @@ public class FaseRegistrazione {
 			} else if (this.nome.getText() == this.cognome.getText()) {
 				this.nome.setBackground(Color.RED);
 				this.cognome.setBackground(Color.RED);
-				JOptionPane.showMessageDialog(frame, "Il nome/cognome non può essere uguale al cognome/nome",
+				JOptionPane.showMessageDialog(frame, "Il nome/cognome non puo essere uguale al cognome/nome",
 						"Errore registrazione", JOptionPane.ERROR_MESSAGE);
 			} else if (this.numeroDocumento.getText().length() < 9 && this.documento.getSelectedItem() == "Passaporto"
 					|| this.numeroDocumento.getText().length() > 9
@@ -329,13 +325,23 @@ public class FaseRegistrazione {
 				this.numeroDocumento.setBackground(Color.RED);
 				JOptionPane.showMessageDialog(this.frame, "Inserisci un numero di tessera sanitara valido",
 						"Errore registrazione", JOptionPane.ERROR_MESSAGE);
-			}else {
-				this.documento.setBackground(Color.YELLOW);
+			} else {
 				int risp = JOptionPane.showConfirmDialog(this.frame, "Sei sicuro di voler confermare?", "Conferma",
 						JOptionPane.YES_OPTION);
 				if (risp == JOptionPane.YES_OPTION) {
+					this.numeroDocumento.setBackground(Color.GREEN);
+					this.rispggEn = Integer.parseInt(this.dataGgIngresso.format(this.dateEnter.getDate()));
+					this.rispmmEn = Integer.parseInt(this.dataMmIngresso.format(this.dateEnter.getDate()));
+					this.rispaaEn = Integer.parseInt(this.dataAaIngresso.format(this.dateEnter.getDate()));
+					this.rispggEx = Integer.parseInt(this.dataGgUscita.format(this.dateExit.getDate()));
+					this.rispmmEx = Integer.parseInt(this.dataMmUscita.format(this.dateExit.getDate()));
+					this.rispaaEx = Integer.parseInt(this.dataAaUscita.format(this.dateExit.getDate()));
+					System.out.println(this.rispggEn);
+					System.out.println(this.rispmmEn);
+					System.out.println(this.rispaaEn);
+					this.ing = LocalDate.of(this.rispaaEn, Month.of(this.rispmmEn), this.rispggEn);
+					this.ex = LocalDate.of(this.rispaaEx, Month.of(this.rispmmEx), this.rispggEx);
 					this.frame.setVisible(false);
-					// d = new frameCamere();
 					this.scelta = new SceltaCamere();
 				}
 			}
@@ -349,7 +355,7 @@ public class FaseRegistrazione {
 			}
 		});
 
-	//	this.pannelloPrenotazione.add(this.annoUscita, this.grid2);
+		// this.pannelloPrenotazione.add(this.annoUscita, this.grid2);
 		this.frame.getContentPane().add(this.sud, BorderLayout.SOUTH);
 		this.frame.getContentPane().add(this.nord, BorderLayout.NORTH);
 		this.frame.getContentPane().add(this.pannelloPrenotazione, BorderLayout.WEST);
