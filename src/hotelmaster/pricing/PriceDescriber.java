@@ -1,10 +1,12 @@
 package hotelmaster.pricing;
 
+import hotelmaster.structure.HotelEntity;
+
 /**
  * The base class describing a price. This class should never be instanced,
  * instead it should be only used as superclass for specialized types of prices.
  */
-public abstract class PriceDescriber implements Comparable<PriceDescriber> {
+public abstract class PriceDescriber implements Comparable<PriceDescriber>, HotelEntity {
 
     private final String description;
     private final Price price;

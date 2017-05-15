@@ -1,5 +1,7 @@
 package hotelmaster.reservations;
 
+import java.util.Set;
+
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.pricing.StayTypePriceDescriber;
 import hotelmaster.utility.time.FixedPeriod;
@@ -39,34 +41,26 @@ public interface ModifiableStay extends Stay {
     void setType(StayTypePriceDescriber type);
 
     /**
-     * Adds an extra to the stay's extras.
+     * Returns the occupations of this stay.
      * 
-     * @param extra
-     *            the extra
-     * @return whether the operation failed or succeeded
+     * @return the occupations
      */
-    boolean addExtra(StayExtraPriceDescriber extra);
+    Set<ModifiableOccupation> getOccupations();
 
     /**
-     * Removes an extra from the stay's extras.
+     * Returns the extras of this stay.
      * 
-     * @param extra
-     *            the extra
-     * @return whether the operation failed or succeeded
+     * @return the extras
      */
-    boolean removeExtra(StayExtraPriceDescriber extra);
-
-    /**
-     * Adds an occupation to this stay.
-     * 
-     * @param occupation
-     *            the occupation to be added
-     * @return whether the operation failed or succeeded
-     */
-    boolean addOccupation(Occupation occupation);
+    Set<StayExtraPriceDescriber> getExtras();
 
     /**
      * Activates the stay.
      */
     void activate();
+
+    /**
+     * Closes the stay.
+     */
+    void close();
 }

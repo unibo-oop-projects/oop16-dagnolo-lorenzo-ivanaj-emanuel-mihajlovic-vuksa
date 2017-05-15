@@ -32,13 +32,15 @@ public interface StayBuilder {
      * @return this StayBuilder instance
      * @throws MissingEntityException
      *             a given PersonPriceDescriber does not exist in the hotel
+     * @throws IllegalArgumentException
+     *             the room cannot hold the given amount of people
      * @throws IllegalStateException
      *             the dates or client-related parameters have not been all set
      * @throws OccupiedRoomException
      *             the room is occupied during the set dates
      */
     StayBuilder addRoom(Room room, Map<PersonPriceDescriber, Integer> people)
-            throws MissingEntityException, IllegalStateException, OccupiedRoomException;
+            throws MissingEntityException, IllegalArgumentException, IllegalStateException, OccupiedRoomException;
 
     /**
      * Sets the client of this Stay.

@@ -3,6 +3,7 @@ package hotelmaster.utility.collections;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
+import java.util.function.Consumer;
 import java.util.function.Predicate;
 
 import com.google.common.collect.HashMultimap;
@@ -20,7 +21,7 @@ public class TriggeringSet<E> extends HashSet<E> implements TriggeringCollection
      */
     private static final long serialVersionUID = -6044850998959616287L;
 
-    private final transient Multimap<CollectionOperation, Runnable> actions;
+    private final transient Multimap<CollectionOperation, Consumer<E>> actions;
 
     /**
      * Creates a new TriggeringHashSet.
@@ -31,23 +32,24 @@ public class TriggeringSet<E> extends HashSet<E> implements TriggeringCollection
     }
 
     @Override
-    public void addTrigger(final Runnable action, final CollectionOperation operation) {
+    public void addConsumer(final CollectionOperation operation, final Consumer<E> action) {
         this.actions.put(operation, action);
     }
 
     @Override
     public boolean add(final E element) {
         if (super.add(element)) {
-            execute(CollectionOperation.ADD);
+            execute(CollectionOperation.ADD, element);
             return true;
         }
         return false;
     }
 
+    @SuppressWarnings("unchecked")
     @Override
     public boolean remove(final Object element) {
         if (super.remove(element)) {
-            execute(CollectionOperation.REMOVE);
+            execute(CollectionOperation.REMOVE, (E) element);
             return true;
         }
         return false;
@@ -62,14 +64,14 @@ public class TriggeringSet<E> extends HashSet<E> implements TriggeringCollection
             }
         }
         final Iterator<E> iterator = toRemove.iterator();
-        final boolean retVal = !toRemove.isEmpty();
+        final boolean hasRemoved = !toRemove.isEmpty();
         while (iterator.hasNext()) {
             this.remove(iterator.next());
         }
-        return retVal;
+        return hasRemoved;
     }
 
-    private void execute(final CollectionOperation operation) {
-        this.actions.get(operation).forEach(runnable -> runnable.run());
+    private void execute(final CollectionOperation operation, final E element) {
+        this.actions.get(operation).forEach(consumer -> consumer.accept(element));
     }
 }

@@ -1,11 +1,12 @@
 package hotelmaster.structure;
 
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.Iterator;
 
 import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.exceptions.RoomRemovalException;
 import hotelmaster.pricing.PriceDescriber;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
+import hotelmaster.pricing.RoomTypePriceDescriber;
 
 /**
  * The implementation of HotelManager.
@@ -36,9 +37,10 @@ public class HotelManagerImpl implements HotelManager {
 
     @Override
     public int removeFloor() throws RoomRemovalException {
+        // gets the rooms on the last floor and checks if they have any stays
         if (Hotel.instance().getRoomView().stream()
                 .filter(room -> room.getID().getFloor() == Hotel.instance().getFloorView().size()
-                        && !room.getTimeTable().isEmpty())
+                        && !room.getOccupationsView().isEmpty())
                 .count() > 0) {
             throw new RoomRemovalException("Cannot remove floor: it has occupied rooms");
         }
@@ -52,19 +54,33 @@ public class HotelManagerImpl implements HotelManager {
                 || Hotel.instance().getFloorView().size() < floor) {
             throw new IllegalArgumentException("Invalid argument for function HotelManager#addRooms");
         }
-        if (!template.getRoomExtras().stream().allMatch(extra -> Hotel.instance().hasPriceDescriber(extra))) {
-            throw new MissingEntityException("The room template has an extra that is not present in the Hotel");
+        if (template.getRoomExtras().stream().anyMatch(extra -> !Hotel.instance().hasPriceDescriber(extra))) {
+            throw new MissingEntityException(RoomExtraPriceDescriber.class);
         }
         if (!Hotel.instance().hasPriceDescriber(template.getRoomType().get())) {
-            throw new MissingEntityException("The room template's type is not present in the Hotel");
+            throw new MissingEntityException(RoomTypePriceDescriber.class);
         }
         int roomsToAdd = amount;
-        final AtomicInteger roomsOnFloor = ModifiableHotel.instance().roomsOnFloors().get(floor);
+        final Iterator<Integer> gaps = ModifiableHotel.instance().getFloorGaps(floor);
+        /*
+         * While there are rooms to add:
+         * 1.   Checks if there are gaps between the rooms for each room to add.
+         * 
+         * 2.   a.  No gaps: the new room's number is equal to the current amount of rooms.
+         *      b.  Gaps: the new room's number is retrieved from the iterator of gaps.
+         * 
+         * 3.   Creates the room from the RoomTemplate.
+         * 
+         * 4.   Adds the room to the hotel.
+         */
         while (roomsToAdd > 0) {
             roomsToAdd--;
-            final ModifiableRoom newRoom = ModifiableRoom.blank(floor, roomsOnFloor.incrementAndGet());
+            final int roomNumber = gaps.hasNext() ? gaps.next()
+                    : (int) Hotel.instance().getRoomView().stream().filter(room -> room.getID().getFloor() == floor)
+                            .count();
+            final ModifiableRoom newRoom = ModifiableRoom.blank(floor, roomNumber);
             for (final RoomExtraPriceDescriber extra : template.getRoomExtras()) {
-                newRoom.addExtra(extra);
+                newRoom.getExtras().add(extra);
             }
             newRoom.setType(template.getRoomType().get());
             ModifiableHotel.instance().getRooms().add(newRoom);
@@ -76,7 +92,7 @@ public class HotelManagerImpl implements HotelManager {
         if (!Hotel.instance().getRoomView().contains(room)) {
             throw new IllegalArgumentException("The room does not exist in the hotel");
         }
-        if (!room.getTimeTable().isEmpty()) {
+        if (!room.getOccupationsView().isEmpty()) {
             throw new RoomRemovalException("The room has stays associated to it");
         }
     }

@@ -89,7 +89,6 @@ public interface Hotel {
      * @return the new Hotel instance
      */
     static Hotel instance() {
-        // TODO: return a blank hotel instance
-        return null;
+        return ModifiableHotel.instance();
     }
 }

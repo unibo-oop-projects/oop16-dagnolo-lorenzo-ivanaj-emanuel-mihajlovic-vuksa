@@ -1,5 +1,7 @@
 package hotelmaster.structure;
 
+import java.time.LocalTime;
+import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -13,6 +15,7 @@ import hotelmaster.reservations.ModifiableStay;
  * sets.
  */
 public interface ModifiableHotel extends Hotel {
+
     /**
      * Adds a floor to the hotel.
      * 
@@ -43,9 +46,10 @@ public interface ModifiableHotel extends Hotel {
      *            the floor to check for holes
      * @return the map which has the floors as keys and the sets of ranges as
      *         values
-     * @throws IllegalArgumentException the given floor does not exist
+     * @throws IllegalArgumentException
+     *             the given floor does not exist
      */
-    Set<Integer> getFloorHoles(int floor) throws IllegalArgumentException;
+    Iterator<Integer> getFloorGaps(int floor) throws IllegalArgumentException;
 
     /**
      * Returns a modifiable set of the prices of the given type.
@@ -80,12 +84,20 @@ public interface ModifiableHotel extends Hotel {
     Set<Client> getClients();
 
     /**
+     * Activates a stay cleanup with the given time.
+     * 
+     * @param callTime
+     *            the time at which to clean the stays
+     */
+    void activateStayCleanupTimer(LocalTime callTime);
+
+    /**
      * Returns the singleton instance of ModifiableHotel. The instances of Hotel
      * and ModifiableHotel are the same.
      * 
      * @return the ModifiableHotel singleton
      */
     static ModifiableHotel instance() {
-        return (ModifiableHotel) Hotel.instance();
+        return HotelImpl.instance();
     }
 }

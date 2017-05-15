@@ -1,8 +1,10 @@
 package hotelmaster.structure;
 
+import java.util.Set;
+
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
-import hotelmaster.reservations.Occupation;
+import hotelmaster.reservations.ModifiableOccupation;
 
 /**
  * A room whose occupations can be modified according to certain rules.
@@ -10,24 +12,18 @@ import hotelmaster.reservations.Occupation;
 public interface ModifiableRoom extends Room {
 
     /**
-     * Adds an occupation to the set of occupations in the Room, if there are no
-     * conflicts with the Stays' dates.
+     * Returns the occupations of this room.
      * 
-     * @param occ
-     *            the occupation
-     * @return whether the operation failed or succeeded
+     * @return the occupations
      */
-    boolean addOccupation(Occupation occ);
+    Set<ModifiableOccupation> getOccupations();
 
     /**
-     * Removes an occupation from the set of occupations in the Room, if the
-     * occupation exists.
+     * Returns the extras of this room.
      * 
-     * @param occ
-     *            the occupation
-     * @return whether the operation failed or succeeded
+     * @return the extras
      */
-    boolean removeOccupation(Occupation occ);
+    Set<RoomExtraPriceDescriber> getExtras();
 
     /**
      * Sets the type of the room.
@@ -36,25 +32,6 @@ public interface ModifiableRoom extends Room {
      *            the new type. It must exist in the room's hotel
      */
     void setType(RoomTypePriceDescriber type);
-
-    /**
-     * Adds an extra to the room.
-     * 
-     * @param extra
-     *            the extra to be added. It must exist in the room's hotel and
-     *            not be already present in the room's extras
-     * @return whether the operation failed or succeeded
-     */
-    boolean addExtra(RoomExtraPriceDescriber extra);
-
-    /**
-     * Removes an extra from the room.
-     * 
-     * @param extra
-     *            the extra to be removed
-     * @return whether the operation failed or succeeded
-     */
-    boolean removeExtra(RoomExtraPriceDescriber extra);
 
     /**
      * Returns a new instance of room, with the ID set to the appropriate floor

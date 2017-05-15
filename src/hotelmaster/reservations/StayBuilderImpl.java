@@ -42,15 +42,18 @@ public class StayBuilderImpl implements StayBuilder {
     public StayBuilder addRoom(final Room room, final Map<PersonPriceDescriber, Integer> people)
             throws MissingEntityException, IllegalStateException, OccupiedRoomException {
         secondStepCheck();
-        for (final Occupation otherOccupation : room.getTimeTable()) {
+        for (final Occupation otherOccupation : room.getOccupationsView()) {
             if (this.dates.overlaps(otherOccupation.getStay().getDates())) {
                 throw new OccupiedRoomException("The room is occupied during this stay's dates");
             }
         }
         for (final PersonPriceDescriber personPrice : people.keySet()) {
             if (!Hotel.instance().hasPriceDescriber(personPrice)) {
-                throw new MissingEntityException("A given PersonPriceDescriber does not exist in the hotel");
+                throw new MissingEntityException(PersonPriceDescriber.class);
             }
+        }
+        if (room.getType().getMaxPeople() < people.values().stream().mapToInt((e) -> e).sum()) {
+            throw new IllegalArgumentException("The room cannot hold the given amount of people");
         }
         this.occupations.put((ModifiableRoom) room, people);
         return this;
@@ -60,7 +63,7 @@ public class StayBuilderImpl implements StayBuilder {
     public StayBuilder setClient(final Client client) throws MissingEntityException, IllegalStateException {
         firstStepCheck();
         if (!Hotel.instance().getClientView().contains(client)) {
-            throw new MissingEntityException("The given client does not exist in the hotel");
+            throw new MissingEntityException(Client.class);
         }
         this.client = client;
         return this;
@@ -78,7 +81,7 @@ public class StayBuilderImpl implements StayBuilder {
             throws MissingEntityException, IllegalStateException {
         firstStepCheck();
         if (!Hotel.instance().hasPriceDescriber(stayType)) {
-            throw new MissingEntityException("The given stay type does not exist in the hotel");
+            throw new MissingEntityException(StayTypePriceDescriber.class);
         }
         this.type = stayType;
         return this;
@@ -89,7 +92,7 @@ public class StayBuilderImpl implements StayBuilder {
             throws MissingEntityException, IllegalStateException {
         firstStepCheck();
         if (!Hotel.instance().hasPriceDescriber(stayExtra)) {
-            throw new MissingEntityException("The given stay extra does not exist in the hotel");
+            throw new MissingEntityException(StayExtraPriceDescriber.class);
         }
         this.extras.add(stayExtra);
         return this;
@@ -104,15 +107,15 @@ public class StayBuilderImpl implements StayBuilder {
          * actual occupations and adds them to the stay and to the relevant room
          */
         for (final ModifiableRoom room : occupations.keySet()) {
-            final Occupation occupation = new OccupationImpl(stay, room, occupations.get(room));
-            room.addOccupation(occupation);
-            stay.addOccupation(occupation);
+            final ModifiableOccupation occupation = new OccupationImpl(stay, room, occupations.get(room));
+            room.getOccupations().add(occupation);
+            stay.getOccupations().add(occupation);
         }
         stay.setClient(this.client);
         stay.setDates(this.dates);
         stay.setType(this.type);
         for (final StayExtraPriceDescriber extra : extras) {
-            stay.addExtra(extra);
+            stay.getExtras().add(extra);
         }
         ModifiableHotel.instance().getStays().add(stay);
         finalized = true;

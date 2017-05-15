@@ -15,20 +15,20 @@ public class StayImpl implements ModifiableStay {
 
     private FixedPeriod dates;
     private Client client;
-    private boolean active;
+    private StayState state;
     private StayTypePriceDescriber type;
     private final Set<StayExtraPriceDescriber> extras;
-    private final Set<Occupation> occupations;
+    private final Set<ModifiableOccupation> occupations;
 
     StayImpl() {
         extras = new TreeSet<>();
         occupations = new TreeSet<>();
-        active = false;
+        state = StayState.CLOSED;
     }
 
     @Override
-    public boolean isActive() {
-        return this.active;
+    public StayState getState() {
+        return this.state;
     }
 
     @Override
@@ -47,12 +47,12 @@ public class StayImpl implements ModifiableStay {
     }
 
     @Override
-    public Set<StayExtraPriceDescriber> getExtras() {
+    public Set<StayExtraPriceDescriber> getExtrasView() {
         return Collections.unmodifiableSet(this.extras);
     }
 
     @Override
-    public Set<Occupation> getOccupations() {
+    public Set<Occupation> getOccupationsView() {
         return Collections.unmodifiableSet(this.occupations);
     }
 
@@ -63,9 +63,8 @@ public class StayImpl implements ModifiableStay {
     }
 
     @Override
-    public <T extends StayManager> T getStayManager() {
-        // TODO return an instanced staymanager
-        return null;
+    public StayManager getStayManager() {
+        return StayManager.getStayManager(this);
     }
 
     @Override
@@ -89,23 +88,25 @@ public class StayImpl implements ModifiableStay {
     }
 
     @Override
-    public boolean addExtra(final StayExtraPriceDescriber extra) {
-        return this.extras.add(extra);
+    public Set<StayExtraPriceDescriber> getExtras() {
+        return this.extras;
     }
 
     @Override
-    public boolean removeExtra(final StayExtraPriceDescriber extra) {
-        return this.extras.remove(extra);
-    }
-
-    @Override
-    public boolean addOccupation(final Occupation occupation) {
-        return this.occupations.add(occupation);
+    public Set<ModifiableOccupation> getOccupations() {
+        return this.occupations;
     }
 
     @Override
     public void activate() {
-        this.active = true;
+        if (this.state == StayState.INACTIVE) {
+            this.state = StayState.ACTIVE;
+        }
+    }
+
+    @Override
+    public void close() {
+        this.state = StayState.CLOSED;
     }
 
     @Override

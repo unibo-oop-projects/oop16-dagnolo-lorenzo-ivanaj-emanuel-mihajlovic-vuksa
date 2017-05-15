@@ -1,5 +1,6 @@
 package hotelmaster.structure;
 
+import java.util.Collections;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
@@ -24,7 +25,7 @@ public class RoomTemplateImpl implements RoomTemplate {
     @Override
     public RoomTemplate setRoomType(final RoomTypePriceDescriber roomType) throws MissingEntityException {
         if (!Hotel.instance().hasPriceDescriber(roomType)) {
-            throw new MissingEntityException("Hotel does not contain the given RoomType");
+            throw new MissingEntityException(RoomTypePriceDescriber.class);
         }
         this.type = roomType;
         return this;
@@ -34,7 +35,7 @@ public class RoomTemplateImpl implements RoomTemplate {
     public RoomTemplate addRoomExtra(final RoomExtraPriceDescriber roomExtra)
             throws MissingEntityException, IllegalArgumentException {
         if (!Hotel.instance().hasPriceDescriber(roomExtra)) {
-            throw new MissingEntityException("Hotel does not contain the given RoomType");
+            throw new MissingEntityException(RoomExtraPriceDescriber.class);
         }
         if (!this.extras.add(roomExtra)) {
             throw new IllegalArgumentException("The RoomExtra has already been added");
@@ -53,6 +54,6 @@ public class RoomTemplateImpl implements RoomTemplate {
 
     @Override
     public Set<RoomExtraPriceDescriber> getRoomExtras() {
-        return extras;
+        return Collections.unmodifiableSet(extras);
     }
 }

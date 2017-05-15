@@ -10,7 +10,7 @@ import hotelmaster.reservations.Occupation;
  * A room identified by an ID. Contains its type, extras and currently reserved
  * stays through a set of Occupations.
  */
-public interface Room extends Comparable<Room> {
+public interface Room extends Comparable<Room>, HotelEntity {
 
     /**
      * Returns the ID of the room.
@@ -31,12 +31,12 @@ public interface Room extends Comparable<Room> {
      * 
      * @return the extras in a unmodifiable set
      */
-    Set<RoomExtraPriceDescriber> getExtras();
+    Set<RoomExtraPriceDescriber> getExtrasView();
 
     /**
      * Returns the occupations of this room.
      * 
      * @return the occupations in a unmodifiable set
      */
-    Set<Occupation> getTimeTable();
+    Set<Occupation> getOccupationsView();
 }

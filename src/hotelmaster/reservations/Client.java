@@ -2,10 +2,12 @@ package hotelmaster.reservations;
 
 import java.time.LocalDate;
 
+import hotelmaster.structure.HotelEntity;
+
 /**
  * The ID of a client responsible for a stay.
  */
-public interface Client extends Comparable<Client> {
+public interface Client extends Comparable<Client>, HotelEntity {
 
     /**
      * Returns the nominative given by the client.

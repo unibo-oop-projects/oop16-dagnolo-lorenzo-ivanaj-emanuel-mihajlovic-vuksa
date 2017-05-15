@@ -3,7 +3,17 @@ package hotelmaster.reservations;
 /**
  * A stay manager which allows modifying an active stay's state and parameters.
  */
-public interface ActiveStayManager extends StayManager {
+public class ActiveStayManager extends StayManager {
+
+    /**
+     * Instantiates a new StayManager for active stays.
+     * 
+     * @param stay
+     *            the stay to be managed
+     */
+    ActiveStayManager(final ModifiableStay stay) {
+        super(stay, StayState.ACTIVE);
+    }
 
     /**
      * Concludes the stay, removing it from the hotel and returning its total
@@ -15,5 +25,10 @@ public interface ActiveStayManager extends StayManager {
      * 
      * @return the cost of the removed stay
      */
-    double checkout() throws IllegalStateException;
+    public double checkout() throws IllegalStateException {
+        this.checkState();
+        final double total = this.getStay().getTotalPrice();
+        this.closeStay();
+        return total;
+    }
 }

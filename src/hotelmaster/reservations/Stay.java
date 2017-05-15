@@ -4,6 +4,7 @@ import java.util.Set;
 
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.pricing.StayTypePriceDescriber;
+import hotelmaster.structure.HotelEntity;
 import hotelmaster.utility.time.FixedPeriod;
 
 /**
@@ -12,14 +13,14 @@ import hotelmaster.utility.time.FixedPeriod;
  * {@link StayTypericeDescriber} linked to it. Comparison between stays should
  * be done through the {@link FixedPeriod}s.
  */
-public interface Stay extends Comparable<Stay> {
+public interface Stay extends Comparable<Stay>, HotelEntity {
 
     /**
      * Returns whether the stay is in effect or not at today's date.
      * 
      * @return the state of the stay
      */
-    boolean isActive();
+    StayState getState();
 
     /**
      * Get the nominative associated to this stay.
@@ -47,14 +48,14 @@ public interface Stay extends Comparable<Stay> {
      * 
      * @return the extras
      */
-    Set<StayExtraPriceDescriber> getExtras();
+    Set<StayExtraPriceDescriber> getExtrasView();
 
     /**
      * Returns the rooms linked to the stay.
      * 
      * @return the rooms
      */
-    Set<Occupation> getOccupations();
+    Set<Occupation> getOccupationsView();
 
     /**
      * Returns the total price of the stay.
@@ -64,14 +65,15 @@ public interface Stay extends Comparable<Stay> {
     double getTotalPrice();
 
     /**
-     * Returns the stay manager relevant to this stay. If {@link Stay#isActive}
-     * returns true a {@link ActiveStayManager} will be returned. Otherwise, a
-     * {@link InactiveStayManager} will be returned.
+     * Returns the stay manager relevant to this stay. If {@link Stay#getState}
+     * returns {@link StayState#ACTIVE} a {@link ActiveStayManager} will be
+     * returned. If {@link Stay#getState} returns {@link StayState#INACTIVE} a
+     * {@link InactiveStayManager} will be returned. If {@link Stay#getState()}
+     * returns {@link StayState#CLOSED} a null will be returned, to denote the
+     * incorrect usage of this function.
      * 
-     * @param <T>
-     *            the type of the StayManager.
      * 
      * @return the stay manager
      */
-    <T extends StayManager> T getStayManager();
+    StayManager getStayManager();
 }

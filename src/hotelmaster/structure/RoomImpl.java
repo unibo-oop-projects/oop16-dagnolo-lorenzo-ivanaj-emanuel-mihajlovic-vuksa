@@ -7,6 +7,7 @@ import com.google.common.collect.ImmutableSet;
 
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
+import hotelmaster.reservations.ModifiableOccupation;
 import hotelmaster.reservations.Occupation;
 
 /**
@@ -19,7 +20,7 @@ public class RoomImpl implements ModifiableRoom {
     private final RoomID id;
     private RoomTypePriceDescriber type;
     private final Set<RoomExtraPriceDescriber> extras;
-    private final Set<Occupation> occupations;
+    private final Set<ModifiableOccupation> occupations;
 
     RoomImpl(final int floor, final int numberOnFloor) {
         this.id = new RoomIDImpl(floor, numberOnFloor);
@@ -38,23 +39,18 @@ public class RoomImpl implements ModifiableRoom {
     }
 
     @Override
-    public Set<RoomExtraPriceDescriber> getExtras() {
+    public Set<RoomExtraPriceDescriber> getExtrasView() {
         return ImmutableSet.copyOf(extras);
     }
 
     @Override
-    public Set<Occupation> getTimeTable() {
+    public Set<Occupation> getOccupationsView() {
         return ImmutableSet.copyOf(occupations);
     }
 
     @Override
-    public boolean addOccupation(final Occupation occ) {
-        return occupations.add(occ);
-    }
-
-    @Override
-    public boolean removeOccupation(final Occupation occ) {
-        return occupations.remove(occ);
+    public Set<ModifiableOccupation> getOccupations() {
+        return this.occupations;
     }
 
     @Override
@@ -63,13 +59,8 @@ public class RoomImpl implements ModifiableRoom {
     }
 
     @Override
-    public boolean addExtra(final RoomExtraPriceDescriber extra) {
-        return extras.add(extra);
-    }
-
-    @Override
-    public boolean removeExtra(final RoomExtraPriceDescriber extra) {
-        return extras.remove(extra);
+    public Set<RoomExtraPriceDescriber> getExtras() {
+        return this.extras;
     }
 
     @Override
