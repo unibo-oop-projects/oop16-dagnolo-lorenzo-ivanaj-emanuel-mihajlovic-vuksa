@@ -51,4 +51,13 @@ public interface RoomTemplate {
      * @return a set of RoomExtra
      */
     Set<RoomExtraPriceDescriber> getRoomExtras();
+
+    /**
+     * Instances a new RoomTemplate.
+     * 
+     * @return the new instance
+     */
+    static RoomTemplate create() {
+        return new RoomTemplateImpl();
+    }
 }

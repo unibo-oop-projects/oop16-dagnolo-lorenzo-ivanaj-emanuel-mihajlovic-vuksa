@@ -43,7 +43,7 @@ public interface ModifiableRoom extends Room {
      *            the number of the room on its floor
      * @return the instance
      */
-    static ModifiableRoom blank(final int floor, final int numberOnFloor) {
+    static ModifiableRoom create(final int floor, final int numberOnFloor) {
         return new RoomImpl(floor, numberOnFloor);
     }
 }

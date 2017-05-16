@@ -33,4 +33,17 @@ public interface RoomID extends Comparable<RoomID>, HotelEntity {
      * @return the full ID in string format.
      */
     String getFullID();
+
+    /**
+     * Instances a new RoomID with the given parameters.
+     * 
+     * @param floor
+     *            the floor of the room
+     * @param numberOnFloor
+     *            the room's unique number on its floor
+     * @return the new instance
+     */
+    static RoomID create(final int floor, final int numberOnFloor) {
+        return new RoomIDImpl(floor, numberOnFloor);
+    }
 }

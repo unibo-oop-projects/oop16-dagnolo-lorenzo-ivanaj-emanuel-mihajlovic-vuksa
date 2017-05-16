@@ -23,7 +23,7 @@ public class RoomImpl implements ModifiableRoom {
     private final Set<ModifiableOccupation> occupations;
 
     RoomImpl(final int floor, final int numberOnFloor) {
-        this.id = new RoomIDImpl(floor, numberOnFloor);
+        this.id = RoomID.create(floor, numberOnFloor);
         this.extras = new TreeSet<>();
         occupations = new TreeSet<>();
     }

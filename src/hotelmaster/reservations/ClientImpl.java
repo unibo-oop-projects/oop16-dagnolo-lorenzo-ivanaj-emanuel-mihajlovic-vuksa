@@ -3,7 +3,7 @@ package hotelmaster.reservations;
 import java.time.LocalDate;
 
 /**
- * 
+ * The implementation of the Client interface.
  */
 public class ClientImpl implements Client {
 

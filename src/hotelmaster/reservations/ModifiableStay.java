@@ -63,4 +63,13 @@ public interface ModifiableStay extends Stay {
      * Closes the stay.
      */
     void close();
+
+    /**
+     * Instances a new {@link ModifiableStay}.
+     * 
+     * @return the new instance
+     */
+    static ModifiableStay create() {
+        return new StayImpl();
+    }
 }

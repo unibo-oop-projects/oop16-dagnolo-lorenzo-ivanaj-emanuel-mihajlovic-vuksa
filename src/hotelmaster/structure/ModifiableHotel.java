@@ -2,6 +2,7 @@ package hotelmaster.structure;
 
 import java.time.LocalTime;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -40,7 +41,8 @@ public interface ModifiableHotel extends Hotel {
 
     /**
      * Returns the number-on-floor integers of the non-existing rooms for the
-     * given floor.
+     * given floor. This iterator is immutable and, as such, does not reflect
+     * any changes on the data structure after it is instanced.
      * 
      * @param floor
      *            the floor to check for holes
@@ -63,14 +65,17 @@ public interface ModifiableHotel extends Hotel {
     <T extends PriceDescriber> Set<T> getPricesOf(Class<T> priceType);
 
     /**
-     * Returns a modifiable set of all the rooms in the hotel.
+     * Returns a modifiable list of all the rooms in the hotel. The list does
+     * not allow duplicate or null elements.
      * 
      * @return the set of rooms
      */
-    Set<ModifiableRoom> getRooms();
+    List<ModifiableRoom> getRooms();
 
     /**
-     * Returns a modifiable set of all the stays in the hotel.
+     * Returns a modifiable set of all the stays in the hotel. This is a
+     * synchronized set, therefore iteration over this set should be in a
+     * synchronized block or method.
      * 
      * @return the set of stays
      */

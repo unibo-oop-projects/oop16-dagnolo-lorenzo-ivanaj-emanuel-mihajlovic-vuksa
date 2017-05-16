@@ -102,7 +102,7 @@ public class InactiveStayManager extends StayManager {
                 .anyMatch(personPrice -> !Hotel.instance().getPriceView(PersonPriceDescriber.class).contains(people))) {
             throw new MissingEntityException(PersonPriceDescriber.class);
         }
-        final ModifiableOccupation newOccupation = new OccupationImpl(this.getStay(), (ModifiableRoom) room, people);
+        final ModifiableOccupation newOccupation = ModifiableOccupation.create(this.getStay(), (ModifiableRoom) room, people);
         ((ModifiableRoom) room).getOccupations().add(newOccupation);
         return this.getStay().getOccupations().add(newOccupation);
 

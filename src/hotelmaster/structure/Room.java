@@ -8,7 +8,7 @@ import hotelmaster.reservations.Occupation;
 
 /**
  * A room identified by an ID. Contains its type, extras and currently reserved
- * stays through a set of Occupations.
+ * stays through a set of Occupations. Comparison is done based on the ID.
  */
 public interface Room extends Comparable<Room>, HotelEntity {
 

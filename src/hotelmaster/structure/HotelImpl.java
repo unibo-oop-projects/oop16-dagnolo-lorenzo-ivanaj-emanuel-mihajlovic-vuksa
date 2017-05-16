@@ -3,6 +3,7 @@ package hotelmaster.structure;
 import java.time.LocalTime;
 import java.util.Collections;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -11,6 +12,7 @@ import java.util.TreeSet;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 
+import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Ordering;
 import com.google.common.collect.TreeMultimap;
 
@@ -19,8 +21,8 @@ import hotelmaster.reservations.Client;
 import hotelmaster.reservations.ModifiableStay;
 import hotelmaster.reservations.Stay;
 import hotelmaster.reservations.StayCleanup;
-import hotelmaster.utility.collections.CollectionOperation;
-import hotelmaster.utility.collections.TriggeringSet;
+import hotelmaster.utility.collections.TriggeringOperation;
+import hotelmaster.utility.collections.TriggeringNoDupsList;
 import hotelmaster.utility.collections.TypeSetMap;
 
 /**
@@ -30,7 +32,7 @@ public class HotelImpl implements ModifiableHotel {
 
     private final TypeSetMap<PriceDescriber> priceDescribers;
     private final Map<Integer, AtomicInteger> floors;
-    private final TriggeringSet<ModifiableRoom> rooms;
+    private final List<ModifiableRoom> rooms;
     private final Set<Client> clients;
     private final Set<ModifiableStay> stays;
     private final TreeMultimap<Integer, Integer> floorGaps;
@@ -40,49 +42,51 @@ public class HotelImpl implements ModifiableHotel {
     HotelImpl() {
         this.priceDescribers = TypeSetMap.create();
         this.floors = new TreeMap<>();
-        this.rooms = new TriggeringSet<>();
         this.clients = new TreeSet<>();
-        this.stays = new TreeSet<>();
+        // Since the StayCleanup object relies on a thread in order to remove
+        // old stays, the structure needs to be synchronized
+        this.stays = Collections.synchronizedSet(new TreeSet<>());
         this.floorGaps = TreeMultimap.create(Ordering.natural(), Ordering.natural());
-        this.rooms.addConsumer(CollectionOperation.REMOVE, new Consumer<ModifiableRoom>() {
-            // Adds the removed room to the gaps, if it was between rooms (if it
-            // is the last room on the floor, there is no gap when it gets
-            // removed)
+        this.rooms = new TriggeringNoDupsList<>();
+        ((TriggeringNoDupsList<ModifiableRoom>) this.rooms).addConsumer(TriggeringOperation.REMOVE,
+                new Consumer<ModifiableRoom>() {
+                    // Adds the removed room to the gaps, if it was between
+                    // rooms (if it
+                    // is the last room on the floor, there is no gap when it
+                    // gets
+                    // removed)
 
-            private final TreeMultimap<Integer, Integer> innerFloorGaps = floorGaps;
+                    private final TreeMultimap<Integer, Integer> innerFloorGaps = floorGaps;
 
-            @Override
-            public void accept(final ModifiableRoom t) {
-                /* 
-                 * 1. Finds the room "A" on t's floor with the highest number-on-floor
-                 * 2. Checks if t's number-on-floor is A's number-on-floor
-                 * 3. Adds the gap if A and t are not the same
-                 * */
-                final Optional<ModifiableRoom> highestRoom = rooms.stream()
-                        .filter(room -> room.getID().getFloor() == t.getID().getFloor())
-                        .max((room1, room2) -> room1.compareTo(room2));
-                if (highestRoom.isPresent() && highestRoom.get().equals(t)) {
-                    innerFloorGaps.get(t.getID().getFloor()).add(t.getID().getNumberOnFloor());
-                }
-            }
+                    @Override
+                    public void accept(final ModifiableRoom t) {
+                        /* 
+                         * 1. Finds the room "A" on t's floor with the highest number-on-floor
+                         * 2. Checks if t's number-on-floor is A's number-on-floor
+                         * 3. Adds the gap if A and t are not the same
+                         * */
+                        final Optional<ModifiableRoom> highestRoom = rooms.stream()
+                                .filter(room -> room.getID().getFloor() == t.getID().getFloor())
+                                .max((room1, room2) -> room1.compareTo(room2));
+                        if (highestRoom.isPresent() && highestRoom.get().equals(t)) {
+                            innerFloorGaps.get(t.getID().getFloor()).add(t.getID().getNumberOnFloor());
+                        }
+                    }
 
-        });
-        this.rooms.addConsumer(CollectionOperation.ADD, new Consumer<ModifiableRoom>() {
-            // Removes the added room from the gaps, if it was between rooms
+                });
+        ((TriggeringNoDupsList<ModifiableRoom>) this.rooms).addConsumer(TriggeringOperation.ADD,
+                new Consumer<ModifiableRoom>() {
+                    // Removes the added room from the gaps, if it was between
+                    // rooms
 
-            private final TreeMultimap<Integer, Integer> innerFloorGaps = floorGaps;
+                    private final TreeMultimap<Integer, Integer> innerFloorGaps = floorGaps;
 
-            @Override
-            public void accept(final ModifiableRoom t) {
-                innerFloorGaps.get(t.getID().getFloor()).remove(t.getID().getNumberOnFloor());
-            }
+                    @Override
+                    public void accept(final ModifiableRoom t) {
+                        innerFloorGaps.get(t.getID().getFloor()).remove(t.getID().getNumberOnFloor());
+                    }
 
-        });
-    }
-
-    @Override
-    public boolean addClient(final Client client) {
-        return clients.add(client);
+                });
     }
 
     @Override
@@ -101,8 +105,8 @@ public class HotelImpl implements ModifiableHotel {
     }
 
     @Override
-    public Set<Room> getRoomView() {
-        return Collections.unmodifiableSet(this.rooms);
+    public List<Room> getRoomView() {
+        return Collections.unmodifiableList(this.rooms);
     }
 
     @Override
@@ -113,11 +117,6 @@ public class HotelImpl implements ModifiableHotel {
     @Override
     public Set<Client> getClientView() {
         return Collections.unmodifiableSet(this.clients);
-    }
-
-    @Override
-    public HotelManager getHotelManager() {
-        return new HotelManagerImpl();
     }
 
     @Override
@@ -161,7 +160,7 @@ public class HotelImpl implements ModifiableHotel {
             floorGapsValid.put(floor, true);
         }
         */
-        return floorGaps.get(floor).iterator();
+        return ImmutableSet.copyOf(floorGaps.get(floor)).iterator();
     }
 
     @Override
@@ -170,7 +169,7 @@ public class HotelImpl implements ModifiableHotel {
     }
 
     @Override
-    public Set<ModifiableRoom> getRooms() {
+    public List<ModifiableRoom> getRooms() {
         return this.rooms;
     }
 

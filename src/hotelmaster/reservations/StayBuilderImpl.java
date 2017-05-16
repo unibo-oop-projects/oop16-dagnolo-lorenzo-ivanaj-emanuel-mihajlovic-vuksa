@@ -101,13 +101,13 @@ public class StayBuilderImpl implements StayBuilder {
     @Override
     public void complete() throws IllegalStateException {
         finalizedCheck();
-        final ModifiableStay stay = new StayImpl();
+        final ModifiableStay stay = ModifiableStay.create();
         /*
          * Translates all of the key-value pairs in the map "occupations" to
          * actual occupations and adds them to the stay and to the relevant room
          */
         for (final ModifiableRoom room : occupations.keySet()) {
-            final ModifiableOccupation occupation = new OccupationImpl(stay, room, occupations.get(room));
+            final ModifiableOccupation occupation = ModifiableOccupation.create(stay, room, occupations.get(room));
             room.getOccupations().add(occupation);
             stay.getOccupations().add(occupation);
         }
@@ -117,7 +117,10 @@ public class StayBuilderImpl implements StayBuilder {
         for (final StayExtraPriceDescriber extra : extras) {
             stay.getExtras().add(extra);
         }
-        ModifiableHotel.instance().getStays().add(stay);
+        synchronized (ModifiableHotel.instance().getStays()) {
+            ModifiableHotel.instance().getStays().add(stay);
+        }
+        ModifiableHotel.instance().getClients().add(this.client);
         finalized = true;
     }
 

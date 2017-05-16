@@ -1,5 +1,6 @@
 package hotelmaster.structure;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -13,15 +14,6 @@ import hotelmaster.reservations.Stay;
  * {@link Stay}s and {@link Client}s.
  */
 public interface Hotel {
-
-    /**
-     * Adds a client to the hotel.
-     * 
-     * @param client
-     *            the client to be added
-     * @return whether the operation failed or succeeded
-     */
-    boolean addClient(Client client);
 
     /**
      * Returns the floors in the hotel and the highest room number in each
@@ -59,7 +51,7 @@ public interface Hotel {
      * 
      * @return the unmodifiable set of rooms
      */
-    Set<Room> getRoomView();
+    List<Room> getRoomView();
 
     /**
      * Returns all the stays in the hotel. This Set may not be modified.
@@ -75,13 +67,6 @@ public interface Hotel {
      * @return the unmodifiable set of clients
      */
     Set<Client> getClientView();
-
-    /**
-     * Returns the {@link HotelManager} associated with this hotel.
-     * 
-     * @return the HotelManager
-     */
-    HotelManager getHotelManager();
 
     /**
      * Returns the singleton instance of the hotel, accordingly loaded.

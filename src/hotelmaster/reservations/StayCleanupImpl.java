@@ -22,14 +22,16 @@ public class StayCleanupImpl implements StayCleanup {
         final long delay = ChronoUnit.MINUTES.between(LocalTime.now(), callTime);
         scheduler = Executors.newScheduledThreadPool(1);
         scheduler.schedule(() -> {
-            final Set<ModifiableStay> toRemove = ModifiableHotel.instance().getStays().stream()
-                    .filter(stay -> stay.getState() == StayState.INACTIVE
-                            && stay.getDates().getBeginning().isAfter(LocalDate.now()))
-                    .collect(Collectors.toSet());
+            final Set<ModifiableStay> allStays = ModifiableHotel.instance().getStays();
+            final Set<ModifiableStay> toRemove = allStays.stream().filter(stay -> stay.getState() == StayState.INACTIVE
+                    && stay.getDates().getBeginning().isAfter(LocalDate.now())).collect(Collectors.toSet());
             for (final ModifiableStay stay : toRemove) {
                 final StayManager manager = stay.getStayManager();
                 if (manager instanceof InactiveStayManager) {
                     ((InactiveStayManager) manager).cancel();
+                    synchronized (allStays) {
+                        allStays.remove(stay);
+                    }
                 }
             }
             ModifiableHotel.instance().activateStayCleanupTimer(callTime);

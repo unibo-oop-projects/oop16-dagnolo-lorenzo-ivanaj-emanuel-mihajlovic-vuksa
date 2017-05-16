@@ -1,6 +1,8 @@
 package hotelmaster.structure;
 
+import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.List;
 
 import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.exceptions.RoomRemovalException;
@@ -60,7 +62,7 @@ public class HotelManagerImpl implements HotelManager {
         if (!Hotel.instance().hasPriceDescriber(template.getRoomType().get())) {
             throw new MissingEntityException(RoomTypePriceDescriber.class);
         }
-        int roomsToAdd = amount;
+        int amountOfRooms = amount;
         final Iterator<Integer> gaps = ModifiableHotel.instance().getFloorGaps(floor);
         /*
          * While there are rooms to add:
@@ -73,18 +75,20 @@ public class HotelManagerImpl implements HotelManager {
          * 
          * 4.   Adds the room to the hotel.
          */
-        while (roomsToAdd > 0) {
-            roomsToAdd--;
+        final List<ModifiableRoom> roomsToAdd = new ArrayList<>(amount);
+        while (amountOfRooms > 0) {
+            amountOfRooms--;
             final int roomNumber = gaps.hasNext() ? gaps.next()
                     : (int) Hotel.instance().getRoomView().stream().filter(room -> room.getID().getFloor() == floor)
                             .count();
-            final ModifiableRoom newRoom = ModifiableRoom.blank(floor, roomNumber);
+            final ModifiableRoom newRoom = ModifiableRoom.create(floor, roomNumber);
             for (final RoomExtraPriceDescriber extra : template.getRoomExtras()) {
                 newRoom.getExtras().add(extra);
             }
             newRoom.setType(template.getRoomType().get());
-            ModifiableHotel.instance().getRooms().add(newRoom);
+            roomsToAdd.add(newRoom);
         }
+        ModifiableHotel.instance().getRooms().addAll(roomsToAdd);
     }
 
     @Override
@@ -95,12 +99,6 @@ public class HotelManagerImpl implements HotelManager {
         if (!room.getOccupationsView().isEmpty()) {
             throw new RoomRemovalException("The room has stays associated to it");
         }
-    }
-
-    @Override
-    public RoomTemplate getBlankRoomTemplate() {
-        // TODO Auto-generated method stub
-        return null;
     }
 
     @SuppressWarnings("unchecked")

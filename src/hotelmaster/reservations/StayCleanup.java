@@ -5,7 +5,7 @@ import java.time.LocalTime;
 /**
  * Periodically cleans the inactive stays which are past their beginning date.
  * The cleanup happens the day after the stays' beginning. At the end of a
- * cleanup, the next cleanup should be called.
+ * cleanup, the next cleanup should be automatically called.
  */
 public interface StayCleanup {
 

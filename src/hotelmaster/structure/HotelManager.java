@@ -82,10 +82,11 @@ public interface HotelManager {
     void removeRoom(Room room) throws RoomRemovalException, IllegalArgumentException;
 
     /**
-     * Returns a blank RoomTemplate linked to this hotel's room extras and
-     * types.
+     * Instances a new {@link HotelManager}.
      * 
-     * @return the blank RoomTemplate
+     * @return the new instance
      */
-    RoomTemplate getBlankRoomTemplate();
+    static HotelManager create() {
+        return new HotelManagerImpl();
+    }
 }

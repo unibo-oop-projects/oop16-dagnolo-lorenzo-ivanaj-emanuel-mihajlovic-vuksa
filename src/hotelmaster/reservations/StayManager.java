@@ -3,6 +3,7 @@ package hotelmaster.reservations;
 import java.time.LocalDate;
 
 import hotelmaster.exceptions.OccupiedRoomException;
+import hotelmaster.structure.ModifiableHotel;
 import hotelmaster.utility.time.FixedPeriod;
 
 /**
@@ -34,6 +35,7 @@ public class StayManager {
         for (final ModifiableOccupation occupation : this.stay.getOccupations()) {
             occupation.getModifiableRoom().getOccupations().remove(occupation);
         }
+        ModifiableHotel.instance().getClients().remove(this.stay.getClient());
         this.stay.close();
     }
 
@@ -96,7 +98,7 @@ public class StayManager {
      *            the stay of whose stay manager will be returned
      * @return the stay manager
      */
-    protected static StayManager getStayManager(final ModifiableStay stay) {
+    public static StayManager getStayManager(final ModifiableStay stay) {
         switch (stay.getState()) {
         case ACTIVE:
             return new ActiveStayManager(stay);
