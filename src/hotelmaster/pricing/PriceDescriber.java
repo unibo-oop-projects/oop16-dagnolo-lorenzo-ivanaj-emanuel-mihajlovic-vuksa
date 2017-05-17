@@ -1,17 +1,18 @@
 package hotelmaster.pricing;
 
 import hotelmaster.structure.HotelEntity;
+import hotelmaster.utility.numbers.StoredOperation;
 
 /**
  * The base class describing a price. This class should never be instanced,
  * instead it should be only used as superclass for specialized types of prices.
  */
-public abstract class PriceDescriber implements Comparable<PriceDescriber>, HotelEntity {
+public class PriceDescriber implements Comparable<PriceDescriber>, HotelEntity {
 
     private final String description;
-    private final Price price;
+    private final StoredOperation price;
 
-    PriceDescriber(final String description, final Price price) {
+    PriceDescriber(final String description, final StoredOperation price) {
         this.description = description;
         this.price = price;
     }
@@ -30,18 +31,9 @@ public abstract class PriceDescriber implements Comparable<PriceDescriber>, Hote
      * 
      * @return the price
      */
-    public Price getPrice() {
+    public StoredOperation getPrice() {
         return price;
     }
-
-    /**
-     * Returns whether the given instantiable PriceDescriber is a single-type,
-     * meaning that in the structure it is contained in there is only one
-     * instance of such PriceDescriber.
-     * 
-     * @return whether the given PriceDescriber is single-type or not
-     */
-    public abstract boolean isSingleType();
 
     @Override
     public int hashCode() {

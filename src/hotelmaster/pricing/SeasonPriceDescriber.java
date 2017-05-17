@@ -1,5 +1,6 @@
 package hotelmaster.pricing;
 
+import hotelmaster.utility.numbers.Product;
 import hotelmaster.utility.time.FixedPeriod;
 
 /**
@@ -19,7 +20,7 @@ public class SeasonPriceDescriber extends PriceDescriber {
      * @param duration
      *            the duration of the season
      */
-    public SeasonPriceDescriber(final String description, final Percentage price, final FixedPeriod duration) {
+    public SeasonPriceDescriber(final String description, final Product price, final FixedPeriod duration) {
         super(description, price);
         this.seasonDuration = duration;
     }
@@ -32,10 +33,4 @@ public class SeasonPriceDescriber extends PriceDescriber {
     public FixedPeriod getPeriod() {
         return this.seasonDuration;
     }
-
-    @Override
-    public boolean isSingleType() {
-        return false;
-    }
-
 }

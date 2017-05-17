@@ -1,11 +1,14 @@
 package hotelmaster.pricing;
 
+import hotelmaster.utility.numbers.Sum;
+import hotelmaster.utility.numbers.Product;
+
 /**
  * The price for the stay's type.
  */
 public class RoomTypePriceDescriber extends RoomPriceDescriber {
 
-    private final Percentage missingPrice;
+    private final Product missingPrice;
     private final int maxPeople;
 
     /**
@@ -22,7 +25,7 @@ public class RoomTypePriceDescriber extends RoomPriceDescriber {
      *            the maximum amount of people each room of this type can
      *            contain
      */
-    public RoomTypePriceDescriber(final String description, final Additive price, final Percentage missingPrice,
+    public RoomTypePriceDescriber(final String description, final Sum price, final Product missingPrice,
             final int maxPeople) {
         super(description, price);
         if (maxPeople < 1) {
@@ -37,7 +40,7 @@ public class RoomTypePriceDescriber extends RoomPriceDescriber {
      * 
      * @return the price
      */
-    public Percentage getMissingPrice() {
+    public Product getMissingPrice() {
         return this.missingPrice;
     }
 
@@ -49,10 +52,4 @@ public class RoomTypePriceDescriber extends RoomPriceDescriber {
     public int getMaxPeople() {
         return this.maxPeople;
     }
-
-    @Override
-    public boolean isSingleType() {
-        return true;
-    }
-
 }

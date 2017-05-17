@@ -1,5 +1,7 @@
 package hotelmaster.pricing;
 
+import hotelmaster.utility.numbers.Product;
+
 /**
  * The price for a room's type.
  */
@@ -13,14 +15,8 @@ public class StayTypePriceDescriber extends PriceDescriber {
      * @param price
      *            the price
      */
-    public StayTypePriceDescriber(final String description, final Percentage price) {
+    public StayTypePriceDescriber(final String description, final Product price) {
         super(description, price);
         // TODO Auto-generated constructor stub
     }
-
-    @Override
-    public boolean isSingleType() {
-        return true;
-    }
-
 }

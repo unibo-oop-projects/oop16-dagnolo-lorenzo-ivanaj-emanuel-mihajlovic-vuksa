@@ -1,5 +1,7 @@
 package hotelmaster.pricing;
 
+import hotelmaster.utility.numbers.Sum;
+
 /**
  * The price for a room's extra.
  */
@@ -13,13 +15,7 @@ public class RoomExtraPriceDescriber extends RoomPriceDescriber {
      * @param price
      *            the price
      */
-    public RoomExtraPriceDescriber(final String description, final Additive price) {
+    public RoomExtraPriceDescriber(final String description, final Sum price) {
         super(description, price);
     }
-
-    @Override
-    public boolean isSingleType() {
-        return false;
-    }
-
 }
