@@ -1,6 +1,11 @@
 package hotelmaster.reservations;
 
+import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import hotelmaster.structure.ModifiableHotel;
 
 /**
  * Periodically cleans the inactive stays which are past their beginning date.
@@ -13,6 +18,24 @@ public interface StayCleanup {
      * Aborts this stay cleanup.
      */
     void abort();
+
+    /**
+     * Cleans the stays.
+     */
+    static void call() {
+        final Set<ModifiableStay> allStays = ModifiableHotel.instance().getStays();
+        final Set<ModifiableStay> toRemove = allStays.stream().filter(stay -> stay.getState() == StayState.INACTIVE
+                && stay.getDates().getBeginning().isAfter(LocalDate.now())).collect(Collectors.toSet());
+        for (final ModifiableStay stay : toRemove) {
+            final StayManager manager = stay.getStayManager();
+            if (manager instanceof InactiveStayManager) {
+                ((InactiveStayManager) manager).cancel();
+                synchronized (allStays) {
+                    allStays.remove(stay);
+                }
+            }
+        }
+    }
 
     /**
      * Creates a new StayCleanup and sets it to run at the given time.

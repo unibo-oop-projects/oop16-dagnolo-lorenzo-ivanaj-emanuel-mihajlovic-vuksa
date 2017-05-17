@@ -5,7 +5,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.atomic.AtomicInteger;
 
 import hotelmaster.pricing.PriceDescriber;
 import hotelmaster.reservations.Client;
@@ -37,7 +36,7 @@ public interface ModifiableHotel extends Hotel {
      * 
      * @return the map representing the rooms on each floor
      */
-    Map<Integer, AtomicInteger> roomsOnFloors();
+    Map<Integer, Integer> getFloors();
 
     /**
      * Returns the number-on-floor integers of the non-existing rooms for the

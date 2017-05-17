@@ -1,7 +1,5 @@
 package hotelmaster.reservations;
 
-import java.time.LocalDate;
-
 import hotelmaster.structure.HotelEntity;
 
 /**
@@ -17,11 +15,11 @@ public interface Client extends Comparable<Client>, HotelEntity {
     String getNominative();
 
     /**
-     * Returns the birth date given by the client.
+     * Returns the residency country of the client.
      * 
-     * @return the birth date
+     * @return the country
      */
-    LocalDate getBirthDate();
+    String getCountry();
 
     /**
      * Returns the type of the document that the client used to register the
@@ -43,8 +41,8 @@ public interface Client extends Comparable<Client>, HotelEntity {
      * 
      * @param nominative
      *            the nominative
-     * @param birthDate
-     *            the date of birth
+     * @param country
+     *            the residency country of the client
      * @param document
      *            the document string
      * @param documentType
@@ -54,8 +52,8 @@ public interface Client extends Comparable<Client>, HotelEntity {
      *             the document string's length must be the same as the
      *             documentType.getFieldLength() value
      */
-    static Client create(final String nominative, final LocalDate birthDate, final DocumentType documentType,
+    static Client create(final String nominative, final String country, final DocumentType documentType,
             final String document) throws IllegalArgumentException {
-        return new ClientImpl(nominative, birthDate, documentType, document);
+        return new ClientImpl(nominative, country, documentType, document);
     }
 }

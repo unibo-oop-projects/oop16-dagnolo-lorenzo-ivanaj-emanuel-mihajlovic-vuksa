@@ -23,7 +23,7 @@ public class StayImpl implements ModifiableStay {
     StayImpl() {
         extras = new TreeSet<>();
         occupations = new TreeSet<>();
-        state = StayState.CLOSED;
+        state = StayState.INACTIVE;
     }
 
     @Override

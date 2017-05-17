@@ -3,7 +3,6 @@ package hotelmaster.structure;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.atomic.AtomicInteger;
 
 import hotelmaster.pricing.PriceDescriber;
 import hotelmaster.reservations.Client;
@@ -21,7 +20,7 @@ public interface Hotel {
      * 
      * @return the floors in an immutable map
      */
-    Map<Integer, AtomicInteger> getFloorView();
+    Map<Integer, Integer> getFloorView();
 
     /**
      * Returns the PriceDescribers of a certain given type. This Set may not be

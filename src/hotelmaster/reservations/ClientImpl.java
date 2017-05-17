@@ -1,20 +1,18 @@
 package hotelmaster.reservations;
 
-import java.time.LocalDate;
-
 /**
  * The implementation of the Client interface.
  */
 public class ClientImpl implements Client {
 
     private final String nominative;
-    private final LocalDate birthDate;
+    private final String country;
     private final DocumentType docType;
     private final String document;
 
-    ClientImpl(final String nominative, final LocalDate birthDate, final DocumentType docType, final String document) {
+    ClientImpl(final String nominative, final String country, final DocumentType docType, final String document) {
         this.nominative = nominative;
-        this.birthDate = birthDate;
+        this.country = country;
         this.docType = docType;
         this.document = document;
     }
@@ -25,13 +23,13 @@ public class ClientImpl implements Client {
     }
 
     @Override
-    public String getNominative() {
-        return this.nominative;
+    public String getCountry() {
+        return this.country;
     }
 
     @Override
-    public LocalDate getBirthDate() {
-        return this.birthDate;
+    public String getNominative() {
+        return this.nominative;
     }
 
     @Override

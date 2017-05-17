@@ -60,10 +60,10 @@ public class StayBuilderImpl implements StayBuilder {
     }
 
     @Override
-    public StayBuilder setClient(final Client client) throws MissingEntityException, IllegalStateException {
+    public StayBuilder setClient(final Client client) throws IllegalStateException, IllegalArgumentException {
         firstStepCheck();
-        if (!Hotel.instance().getClientView().contains(client)) {
-            throw new MissingEntityException(Client.class);
+        if (Hotel.instance().getClientView().contains(client)) {
+            throw new IllegalArgumentException("The given client already has a stay");
         }
         this.client = client;
         return this;

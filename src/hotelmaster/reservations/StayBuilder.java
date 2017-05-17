@@ -7,6 +7,7 @@ import hotelmaster.exceptions.OccupiedRoomException;
 import hotelmaster.pricing.PersonPriceDescriber;
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.pricing.StayTypePriceDescriber;
+import hotelmaster.structure.Hotel;
 import hotelmaster.structure.Room;
 import hotelmaster.utility.time.FixedPeriod;
 
@@ -43,17 +44,18 @@ public interface StayBuilder {
             throws MissingEntityException, IllegalArgumentException, IllegalStateException, OccupiedRoomException;
 
     /**
-     * Sets the client of this Stay.
+     * Sets the {@link Client} of this {@link Stay} and adds the given
+     * {@link Client} to the {@link Hotel}.
      * 
      * @param client
      *            the client to be set
      * @return this StayBuilder instance
      * @throws IllegalStateException
      *             the StayBuilder is already past step 1
-     * @throws MissingEntityException
-     *             the given client does not exist in the hotel
+     * @throws IllegalArgumentException
+     *             the Hotel already has a stay for the given client
      */
-    StayBuilder setClient(Client client) throws IllegalStateException, MissingEntityException;
+    StayBuilder setClient(Client client) throws IllegalStateException, IllegalArgumentException;
 
     /**
      * Sets the beginning and end dates of this Stay.

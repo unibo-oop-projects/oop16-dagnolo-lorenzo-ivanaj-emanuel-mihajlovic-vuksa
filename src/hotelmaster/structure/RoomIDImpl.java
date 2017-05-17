@@ -7,6 +7,7 @@ public class RoomIDImpl implements RoomID {
 
     private final int floor;
     private final int numberOnFloor;
+    private static final char ROOM_FLOOR_SEPARATOR = ':';
 
     RoomIDImpl(final int floor, final int numberOnFloor) {
         this.floor = floor;
@@ -26,7 +27,8 @@ public class RoomIDImpl implements RoomID {
     @Override
     public String getFullID() {
         final StringBuilder fullID = new StringBuilder();
-        int roomZeros = (int) Math.log10((double) numberOnFloor / Hotel.instance().getFloorView().get(numberOnFloor).doubleValue());
+        int roomZeros = (int) Math.log10((double) numberOnFloor
+                / Hotel.instance().getFloorView().values().stream().max(Integer::max).get().doubleValue());
         int floorZeros = (int) Math.log10((double) floor / (double) Hotel.instance().getFloorView().size());
         final String trailingZero = "0";
         while (floorZeros > 0) {
@@ -34,6 +36,7 @@ public class RoomIDImpl implements RoomID {
             fullID.append(trailingZero);
         }
         fullID.append(floor);
+        fullID.append(ROOM_FLOOR_SEPARATOR);
         while (roomZeros > 0) {
             roomZeros--;
             fullID.append(trailingZero);
