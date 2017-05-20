@@ -9,10 +9,12 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.Toolkit;
-import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.Month;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Locale;
 
 import javax.swing.BorderFactory;
@@ -23,11 +25,10 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-import javax.swing.border.Border;
 
 import com.toedter.calendar.JDateChooser;
 
-import javafx.util.converter.LocalDateStringConverter;
+import hotelmaster.reservations.StayBuilder;
 
 /**
  * - Questa e la fase di registrazione o prenotazione, dove il segretario
@@ -113,6 +114,10 @@ public class FaseRegistrazione {
 	private LocalDate ing;
 	private LocalDate ex;
 	private JTextField text;
+	private StayBuilder staybuilder;
+	private List<String> isoCountry;
+	private List<String> countries;
+	private JComboBox<Object> paese;
 
 	public FaseRegistrazione() {
 		this.frame = new JFrame("Hotel Master - Registrazione/Prenotazione");
@@ -133,6 +138,13 @@ public class FaseRegistrazione {
 				"Patente", "Permesso di soggiorno", "Tessera sanitaria" };
 		final String[] strTipoDiSoggiorno = new String[] { "", " Pensione Completa ", " Mezza Pensione ",
 				" Solo Stanza" };
+		this.isoCountry = new ArrayList<>(Arrays.asList(Locale.getISOCountries()));
+		this.countries = new ArrayList<>();
+		for (String code : this.isoCountry) {
+			Locale country = new Locale("", code);
+			countries.add(country.getDisplayCountry());
+		}
+
 		this.dataGgIngresso = new SimpleDateFormat("dd");
 		this.dataMmIngresso = new SimpleDateFormat("MM");
 		this.dataAaIngresso = new SimpleDateFormat("yyyy");
@@ -173,12 +185,12 @@ public class FaseRegistrazione {
 		this.grid.gridy = 1;
 		this.grid.insets = new Insets(10, 10, 10, 10);
 		this.pannelloPrenotazione.add(this.label_luogo, this.grid);
-		this.luogo = new JTextField(20);
-		this.luogo.setBackground(Color.yellow);
+		this.paese = new JComboBox<>(this.countries.toArray());
+		this.paese.setBackground(Color.YELLOW);
 		this.grid.gridx = 1;
 		this.grid.gridy = 1;
 		this.grid.insets = new Insets(10, 10, 10, 10);
-		this.pannelloPrenotazione.add(this.luogo, this.grid);
+		this.pannelloPrenotazione.add(this.paese, this.grid);
 		this.label_documento = new JLabel("Inserisci tipo di documento* ");
 		this.label_documento.setBorder(BorderFactory.createEmptyBorder(0, 40, 0, 0));
 		this.grid.gridx = 2;
@@ -269,14 +281,6 @@ public class FaseRegistrazione {
 		this.grid.gridy = 4;
 		this.pannelloPrenotazione.add(this.dateExit, this.grid);
 		this.continua.addActionListener(a -> {
-			this.name = this.nome.getText();
-			this.surname = this.cognome.getText();
-			this.birthPlace = this.luogo.getText();
-			this.document = (String) this.documento.getSelectedItem();
-			this.docNumber = this.numeroDocumento.getText();
-			this.telNumber = this.telefono.getText();
-			this.boardType = (String) this.tipoPensione.getSelectedItem();
-			this.giorniSogg = this.durataSoggiorno.getText();
 			if (this.numeroDocumento.getText().length() == 0 || this.document == "" || this.boardType == ""
 					|| this.nome.getText().length() == 0 || this.cognome.getText().length() == 0) {
 				JOptionPane.showMessageDialog(this.frame, "Completa tutti i campi con *", "Errore registrazione",
@@ -329,6 +333,13 @@ public class FaseRegistrazione {
 				int risp = JOptionPane.showConfirmDialog(this.frame, "Sei sicuro di voler confermare?", "Conferma",
 						JOptionPane.YES_OPTION);
 				if (risp == JOptionPane.YES_OPTION) {
+					this.name = this.nome.getText();
+					this.surname = this.cognome.getText();
+					this.document = (String) this.documento.getSelectedItem();
+					this.docNumber = this.numeroDocumento.getText();
+					this.telNumber = this.telefono.getText();
+					this.boardType = (String) this.tipoPensione.getSelectedItem();
+					this.giorniSogg = this.durataSoggiorno.getText();
 					this.numeroDocumento.setBackground(Color.GREEN);
 					this.rispggEn = Integer.parseInt(this.dataGgIngresso.format(this.dateEnter.getDate()));
 					this.rispmmEn = Integer.parseInt(this.dataMmIngresso.format(this.dateEnter.getDate()));
@@ -336,13 +347,18 @@ public class FaseRegistrazione {
 					this.rispggEx = Integer.parseInt(this.dataGgUscita.format(this.dateExit.getDate()));
 					this.rispmmEx = Integer.parseInt(this.dataMmUscita.format(this.dateExit.getDate()));
 					this.rispaaEx = Integer.parseInt(this.dataAaUscita.format(this.dateExit.getDate()));
-					System.out.println(this.rispggEn);
-					System.out.println(this.rispmmEn);
-					System.out.println(this.rispaaEn);
 					this.ing = LocalDate.of(this.rispaaEn, Month.of(this.rispmmEn), this.rispggEn);
 					this.ex = LocalDate.of(this.rispaaEx, Month.of(this.rispmmEx), this.rispggEx);
+					/*
+					 * this.staybuilder = StayBuilder.create();
+					 * this.staybuilder.setClient(Client.create(this.name, null,
+					 * this.document)); // TODO
+					 * this.staybuilder.setDates(FixedPeriod.of(ing, ex));
+					 * this.staybuilder.setType(); // TODO
+					 * this.staybuilder.addExtra(stayExtra); // TODO
+					 */
 					this.frame.setVisible(false);
-					this.scelta = new SceltaCamere();
+					this.scelta = new SceltaCamere(/* staybuilder */);
 				}
 			}
 		});
