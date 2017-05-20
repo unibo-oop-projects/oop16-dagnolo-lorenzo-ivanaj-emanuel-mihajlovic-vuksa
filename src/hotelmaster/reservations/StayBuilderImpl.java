@@ -17,9 +17,9 @@ import hotelmaster.structure.Room;
 import hotelmaster.utility.time.FixedPeriod;
 
 /**
- * An implementation of StayBuilder which creates the stay in the hotel without
+ * An implementation of StayBuilder which creates the stay in the hotel while
  * checking whether entities such as Price Describers exist/are active in the
- * hotel or not.
+ * hotel or not. Exposes protected methods to set its fields for its subclasses.
  */
 public class StayBuilderImpl implements StayBuilder {
 
@@ -55,7 +55,7 @@ public class StayBuilderImpl implements StayBuilder {
         if (room.getType().getMaxPeople() < people.values().stream().mapToInt((e) -> e).sum()) {
             throw new IllegalArgumentException("The room cannot hold the given amount of people");
         }
-        this.occupations.put((ModifiableRoom) room, people);
+        this.innerAddRoom(room, people);
         return this;
     }
 
@@ -65,14 +65,14 @@ public class StayBuilderImpl implements StayBuilder {
         if (Hotel.instance().getClientView().contains(client)) {
             throw new IllegalArgumentException("The given client already has a stay");
         }
-        this.client = client;
+        this.innerSetClient(client);
         return this;
     }
 
     @Override
     public StayBuilder setDates(final FixedPeriod dates) throws IllegalStateException {
         firstStepCheck();
-        this.dates = dates;
+        this.innerSetDates(dates);
         return this;
     }
 
@@ -83,7 +83,7 @@ public class StayBuilderImpl implements StayBuilder {
         if (!Hotel.instance().hasPriceDescriber(stayType)) {
             throw new MissingEntityException(StayTypePriceDescriber.class);
         }
-        this.type = stayType;
+        this.innerSetType(stayType);
         return this;
     }
 
@@ -94,7 +94,7 @@ public class StayBuilderImpl implements StayBuilder {
         if (!Hotel.instance().hasPriceDescriber(stayExtra)) {
             throw new MissingEntityException(StayExtraPriceDescriber.class);
         }
-        this.extras.add(stayExtra);
+        this.innerAddExtra(stayExtra);
         return this;
     }
 
@@ -161,5 +161,58 @@ public class StayBuilderImpl implements StayBuilder {
         if (this.finalized) {
             throw new IllegalStateException("The builder is finalized and may not be used anymore");
         }
+    }
+
+    /**
+     * Adds the room, or sets the people to the given value if the room already
+     * exists.
+     * 
+     * @param room
+     *            the room
+     * @param people
+     *            the people
+     */
+    protected void innerAddRoom(final Room room, final Map<PersonPriceDescriber, Integer> people) {
+        this.occupations.put((ModifiableRoom) room, people);
+    }
+
+    /**
+     * Sets the client.
+     * 
+     * @param client
+     *            the client
+     */
+    protected void innerSetClient(final Client client) {
+        this.client = client;
+    }
+
+    /**
+     * Sets the dates.
+     * 
+     * @param dates
+     *            the dates
+     */
+    protected void innerSetDates(final FixedPeriod dates) {
+        this.dates = dates;
+    }
+
+    /**
+     * Sets the type of the stay.
+     * 
+     * @param stayType
+     *            the type of the stay
+     */
+    protected void innerSetType(final StayTypePriceDescriber stayType) {
+        this.type = stayType;
+    }
+
+    /**
+     * Adds an extra to the stay.
+     * 
+     * @param stayExtra
+     *            the extra
+     */
+    protected void innerAddExtra(final StayExtraPriceDescriber stayExtra) {
+        this.extras.add(stayExtra);
     }
 }
