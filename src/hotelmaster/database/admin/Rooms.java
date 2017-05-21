@@ -4,7 +4,6 @@ import java.sql.SQLException;
 
 import hotelmaster.exceptions.RoomRemovalException;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
-import hotelmaster.pricing.RoomTypePriceDescriber;
 import hotelmaster.structure.Room;
 /**
  * Manages the operations on the rooms (administrator level).
@@ -21,11 +20,10 @@ public interface Rooms {
 
     /**
      * Modify the room's type.
-     * @param type the new type of the room
      * @param r the room that has to be modified
      * @throws SQLException if a database access error occurs
      */
-    void modifyTypeOfRoom(RoomTypePriceDescriber type, Room r) throws SQLException;
+    void modifyTypeOfRoom(Room r) throws SQLException;
 
     /**
      * Associate an existing extra with a room. 

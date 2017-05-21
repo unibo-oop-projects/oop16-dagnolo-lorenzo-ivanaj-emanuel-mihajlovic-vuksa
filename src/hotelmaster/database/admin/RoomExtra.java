@@ -2,29 +2,29 @@ package hotelmaster.database.admin;
 
 import java.sql.SQLException;
 
-import hotelmaster.db.controller.QueryManagement;
-import hotelmaster.db.controller.QueryManagementImpl;
-import hotelmaster.exceptions.RoomRemovalException;
+import hotelmaster.db.controller.QueryManager;
+import hotelmaster.db.controller.QueryManagerImpl;
+import hotelmaster.exceptions.PriceDescriberRemovalException;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 
 /**
  * Manages the operations on room extras (administrator level).
  */
-public class RoomExtraImpl implements RoomExtra  {
+public class RoomExtra extends BasicPriceDescriberOperation<RoomExtraPriceDescriber> {
 
-    private final QueryManagement manager;
+    private final QueryManager manager;
     /**
      * 
      */
-    public RoomExtraImpl() {
-        this.manager = new QueryManagementImpl();
+    public RoomExtra() {
+        this.manager = new QueryManagerImpl();
     }
 
     @Override
-    public void createRoomExtra(final RoomExtraPriceDescriber extra) throws IllegalArgumentException {
+    public void create(final RoomExtraPriceDescriber extra) throws IllegalArgumentException {
         String query = "INSERT INTO ExtraCamera (descrizione, prezzo) VALUES (?,?)";
         try {
-            manager.prepareQuery(query).description(1, extra.getDescription())
+            manager.prepareQuery(query).string(1, extra.getDescription())
                                        .price(2, extra.getPrice().getValue())
                                        .update();
         } catch (SQLException e) {
@@ -33,22 +33,13 @@ public class RoomExtraImpl implements RoomExtra  {
     }
 
     @Override
-    public void removeRoomExtra(final RoomExtraPriceDescriber extra) throws RoomRemovalException {
-        String query = "DELETE FROM ExtraCamera WHERE descrizione = ?";
-        try {
-            manager.prepareQuery(query).description(1, extra.getDescription())
-                                       .delete();
-        } catch (SQLException e) {
-            throw new RoomRemovalException("The room extra cannot be removed", e);
-        }
+    public void removeType(final RoomExtraPriceDescriber extra) throws PriceDescriberRemovalException {
+       this.remove(extra, "ExtraCamera");
     }
 
     @Override
-    public void modifyPriceOfRoomExtra(final RoomExtraPriceDescriber extra) throws SQLException {
-        String query = "UPDATE ExtraCamera SET prezzo = ? WHERE descrizione = ? ";
-        manager.prepareQuery(query).price(1, extra.getPrice().getValue())
-                                   .description(2, extra.getDescription())
-                                   .update();
+    public void modifyPrice(final RoomExtraPriceDescriber extra) {
+        this.modify(extra, "ExtraCamera");
     }
 
 }
