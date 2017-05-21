@@ -1,5 +1,6 @@
 package hotelmaster.utility.collections;
 
+import java.util.Collection;
 import java.util.function.Consumer;
 
 /**
@@ -9,7 +10,7 @@ import java.util.function.Consumer;
  * @param <E>
  *            the type of the elements
  */
-public interface Triggering<E> {
+public interface TriggeringCollection<E> extends Collection<E> {
 
     /**
      * Adds the given action to the triggers, linking it to the operation.

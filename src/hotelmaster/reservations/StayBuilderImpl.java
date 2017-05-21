@@ -2,6 +2,7 @@ package hotelmaster.reservations;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
 
@@ -74,6 +75,11 @@ public class StayBuilderImpl implements StayBuilder {
         firstStepCheck();
         this.innerSetDates(dates);
         return this;
+    }
+
+    @Override
+    public Optional<FixedPeriod> getDates() {
+        return this.dates == null ? Optional.empty() : Optional.of(this.dates);
     }
 
     @Override

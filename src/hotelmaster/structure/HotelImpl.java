@@ -17,11 +17,13 @@ import com.google.common.collect.TreeMultimap;
 
 import hotelmaster.pricing.PriceDescriber;
 import hotelmaster.reservations.Client;
+import hotelmaster.reservations.DocumentType;
 import hotelmaster.reservations.ModifiableStay;
 import hotelmaster.reservations.Stay;
 import hotelmaster.reservations.StayCleanup;
-import hotelmaster.utility.collections.TriggeringOperation;
+import hotelmaster.utility.collections.TriggeringList;
 import hotelmaster.utility.collections.TriggeringNoDupsList;
+import hotelmaster.utility.collections.TriggeringOperation;
 import hotelmaster.utility.collections.TypeSetMap;
 
 /**
@@ -31,10 +33,12 @@ public class HotelImpl implements ModifiableHotel {
 
     private final TypeSetMap<PriceDescriber> priceDescribers;
     private final Map<Integer, Integer> floors;
-    private final TriggeringNoDupsList<ModifiableRoom> rooms;
+    private final TriggeringList<ModifiableRoom> rooms;
     private final Set<Client> clients;
     private final Set<ModifiableStay> stays;
     private final TreeMultimap<Integer, Integer> floorGaps;
+    // private final Set<DocumentType> documents;
+    // TODO: load the documents from the data source
     private StayCleanup stayCleanup;
     private static final ModifiableHotel SINGLETON = new HotelImpl();
 
@@ -92,6 +96,12 @@ public class HotelImpl implements ModifiableHotel {
     }
 
     @Override
+    public Set<DocumentType> getDocuments() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    @Override
     public <T extends PriceDescriber> Set<T> getPriceView(final Class<T> priceType) {
         return Collections.unmodifiableSet(this.priceDescribers.get(priceType));
     }
@@ -117,15 +127,23 @@ public class HotelImpl implements ModifiableHotel {
     }
 
     @Override
-    public int addFloor() {
-        this.floors.put(this.floors.size() + 1, 0);
+    public int addFloors(final int amount) {
+        int toRemove = amount;
+        while (toRemove > 0) {
+            this.floors.put(this.floors.size() + 1, 0);
+            toRemove--;
+        }
         return this.floors.size();
     }
 
     @Override
-    public int removeFloor() {
-        final int floorToRemove = Collections.max(this.floors.keySet());
-        this.floors.remove(floorToRemove);
+    public int removeFloors(final int amount) {
+        int toRemove = amount;
+        while (toRemove > 0) {
+            final int floorToRemove = Collections.max(this.floors.keySet());
+            this.floors.remove(floorToRemove);
+            toRemove--;
+        }
         return this.floors.size();
     }
 

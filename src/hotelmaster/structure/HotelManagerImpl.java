@@ -33,20 +33,24 @@ public class HotelManagerImpl implements HotelManager {
     }
 
     @Override
-    public int addFloor() {
-        return ModifiableHotel.instance().addFloor();
+    public int addFloors(final int amount) {
+        return ModifiableHotel.instance().addFloors(amount);
     }
 
     @Override
-    public int removeFloor() throws RoomRemovalException {
+    public int removeFloors(final int amount) throws RoomRemovalException {
+        int toRemove = amount;
         // gets the rooms on the last floor and checks if they have any stays
-        if (Hotel.instance().getRoomView().stream()
-                .filter(room -> room.getID().getFloor() == Hotel.instance().getFloorView().size()
-                        && !room.getOccupationsView().isEmpty())
-                .count() > 0) {
-            throw new RoomRemovalException("Cannot remove floor: it has occupied rooms");
+        while (toRemove > 0) {
+            final int floorToRemove = Hotel.instance().getFloorView().size() - toRemove;
+            if (Hotel.instance().getRoomView().stream()
+                    .filter(room -> room.getID().getFloor() == floorToRemove && !room.getOccupationsView().isEmpty())
+                    .count() > 0) {
+                throw new RoomRemovalException("Cannot remove floor" + floorToRemove + ": it has occupied rooms");
+            }
+            toRemove--;
         }
-        return ModifiableHotel.instance().removeFloor();
+        return ModifiableHotel.instance().removeFloors(amount);
     }
 
     @Override

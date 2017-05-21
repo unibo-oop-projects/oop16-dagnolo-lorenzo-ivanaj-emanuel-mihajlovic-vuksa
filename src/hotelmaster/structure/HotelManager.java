@@ -32,22 +32,28 @@ public interface HotelManager {
     <T extends PriceDescriber> boolean removePriceDescriber(T priceDescriber);
 
     /**
-     * Adds a top floor to the hotel.
+     * Adds a certain amount of top floors to the hotel.
      * 
-     * @return the number of the added floor
+     * @param amount
+     *            the amount of floors to add
+     * 
+     * @return the new top floor
      */
-    int addFloor();
+    int addFloors(int amount);
 
     /**
-     * Removes the top floor from the hotel, along with the rooms in it. This
-     * operation can fail if there is no top floor, or if a room in the top
-     * floor is associated with a stay.
+     * Removes a certain amount of flloors from the top of the hotel, along with
+     * the rooms in them. This operation can fail if there is no top floor, or
+     * if a room in the removed floor is associated with a stay.
      * 
-     * @return the number of floors on the hotel after the removal
+     * 
+     * @param amount
+     *            the amount of floors to remove
+     * @return the new top floor
      * @throws RoomRemovalException
-     *             the floor has rooms which are associated to a stay in it
+     *             the floors have rooms which are associated to a stay in it
      */
-    int removeFloor() throws RoomRemovalException;
+    int removeFloors(int amount) throws RoomRemovalException;
 
     /**
      * Adds an amount of rooms to a floor. All of the rooms will be instanced

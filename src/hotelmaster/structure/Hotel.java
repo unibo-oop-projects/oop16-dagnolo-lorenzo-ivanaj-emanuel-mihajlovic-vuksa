@@ -6,6 +6,7 @@ import java.util.Set;
 
 import hotelmaster.pricing.PriceDescriber;
 import hotelmaster.reservations.Client;
+import hotelmaster.reservations.DocumentType;
 import hotelmaster.reservations.Stay;
 
 /**
@@ -21,6 +22,13 @@ public interface Hotel {
      * @return the floors in an immutable map
      */
     Map<Integer, Integer> getFloorView();
+
+    /**
+     * Returns the types of documents avaliable.
+     * 
+     * @return the documents in an immutable set
+     */
+    Set<DocumentType> getDocuments();
 
     /**
      * Returns the PriceDescribers of a certain given type. This Set may not be

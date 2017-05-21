@@ -15,7 +15,7 @@ import com.google.common.collect.Multimap;
  * @param <E>
  *            the type of the list's elements
  */
-public class TriggeringNoDupsList<E> extends NoDupsList<E> implements Triggering<E> {
+public class TriggeringNoDupsList<E> extends NoDupsList<E> implements TriggeringList<E> {
 
     /**
      * 

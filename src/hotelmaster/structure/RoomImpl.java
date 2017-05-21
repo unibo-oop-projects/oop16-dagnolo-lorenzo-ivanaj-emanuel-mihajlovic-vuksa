@@ -9,6 +9,7 @@ import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
 import hotelmaster.reservations.ModifiableOccupation;
 import hotelmaster.reservations.Occupation;
+import hotelmaster.utility.time.FixedPeriod;
 
 /**
  * An implementation of the Room interface that extends OccupationBased in order
@@ -46,6 +47,12 @@ public class RoomImpl implements ModifiableRoom {
     @Override
     public Set<Occupation> getOccupationsView() {
         return ImmutableSet.copyOf(occupations);
+    }
+
+    @Override
+    public boolean isOccupiedOn(final FixedPeriod dates) {
+        return this.getOccupations().stream().filter(occupation -> occupation.getStay().getDates().overlaps(dates))
+                .count() > 0;
     }
 
     @Override

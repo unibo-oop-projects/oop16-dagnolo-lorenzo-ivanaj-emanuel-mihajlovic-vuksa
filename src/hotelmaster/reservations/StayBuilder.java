@@ -1,6 +1,7 @@
 package hotelmaster.reservations;
 
 import java.util.Map;
+import java.util.Optional;
 
 import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.exceptions.OccupiedRoomException;
@@ -67,6 +68,13 @@ public interface StayBuilder {
      *             the StayBuilder is already past step 1
      */
     StayBuilder setDates(FixedPeriod dates) throws IllegalStateException;
+
+    /**
+     * Returns the dates of this stay builder.
+     * 
+     * @return the dates
+     */
+    Optional<FixedPeriod> getDates();
 
     /**
      * Sets the type of this Stay.

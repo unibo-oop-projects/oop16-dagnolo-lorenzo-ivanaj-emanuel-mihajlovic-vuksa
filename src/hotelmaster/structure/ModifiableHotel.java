@@ -17,18 +17,22 @@ import hotelmaster.reservations.ModifiableStay;
 public interface ModifiableHotel extends Hotel {
 
     /**
-     * Adds a floor to the hotel.
+     * Adds a certain amount of floors to the hotel.
      * 
+     * @param amount
+     *            the amount of floors to add
      * @return the amount of floors in the hotel
      */
-    int addFloor();
+    int addFloors(int amount);
 
     /**
-     * Removes a floor from the hotel.
+     * Removes a certain amount of floors from the hotel.
      * 
+     * @param amount
+     *            the amount of floors to remove
      * @return the amount of floors in the hotel
      */
-    int removeFloor();
+    int removeFloors(int amount);
 
     /**
      * Returns the floors in the hotel and the highest room number in each

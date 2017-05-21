@@ -28,7 +28,7 @@ public class RoomIDImpl implements RoomID {
     public String getFullID() {
         final StringBuilder fullID = new StringBuilder();
         int roomZeros = (int) Math.log10((double) numberOnFloor
-                / Hotel.instance().getFloorView().values().stream().max(Integer::max).get().doubleValue());
+                / Hotel.instance().getFloorView().values().stream().max(Integer::compare).get().doubleValue());
         int floorZeros = (int) Math.log10((double) floor / (double) Hotel.instance().getFloorView().size());
         final String trailingZero = "0";
         while (floorZeros > 0) {
