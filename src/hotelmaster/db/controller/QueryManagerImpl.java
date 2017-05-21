@@ -12,32 +12,36 @@ import java.time.format.DateTimeFormatter;
 /**
  * Manages the interaction with the database when working with data.
  */
-public class QueryManagementImpl implements QueryManagement {
+public class QueryManagerImpl implements QueryManager {
 
     private Statement stmt;
     private PreparedStatement pstmt;
-    private Connection conn = DatabaseConnectionImpl.getSingleton().getConnection();
+    private final Connection conn = DatabaseConnectionImpl.getSingleton().getConnection();
 
     @Override
-    public QueryManagement intValue(final int index, final int value) throws SQLException {
+    public QueryManager integer(final int index, final int value) throws SQLException {
         this.pstmt.setInt(index, value);
         return this;
     }
 
     @Override
-    public QueryManagement price(final int index, final double value) throws SQLException {
+    public QueryManager price(final int index, final double value) throws SQLException {
         this.pstmt.setDouble(index, value);
         return this;
     }
 
     @Override
-    public QueryManagement description(final int index, final String value) throws SQLException {
-        this.pstmt.setString(index, value);
+    public QueryManager string(final int index, final String value) {
+        try {
+            this.pstmt.setString(index, value);
+        } catch (SQLException e) {
+            e.getMessage();
+        }
         return this;
     }
     @Override
-    public QueryManagement date(final int index, final LocalDate date) throws SQLException {
-        DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+    public QueryManager date(final int index, final LocalDate date) throws SQLException {
+        final DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyy-MM-dd");
         this.pstmt.setString(index, format.format(date));
         return this;
     }
@@ -49,40 +53,52 @@ public class QueryManagementImpl implements QueryManagement {
 
     @Override
     public ResultSet selectPrepared() throws SQLException {
-        ResultSet rs;
-        rs = this.pstmt.executeQuery();
+        final ResultSet rs = this.pstmt.executeQuery();
         return rs;
     }
 
     @Override
-    public void closePreparedStmt() throws SQLException {
-        if (this.pstmt != null && !this.pstmt.isClosed()) {
-            this.pstmt.close();
+    public void close()  {
+        try {
+            if (this.stmt != null && !this.stmt.isClosed()) {
+                try {
+                    this.stmt.close();
+                } catch (SQLException e) {
+                    e.getMessage();
+                }
+            }
+        } catch (SQLException e) {
+            e.getMessage();
         }
-    }
 
-    @Override
-    public void closeStmt() throws SQLException {
-        if (this.stmt != null && !this.stmt.isClosed()) {
-            this.stmt.close();
+        try {
+            if (this.pstmt != null && !this.pstmt.isClosed()) {
+                try {
+                    this.pstmt.close();
+                } catch (SQLException e) {
+                    e.getMessage();
+                }
+            }
+        } catch (SQLException e) {
+            e.getMessage();
         }
+
     }
 
     @Override
     public ResultSet selectNotPrepared(final String query) throws SQLException {
-        ResultSet rs;
-        rs = this.stmt.executeQuery(query);
+        final ResultSet rs = this.stmt.executeQuery(query);
         return rs;
     }
 
     @Override
-    public QueryManagement prepareQuery(final String query) throws SQLException {
+    public QueryManager prepareQuery(final String query) throws SQLException {
         this.pstmt = this.conn.prepareStatement(query);
         return this;
     }
 
     @Override
-    public QueryManagement createQuery() throws SQLException {
+    public QueryManager createQuery() throws SQLException {
         this.stmt = this.conn.createStatement();
         return this;
     }
