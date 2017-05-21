@@ -1,10 +1,9 @@
 package hotelmaster.database.admin;
 
 import java.sql.SQLException;
-import java.util.Map;
+import java.util.Set;
 
 import hotelmaster.exceptions.AccountException;
-import hotelmaster.login.AccountLevel;
 
 /**
  * Manages the accounts of administrator and secretaries.
@@ -28,10 +27,9 @@ public interface AccountManager {
 
     /**
      * Get all the existing account in the database.
-     * @return a {@link Map} of (KEY: username, VALUE: the {@link AccountLevel} of this account).
-     * Note: this Map contains at least the admin account, which always represents the first entry.
+     * @return a {@link Set} of secretary accounts
      * @throws SQLException if a database access error occurs
      */
-    Map<String, AccountLevel> getAccounts() throws SQLException;
+    Set<String> getAccounts() throws SQLException;
 
 }
