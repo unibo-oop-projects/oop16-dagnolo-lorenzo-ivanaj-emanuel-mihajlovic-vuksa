@@ -1,5 +1,6 @@
 package hotelmaster.reservations;
 
+import java.util.HashMap;
 import java.util.Map;
 
 import com.google.common.collect.ImmutableMap;
@@ -15,7 +16,7 @@ public class OccupationImpl implements ModifiableOccupation {
 
     private final ModifiableStay stay;
     private final ModifiableRoom room;
-    private final Map<PersonPriceDescriber, Integer> people;
+    private Map<PersonPriceDescriber, Integer> people;
 
     OccupationImpl(final ModifiableStay stay, final ModifiableRoom room,
             final Map<PersonPriceDescriber, Integer> people) {
@@ -55,8 +56,8 @@ public class OccupationImpl implements ModifiableOccupation {
     }
 
     @Override
-    public Map<PersonPriceDescriber, Integer> getPeople() {
-        return this.people;
+    public void setPeople(final Map<PersonPriceDescriber, Integer> people) {
+        this.people = new HashMap<>(people);
     }
 
     @Override

@@ -1,7 +1,9 @@
 package hotelmaster.reservations;
 
 import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.exceptions.OccupiedRoomException;
@@ -74,7 +76,8 @@ public class InactiveStayManager extends StayManager {
     }
 
     /**
-     * Adds a room to the stay's rooms.
+     * Adds a room to the stay's rooms. If the room was already in this stay's
+     * rooms, the amount of people is set to the given amount.
      * 
      * @param room
      *            the room to be added
@@ -87,10 +90,22 @@ public class InactiveStayManager extends StayManager {
      *             the room is occupied during the stay's dates
      * @throws IllegalStateException
      *             the stay relevant to this StayManager is no longer inactive
+     * @throws IllegalArgumentException
+     *             the given map of people is invalid
      */
     public boolean addRoom(final Room room, final Map<PersonPriceDescriber, Integer> people)
-            throws MissingEntityException, OccupiedRoomException, IllegalStateException {
+            throws MissingEntityException, OccupiedRoomException, IllegalStateException, IllegalArgumentException {
         this.checkState();
+        final Optional<ModifiableOccupation> existing = this.getStay().getOccupations().stream()
+                .filter(occupation -> occupation.getRoom().equals(room)).findAny();
+        if (existing.isPresent()) {
+            final int amountOfPeople = people.values().stream().mapToInt(num -> num).sum();
+            if (amountOfPeople < 0 || amountOfPeople > room.getType().getMaxPeople()) {
+                throw new IllegalArgumentException("Invalid amount of people");
+            }
+            existing.get().setPeople(new HashMap<PersonPriceDescriber, Integer>(people));
+            return true;
+        }
         if (room.getOccupationsView().stream().map(occupation -> occupation.getStay().getDates())
                 .anyMatch(period -> period.overlaps(this.getStay().getDates()))) {
             throw new OccupiedRoomException("The given room is occupied during this stay's dates");
@@ -102,7 +117,12 @@ public class InactiveStayManager extends StayManager {
                 .anyMatch(personPrice -> !Hotel.instance().getPriceView(PersonPriceDescriber.class).contains(people))) {
             throw new MissingEntityException(PersonPriceDescriber.class);
         }
-        final ModifiableOccupation newOccupation = ModifiableOccupation.create(this.getStay(), (ModifiableRoom) room, people);
+        final int amountOfPeople = people.values().stream().mapToInt(num -> num).sum();
+        if (amountOfPeople < 0 || amountOfPeople > room.getType().getMaxPeople()) {
+            throw new IllegalArgumentException("Invalid amount of people");
+        }
+        final ModifiableOccupation newOccupation = ModifiableOccupation.create(this.getStay(), (ModifiableRoom) room,
+                people);
         ((ModifiableRoom) room).getOccupations().add(newOccupation);
         return this.getStay().getOccupations().add(newOccupation);
 

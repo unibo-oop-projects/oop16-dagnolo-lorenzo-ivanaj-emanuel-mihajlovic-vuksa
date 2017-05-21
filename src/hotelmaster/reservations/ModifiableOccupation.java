@@ -25,12 +25,12 @@ public interface ModifiableOccupation extends Occupation {
     ModifiableRoom getModifiableRoom();
 
     /**
-     * Returns the people of this occupation.
+     * Sets the people in the stay from the given map.
      * 
-     * @return a Map linking a type of person to the amount of people of that
-     *         type that are currently in the room.
+     * @param people
+     *            the new people in the stay
      */
-    Map<PersonPriceDescriber, Integer> getPeople();
+    void setPeople(Map<PersonPriceDescriber, Integer> people);
 
     /**
      * Instances a new ModifiableOccupation with the given parameters.
