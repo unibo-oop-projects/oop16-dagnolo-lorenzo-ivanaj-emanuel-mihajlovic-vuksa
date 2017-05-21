@@ -2,41 +2,63 @@ package hotelmaster.database.admin;
 
 import java.sql.SQLException;
 
-import hotelmaster.pricing.RoomTypePriceDescriber;
+import hotelmaster.db.controller.QueryManagement;
+import hotelmaster.db.controller.QueryManagementImpl;
 import hotelmaster.exceptions.RoomRemovalException;
+import hotelmaster.pricing.RoomTypePriceDescriber;
 import hotelmaster.pricing.Percentage;
 
 /**
  * Manages the operations with room types (administrator level).
  */
-public interface RoomType {
+public class RoomTypeImpl implements RoomType {
 
+    private final QueryManagement manager;
     /**
-     * Create a new type of room.
-     * @param type the type of room
-     * @throws IllegalArgumentException if this type already exists
+     * 
      */
-    void createTypeOfRoom(RoomTypePriceDescriber type) throws IllegalArgumentException;
+    RoomTypeImpl() {
+        this.manager = new QueryManagementImpl();
+    }
 
-    /**
-     * Removes a type of room.
-     * @param type the type of room that has to be removed
-     * @throws RoomRemovalException if the type of room cannot be removed
-     */
-    void removeTypeOfRoom(RoomTypePriceDescriber type) throws RoomRemovalException;
+    @Override
+    public void createTypeOfRoom(final RoomTypePriceDescriber type) throws IllegalArgumentException {
+        String query = "INSERT INTO TipoCamera (prezzo, descrizione, maxPosti,prezzoAggiuntivo) VALUES (?,?,?,?)";
+        try {
+            manager.prepareQuery(query).price(1, type.getPrice().getValue()) 
+            .description(2, type.getDescription())
+            .intValue(3, type.getMaxPeople()) 
+            .price(4, type.getMissingPrice().getValue())
+            .update();
+        } catch (SQLException e) {
+            throw new IllegalArgumentException("The type of room already exists", e);
+        }
+    }
 
-    /**
-     * Modify all the prices of room types.
-     * @param perc the percentage to be applied to the old prices
-     * @throws SQLException if a database access error occurs
-     */
-    void modifyAllPrices(Percentage perc) throws SQLException;
+    @Override
+    public void removeTypeOfRoom(final RoomTypePriceDescriber type) throws RoomRemovalException {
+        String query = "DELETE FROM TipoCamera WHERE descrizione = ?";
+        try {
+            manager.prepareQuery(query).description(1, type.getDescription())
+                               .delete();
+        } catch (SQLException e) {
+            throw new RoomRemovalException("This type of room cannot be removed", e);
+        }
+    }
 
-    /**
-     * Modify the price of one type of room.
-     * @param type the type which price has to be modified.
-     * @throws SQLException if a database access error occurs
-     */
-    void modifyPrice(RoomTypePriceDescriber type) throws SQLException;
+    @Override
+    public void modifyAllPrices(final Percentage perc) throws SQLException {
+        String query = "UPDATE TipoCamera SET prezzo = prezzo * ? ";
+        manager.prepareQuery(query).price(1, perc.getValue()) 
+                           .update();
+    }
+
+    @Override
+    public void modifyPrice(final RoomTypePriceDescriber type) throws SQLException {
+        String query = "UPDATE TipoCamera SET prezzo = ? WHERE descrizione = ?";
+        manager.prepareQuery(query).price(1, type.getPrice().getValue())
+                           .description(2, type.getDescription())
+                           .update();
+    }
 
 }
