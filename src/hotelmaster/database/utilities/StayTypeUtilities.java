@@ -6,36 +6,48 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-import hotelmaster.db.controller.QueryManagement;
-import hotelmaster.db.controller.QueryManagementImpl;
-import hotelmaster.pricing.Percentage;
+import hotelmaster.db.controller.QueryManager;
+import hotelmaster.db.controller.QueryManagerImpl;
 import hotelmaster.pricing.StayTypePriceDescriber;
+import hotelmaster.utility.numbers.Product;
 
 /**
  * Utilities for stay types.
  */
-public class StayTypeUtilitiesImpl implements StayTypeUtilities {
+public class StayTypeUtilities extends PriceDescriberUtility<StayTypePriceDescriber> {
 
-    private final QueryManagement manager;
+    private final QueryManager manager;
     /**
      * 
      */
-    public StayTypeUtilitiesImpl() { 
-        this.manager = new QueryManagementImpl();
+    public StayTypeUtilities() { 
+        this.manager = new QueryManagerImpl();
     }
 
     @Override
-    public Set<StayTypePriceDescriber> getAllStayTypes() throws SQLException {
+    public int getId(final StayTypePriceDescriber t) throws SQLException {
+       return this.findPrimaryKey(t, "Pensione", "idPensione");
+    }
+
+    @Override
+    public Set<StayTypePriceDescriber> getAll() throws SQLException {
         String query = "SELECT descrizione, prezzo FROM Pensione";
         ResultSet rs = manager.createQuery().selectNotPrepared(query);
         Set<StayTypePriceDescriber> stays = new HashSet<>();
 
         while (rs.next()) {
-            stays.add(new StayTypePriceDescriber(rs.getString(1), Percentage.ofValue(rs.getDouble(2))));
+            stays.add(new StayTypePriceDescriber(rs.getString(1), Product.ofValue(rs.getDouble(2))));
         }
         rs.close();
-        manager.closeStmt();
+        manager.close();
 
         return (stays.isEmpty() ? Collections.emptySet() : Collections.unmodifiableSet(stays));
     }
-}
+
+
+
+
+
+    }
+
+

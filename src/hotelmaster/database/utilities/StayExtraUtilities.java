@@ -6,55 +6,43 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-import com.google.common.base.Optional;
-
-import hotelmaster.db.controller.QueryManagement;
-import hotelmaster.db.controller.QueryManagementImpl;
-import hotelmaster.pricing.Additive;
+import hotelmaster.db.controller.QueryManager;
+import hotelmaster.db.controller.QueryManagerImpl;
 import hotelmaster.pricing.StayExtraPriceDescriber;
+import hotelmaster.utility.numbers.Sum;
 
 /**
  * Utilities for stay extras.
  */
-public class StayExtraUtilitiesImpl implements StayExtraUtilities {
+public class StayExtraUtilities extends PriceDescriberUtility<StayExtraPriceDescriber> {
 
-    private final QueryManagement manager;
+    private final QueryManager manager;
 
     /**
      * 
      */
-    public StayExtraUtilitiesImpl() {
-        this.manager = new QueryManagementImpl();
+    public StayExtraUtilities() {
+        this.manager = new QueryManagerImpl();
     }
 
     @Override
-    public Optional<StayExtraPriceDescriber> getStayExtra(final StayExtraPriceDescriber extra) throws SQLException {
-        final String query = "SELECT descrizione,prezzo,aPersona FROM Supplemento WHERE descrizione = ?";
-        StayExtraPriceDescriber stayExtra = null;
-        ResultSet rs = manager.prepareQuery(query)
-               .description(1, extra.getDescription())
-               .selectPrepared();
-        if (rs.next()) {
-            stayExtra = new StayExtraPriceDescriber(rs.getString(1), Additive.ofValue(rs.getDouble(2)), rs.getBoolean(3));
-        }
-        rs.close();
-        manager.closePreparedStmt();
-
-        return (stayExtra != null ? Optional.of(stayExtra) : Optional.absent());
-    }
-
-    @Override
-    public Set<StayExtraPriceDescriber> getStayExtras() throws SQLException {
+    public Set<StayExtraPriceDescriber> getAll() throws SQLException {
         final String query = "SELECT descrizione,prezzo,aPersona FROM Supplemento";
         Set<StayExtraPriceDescriber> extras = new HashSet<>();
         ResultSet rs = manager.createQuery().selectNotPrepared(query);
 
         while (rs.next()) {
-            extras.add(new StayExtraPriceDescriber(rs.getString(1), Additive.ofValue(rs.getDouble(2)), rs.getBoolean(3))); 
+            extras.add(new StayExtraPriceDescriber(rs.getString(1), Sum.ofValue(rs.getDouble(2)), rs.getBoolean(3))); 
         }
         rs.close();
-        manager.closeStmt();
+        manager.close();
 
         return (extras.isEmpty() ? Collections.emptySet() : Collections.unmodifiableSet(extras));
     }
+
+    @Override
+    public int getId(final StayExtraPriceDescriber extra) throws SQLException {
+        return this.findPrimaryKey(extra, "Supplemento", "idSupplemento");
+    }
+
 }

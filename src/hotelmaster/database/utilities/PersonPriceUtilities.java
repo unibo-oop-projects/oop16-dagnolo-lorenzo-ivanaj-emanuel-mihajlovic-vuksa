@@ -2,57 +2,47 @@ package hotelmaster.database.utilities;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Collections;
 import java.util.HashSet;
-import java.util.Optional;
 import java.util.Set;
 
-import hotelmaster.db.controller.QueryManagement;
-import hotelmaster.db.controller.QueryManagementImpl;
-import hotelmaster.pricing.Percentage;
+import hotelmaster.db.controller.QueryManager;
+import hotelmaster.db.controller.QueryManagerImpl;
 import hotelmaster.pricing.PersonPriceDescriber;
+import hotelmaster.utility.numbers.Product;
 
 /**
  * Utilities for person prices.
  */
-public class PersonPriceUtilitiesImpl implements PersonPriceUtilities {
+public class PersonPriceUtilities extends PriceDescriberUtility<PersonPriceDescriber> {
 
-    private final QueryManagement manager;
+    private final QueryManager manager;
 
     /**
      * 
      */
-    public PersonPriceUtilitiesImpl() {
-        this.manager = new QueryManagementImpl();
+    public PersonPriceUtilities() {
+        this.manager = new QueryManagerImpl();
     }
 
     @Override
-        public Optional<PersonPriceDescriber> getPersonPrice(final PersonPriceDescriber person) throws SQLException {
-        final String query = "SELECT descrizione, prezzo FROM TipoPersona WHERE descrizione = ?";
-        PersonPriceDescriber personPrice = null;
-        ResultSet rs = manager.prepareQuery(query)
-                              .description(1, person.getDescription())
-                              .selectPrepared();
-        if (rs.next()) {
-            personPrice = new PersonPriceDescriber(rs.getString(1), Percentage.ofValue(rs.getDouble(2)));
-        }
-        rs.close();
-        manager.closePreparedStmt();
-
-        return (personPrice != null ? Optional.of(personPrice) : Optional.empty());
-    }
-
-    @Override
-        public Optional<Set<PersonPriceDescriber>> getPersonPrices() throws SQLException {
+    public Set<PersonPriceDescriber> getAll() throws SQLException {
         String query = "SELECT descrizione, prezzo FROM TipoPersona";
         ResultSet rs = manager.createQuery().selectNotPrepared(query);
         Set<PersonPriceDescriber> prices = new HashSet<>();
         while (rs.next()) {
-            prices.add(new PersonPriceDescriber(rs.getString(1), Percentage.ofValue(rs.getDouble(2))));
+            prices.add(new PersonPriceDescriber(rs.getString(1), Product.ofValue(rs.getDouble(2))));
         }
         rs.close();
-        manager.closeStmt();
+        manager.close();
 
-        return (prices.isEmpty() ? Optional.empty() : Optional.of(prices));
+        return (prices.isEmpty() ? Collections.emptySet() : Collections.unmodifiableSet(prices));
     }
+
+    @Override
+    public int getId(final PersonPriceDescriber t) throws SQLException {
+       return this.findPrimaryKey(t, "TipoPersona", "idTipoPersona");
+    }
+
 
 }
