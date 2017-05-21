@@ -2,29 +2,30 @@ package hotelmaster.database.admin;
 
 import java.sql.SQLException;
 
-import hotelmaster.db.controller.QueryManagement;
-import hotelmaster.db.controller.QueryManagementImpl;
+import hotelmaster.db.controller.QueryManager;
+import hotelmaster.db.controller.QueryManagerImpl;
+import hotelmaster.exceptions.PriceDescriberRemovalException;
 import hotelmaster.exceptions.RoomRemovalException;
 import hotelmaster.pricing.StayTypePriceDescriber;
 
 /**
  * Manages the operations with the types of stay (administrator level).
  */
-public class StayTypeImpl implements StayType {
+public class StayType extends BasicPriceDescriberOperation<StayTypePriceDescriber>{
 
-    private final QueryManagement manager;
+    private final QueryManager manager;
     /**
      * 
      */
-    public StayTypeImpl() { 
-        this.manager = new QueryManagementImpl();
+    public StayType() { 
+        this.manager = new QueryManagerImpl();
     }
 
     @Override
-    public void createStayType(final StayTypePriceDescriber stay) throws IllegalArgumentException {
+    public void create(final StayTypePriceDescriber stay) throws IllegalArgumentException {
         String query = "INSERT INTO Pensione (descrizione, prezzo) VALUES (?,?)";
         try {
-            manager.prepareQuery(query).description(1, stay.getDescription())
+            manager.prepareQuery(query).string(1, stay.getDescription())
                                .price(2, stay.getPrice().getValue())
                                .update();
         } catch (SQLException e) {
@@ -33,22 +34,13 @@ public class StayTypeImpl implements StayType {
     }
 
     @Override
-    public void removeStayType(final StayTypePriceDescriber type) throws RoomRemovalException {
-        String query = "DELETE FROM Pensione WHERE descrizione = ?";
-        try {
-            manager.prepareQuery(query).description(1, type.getDescription())
-                               .delete();
-        } catch (SQLException e) {
-            throw new RoomRemovalException("This stay type cannot be removed", e);
-        }
+    public void removeType(final StayTypePriceDescriber type) throws PriceDescriberRemovalException {
+        this.remove(type, "Pensione");
     }
 
     @Override
-    public void modifyPriceOfStay(final StayTypePriceDescriber type) throws SQLException {
-        String query = "UPDATE Pensione SET prezzo = ? WHERE descrizione = ?";
-        manager.prepareQuery(query).price(1, type.getPrice().getValue())
-                           .description(2, type.getDescription())
-                           .update();
+    public void modifyPrice(final StayTypePriceDescriber type) {
+        this.modify(type, "Pensione");
     }
 
 }

@@ -2,30 +2,30 @@ package hotelmaster.database.admin;
 
 import java.sql.SQLException;
 
-import hotelmaster.db.controller.QueryManagementImpl;
-import hotelmaster.exceptions.PersonPriceRemovalException;
+import hotelmaster.db.controller.QueryManagerImpl;
+import hotelmaster.exceptions.PriceDescriberRemovalException;
 import hotelmaster.pricing.PersonPriceDescriber;
 
 /**
  * Manages the operations with person prices (administrator level).
  */
-public class PersonPriceImpl implements PersonPrice {
+public class PersonPrice extends BasicPriceDescriberOperation<PersonPriceDescriber> {
 
-    private final QueryManagementImpl manager;
+    private final QueryManagerImpl manager;
 
     /**
      * 
      */
-    public PersonPriceImpl() { 
-        this.manager = new QueryManagementImpl();
+    public PersonPrice() { 
+        this.manager = new QueryManagerImpl();
     }
 
     @Override
-    public void createPersonPrice(final PersonPriceDescriber person) throws IllegalArgumentException {
+    public void create(final PersonPriceDescriber person) throws IllegalArgumentException {
         String query = "INSERT INTO TipoPersona(descrizione, prezzo) VALUES (?,?)";
         try {
             manager.prepareQuery(query)
-                   .description(1, person.getDescription())
+                   .string(1, person.getDescription())
                    .price(2, person.getPrice().getValue())
                    .update();
         } catch (SQLException e) {
@@ -34,24 +34,13 @@ public class PersonPriceImpl implements PersonPrice {
     }
 
     @Override
-    public void modifyPersonPrice(final PersonPriceDescriber person) throws SQLException {
-        String query = "UPDATE TipoPersona SET prezzo = ? WHERE descrizione = ?";
-        manager.prepareQuery(query)
-               .price(1, person.getPrice().getValue())
-               .description(2, person.getDescription())
-               .update();
+    public void modifyPrice(final PersonPriceDescriber person) {
+        this.modify(person, "TipoPersona");
     }
 
     @Override
-    public void removePersonPrice(final PersonPriceDescriber person) throws PersonPriceRemovalException {
-        String query = "DELETE FROM TipoPersona WHERE descrizione = ?";
-        try {
-            manager.prepareQuery(query)
-                    .description(1, person.getDescription())
-                    .delete();
-        } catch (SQLException e) {
-            throw new PersonPriceRemovalException("The person price cannot be removed", e);
-        }
-    }
+    public void removeType(final PersonPriceDescriber person) throws PriceDescriberRemovalException  {
+        this.remove(person, "TipoPersona");
 
+}
 }

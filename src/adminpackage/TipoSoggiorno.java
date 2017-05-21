@@ -29,18 +29,20 @@ public class TipoSoggiorno {
 	private JTextField textTipoSoggiorno;
 	private JTextField textPrezzoSoggiorno;
 	private JCheckBox scelta;
-	private JCheckBox cancella;
-	private JCheckBox prezzo;
+	private JCheckBox aPersona;
 	private JButton conferma;
 	private JButton annulla;
+	private JButton indietro;
 	private String rispTipoSogg;
-	private Integer rispPrezzoSogg;
+	private Double rispPrezzoSogg;
 	private GridBagConstraints grid;
 	private Image ok;
 	private Dimension screenSize;
 	private Opzioni opz;
 	private SceltaTipoSoggiorno sceltaopz;
 	private Image exit;
+	private Image backIcon;
+	private Modifica modifica;
 
 	public TipoSoggiorno() {
 		this.frame = new JFrame("Modifica - Tipo soggiorno");
@@ -48,10 +50,13 @@ public class TipoSoggiorno {
 		this.frame.setSize(new Dimension(600, 300));
 		this.ok = new ImageIcon(this.getClass().getResource("/icons/ok.png")).getImage();
 		this.exit = new ImageIcon(this.getClass().getResource("/icons/exit.png")).getImage();
+		this.backIcon = new ImageIcon(this.getClass().getResource("/icons/back.png")).getImage();
 		this.conferma = new JButton("");
 		this.conferma.setIcon(new ImageIcon(this.ok));
 		this.annulla = new JButton("");
 		this.annulla.setIcon(new ImageIcon(this.exit));
+		this.indietro = new JButton("");
+		this.indietro.setIcon(new ImageIcon(this.backIcon));
 		this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 		this.frame.setLocation((this.screenSize.width / 2) - (this.frame.getWidth() / 2),
 				(this.screenSize.height / 2) - (this.frame.getHeight() / 2));
@@ -62,7 +67,7 @@ public class TipoSoggiorno {
 		this.secondSouthPanel.setBackground(Color.cyan);
 		this.grid = new GridBagConstraints();
 		this.scelta = new JCheckBox("Vuoi modificare un tipo di soggiorno?");
-		this.scelta.setBackground(Color.CYAN);
+		this.scelta.setBackground(Color.GREEN);
 		this.scelta.addActionListener(e -> {
 			int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi confermare la modifica di un tipo di soggiorno?",
 					"Conferma", JOptionPane.YES_OPTION);
@@ -87,7 +92,7 @@ public class TipoSoggiorno {
 		this.grid.gridy = 1;
 		this.grid.insets = new Insets(10, 10, 10, 10);
 		this.panel.add(this.textTipoSoggiorno, this.grid);
-		this.labelPrezzoSoggiorno = new JLabel("Inserisci il prezzo");
+		this.labelPrezzoSoggiorno = new JLabel("Inserisci il prezzo (es. 10.10)");
 		this.grid.gridx = 0;
 		this.grid.gridy = 2;
 		this.grid.insets = new Insets(10, 10, 10, 10);
@@ -98,42 +103,56 @@ public class TipoSoggiorno {
 		this.grid.gridy = 2;
 		this.grid.insets = new Insets(10, 10, 10, 10);
 		this.panel.add(this.textPrezzoSoggiorno, this.grid);
-
+		/*this.aPersona = new JCheckBox("Prezzo per persona");
+		this.aPersona.setBackground(Color.CYAN);
+		this.grid.gridx = 0;
+		this.grid.gridy = 3;
+		this.grid.insets = new Insets(10, 10, 10, 10);
+		this.panel.add(this.aPersona, this.grid);*/
 		this.conferma.addActionListener(a -> {
 			if (this.textPrezzoSoggiorno.getText().length() == 0 || this.textTipoSoggiorno.getText().length() == 0) {
 				JOptionPane.showMessageDialog(frame, "Qualcosa è andato storto, riprova per favore", "Errore",
 						JOptionPane.ERROR_MESSAGE);
 			} else {
 				this.rispTipoSogg = this.textTipoSoggiorno.getText();
-				this.rispPrezzoSogg = Integer.parseInt(this.textPrezzoSoggiorno.getText());
+				this.rispPrezzoSogg = Double.parseDouble(this.textPrezzoSoggiorno.getText());
 				int risp = JOptionPane.showConfirmDialog(
 						this.frame, "Vuoi confermare creazione di " + this.textTipoSoggiorno.getText()
 								+ " al prezzo di " + this.textPrezzoSoggiorno.getText() + " ?",
 						"Conferma", JOptionPane.YES_OPTION);
-				if (risp == JOptionPane.YES_OPTION)
+				if (risp == JOptionPane.YES_OPTION){
 					this.frame.setVisible(false);
 				this.opz = new Opzioni();
+			}
 			}
 		});
 		this.annulla.addActionListener(b -> {
 			int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi confermare di uscire?", "Conferma",
 					JOptionPane.YES_OPTION);
-			if (risp == JOptionPane.YES_OPTION)
+			if (risp == JOptionPane.YES_OPTION) {
 				this.frame.setVisible(false);
-			this.opz = new Opzioni();
+				this.opz = new Opzioni();
+			}
+		});
+		this.indietro.addActionListener(c -> {
+			int risp = JOptionPane.showConfirmDialog(this.frame, "Tornare indietro?", "Conferma",
+					JOptionPane.YES_OPTION);
+			if (risp == JOptionPane.YES_OPTION) {
+				this.frame.setVisible(false);
+				this.modifica = new Modifica();
+			}
 		});
 		this.panel.setBackground(Color.CYAN);
 		this.southPanel.setBackground(Color.CYAN);
+		this.southPanel.add(this.indietro);
 		this.southPanel.add(this.annulla);
 		this.southPanel.add(this.conferma);
 		this.frame.getContentPane().add(this.panel);
 		this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
 		this.frame.setVisible(true);
-
 	}
 
 	public static void main(String[] args) {
 		new TipoSoggiorno();
 	}
-
 }

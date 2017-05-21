@@ -58,7 +58,6 @@ public class AggiuntaCamera {
 		this.text = new JTextField(5);
 		this.text.setBackground(Color.yellow);
 		this.okIcon = new ImageIcon(this.getClass().getResource("/icons/ok.png")).getImage();
-		
 		this.backIcon = new ImageIcon(this.getClass().getResource("/icons/back.png")).getImage();
 		this.exitIcon = new ImageIcon(this.getClass().getResource("/icons/exit.png")).getImage();
 		this.conferma = new JButton("");

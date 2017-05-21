@@ -23,12 +23,16 @@ public class SceltaTipoSoggiorno {
 	private JCheckBox prezzo;
 	private JButton conferma;
 	private JButton annulla;
+	private JButton indietro;
 	private Dimension screenSize;
 	private Image ok;
-	private Image back;
+	private Image exit;
 	private BoxModificaPrezzoSoggiorno boxprezzo;
 	private TipoDiPensioneDaCancellare tipodipensionedacancellare;
 	private TipoSoggiorno tiposogg;
+	private Image back;
+	private Opzioni opz;
+	private TipoSoggiorno tipo;
 
 	public SceltaTipoSoggiorno() {
 
@@ -43,11 +47,14 @@ public class SceltaTipoSoggiorno {
 		this.southPanel = new JPanel();
 		this.southPanel.setBackground(Color.CYAN);
 		this.ok = new ImageIcon(this.getClass().getResource("/icons/ok.png")).getImage();
-		this.back = new ImageIcon(this.getClass().getResource("/icons/exit.png")).getImage();
+		this.exit = new ImageIcon(this.getClass().getResource("/icons/exit.png")).getImage();
+		this.back = new ImageIcon(this.getClass().getResource("/icons/back.png")).getImage();
 		this.conferma = new JButton("");
 		this.conferma.setIcon(new ImageIcon(this.ok));
 		this.annulla = new JButton("");
-		this.annulla.setIcon(new ImageIcon(this.back));
+		this.annulla.setIcon(new ImageIcon(this.exit));
+		this.indietro = new JButton("");
+		this.indietro.setIcon(new ImageIcon(this.back));
 		this.cancella = new JCheckBox("Scegli il tipo di pensione da cancellare");
 		this.cancella.setBackground(Color.cyan);
 		this.panel.add(this.cancella);
@@ -75,22 +82,30 @@ public class SceltaTipoSoggiorno {
 			}
 		});
 		this.annulla.addActionListener(b -> {
-			int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi tornare indietro?", "Conferma",
+			int risp = JOptionPane.showConfirmDialog(this.frame, "Sicuro di volere uscire?", "Conferma",
 					JOptionPane.YES_OPTION);
 			if (risp == JOptionPane.YES_OPTION) {
 				this.frame.setVisible(false);
-				this.tiposogg = new TipoSoggiorno();
+				this.opz = new Opzioni();
+			}
+		});
+		this.indietro.addActionListener(c -> {
+			int risp = JOptionPane.showConfirmDialog(this.frame, "Tornare indietro?", "Conferma",
+					JOptionPane.YES_OPTION);
+			if (risp == JOptionPane.YES_OPTION) {
+				this.frame.setVisible(false);
+				this.tipo = new TipoSoggiorno();
 			}
 		});
 		this.panel.add(this.prezzo);
+		this.southPanel.add(this.indietro);
 		this.southPanel.add(this.annulla);
 		this.southPanel.add(this.conferma);
 		this.frame.getContentPane().add(this.panel);
 		this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
 		this.frame.setVisible(true);
 	}
-
-	public static void main(String[] args) {
+	public static void main(String[] args){
 		new SceltaTipoSoggiorno();
 	}
 }

@@ -22,11 +22,13 @@ public class TipoDiPensioneDaCancellare {
 	private JComboBox<String> scelta;
 	private JButton conferma;
 	private JButton annulla;
+	private JButton indietro;
 	private Image ok;
-	private Image back;
+	private Image exit;
 	private Dimension screenSize;
-	@SuppressWarnings("unused")
 	private Opzioni opz;
+	private Image back;
+	private SceltaTipoSoggiorno tipo;
 
 	public TipoDiPensioneDaCancellare() {
 		this.frame = new JFrame();
@@ -42,10 +44,13 @@ public class TipoDiPensioneDaCancellare {
 		this.southPanel.setBackground(Color.CYAN);
 		this.conferma = new JButton("");
 		this.annulla = new JButton("");
+		this.indietro = new JButton("");
 		this.ok = new ImageIcon(this.getClass().getResource("/icons/ok.png")).getImage();
-		this.back = new ImageIcon(this.getClass().getResource("/icons/exit.png")).getImage();
+		this.exit = new ImageIcon(this.getClass().getResource("/icons/exit.png")).getImage();
+		this.back = new ImageIcon(this.getClass().getResource("/icons/back.png")).getImage();
 		this.conferma.setIcon(new ImageIcon(this.ok));
-		this.annulla.setIcon(new ImageIcon(this.back));
+		this.annulla.setIcon(new ImageIcon(this.exit));
+		this.indietro.setIcon(new ImageIcon(this.back));
 		this.conferma.addActionListener(a -> {
 			if (this.scelta.getSelectedItem() == "") {
 				JOptionPane.showMessageDialog(frame, "Non hai selezionato alcun elemento", "Errore",
@@ -64,8 +69,17 @@ public class TipoDiPensioneDaCancellare {
 				this.opz = new Opzioni();
 			}
 		});
+		this.indietro.addActionListener(c -> {
+			int risp = JOptionPane.showConfirmDialog(this.frame, "Tornare indietro?", "Conferma",
+					JOptionPane.YES_OPTION);
+			if (risp == JOptionPane.YES_OPTION) {
+				this.frame.setVisible(false);
+				this.tipo = new SceltaTipoSoggiorno();
+			}
+		});
 		this.scelta = new JComboBox<>(/* qui ci va l'array di stringhe */);
 		this.label = new JLabel("Seleziona il tipo di soggiorno da cancellare");
+		this.southPanel.add(this.indietro);
 		this.southPanel.add(this.annulla);
 		this.southPanel.add(this.conferma);
 		this.panel.add(this.label);
@@ -73,9 +87,5 @@ public class TipoDiPensioneDaCancellare {
 		this.frame.getContentPane().add(this.panel);
 		this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
 		this.frame.setVisible(true);
-	}
-
-	public static void main(String[] args) {
-		new TipoDiPensioneDaCancellare();
 	}
 }
