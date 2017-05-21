@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.stream.Collectors;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -28,7 +29,12 @@ import javax.swing.JTextField;
 
 import com.toedter.calendar.JDateChooser;
 
+import hotelmaster.exceptions.MissingEntityException;
+import hotelmaster.pricing.StayTypePriceDescriber;
+import hotelmaster.reservations.Client;
 import hotelmaster.reservations.StayBuilder;
+import hotelmaster.structure.Hotel;
+import hotelmaster.utility.time.FixedPeriod;
 
 /**
  * - Questa e la fase di registrazione o prenotazione, dove il segretario
@@ -136,8 +142,9 @@ public class FaseRegistrazione {
 		this.grid2 = new GridBagConstraints();
 		final String[] tipoDoc = new String[] { "", "Passaporto", "Carta d'identità", "Carta d'identità elettronica",
 				"Patente", "Permesso di soggiorno", "Tessera sanitaria" };
-		final String[] strTipoDiSoggiorno = new String[] { "", " Pensione Completa ", " Mezza Pensione ",
-				" Solo Stanza" };
+		final String[] strTipoDiSoggiorno = Hotel.instance().getPriceView(StayTypePriceDescriber.class).stream()
+				.map(stayType -> stayType.getDescription()).collect(Collectors.toList())
+				.toArray(new String[Hotel.instance().getPriceView(StayTypePriceDescriber.class).size()]);
 		this.isoCountry = new ArrayList<>(Arrays.asList(Locale.getISOCountries()));
 		this.countries = new ArrayList<>();
 		for (String code : this.isoCountry) {
@@ -341,6 +348,7 @@ public class FaseRegistrazione {
 					this.boardType = (String) this.tipoPensione.getSelectedItem();
 					this.giorniSogg = this.durataSoggiorno.getText();
 					this.numeroDocumento.setBackground(Color.GREEN);
+					this.birthPlace = (String) this.paese.getSelectedItem();
 					this.rispggEn = Integer.parseInt(this.dataGgIngresso.format(this.dateEnter.getDate()));
 					this.rispmmEn = Integer.parseInt(this.dataMmIngresso.format(this.dateEnter.getDate()));
 					this.rispaaEn = Integer.parseInt(this.dataAaIngresso.format(this.dateEnter.getDate()));
@@ -349,16 +357,23 @@ public class FaseRegistrazione {
 					this.rispaaEx = Integer.parseInt(this.dataAaUscita.format(this.dateExit.getDate()));
 					this.ing = LocalDate.of(this.rispaaEn, Month.of(this.rispmmEn), this.rispggEn);
 					this.ex = LocalDate.of(this.rispaaEx, Month.of(this.rispmmEx), this.rispggEx);
-					/*
-					 * this.staybuilder = StayBuilder.create();
-					 * this.staybuilder.setClient(Client.create(this.name, null,
-					 * this.document)); // TODO
-					 * this.staybuilder.setDates(FixedPeriod.of(ing, ex));
-					 * this.staybuilder.setType(); // TODO
-					 * this.staybuilder.addExtra(stayExtra); // TODO
-					 */
+
+					this.staybuilder = StayBuilder.create();
+					this.staybuilder
+							.setClient(Client.create(this.name, this.birthPlace, null/* todo */, this.document));
+					this.staybuilder.setDates(FixedPeriod.of(this.ing, this.ex));
+					try {
+						this.staybuilder.setType(Hotel.instance().getPriceView(StayTypePriceDescriber.class).stream()
+								.filter(type -> type.getDescription().equals(this.boardType)).findAny().get());
+					} catch (MissingEntityException e) {
+						e.printStackTrace();
+					} catch (IllegalStateException e) {
+						e.printStackTrace();
+					}
+					// TODO: supplementi
+
 					this.frame.setVisible(false);
-					this.scelta = new SceltaCamere(/* staybuilder */);
+					this.scelta = new SceltaCamere(this.staybuilder);
 				}
 			}
 		});

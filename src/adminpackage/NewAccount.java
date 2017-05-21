@@ -14,8 +14,11 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+
 import GUIpackage.LogIn;
-import GUIpackage.SceltaCamere;
+import hotelmaster.database.admin.AccountManager;
+import hotelmaster.database.admin.AccountManagerImpl;
+import hotelmaster.exceptions.AccountException;
 
 /* *
  * Qui l'admin crea un nuovo account inserendo una mail e una password. Se non inserisce niente oppure
@@ -43,6 +46,7 @@ public class NewAccount {
 	private Image adduser;
 	private Image backIcon;
 	private Image exitIcon;
+	private AccountManager accountmanager;
 
 	public NewAccount() {
 		this.frame = new JFrame("Hotel Master - Crea Account");
@@ -50,6 +54,7 @@ public class NewAccount {
 		this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 		this.frame.setLocation((screenSize.width / 2) - (this.frame.getWidth() / 2),
 				(this.screenSize.height / 2) - (this.frame.getHeight() / 2));
+		this.accountmanager = new AccountManagerImpl();
 		this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.panel = new JPanel(new GridLayout(2, 2));
 		this.panel.setBackground(Color.CYAN);
@@ -57,9 +62,9 @@ public class NewAccount {
 		this.southpanel.setBackground(Color.CYAN);
 		this.centerPanel = new JPanel();
 		this.centerPanel.setBackground(Color.CYAN);
-		this.adduser = new ImageIcon(this.getClass().getResource("/addUser.png")).getImage();
-		this.backIcon = new ImageIcon(this.getClass().getResource("/back.png")).getImage();
-		this.exitIcon = new ImageIcon(this.getClass().getResource("/exit.png")).getImage();
+		this.adduser = new ImageIcon(this.getClass().getResource("/icons/addUser.png")).getImage();
+		this.backIcon = new ImageIcon(this.getClass().getResource("/icons/back.png")).getImage();
+		this.exitIcon = new ImageIcon(this.getClass().getResource("/icons/exit.png")).getImage();
 		this.textMail = new JTextField(20);
 		this.textMail.setBackground(Color.YELLOW);
 		this.labelMail = new JLabel("Inserisci nome utente da creare");
@@ -73,15 +78,22 @@ public class NewAccount {
 		this.esci = new JButton("");
 		this.esci.setIcon(new ImageIcon(this.exitIcon));
 		this.conferma.addActionListener(a -> {
-			this.rispMail = (String) this.textMail.getText();
-			this.rispPw = (String) this.textPw.getText();
+
 			if (this.textMail.getText().length() == 0 || this.textPw.getText().length() == 0) {
-				JOptionPane.showMessageDialog(frame, "Opsss, qualcosa è andato storto, riprova per favore",
+				JOptionPane.showMessageDialog(frame, "Opsss, qualcosa e andato storto, riprova per favore",
 						"Errore creazione account", JOptionPane.ERROR_MESSAGE);
 			} else {
 				int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi confermare la creazione di questo account",
 						"Conferma", JOptionPane.YES_OPTION);
 				if (risp == JOptionPane.YES_OPTION) {
+					this.rispMail = (String) this.textMail.getText();
+					this.rispPw = (String) this.textPw.getText();
+					try {
+						this.accountmanager.addUserAccount(this.rispMail, this.rispPw);
+					} catch (AccountException e) {
+						JOptionPane.showMessageDialog(frame, "Account gia esistente", "Errore creazione account",
+								JOptionPane.ERROR_MESSAGE);
+					}
 					this.frame.setVisible(false);
 					this.opz = new Opzioni();
 				}

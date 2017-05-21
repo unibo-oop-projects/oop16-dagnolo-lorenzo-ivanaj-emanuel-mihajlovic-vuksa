@@ -8,19 +8,19 @@ import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.Insets;
 import java.awt.Toolkit;
-import java.io.File;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
-import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-import GUIpackage.LogIn;
-import javafx.stage.FileChooser;
+import hotelmaster.structure.Hotel;
+import hotelmaster.structure.HotelManager;
+import hotelmaster.pricing.RoomExtraPriceDescriber;
+import hotelmaster.utility.numbers.Sum;
 
 public class SupplementoCamera {
 
@@ -39,8 +39,9 @@ public class SupplementoCamera {
 	private Image backIcon;
 	private String rispSupp;
 	private String rispPrezzo;
-	private Integer risprezzo;
+	private double risprezzo;
 	private Opzioni opz;
+	private HotelManager hotelmanager;
 
 	public SupplementoCamera() {
 		this.frame = new JFrame("Creazione supplemento per camera");
@@ -85,7 +86,7 @@ public class SupplementoCamera {
 		this.conferma.addActionListener(b -> {
 			this.rispSupp = this.textDescrizione.getText();
 			this.rispPrezzo = this.textPrezzo.getText();
-			this.risprezzo = Integer.parseInt(this.rispPrezzo);
+			this.risprezzo = Double.parseDouble(this.rispPrezzo);
 			if (this.textDescrizione.getText().length() == 0 || this.textPrezzo.getText().length() == 0) {
 				JOptionPane.showMessageDialog(frame, "Qualcosa è andato storto, riprova per favore",
 						"Errore creazione supplemento camera", JOptionPane.ERROR_MESSAGE);
@@ -96,7 +97,15 @@ public class SupplementoCamera {
 										+ " a prezzo " + this.textPrezzo.getText() + " ?",
 								"Uscita", JOptionPane.YES_OPTION);
 				if (risp == JOptionPane.YES_OPTION) {
-
+					boolean val = HotelManager.create()
+							.addPriceDescriber(new RoomExtraPriceDescriber(this.rispSupp, Sum.ofValue(this.risprezzo)));
+					if (val) {
+						JOptionPane.showMessageDialog(frame,
+								"Creazione di " + this.rispSupp + " eseguita con successo!");
+					} else {
+						JOptionPane.showMessageDialog(frame, "Qualcosa è andato storto, riprova per favore",
+								"Errore creazione supplemento camera", JOptionPane.ERROR_MESSAGE);
+					}
 					this.frame.setVisible(false);
 					this.opz = new Opzioni();
 				}
@@ -117,5 +126,9 @@ public class SupplementoCamera {
 		this.frame.setResizable(false);
 		this.frame.setVisible(true);
 
+	}
+
+	public static void main(String[] args) {
+		new SupplementoCamera();
 	}
 }

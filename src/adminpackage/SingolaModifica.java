@@ -1,6 +1,7 @@
 package adminpackage;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.Image;
@@ -24,6 +25,8 @@ public class SingolaModifica {
 	private JLabel label;
 	private JButton conferma;
 	private JButton Completa;
+	private JButton indietro;
+	private JButton esci;
 	private JCheckBox balcone;
 	private JCheckBox vista_mare;
 	private JCheckBox televisione;
@@ -40,6 +43,9 @@ public class SingolaModifica {
 	private Opzioni opz;
 	private TipoLettoSingolo tipolettosingolo;
 	private TipoLettoMatrimoniale tipolettomatrimoniale;
+	private Image backIcon;
+	private Image exitIcon;
+	private Modifica modifica;
 
 	public SingolaModifica() {
 		this.frame = new JFrame("Modifica singola camera");
@@ -49,15 +55,25 @@ public class SingolaModifica {
 				(this.screenSize.height / 2) - (this.frame.getHeight() / 2));
 		this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.panel = new JPanel(new GridLayout(5, 2));
+		this.panel.setBackground(Color.cyan);
 		this.panel.setVisible(false);
 		this.northPanel = new JPanel();
 		this.southPanel = new JPanel();
+		this.southPanel.setBackground(Color.CYAN);
+		this.northPanel.setBackground(Color.CYAN);
 		this.label = new JLabel("Inserisci numero della camera");
 		this.text = new JTextField(3);
-		this.okIcon = new ImageIcon(this.getClass().getResource("/ok.png")).getImage();
+		this.okIcon = new ImageIcon(this.getClass().getResource("/icons/ok.png")).getImage();
+		this.backIcon = new ImageIcon(this.getClass().getResource("/icons/back.png")).getImage();
+		this.exitIcon = new ImageIcon(this.getClass().getResource("/icons/exit.png")).getImage();
 		this.conferma = new JButton("Conferma");
 		this.Completa = new JButton("");
 		this.Completa.setIcon(new ImageIcon(this.okIcon));
+		this.Completa.setEnabled(false);
+		this.indietro = new JButton("");
+		this.indietro.setIcon(new ImageIcon(this.backIcon));
+		this.esci = new JButton("");
+		this.esci.setIcon(new ImageIcon(this.exitIcon));
 		this.balcone = new JCheckBox("Balcone");
 		this.balcone.setMnemonic(KeyEvent.VK_G);
 		this.vista_mare = new JCheckBox("Vista Mare");
@@ -84,20 +100,23 @@ public class SingolaModifica {
 		this.computer.setMnemonic(KeyEvent.VK_G);
 		this.conferma.addActionListener(b -> {
 			this.conversione = this.text.getText();
+			int conv = Integer.parseInt(this.conversione);
+			System.out.println(conv);
 			this.risp = Integer.parseInt(this.conversione);
-			if(this.risp < 1 || this.risp > 200){
+			// qui metterò il numero massimo di camere
+			// controllare anche se non viene inserito niente
+			if (this.risp < 1 || this.risp > 200) {
 				JOptionPane.showMessageDialog(frame,
-					    "Numero di camera non valida, inserisci un numero di camera valido",
-					    "Errore login",
-					    JOptionPane.ERROR_MESSAGE);
-			}else{
-			int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi modificare la camera " + this.risp + " ?",
-					"Conferma", JOptionPane.YES_OPTION);
-			if (risp == JOptionPane.YES_OPTION) {
-				this.southPanel.add(this.Completa);
-				this.panel.setVisible(true);
+						"Numero di camera non valida, inserisci un numero di camera valido", "Errore login",
+						JOptionPane.ERROR_MESSAGE);
+			} else {
+				int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi modificare la camera " + this.risp + " ?",
+						"Conferma", JOptionPane.YES_OPTION);
+				if (risp == JOptionPane.YES_OPTION) {
+					this.Completa.setEnabled(true);
+					this.panel.setVisible(true);
+				}
 			}
-		}
 		});
 		this.Completa.addActionListener(c -> {
 			int risp = JOptionPane.showConfirmDialog(this.frame,
@@ -131,6 +150,20 @@ public class SingolaModifica {
 				if (this.computer.isSelected()) {
 					System.out.println("computer");
 				}
+			}
+		});
+		this.indietro.addActionListener(b -> {
+			int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi confermare tornare indietro ?", "Conferma",
+					JOptionPane.YES_OPTION);
+			if (risp == JOptionPane.YES_OPTION) {
+				this.frame.setVisible(false);
+				this.modifica = new Modifica();
+			}
+		});
+		this.esci.addActionListener(c -> {
+			int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi confermare di uscire ?", "Conferma",
+					JOptionPane.YES_OPTION);
+			if (risp == JOptionPane.YES_OPTION) {
 				this.frame.setVisible(false);
 				this.opz = new Opzioni();
 			}
@@ -148,6 +181,9 @@ public class SingolaModifica {
 		this.panel.add(this.lettoSingolo);
 		this.panel.add(this.lettoMatrimoniale);
 		this.panel.add(this.computer);
+		this.southPanel.add(this.indietro);
+		this.southPanel.add(this.esci);
+		this.southPanel.add(this.Completa);
 		this.frame.getContentPane().add(this.northPanel, BorderLayout.NORTH);
 		this.frame.getContentPane().add(this.panel);
 		this.frame.setResizable(false);

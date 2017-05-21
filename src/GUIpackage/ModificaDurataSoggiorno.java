@@ -52,6 +52,7 @@ public class ModificaDurataSoggiorno {
 	private Integer mm;
 	private Integer aa;
 	private LocalDate local;
+
 	public ModificaDurataSoggiorno() {
 		this.frame = new JFrame("Modifica durata soggiorno");
 		this.panel = new JPanel();
@@ -119,8 +120,6 @@ public class ModificaDurataSoggiorno {
 					this.mm = Integer.parseInt(this.nuovomm.format(this.cal.getDate()));
 					this.aa = Integer.parseInt(this.nuovoaa.format(this.cal.getDate()));
 					System.out.println(this.mm);
-					// QUI TIRA ECCEZZIONE, DA FINIRE, PRENDERE IN INPUTE LE
-					// DATE QUI SOPRA in local date
 					this.local = LocalDate.of(this.aa, this.mm, this.gg);
 					this.frame.setVisible(false);
 					this.sceltaOpzione = new SceltaOpzione();

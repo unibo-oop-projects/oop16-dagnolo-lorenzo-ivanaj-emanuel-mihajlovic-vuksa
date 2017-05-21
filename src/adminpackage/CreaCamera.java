@@ -1,13 +1,12 @@
 package adminpackage;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.Toolkit;
-import javax.swing.Icon;
+
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -44,6 +43,7 @@ public class CreaCamera {
 	private Integer rispCamere;
 	private Integer rispPiani;
 	private Integer contatore = 0;
+	private AggiuntaInterni aggiuntainterni;
 
 	public CreaCamera() {
 		this.frame = new JFrame("Hotel Master - Crea camera");
@@ -54,11 +54,11 @@ public class CreaCamera {
 				(this.screenSize.height / 2) - (this.frame.getHeight() / 2));
 		this.panel = new JPanel(new GridLayout(1, 3));
 		this.southpanel = new JPanel();
-		this.okIcon = new ImageIcon(this.getClass().getResource("/add.png")).getImage();
-		this.backIcon = new ImageIcon(this.getClass().getResource("/back.png")).getImage();
-		this.exitIcon = new ImageIcon(this.getClass().getResource("/exit.png")).getImage();
+		this.okIcon = new ImageIcon(this.getClass().getResource("/icons/add.png")).getImage();
+		this.backIcon = new ImageIcon(this.getClass().getResource("/icons/back.png")).getImage();
+		this.exitIcon = new ImageIcon(this.getClass().getResource("/icons/exit.png")).getImage();
 		this.labelCamere = new JLabel("Inserisci numero di camere da creare");
-		this.labelPiani = new JLabel("Inserisci numero di piani dell'albergo");
+		this.labelPiani = new JLabel("Inserisci numero del piano a cui assegnare le camere");
 		this.numeroCamere = new JTextField(3);
 		this.numeroPiani = new JTextField(3);
 		this.northPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
@@ -70,14 +70,19 @@ public class CreaCamera {
 		this.esci.setIcon(new ImageIcon(exitIcon));
 		this.label = new JLabel();
 		this.crea.addActionListener(a -> {
-			this.rispostaCamere = this.numeroCamere.getText();
-			this.rispCamere = Integer.parseInt(this.rispostaCamere);
-			this.rispostaPiani = this.numeroPiani.getText();
-			this.rispPiani = Integer.parseInt(this.rispostaPiani);
-			int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi confermare la creazione di una nuova camera?",
-					"Conferma", JOptionPane.YES_OPTION);
-			if (risp == JOptionPane.YES_OPTION) {
-				this.label.setText("Numero camere: " + this.rispCamere + " - Numero Piani: " + this.rispPiani);
+			if (this.numeroCamere.getText().length() == 0 || this.numeroPiani.getText().length() == 0) {
+				JOptionPane.showMessageDialog(frame, "Opsss, qualcosa e¨ andato storto, riprova per favore",
+						"Errore login", JOptionPane.ERROR_MESSAGE);
+			} else {
+				int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare?", "Conferma", JOptionPane.YES_OPTION);
+				if (risp == JOptionPane.YES_OPTION) {
+					this.rispostaCamere = this.numeroCamere.getText();
+					this.rispCamere = Integer.parseInt(this.rispostaCamere);
+					this.rispostaPiani = this.numeroPiani.getText();
+					this.rispPiani = Integer.parseInt(this.rispostaPiani);
+					this.aggiuntainterni = new AggiuntaInterni(this.rispCamere, this.rispPiani);
+					this.frame.setVisible(false);
+				}
 			}
 		});
 		this.indietro.addActionListener(b -> {

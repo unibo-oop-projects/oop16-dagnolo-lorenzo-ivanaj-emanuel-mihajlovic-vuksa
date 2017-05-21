@@ -34,6 +34,8 @@ public class SceltaOpzione {
 	private Dimension screenSize;
 	private SceltaOpzione opz;
 	private LogIn log;
+private Modifica modific;
+private Pagamento paga;
 
 	public SceltaOpzione() {
 		this.frame = new JFrame("Hotel Master");
@@ -59,10 +61,12 @@ public class SceltaOpzione {
 			this.faseregistrazione = new FaseRegistrazione();
 		});
 		this.modifica.addActionListener(c -> {
-
+			this.frame.setVisible(false);
+			this.modific = new Modifica();
 		});
 		this.pagamento.addActionListener(d -> {
-
+			this.frame.setVisible(false);
+			this.paga = new Pagamento();
 		});
 		this.esci.addActionListener(e -> {
 			int risp = JOptionPane.showConfirmDialog(this.frame, "Sei sicuro di volere uscire?", "Uscita",

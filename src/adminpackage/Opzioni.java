@@ -30,7 +30,7 @@ public class Opzioni {
 	private CancellaAccount cancella;
 	private CancellaCamera cancellaCamera;
 	private LogIn log;
-	private SceltaCreazioneCamera crea;
+	private CreaCamera crea;
 	private Modifica modifica;
 
 	public Opzioni() {
@@ -81,7 +81,7 @@ public class Opzioni {
 
 		this.creaCamera.addActionListener(c -> {
 			this.frame.setVisible(false);
-			this.crea = new SceltaCreazioneCamera();
+			this.crea = new CreaCamera();
 		});
 
 		this.cancellacamera.addActionListener(d -> {
@@ -118,8 +118,7 @@ public class Opzioni {
 		this.frame.setResizable(false);
 		this.frame.setVisible(true);
 	}
-
-	public static void main(String[] args) {
+	public static void main(String[] args){
 		new Opzioni();
 	}
 }

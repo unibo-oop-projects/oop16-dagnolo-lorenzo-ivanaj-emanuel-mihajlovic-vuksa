@@ -25,6 +25,7 @@ public class BoxModificaPrezzoSoggiorno {
 	private JPanel southPanel;
 	private JButton conferma;
 	private JButton annulla;
+	private JButton indietro;
 	private JTextField textPrezzo;
 	private JComboBox<String> comboSupp;
 	private JLabel labelPrezzo;
@@ -32,10 +33,12 @@ public class BoxModificaPrezzoSoggiorno {
 	private String rispPrezzo;
 	private Integer prezzoSupp;
 	private Image ok;
-	private Image back;
+	private Image exit;
 	private Dimension screenSize;
 	private GridBagConstraints grid;
 	private Opzioni opz;
+	private Image back;
+	private SceltaTipoSoggiorno tipo;
 
 	public BoxModificaPrezzoSoggiorno() {
 		this.frame = new JFrame();
@@ -52,12 +55,15 @@ public class BoxModificaPrezzoSoggiorno {
 		this.southPanel.setBackground(Color.CYAN);
 		this.conferma = new JButton("");
 		this.annulla = new JButton("");
+		this.indietro = new JButton("");
 		this.ok = new ImageIcon(this.getClass().getResource("/icons/ok.png")).getImage();
-		this.back = new ImageIcon(this.getClass().getResource("/icons/exit.png")).getImage();
+		this.exit = new ImageIcon(this.getClass().getResource("/icons/exit.png")).getImage();
+		this.back = new ImageIcon(this.getClass().getResource("/icons/back.png")).getImage();
 		this.conferma.setIcon(new ImageIcon(this.ok));
-		this.annulla.setIcon(new ImageIcon(this.back));
+		this.annulla.setIcon(new ImageIcon(this.exit));
+		this.indietro.setIcon(new ImageIcon(this.back));
 		this.conferma.addActionListener(a -> {
-			//DIVERSI CONTROLLI DA FARE QUI
+			// DIVERSI CONTROLLI DA FARE QUI
 			int risp = JOptionPane.showConfirmDialog(this.frame, "Sei sicuro di volere modificare....?", "Conferma",
 					JOptionPane.YES_OPTION);
 			if (risp == JOptionPane.YES_OPTION) {
@@ -71,6 +77,14 @@ public class BoxModificaPrezzoSoggiorno {
 			if (risp == JOptionPane.YES_OPTION) {
 				this.frame.setVisible(false);
 				this.opz = new Opzioni();
+			}
+		});
+		this.indietro.addActionListener(c -> {
+			int risp = JOptionPane.showConfirmDialog(this.frame, "Tornare indietro?", "Conferma",
+					JOptionPane.YES_OPTION);
+			if (risp == JOptionPane.YES_OPTION) {
+				this.frame.setVisible(false);
+				this.tipo = new SceltaTipoSoggiorno();
 			}
 		});
 		this.labelSupp = new JLabel("Scegli il tipo di soggiorno a cui modificare il prezzo");
@@ -89,18 +103,16 @@ public class BoxModificaPrezzoSoggiorno {
 		this.grid.insets = new Insets(10, 10, 10, 10);
 		this.panel.add(this.labelPrezzo, this.grid);
 		this.textPrezzo = new JTextField(5);
+		this.textPrezzo.setBackground(Color.YELLOW);
 		this.grid.gridx = 1;
 		this.grid.gridy = 1;
 		this.grid.insets = new Insets(10, 10, 10, 10);
 		this.panel.add(this.textPrezzo, this.grid);
+		this.southPanel.add(this.indietro);
 		this.southPanel.add(this.annulla);
 		this.southPanel.add(this.conferma);
 		this.frame.getContentPane().add(this.panel);
 		this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
 		this.frame.setVisible(true);
-	}
-
-	public static void main(String[] args) {
-		new BoxModificaPrezzoSoggiorno();
 	}
 }
