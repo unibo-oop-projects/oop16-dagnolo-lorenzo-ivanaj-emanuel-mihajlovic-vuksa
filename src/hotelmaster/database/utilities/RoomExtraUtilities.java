@@ -1,29 +1,47 @@
 package hotelmaster.database.utilities;
 
+import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Optional;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.Set;
 
+import hotelmaster.db.controller.QueryManager;
+import hotelmaster.db.controller.QueryManagerImpl;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
+import hotelmaster.utility.numbers.Sum;
 
 /**
  * Utilities for room extras.
  */
-public interface RoomExtraUtilities {
+public class RoomExtraUtilities extends PriceDescriberUtility<RoomExtraPriceDescriber> {
 
+    private final QueryManager manager;
     /**
-     * Get all the room extras available within the database.
-     * @return a List of room extras
-     * @throws SQLException if a database access error occurs
+     * 
      */
-    Set<RoomExtraPriceDescriber> getRoomExtras() throws SQLException;
+    public RoomExtraUtilities() { 
+        this.manager = new QueryManagerImpl();
+    }
 
-    /**
-     * Get a RoomExtraPriceDescriber by description.
-     * @param extra the room extra
-     * @return a RoomExtraPriceDescriber of that room extra
-     * @throws SQLException if a database access error occurs
-     */
-    Optional<RoomExtraPriceDescriber> getExtraByDescription(RoomExtraPriceDescriber extra) throws SQLException;
+    @Override
+    public Set<RoomExtraPriceDescriber> getAll() throws SQLException { 
+        String query = "SELECT descrizione,prezzo FROM ExtraCamera";
+        Set<RoomExtraPriceDescriber> extras = new HashSet<>();
+        ResultSet rs = manager.createQuery().selectNotPrepared(query);
+
+        while (rs.next()) {
+            extras.add(new RoomExtraPriceDescriber(rs.getString(1), Sum.ofValue(rs.getDouble(2)))); 
+        }
+        rs.close();
+        manager.close();
+
+        return (extras.isEmpty() ? Collections.emptySet() : Collections.unmodifiableSet(extras));
+    }
+
+    @Override
+    int getId(final RoomExtraPriceDescriber t) throws SQLException {
+        return this.findPrimaryKey(t, "ExtraCamera", "idExtra");
+    }
 
 }

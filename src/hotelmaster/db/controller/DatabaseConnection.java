@@ -15,7 +15,8 @@ public interface DatabaseConnection {
 
     /**
      * Closes the connection with the database.
+     * @throws SQLException if a database access error occurs
      */
-    void closeConnection() throws SQLException;
+    void closeConnection();
 
 }

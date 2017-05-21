@@ -2,35 +2,35 @@ package hotelmaster.database.admin;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
 
-import hotelmaster.db.controller.QueryManagement;
-import hotelmaster.db.controller.QueryManagementImpl;
+import hotelmaster.db.controller.QueryManager;
+import hotelmaster.db.controller.QueryManagerImpl;
 import hotelmaster.exceptions.AccountException;
-import hotelmaster.login.AccountLevel;
 
 /**
  * Manages the accounts of administrator and secretaries.
  */
 public class AccountManagerImpl implements AccountManager {
 
-    private final QueryManagement manager;
+    private final QueryManager manager;
 
     /**
      * 
      */
     public AccountManagerImpl() {
-        this.manager = new QueryManagementImpl();
+        this.manager = new QueryManagerImpl();
     }
 
     @Override
     public void addUserAccount(final String username, final String password) throws AccountException {
         String query = "INSERT INTO Account (tipo, username, password) VALUES (?,?,?)";
         try {
-            manager.prepareQuery(query).intValue(1, 1)
-                                       .description(2, username)
-                                       .description(3, password)
+            manager.prepareQuery(query).integer(1, 1)
+                                       .string(2, username)
+                                       .string(3, password)
                                        .update();
         } catch (SQLException e) {
             throw new AccountException("The username already exists");
@@ -40,20 +40,24 @@ public class AccountManagerImpl implements AccountManager {
     @Override
     public void removeUserAccount(final String username) throws SQLException {
         final String query = "DELETE FROM Account WHERE username = ? AND tipo = 1";
-        manager.prepareQuery(query).description(1, username)
+        manager.prepareQuery(query).string(1, username)
                                    .delete();
     }
 
     @Override
-    public Map<String, AccountLevel> getAccounts() throws SQLException {
-        final String query = "SELECT username, tipo FROM Account ORDER BY tipo";
+    public Set<String> getAccounts() throws SQLException {
+        final String query = "SELECT username "
+                           + "FROM Account "
+                           + "WHERE tipo = 1";
         ResultSet rs = manager.createQuery().selectNotPrepared(query);
 
-        Map<String, AccountLevel> map = new HashMap<>();
+        Set<String> users = new HashSet<>();
         while (rs.next()) {
-            map.put(rs.getString(1), AccountLevel.of(rs.getInt(2)));
+            users.add(rs.getString(1));
         }
-        return map;
+        rs.close();
+        manager.close();
+        return (users.isEmpty() ? Collections.emptySet() : Collections.unmodifiableSet(users));
     }
 
 

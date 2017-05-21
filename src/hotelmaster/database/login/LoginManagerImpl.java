@@ -5,8 +5,8 @@ import java.sql.SQLException;
 
 import com.google.common.base.Optional;
 
-import hotelmaster.db.controller.QueryManagement;
-import hotelmaster.db.controller.QueryManagementImpl;
+import hotelmaster.db.controller.QueryManager;
+import hotelmaster.db.controller.QueryManagerImpl;
 import hotelmaster.login.AccountLevel;
 
 /**
@@ -14,13 +14,13 @@ import hotelmaster.login.AccountLevel;
  */
 public class LoginManagerImpl implements LoginManager {
 
-    private final QueryManagement manager;
+    private final QueryManager manager;
 
     /**
      * 
      */
     public LoginManagerImpl() {
-        this.manager = new QueryManagementImpl();
+        this.manager = new QueryManagerImpl();
     }
 
     @Override
@@ -28,14 +28,14 @@ public class LoginManagerImpl implements LoginManager {
         final String query = "SELECT tipo FROM Account WHERE username = ? AND password = ?";
         AccountLevel accountLevel = null;
         ResultSet rs = manager.prepareQuery(query)
-                              .description(1, username)
-                              .description(2, password)
+                              .string(1, username)
+                              .string(2, password)
                               .selectPrepared();
         if (rs.next()) {
             accountLevel = AccountLevel.of(rs.getInt(1));
         }
         rs.close();
-        manager.closePreparedStmt();
+        manager.close();
 
         return (accountLevel != null ? Optional.of(accountLevel) : Optional.absent());
     }
@@ -45,8 +45,8 @@ public class LoginManagerImpl implements LoginManager {
         Optional<AccountLevel> login = this.logIn(username, password);
         if (login.isPresent()) {
             final String query = "UPDATE Account SET password = ? WHERE username = ?";
-            manager.prepareQuery(query).description(1, newPassword)
-                                       .description(2, username)
+            manager.prepareQuery(query).string(1, newPassword)
+                                       .string(2, username)
                                        .update();
             return login;
         } else {
