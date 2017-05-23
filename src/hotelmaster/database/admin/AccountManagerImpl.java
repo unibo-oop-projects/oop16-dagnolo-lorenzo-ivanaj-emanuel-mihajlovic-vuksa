@@ -38,27 +38,32 @@ public class AccountManagerImpl implements AccountManager {
     }
 
     @Override
-    public void removeUserAccount(final String username) throws SQLException {
+    public void removeUserAccount(final String username)  {
         final String query = "DELETE FROM Account WHERE username = ? AND tipo = 1";
-        manager.prepareQuery(query).string(1, username)
-                                   .delete();
+        try {
+            manager.prepareQuery(query).string(1, username).delete();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
     @Override
-    public Set<String> getAccounts() throws SQLException {
-        final String query = "SELECT username "
-                           + "FROM Account "
-                           + "WHERE tipo = 1";
-        ResultSet rs = manager.createQuery().selectNotPrepared(query);
-
+    public Set<String> getAccounts() {
+        final String query = "SELECT username FROM Account WHERE tipo = 1";
+        ResultSet rs;
         Set<String> users = new HashSet<>();
-        while (rs.next()) {
-            users.add(rs.getString(1));
+        try {
+            rs = manager.createQuery().selectNotPrepared(query);
+            while (rs.next()) {
+                users.add(rs.getString(1));
+            }
+            rs.close();
+            manager.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
-        rs.close();
-        manager.close();
+
         return (users.isEmpty() ? Collections.emptySet() : Collections.unmodifiableSet(users));
     }
-
 
 }

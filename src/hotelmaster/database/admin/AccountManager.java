@@ -1,6 +1,5 @@
 package hotelmaster.database.admin;
 
-import java.sql.SQLException;
 import java.util.Set;
 
 import hotelmaster.exceptions.AccountException;
@@ -21,15 +20,13 @@ public interface AccountManager {
     /**
      * Remove an existing secretary account.
      * @param username the username
-     * @throws SQLException if a database access error occurs
      */
-    void removeUserAccount(String username) throws SQLException;
+    void removeUserAccount(String username);
 
     /**
      * Get all the existing account in the database.
      * @return a {@link Set} of secretary accounts
-     * @throws SQLException if a database access error occurs
      */
-    Set<String> getAccounts() throws SQLException;
+    Set<String> getAccounts();
 
 }

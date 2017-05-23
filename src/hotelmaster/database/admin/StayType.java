@@ -5,13 +5,12 @@ import java.sql.SQLException;
 import hotelmaster.db.controller.QueryManager;
 import hotelmaster.db.controller.QueryManagerImpl;
 import hotelmaster.exceptions.PriceDescriberRemovalException;
-import hotelmaster.exceptions.RoomRemovalException;
 import hotelmaster.pricing.StayTypePriceDescriber;
 
 /**
  * Manages the operations with the types of stay (administrator level).
  */
-public class StayType extends BasicPriceDescriberOperation<StayTypePriceDescriber>{
+public class StayType extends BasicPriceDescriberOperation<StayTypePriceDescriber> {
 
     private final QueryManager manager;
     /**
