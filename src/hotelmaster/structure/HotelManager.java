@@ -21,6 +21,18 @@ public interface HotelManager {
     <T extends PriceDescriber> boolean addPriceDescriber(T priceDescriber);
 
     /**
+     * Sets a price describer to a certain value, if it is not associated with a
+     * stay.
+     * 
+     * @param <T>
+     *            the type of the PriceDescriber to be set
+     * @param priceDescriber
+     *            the price describer to be set
+     * @return whether the operation failed or succeeded
+     */
+    <T extends PriceDescriber> boolean setPriceDescriber(T priceDescriber);
+
+    /**
      * Removes a price describer from the hotel.
      * 
      * @param <T>

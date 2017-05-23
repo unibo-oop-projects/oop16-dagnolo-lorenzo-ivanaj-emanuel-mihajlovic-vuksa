@@ -1,7 +1,5 @@
 package hotelmaster.pricing;
 
-import hotelmaster.utility.numbers.Sum;
-
 /**
  * The price for a stay's extra.
  */
@@ -20,7 +18,7 @@ public class StayExtraPriceDescriber extends PriceDescriber {
      *            whether the extra is to be calculated on a per-person basis or
      *            not
      */
-    public StayExtraPriceDescriber(final String description, final Sum price, final boolean perPerson) {
+    public StayExtraPriceDescriber(final String description, final double price, final boolean perPerson) {
         super(description, price);
         this.perPerson = perPerson;
     }

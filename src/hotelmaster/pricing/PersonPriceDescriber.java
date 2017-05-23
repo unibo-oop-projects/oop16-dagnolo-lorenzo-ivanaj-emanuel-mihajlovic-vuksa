@@ -1,6 +1,5 @@
 package hotelmaster.pricing;
 
-import hotelmaster.utility.numbers.Product;
 
 /**
  * The price for a type of person. Not single-type.
@@ -15,7 +14,7 @@ public class PersonPriceDescriber extends PriceDescriber {
      * @param price
      *            the price
      */
-    public PersonPriceDescriber(final String description, final Product price) {
+    public PersonPriceDescriber(final String description, final double price) {
         super(description, price);
     }
 }

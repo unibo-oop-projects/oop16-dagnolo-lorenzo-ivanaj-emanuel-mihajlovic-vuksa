@@ -9,12 +9,15 @@ public class ClientImpl implements Client {
     private final String country;
     private final DocumentType docType;
     private final String document;
+    private final String phoneNumber;
 
-    ClientImpl(final String nominative, final String country, final DocumentType docType, final String document) {
+    ClientImpl(final String nominative, final String country, final DocumentType docType, final String document,
+            final String phoneNumber) {
         this.nominative = nominative;
         this.country = country;
         this.docType = docType;
         this.document = document;
+        this.phoneNumber = phoneNumber;
     }
 
     @Override
@@ -40,6 +43,11 @@ public class ClientImpl implements Client {
     @Override
     public String getDocument() {
         return this.document;
+    }
+
+    @Override
+    public String getPhoneNumber() {
+        return this.phoneNumber;
     }
 
     @Override

@@ -60,11 +60,6 @@ public interface ModifiableStay extends Stay {
     void activate();
 
     /**
-     * Closes the stay.
-     */
-    void close();
-
-    /**
      * Instances a new {@link ModifiableStay}.
      * 
      * @return the new instance

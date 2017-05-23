@@ -1,6 +1,7 @@
 package hotelmaster.reservations;
 
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.Set;
 import java.util.TreeSet;
 
@@ -22,7 +23,7 @@ public class StayImpl implements ModifiableStay {
 
     StayImpl() {
         extras = new TreeSet<>();
-        occupations = new TreeSet<>();
+        occupations = new HashSet<>();
         state = StayState.INACTIVE;
     }
 
@@ -102,11 +103,6 @@ public class StayImpl implements ModifiableStay {
         if (this.state == StayState.INACTIVE) {
             this.state = StayState.ACTIVE;
         }
-    }
-
-    @Override
-    public void close() {
-        this.state = StayState.CLOSED;
     }
 
     @Override

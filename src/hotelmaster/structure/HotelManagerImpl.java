@@ -28,6 +28,11 @@ public class HotelManagerImpl implements HotelManager {
     }
 
     @Override
+    public <T extends PriceDescriber> boolean setPriceDescriber(final T priceDescriber) {
+        return false;
+    }
+
+    @Override
     public <T extends PriceDescriber> boolean removePriceDescriber(final T priceDescriber) {
         return ModifiableHotel.instance().getPricesOf(typeCast(priceDescriber)).remove(priceDescriber);
     }

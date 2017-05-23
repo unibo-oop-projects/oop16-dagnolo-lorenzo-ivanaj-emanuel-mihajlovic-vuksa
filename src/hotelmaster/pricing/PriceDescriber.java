@@ -1,7 +1,6 @@
 package hotelmaster.pricing;
 
 import hotelmaster.structure.HotelEntity;
-import hotelmaster.utility.numbers.StoredOperation;
 
 /**
  * The base class describing a price. This class should never be instanced,
@@ -10,9 +9,9 @@ import hotelmaster.utility.numbers.StoredOperation;
 public class PriceDescriber implements Comparable<PriceDescriber>, HotelEntity {
 
     private final String description;
-    private final StoredOperation price;
+    private final double price;
 
-    PriceDescriber(final String description, final StoredOperation price) {
+    PriceDescriber(final String description, final double price) {
         this.description = description;
         this.price = price;
     }
@@ -31,7 +30,7 @@ public class PriceDescriber implements Comparable<PriceDescriber>, HotelEntity {
      * 
      * @return the price
      */
-    public StoredOperation getPrice() {
+    public double getPrice() {
         return price;
     }
 
@@ -40,7 +39,9 @@ public class PriceDescriber implements Comparable<PriceDescriber>, HotelEntity {
         final int prime = 31;
         int result = 1;
         result = prime * result + ((description == null) ? 0 : description.hashCode());
-        result = prime * result + ((price == null) ? 0 : price.hashCode());
+        long temp;
+        temp = Double.doubleToLongBits(price);
+        result = prime * result + (int) (temp ^ (temp >>> 32));
         return result;
     }
 
@@ -63,14 +64,7 @@ public class PriceDescriber implements Comparable<PriceDescriber>, HotelEntity {
         } else if (!description.equals(other.description)) {
             return false;
         }
-        if (price == null) {
-            if (other.price != null) {
-                return false;
-            }
-        } else if (!price.equals(other.price)) {
-            return false;
-        }
-        return true;
+        return Double.doubleToLongBits(price) == Double.doubleToLongBits(other.price);
     }
 
     @Override

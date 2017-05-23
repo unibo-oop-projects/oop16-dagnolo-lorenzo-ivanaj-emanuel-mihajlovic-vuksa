@@ -36,7 +36,7 @@ public class StayManager {
             occupation.getModifiableRoom().getOccupations().remove(occupation);
         }
         ModifiableHotel.instance().getClients().remove(this.stay.getClient());
-        this.stay.close();
+        // TODO: remove the stay from the hotel
     }
 
     /**

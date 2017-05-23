@@ -22,7 +22,7 @@ public class OccupationImpl implements ModifiableOccupation {
             final Map<PersonPriceDescriber, Integer> people) {
         this.stay = stay;
         this.room = room;
-        this.people = people;
+        this.people = new HashMap<>(people);
     }
 
     @Override
@@ -66,7 +66,6 @@ public class OccupationImpl implements ModifiableOccupation {
         int result = 1;
         result = prime * result + ((people == null) ? 0 : people.hashCode());
         result = prime * result + ((room == null) ? 0 : room.hashCode());
-        result = prime * result + ((stay == null) ? 0 : stay.hashCode());
         return result;
     }
 
@@ -94,13 +93,6 @@ public class OccupationImpl implements ModifiableOccupation {
                 return false;
             }
         } else if (!room.equals(other.room)) {
-            return false;
-        }
-        if (stay == null) {
-            if (other.stay != null) {
-                return false;
-            }
-        } else if (!stay.equals(other.stay)) {
             return false;
         }
         return true;

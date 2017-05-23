@@ -1,5 +1,6 @@
 package hotelmaster.reservations;
 
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -112,16 +113,19 @@ public class StayBuilderImpl implements StayBuilder {
          * Translates all of the key-value pairs in the map "occupations" to
          * actual occupations and adds them to the stay and to the relevant room
          */
-        for (final ModifiableRoom room : occupations.keySet()) {
-            final ModifiableOccupation occupation = ModifiableOccupation.create(stay, room, occupations.get(room));
-            room.getOccupations().add(occupation);
-            stay.getOccupations().add(occupation);
-        }
         stay.setClient(this.client);
         stay.setDates(this.dates);
         stay.setType(this.type);
+        for (final ModifiableRoom room : occupations.keySet()) {
+            final ModifiableOccupation occupation = ModifiableOccupation.create(stay, room, occupations.get(room));
+            stay.getOccupations().add(occupation);
+            room.getOccupations().add(occupation);
+        }
         for (final StayExtraPriceDescriber extra : extras) {
             stay.getExtras().add(extra);
+        }
+        if (this.dates.getBeginning().isAfter(LocalDate.now())) {
+            stay.activate();
         }
         synchronized (ModifiableHotel.instance().getStays()) {
             ModifiableHotel.instance().getStays().add(stay);
