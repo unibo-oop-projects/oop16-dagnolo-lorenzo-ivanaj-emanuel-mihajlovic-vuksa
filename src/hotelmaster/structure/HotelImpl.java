@@ -23,7 +23,7 @@ import hotelmaster.reservations.Stay;
 import hotelmaster.reservations.StayCleanup;
 import hotelmaster.utility.collections.TriggeringList;
 import hotelmaster.utility.collections.TriggeringNoDupsList;
-import hotelmaster.utility.collections.TriggeringOperation;
+import hotelmaster.utility.collections.CollectionOperation;
 import hotelmaster.utility.collections.TypeSetMap;
 
 /**
@@ -53,7 +53,7 @@ public class HotelImpl implements ModifiableHotel {
         this.stays = Collections.synchronizedSet(new TreeSet<>());
         this.floorGaps = TreeMultimap.create(Ordering.natural(), Ordering.natural());
         this.rooms = new TriggeringNoDupsList<>();
-        this.rooms.addConsumer(TriggeringOperation.REMOVE, new Consumer<ModifiableRoom>() {
+        this.rooms.addConsumer(CollectionOperation.REMOVE, new Consumer<ModifiableRoom>() {
             /*
              * Adds the removed room to the gaps, if it was between
              * rooms (if it is the last room on the floor, there is no
@@ -77,7 +77,7 @@ public class HotelImpl implements ModifiableHotel {
             }
 
         });
-        this.rooms.addConsumer(TriggeringOperation.ADD, new Consumer<ModifiableRoom>() {
+        this.rooms.addConsumer(CollectionOperation.ADD, new Consumer<ModifiableRoom>() {
             /* Removes the added room from the gaps, if it was between rooms */
 
             private final TreeMultimap<Integer, Integer> innerFloorGaps = floorGaps;

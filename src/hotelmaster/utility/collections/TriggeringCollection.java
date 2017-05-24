@@ -5,7 +5,7 @@ import java.util.function.Consumer;
 
 /**
  * An interface which executes all {@link Consumer}s on the given
- * {@link TriggeringOperation}.
+ * {@link CollectionOperation}.
  * 
  * @param <E>
  *            the type of the elements
@@ -14,7 +14,7 @@ public interface TriggeringCollection<E> extends Collection<E> {
 
     /**
      * Adds the given action to the triggers, linking it to the operation.
-     * Whenever an implementation performs a given {@link TriggeringOperation},
+     * Whenever an implementation performs a given {@link CollectionOperation},
      * the relevant {@link Consumer}s should be called.
      * 
      * @param action
@@ -22,5 +22,5 @@ public interface TriggeringCollection<E> extends Collection<E> {
      * @param operation
      *            the trigger for the action
      */
-    void addConsumer(TriggeringOperation operation, Consumer<E> action);
+    void addConsumer(CollectionOperation operation, Consumer<E> action);
 }

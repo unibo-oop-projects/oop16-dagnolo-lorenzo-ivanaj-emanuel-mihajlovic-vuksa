@@ -3,6 +3,7 @@ package hotelmaster.utility.time;
 import java.time.LocalDate;
 import java.time.Period;
 import java.time.temporal.ChronoUnit;
+import java.util.Optional;
 
 /**
  * A period of time with fixed beginning and end.
@@ -63,6 +64,16 @@ public class FixedPeriodImpl implements FixedPeriod {
     }
 
     @Override
+    public Optional<FixedPeriod> getIntersectionWith(final FixedPeriod other) {
+        if (!this.overlaps(other)) {
+            return Optional.empty();
+        }
+        return Optional
+                .of(FixedPeriod.of(this.beginning.isAfter(other.getBeginning()) ? this.beginning : other.getBeginning(),
+                        this.end.isBefore(other.getEnd()) ? this.end : other.getEnd()));
+    }
+
+    @Override
     public int compareTo(final FixedPeriod other) {
         if (this.equals(other)) {
             return 0;
@@ -108,4 +119,5 @@ public class FixedPeriodImpl implements FixedPeriod {
         }
         return true;
     }
+
 }

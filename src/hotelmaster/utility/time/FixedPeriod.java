@@ -2,6 +2,7 @@ package hotelmaster.utility.time;
 
 import java.time.LocalDate;
 import java.time.Period;
+import java.util.Optional;
 
 /**
  * A period of time with fixed beginning and end. The comparison between two
@@ -48,6 +49,15 @@ public interface FixedPeriod extends Comparable<FixedPeriod> {
      * @return the boolean
      */
     boolean overlaps(final FixedPeriod other);
+
+    /**
+     * Returns the intersection period with another FixedPeriod.
+     * 
+     * @param other
+     *            the other FixedPeriod
+     * @return the intersection, or {@link Optional#empty()} if it doesn't exist
+     */
+    Optional<FixedPeriod> getIntersectionWith(final FixedPeriod other);
 
     /**
      * Instantiate a new FixedPeriod from a beginning date and an end date.

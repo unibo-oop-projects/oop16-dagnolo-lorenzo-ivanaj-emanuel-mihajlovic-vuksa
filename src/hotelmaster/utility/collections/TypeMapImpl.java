@@ -2,6 +2,7 @@ package hotelmaster.utility.collections;
 
 import java.util.Set;
 
+import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Ordering;
 import com.google.common.collect.SetMultimap;
 import com.google.common.collect.TreeMultimap;
@@ -37,7 +38,7 @@ public class TypeMapImpl<T> implements TypeSetMap<T> {
 
     @Override
     public <E extends T> Set<E> get(final Class<E> elementType) {
-        return this.innerGet(elementType);
+        return ImmutableSet.of(this.innerGet(elementType));
     }
 
     @SuppressWarnings("unchecked")

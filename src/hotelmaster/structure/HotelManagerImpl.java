@@ -9,6 +9,7 @@ import hotelmaster.exceptions.RoomRemovalException;
 import hotelmaster.pricing.PriceDescriber;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
+import hotelmaster.utility.collections.TypeSetMap;
 
 /**
  * The implementation of HotelManager.
@@ -24,7 +25,7 @@ public class HotelManagerImpl implements HotelManager {
 
     @Override
     public <T extends PriceDescriber> boolean addPriceDescriber(final T priceDescriber) {
-        return ModifiableHotel.instance().getPricesOf(typeCast(priceDescriber)).add(priceDescriber);
+        return ModifiableHotel.instance().getPricesOf(TypeSetMap.typeCast(priceDescriber)).add(priceDescriber);
     }
 
     @Override
@@ -34,7 +35,7 @@ public class HotelManagerImpl implements HotelManager {
 
     @Override
     public <T extends PriceDescriber> boolean removePriceDescriber(final T priceDescriber) {
-        return ModifiableHotel.instance().getPricesOf(typeCast(priceDescriber)).remove(priceDescriber);
+        return ModifiableHotel.instance().getPricesOf(TypeSetMap.typeCast(priceDescriber)).remove(priceDescriber);
     }
 
     @Override
@@ -51,7 +52,7 @@ public class HotelManagerImpl implements HotelManager {
             if (Hotel.instance().getRoomView().stream()
                     .filter(room -> room.getID().getFloor() == floorToRemove && !room.getOccupationsView().isEmpty())
                     .count() > 0) {
-                throw new RoomRemovalException("Cannot remove floor" + floorToRemove + ": it has occupied rooms");
+                throw new RoomRemovalException("Cannot remove floor " + floorToRemove + ": it has occupied rooms");
             }
             toRemove--;
         }
@@ -108,10 +109,5 @@ public class HotelManagerImpl implements HotelManager {
         if (!room.getOccupationsView().isEmpty()) {
             throw new RoomRemovalException("The room has stays associated to it");
         }
-    }
-
-    @SuppressWarnings("unchecked")
-    private <T extends PriceDescriber> Class<T> typeCast(final T priceDescriber) {
-        return (Class<T>) priceDescriber.getClass();
     }
 }

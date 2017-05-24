@@ -15,14 +15,16 @@ public interface ModifiableOccupation extends Occupation {
      * 
      * @return the modifiable stay
      */
-    ModifiableStay getModifiableStay();
+    @Override
+    ModifiableStay getStay();
 
     /**
      * Returns the room of this occupation as a modifiable room.
      * 
      * @return the modifiable room
      */
-    ModifiableRoom getModifiableRoom();
+    @Override
+    ModifiableRoom getRoom();
 
     /**
      * Sets the people in the stay from the given map.

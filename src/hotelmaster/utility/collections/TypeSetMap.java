@@ -68,4 +68,20 @@ public interface TypeSetMap<T> {
     static <T> TypeSetMap<T> create() {
         return new TypeMapImpl<T>();
     }
+
+    /**
+     * Supporting function for casting from an instance. This function is needed
+     * when calling {@link TypeSetMap#get(Class)} since element#getClass()
+     * returns a Class<?> instancet.
+     * 
+     * @param <T>
+     *            the type of the element
+     * @param element
+     *            the element instance
+     * @return the type
+     */
+    @SuppressWarnings("unchecked")
+    static <T> Class<T> typeCast(final T element) {
+        return (Class<T>) element.getClass();
+    }
 }
