@@ -66,7 +66,7 @@ public interface TypeSetMap<T> {
      * @return the new TypeSetMap
      */
     static <T> TypeSetMap<T> create() {
-        return new TypeMapImpl<T>();
+        return new TypeSetMapImpl<T>();
     }
 
     /**

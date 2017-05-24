@@ -36,7 +36,9 @@ public class StayManager {
             occupation.getRoom().getOccupations().remove(occupation);
         }
         ModifiableHotel.instance().getClients().remove(this.stay.getClient());
-        // TODO: remove the stay from the hotel
+        ModifiableHotel.instance().getRooms()
+                .forEach(room -> room.getOccupations().removeIf(occ -> occ.getStay().equals(this.stay)));
+        // TODO: test this
     }
 
     /**
@@ -49,11 +51,10 @@ public class StayManager {
      */
     protected void checkConflicts(final FixedPeriod newDuration) throws OccupiedRoomException {
         /*
-         * 1. get the occupations of this stay
-         * 2. get the rooms for each occupation
-         * 3. get the occupations for each room
-         * 4. get the other stay (which might be conflicting) for each occupation
-         * 5. check if the other stay's dates conflict with the new dates
+         * 1. get the occupations of this stay 2. get the rooms for each
+         * occupation 3. get the occupations for each room 4. get the other stay
+         * (which might be conflicting) for each occupation 5. check if the
+         * other stay's dates conflict with the new dates
          */
         if (this.stay.getOccupationsView().stream().map(ownOccupation -> ownOccupation.getRoom().getOccupationsView())
                 .anyMatch(occupationSet -> occupationSet.stream()

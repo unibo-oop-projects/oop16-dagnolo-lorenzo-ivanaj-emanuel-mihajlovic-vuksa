@@ -2,7 +2,6 @@ package hotelmaster.utility.collections;
 
 import java.util.Set;
 
-import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Ordering;
 import com.google.common.collect.SetMultimap;
 import com.google.common.collect.TreeMultimap;
@@ -13,11 +12,11 @@ import com.google.common.collect.TreeMultimap;
  * @param <T>
  *            the upper bound type
  */
-public class TypeMapImpl<T> implements TypeSetMap<T> {
+public class TypeSetMapImpl<T> implements TypeSetMap<T> {
 
     private final SetMultimap<Class<? extends T>, ? extends T> elements;
 
-    TypeMapImpl() {
+    TypeSetMapImpl() {
         elements = TreeMultimap.create(Ordering.arbitrary(), Ordering.natural());
     }
 
@@ -38,7 +37,7 @@ public class TypeMapImpl<T> implements TypeSetMap<T> {
 
     @Override
     public <E extends T> Set<E> get(final Class<E> elementType) {
-        return ImmutableSet.of(this.innerGet(elementType));
+        return this.innerGet(elementType);
     }
 
     @SuppressWarnings("unchecked")
