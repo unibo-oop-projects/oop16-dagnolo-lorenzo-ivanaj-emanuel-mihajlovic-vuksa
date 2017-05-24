@@ -88,4 +88,9 @@ public class ClientImpl implements Client {
         return true;
     }
 
+    @Override
+    public String toString() {
+        return new StringBuilder().append(this.nominative).append(" (").append(this.document).append(")").toString();
+    }
+
 }

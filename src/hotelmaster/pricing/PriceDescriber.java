@@ -71,4 +71,9 @@ public class PriceDescriber implements Comparable<PriceDescriber>, HotelEntity {
     public int compareTo(final PriceDescriber o) {
         return description.compareTo(o.description);
     }
+
+    @Override
+    public String toString() {
+        return this.description;
+    }
 }

@@ -15,7 +15,7 @@ public interface Client extends Comparable<Client>, HotelEntity {
     String getNominative();
 
     /**
-     * Returns the residency country of the client.
+     * Returns the residence country of the client.
      * 
      * @return the country
      */
@@ -49,7 +49,7 @@ public interface Client extends Comparable<Client>, HotelEntity {
      * @param nominative
      *            the nominative
      * @param country
-     *            the residency country of the client
+     *            the residence country of the client
      * @param document
      *            the document string
      * @param documentType

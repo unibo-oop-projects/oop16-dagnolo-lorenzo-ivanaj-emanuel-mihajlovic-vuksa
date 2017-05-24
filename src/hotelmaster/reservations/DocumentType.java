@@ -38,4 +38,10 @@ public class DocumentType {
     public String getDescription() {
         return this.description;
     }
+
+    @Override
+    public String toString() {
+        return new StringBuilder().append(this.description).append(" (max. ").append(this.fieldLength).append(")")
+                .toString();
+    }
 }
