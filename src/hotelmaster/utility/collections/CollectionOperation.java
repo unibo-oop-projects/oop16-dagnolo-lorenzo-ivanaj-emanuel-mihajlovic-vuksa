@@ -3,7 +3,7 @@ package hotelmaster.utility.collections;
 /**
  * Monitorable colleciton operations.
  */
-public enum TriggeringOperation {
+public enum CollectionOperation {
     /**
      * An element has been added to the collection, through any function.
      */

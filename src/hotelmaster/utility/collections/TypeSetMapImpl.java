@@ -12,11 +12,11 @@ import com.google.common.collect.TreeMultimap;
  * @param <T>
  *            the upper bound type
  */
-public class TypeMapImpl<T> implements TypeSetMap<T> {
+public class TypeSetMapImpl<T> implements TypeSetMap<T> {
 
     private final SetMultimap<Class<? extends T>, ? extends T> elements;
 
-    TypeMapImpl() {
+    TypeSetMapImpl() {
         elements = TreeMultimap.create(Ordering.arbitrary(), Ordering.natural());
     }
 

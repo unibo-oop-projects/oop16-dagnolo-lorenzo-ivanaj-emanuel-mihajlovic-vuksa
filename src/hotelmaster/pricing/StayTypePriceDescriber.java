@@ -15,6 +15,5 @@ public class StayTypePriceDescriber extends PriceDescriber {
      */
     public StayTypePriceDescriber(final String description, final double price) {
         super(description, price);
-        // TODO Auto-generated constructor stub
     }
 }

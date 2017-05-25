@@ -2,6 +2,7 @@ package hotelmaster.structure;
 
 import java.time.LocalTime;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -21,9 +22,9 @@ import hotelmaster.reservations.DocumentType;
 import hotelmaster.reservations.ModifiableStay;
 import hotelmaster.reservations.Stay;
 import hotelmaster.reservations.StayCleanup;
+import hotelmaster.utility.collections.CollectionOperation;
 import hotelmaster.utility.collections.TriggeringList;
 import hotelmaster.utility.collections.TriggeringNoDupsList;
-import hotelmaster.utility.collections.TriggeringOperation;
 import hotelmaster.utility.collections.TypeSetMap;
 
 /**
@@ -37,8 +38,7 @@ public class HotelImpl implements ModifiableHotel {
     private final Set<Client> clients;
     private final Set<ModifiableStay> stays;
     private final TreeMultimap<Integer, Integer> floorGaps;
-    // private final Set<DocumentType> documents;
-    // TODO: load the documents from the data source
+    private final Set<DocumentType> documents;
     private StayCleanup stayCleanup;
     private static final ModifiableHotel SINGLETON = new HotelImpl();
 
@@ -46,27 +46,29 @@ public class HotelImpl implements ModifiableHotel {
         this.priceDescribers = TypeSetMap.create();
         this.floors = new TreeMap<>();
         this.clients = new TreeSet<>();
+        this.documents = new HashSet<>(); // TODO: load the documents from the
+                                          // data source
         /*
-         *  Since the StayCleanup object relies on a thread in order to remove
+         * Since the StayCleanup object relies on a thread in order to remove
          * old stays, the structure needs to be synchronized
          */
         this.stays = Collections.synchronizedSet(new TreeSet<>());
         this.floorGaps = TreeMultimap.create(Ordering.natural(), Ordering.natural());
         this.rooms = new TriggeringNoDupsList<>();
-        this.rooms.addConsumer(TriggeringOperation.REMOVE, new Consumer<ModifiableRoom>() {
+        this.rooms.addConsumer(CollectionOperation.REMOVE, new Consumer<ModifiableRoom>() {
             /*
-             * Adds the removed room to the gaps, if it was between
-             * rooms (if it is the last room on the floor, there is no
-             * gap when it gets removed)
+             * Adds the removed room to the gaps, if it was between rooms (if it
+             * is the last room on the floor, there is no gap when it gets
+             * removed)
              */
             private final TreeMultimap<Integer, Integer> innerFloorGaps = floorGaps;
 
             @Override
             public void accept(final ModifiableRoom t) {
-                /* 
-                 * 1. Finds the room "A" on t's floor with the highest number-on-floor
-                 * 2. Checks if t's number-on-floor is A's number-on-floor
-                 * 3. Adds the gap if A and t are not the same
+                /*
+                 * 1. Finds the room "A" on t's floor with the highest
+                 * number-on-floor 2. Checks if t's number-on-floor is A's
+                 * number-on-floor 3. Adds the gap if A and t are not the same
                  */
                 final Optional<ModifiableRoom> highestRoom = rooms.stream()
                         .filter(room -> room.getID().getFloor() == t.getID().getFloor())
@@ -77,7 +79,7 @@ public class HotelImpl implements ModifiableHotel {
             }
 
         });
-        this.rooms.addConsumer(TriggeringOperation.ADD, new Consumer<ModifiableRoom>() {
+        this.rooms.addConsumer(CollectionOperation.ADD, new Consumer<ModifiableRoom>() {
             /* Removes the added room from the gaps, if it was between rooms */
 
             private final TreeMultimap<Integer, Integer> innerFloorGaps = floorGaps;
@@ -97,8 +99,7 @@ public class HotelImpl implements ModifiableHotel {
 
     @Override
     public Set<DocumentType> getDocuments() {
-        // TODO Auto-generated method stub
-        return null;
+        return ImmutableSet.copyOf(this.documents);
     }
 
     @Override

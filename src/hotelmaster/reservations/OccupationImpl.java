@@ -7,7 +7,6 @@ import com.google.common.collect.ImmutableMap;
 
 import hotelmaster.pricing.PersonPriceDescriber;
 import hotelmaster.structure.ModifiableRoom;
-import hotelmaster.structure.Room;
 
 /**
  * An implementation of Occupation.
@@ -26,12 +25,12 @@ public class OccupationImpl implements ModifiableOccupation {
     }
 
     @Override
-    public Stay getStay() {
+    public ModifiableStay getStay() {
         return this.stay;
     }
 
     @Override
-    public Room getRoom() {
+    public ModifiableRoom getRoom() {
         return this.room;
     }
 
@@ -43,16 +42,6 @@ public class OccupationImpl implements ModifiableOccupation {
     @Override
     public int compareTo(final Occupation o) {
         return this.stay.getDates().compareTo(o.getStay().getDates());
-    }
-
-    @Override
-    public ModifiableStay getModifiableStay() {
-        return this.stay;
-    }
-
-    @Override
-    public ModifiableRoom getModifiableRoom() {
-        return this.room;
     }
 
     @Override
@@ -96,6 +85,17 @@ public class OccupationImpl implements ModifiableOccupation {
             return false;
         }
         return true;
+    }
+
+    @Override
+    public String toString() {
+        final StringBuilder builder = new StringBuilder();
+        builder.append("Room ").append(this.room.getID().getFullID()).append(": {");
+        for (final PersonPriceDescriber person : this.people.keySet()) {
+            builder.append('[').append(person.getDescription()).append(" (").append(this.people.get(person))
+                    .append(")] ");
+        }
+        return builder.append("}").toString();
     }
 
 }

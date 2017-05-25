@@ -8,6 +8,6 @@ import java.util.List;
  * @param <E>
  *            the type of the elements
  */
-public interface TriggeringList<E> extends TriggeringCollection<E>, List<E> {
+public interface TriggeringList<E> extends Triggering<E>, List<E> {
 
 }

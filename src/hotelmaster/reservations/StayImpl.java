@@ -5,6 +5,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.TreeSet;
 
+import hotelmaster.pricing.SimplePriceCalculation;
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.pricing.StayTypePriceDescriber;
 import hotelmaster.utility.time.FixedPeriod;
@@ -59,8 +60,7 @@ public class StayImpl implements ModifiableStay {
 
     @Override
     public double getTotalPrice() {
-        // TODO return the actual price
-        return 0;
+        return new SimplePriceCalculation().calculate(this);
     }
 
     @Override
