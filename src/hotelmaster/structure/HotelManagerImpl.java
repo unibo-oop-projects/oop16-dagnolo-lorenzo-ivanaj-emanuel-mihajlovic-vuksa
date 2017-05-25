@@ -53,6 +53,19 @@ public class HotelManagerImpl implements HotelManager {
     }
 
     @Override
+    public int removeFloor(final int floorToRemove) throws RoomRemovalException, IllegalArgumentException {
+        if (floorToRemove < 0) {
+            throw new IllegalArgumentException("The floor must be a positive integer or 0");
+        }
+        if (Hotel.instance().getRoomView().stream().filter(room -> room.getID().getFloor() == floorToRemove)
+                .anyMatch(room -> !room.getOccupationsView().isEmpty())) {
+            throw new RoomRemovalException("Cannot remove floor " + floorToRemove);
+        }
+        ModifiableHotel.instance().getRooms().removeIf(room -> room.getID().getFloor() == floorToRemove);
+        return 0;
+    }
+
+    @Override
     public int removeFloors(final int amount) throws RoomRemovalException {
         int toRemove = amount;
         // gets the rooms on the last floor and checks if they have any stays

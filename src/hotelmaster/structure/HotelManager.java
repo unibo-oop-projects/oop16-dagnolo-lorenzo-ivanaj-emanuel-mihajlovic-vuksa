@@ -56,18 +56,33 @@ public interface HotelManager {
     int addFloors(int amount);
 
     /**
-     * Removes a certain amount of flloors from the top of the hotel, along with
+     * Removes the given floor from the hotel.
+     * 
+     * @param floorToRemove
+     *            the floor to remove
+     * @return the new top floor
+     * @throws RoomRemovalException
+     *             the floor has one or more rooms which are associated to a
+     *             stay
+     * @throws IllegalArgumentException
+     *             the floor is not on the hotel
+     */
+    int removeFloor(int floorToRemove) throws RoomRemovalException, IllegalArgumentException;
+
+    /**
+     * Removes a certain amount of floors from the top of the hotel, along with
      * the rooms in them. This operation can fail if there is no top floor, or
      * if a room in the removed floor is associated with a stay.
-     * 
      * 
      * @param amount
      *            the amount of floors to remove
      * @return the new top floor
      * @throws RoomRemovalException
      *             the floors have rooms which are associated to a stay in it
+     * @throws IllegalArgumentException
+     *             the amount is not a positive integer
      */
-    int removeFloors(int amount) throws RoomRemovalException;
+    int removeFloors(int amount) throws RoomRemovalException, IllegalArgumentException;
 
     /**
      * Adds an amount of rooms to a floor. All of the rooms will be instanced

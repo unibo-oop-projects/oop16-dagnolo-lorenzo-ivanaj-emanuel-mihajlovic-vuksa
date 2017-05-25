@@ -76,6 +76,8 @@ public class HotelImpl implements ModifiableHotel {
                         && highestRoom.get().getID().getNumberOnFloor() < t.getID().getNumberOnFloor()) {
                     innerFloorGaps.get(t.getID().getFloor()).add(t.getID().getNumberOnFloor());
                     floors.put(t.getID().getFloor(), highestRoom.get().getID().getNumberOnFloor());
+                } else {
+                    floors.put(t.getID().getFloor(), 0);
                 }
             }
 
@@ -211,7 +213,8 @@ public class HotelImpl implements ModifiableHotel {
     }
 
     private Optional<ModifiableRoom> highestRoomOnFloor(final int floor) {
-        if (this.floors.size() < floor) {
+        // TODO: test
+        if (this.rooms.stream().mapToInt(room -> room.getID().getFloor()).distinct().count() < floor) {
             return Optional.empty();
         }
         return rooms.stream().filter(room -> room.getID().getFloor() == floor)
