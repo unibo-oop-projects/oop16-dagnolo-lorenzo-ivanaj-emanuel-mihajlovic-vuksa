@@ -1,5 +1,6 @@
 package hotelmaster.utility.collections;
 
+import java.util.Collection;
 import java.util.Set;
 
 import com.google.common.collect.Ordering;
@@ -26,6 +27,15 @@ public class TypeSetMapImpl<T> implements TypeSetMap<T> {
     }
 
     @Override
+    public <E extends T> boolean addAll(final Collection<E> elements) {
+        boolean modified = false;
+        for (final E element : elements) {
+            modified = this.add(element) && !modified ? true : false;
+        }
+        return modified;
+    }
+
+    @Override
     public <E extends T> boolean remove(final E element) {
         return this.innerGet(element.getClass()).remove(element);
     }
@@ -40,8 +50,14 @@ public class TypeSetMapImpl<T> implements TypeSetMap<T> {
         return this.innerGet(elementType);
     }
 
+    @Override
+    public <E extends T> Set<E> getOfInstance(final E element) {
+        return this.innerGet(element.getClass());
+    }
+
     @SuppressWarnings("unchecked")
     private <E extends T, S extends Set<E>> S innerGet(final Object elementType) {
         return (S) elements.get((Class<E>) elementType);
     }
+
 }

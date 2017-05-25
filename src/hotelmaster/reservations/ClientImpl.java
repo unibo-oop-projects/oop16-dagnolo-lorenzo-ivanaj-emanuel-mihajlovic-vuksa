@@ -1,7 +1,7 @@
 package hotelmaster.reservations;
 
 /**
- * The implementation of the Client interface.
+ * The implementation of the {@link Client} interface.
  */
 public class ClientImpl implements Client {
 

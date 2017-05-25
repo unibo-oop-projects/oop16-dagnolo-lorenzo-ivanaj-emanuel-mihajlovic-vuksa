@@ -3,14 +3,15 @@ package hotelmaster.pricing;
 import hotelmaster.utility.time.FixedPeriod;
 
 /**
- * A season wherein the price of everything is modified by a certain amount.
+ * A season which defines a starting date and an ending date.
  */
 public class SeasonPriceDescriber extends PriceDescriber {
 
     private final FixedPeriod seasonDuration;
 
     /**
-     * Creates a new season with the given description and price.
+     * Creates a new {@link SeasonPriceDescriber} with the given description and
+     * price.
      * 
      * @param description
      *            the description
@@ -25,7 +26,7 @@ public class SeasonPriceDescriber extends PriceDescriber {
     }
 
     /**
-     * Returns the duration of this season.
+     * Returns the duration of this {@link SeasonPriceDescriber}.
      * 
      * @return the duration
      */

@@ -1,7 +1,7 @@
 package hotelmaster.structure;
 
 /**
- * Implementation of the interface.
+ * Basic implementation of {@link RoomID}.
  */
 public class RoomIDImpl implements RoomID {
 
@@ -26,10 +26,14 @@ public class RoomIDImpl implements RoomID {
 
     @Override
     public String getFullID() {
-        final StringBuilder fullID = new StringBuilder();
-        int roomZeros = (int) Math.log10((double) numberOnFloor
-                / Hotel.instance().getFloorView().values().stream().max(Integer::compare).get().doubleValue());
-        int floorZeros = (int) Math.log10((double) floor / (double) Hotel.instance().getFloorView().size());
+        /*final StringBuilder fullID = new StringBuilder();
+        final int highestRoomNumber = Hotel.instance().getFloorView().values().stream().max(Integer::compare).get()
+                .intValue();
+        final int highestFloorNumber = Hotel.instance().getFloorView().size();
+        int roomZeros = (int) (highestRoomNumber == 0 ? 1
+                : Math.log10(highestRoomNumber) - numberOnFloor == 0 ? 1 : Math.log10(numberOnFloor));
+        int floorZeros = (int) (highestFloorNumber == 0 ? 1
+                : Math.log10(highestFloorNumber) - floor == 0 ? 1 : Math.log10(floor));
         final String trailingZero = "0";
         while (floorZeros > 0) {
             floorZeros--;
@@ -42,7 +46,8 @@ public class RoomIDImpl implements RoomID {
             fullID.append(trailingZero);
         }
         fullID.append(numberOnFloor);
-        return fullID.toString();
+        return fullID.toString();*/
+        return new StringBuilder().append(floor).append(ROOM_FLOOR_SEPARATOR).append(numberOnFloor).toString();
     }
 
     @Override

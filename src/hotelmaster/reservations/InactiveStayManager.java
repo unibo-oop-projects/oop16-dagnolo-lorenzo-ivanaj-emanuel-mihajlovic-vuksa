@@ -17,8 +17,8 @@ import hotelmaster.structure.Room;
 import hotelmaster.utility.time.FixedPeriod;
 
 /**
- * A stay manager which allows modifying an inactive stay's state and
- * parameters.
+ * A {@link StayManager} which allows modifying an inactive {@link Stay}'s state
+ * and parameters.
  */
 public class InactiveStayManager extends StayManager {
 
@@ -27,12 +27,13 @@ public class InactiveStayManager extends StayManager {
     }
 
     /**
-     * Activates the stay. If the beginning date is not today's date, it is set
-     * to today's date. This operation invalidates this object, since the stay
-     * becomes active.
+     * Activates the {@link Stay}. If the beginning date is not today's date, it
+     * is set to today's date. This operation invalidates this object, since the
+     * {@link Stay} becomes active.
      * 
      * @throws IllegalStateException
-     *             the stay relevant to this StayManager is no longer inactive
+     *             the {@link Stay} relevant to this {@link InactiveStayManager}
+     *             is no longer inactive
      */
     public void checkin() throws IllegalStateException {
         this.checkState();
@@ -40,10 +41,12 @@ public class InactiveStayManager extends StayManager {
     }
 
     /**
-     * Cancels the stay, removing all its relations to the hotel.
+     * Cancels the {@link Stay}, removing all its relations to the
+     * {@link Hotel}.
      * 
      * @throws IllegalStateException
-     *             the stay relevant to this StayManager is no longer inactive
+     *             the stay relevant to this {@link InactiveStayManager} is no
+     *             longer inactive
      */
     public void cancel() throws IllegalStateException {
         this.checkState();
@@ -51,8 +54,8 @@ public class InactiveStayManager extends StayManager {
     }
 
     /**
-     * Modifies the end date of a stay. If delayed, there must be no conflicts
-     * with already-existing stays for rooms.
+     * Modifies the end date of a {@link Stay}. If delayed, there must be no
+     * conflicts with already-existing {@link Stay}s for rooms.
      * 
      * @param beginningDate
      *            the new beginning-date for the stay
@@ -76,8 +79,9 @@ public class InactiveStayManager extends StayManager {
     }
 
     /**
-     * Adds a room to the stay's rooms. If the room was already in this stay's
-     * rooms, the amount of people is set to the given amount.
+     * Adds a {@link Room} to the {@link Stay}'s {@link Room}s. If the
+     * {@link Room} was already in this {@link Stay}'s rooms, the amount of
+     * people is set to the given amount.
      * 
      * @param room
      *            the room to be added
@@ -129,7 +133,7 @@ public class InactiveStayManager extends StayManager {
     }
 
     /**
-     * Removes a room from the stay's rooms.
+     * Removes a {@link Room} from the {@link Stay}'s {@link Room}.
      * 
      * @param room
      *            the room to be removed
@@ -148,7 +152,7 @@ public class InactiveStayManager extends StayManager {
     }
 
     /**
-     * Adds an extra to this stay.
+     * Adds a {@link StayExtraPriceDescriber} to this {@link Stay}.
      * 
      * @param stayExtra
      *            the extra to be added

@@ -1,10 +1,5 @@
 package hotelmaster.utility.collections;
 
-import java.util.function.Consumer;
-
-import com.google.common.collect.HashMultimap;
-import com.google.common.collect.Multimap;
-
 /**
  * Basic implementation of {@link TriggeringTypeSetMap} which relies on
  * {@link TypeSetMapImpl}.
@@ -14,17 +9,20 @@ import com.google.common.collect.Multimap;
  */
 public class TriggeringTypeSetMapImpl<T> extends TypeSetMapImpl<T> implements TriggeringTypeSetMap<T> {
 
-    private final Multimap<CollectionOperation, Consumer<T>> actions;
+    private final TriggerManager<T> triggers;
 
-    TriggeringTypeSetMapImpl() {
+    /**
+     * Instances an empty TypeSetMap with no triggers.
+     */
+    protected TriggeringTypeSetMapImpl() {
         super();
-        actions = HashMultimap.create();
+        this.triggers = TriggerManager.create();
     }
 
     @Override
     public <E extends T> boolean add(final E element) {
         if (super.add(element)) {
-            this.execute(CollectionOperation.ADD, element);
+            this.triggers.execute(TriggeringOperation.ADD, element);
             return true;
         }
         return false;
@@ -33,18 +31,15 @@ public class TriggeringTypeSetMapImpl<T> extends TypeSetMapImpl<T> implements Tr
     @Override
     public <E extends T> boolean remove(final E element) {
         if (super.remove(element)) {
-            this.execute(CollectionOperation.REMOVE, element);
+            this.triggers.execute(TriggeringOperation.REMOVE, element);
             return true;
         }
         return false;
     }
 
     @Override
-    public void addConsumer(final CollectionOperation operation, final Consumer<T> action) {
-        this.actions.put(operation, action);
+    public void addTrigger(final Trigger<T> trigger) {
+        this.triggers.add(trigger);
     }
 
-    private void execute(final CollectionOperation operation, final T element) {
-        this.actions.get(operation).forEach(consumer -> consumer.accept(element));
-    }
 }

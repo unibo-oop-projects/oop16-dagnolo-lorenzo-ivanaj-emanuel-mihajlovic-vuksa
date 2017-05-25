@@ -8,7 +8,7 @@ public class StayExtraPriceDescriber extends PriceDescriber {
     private final boolean perPerson;
 
     /**
-     * Create a new StayExtraPriceDescriber.
+     * Create a new {@link StayExtraPriceDescriber}.
      * 
      * @param description
      *            a short description
@@ -24,8 +24,8 @@ public class StayExtraPriceDescriber extends PriceDescriber {
     }
 
     /**
-     * Returns whether the extra is to be calculated on a per-person basis or
-     * not.
+     * Returns whether this {@link StayExtraPriceDescriber} is to be calculated
+     * on a per-person basis or not.
      * 
      * @return the boolean
      */

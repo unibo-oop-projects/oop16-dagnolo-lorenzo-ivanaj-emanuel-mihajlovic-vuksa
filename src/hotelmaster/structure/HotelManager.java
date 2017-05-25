@@ -10,7 +10,7 @@ import hotelmaster.pricing.PriceDescriber;
 public interface HotelManager {
 
     /**
-     * Adds a price describer, if it doesn't already exist.
+     * Adds a {@link PriceDescriber}, if it doesn't already exist.
      * 
      * @param <T>
      *            the type of the PriceDescriber to be added
@@ -28,9 +28,11 @@ public interface HotelManager {
      *            the type of the PriceDescriber to be set
      * @param priceDescriber
      *            the price describer to be set
+     * @param value
+     *            the new value of the price
      * @return whether the operation failed or succeeded
      */
-    <T extends PriceDescriber> boolean setPriceDescriber(T priceDescriber);
+    <T extends PriceDescriber> boolean setPriceDescriber(T priceDescriber, double value);
 
     /**
      * Removes a price describer from the hotel.

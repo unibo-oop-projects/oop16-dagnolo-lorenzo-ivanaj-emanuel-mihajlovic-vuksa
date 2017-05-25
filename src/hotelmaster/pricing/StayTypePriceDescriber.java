@@ -6,7 +6,7 @@ package hotelmaster.pricing;
 public class StayTypePriceDescriber extends PriceDescriber {
 
     /**
-     * Create a new RoomTypePriceDescriber.
+     * Create a new {@link StayTypePriceDescriber}.
      * 
      * @param description
      *            a short description

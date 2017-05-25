@@ -1,7 +1,9 @@
 package hotelmaster.reservations;
 
+import hotelmaster.structure.Hotel;
+
 /**
- * A type of document in a hotel.
+ * A type of document in a {@link Hotel}.
  */
 public class DocumentType {
 
@@ -9,12 +11,14 @@ public class DocumentType {
     private final int fieldLength;
 
     /**
-     * Creates a new document type with the given description and field length.
+     * Creates a new {@link DocumentType} with the given description and field
+     * length.
      * 
      * @param description
-     *            a string description of this document
+     *            a string description of this {@link DocumentType}
      * @param fieldLength
-     *            the required amount of characters for this document
+     *            the required amount of characters for this
+     *            {@link DocumentType}
      */
     public DocumentType(final String description, final int fieldLength) {
         this.description = description;
@@ -22,7 +26,8 @@ public class DocumentType {
     }
 
     /**
-     * Returns the required amount of characters for this type of document.
+     * Returns the required amount of characters for this type of
+     * {@link DocumentType}.
      * 
      * @return the amount of characters
      */
@@ -31,7 +36,7 @@ public class DocumentType {
     }
 
     /**
-     * Returns the description of the document type.
+     * Returns the description of the {@link DocumentType}.
      * 
      * @return the description string
      */

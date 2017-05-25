@@ -9,7 +9,7 @@ import java.util.stream.Collectors;
  * 
  * @param <E>
  */
-public class NoDupsList<E> extends ArrayList<E> {
+public class DistinctList<E> extends ArrayList<E> {
 
     /**
      * 
@@ -50,6 +50,6 @@ public class NoDupsList<E> extends ArrayList<E> {
         if (toAdd == null) {
             throw new IllegalArgumentException("Null elements are not allowed");
         }
-        return this.contains(toAdd);
+        return !this.contains(toAdd);
     }
 }

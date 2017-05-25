@@ -5,11 +5,12 @@ import hotelmaster.structure.HotelEntity;
 /**
  * The base class describing a price. This class should never be instanced,
  * instead it should be only used as superclass for specialized types of prices.
+ * Once a price is created, only its numeric value can be modified.
  */
 public class PriceDescriber implements Comparable<PriceDescriber>, HotelEntity {
 
     private final String description;
-    private final double price;
+    private double price;
 
     PriceDescriber(final String description, final double price) {
         this.description = description;
@@ -17,7 +18,7 @@ public class PriceDescriber implements Comparable<PriceDescriber>, HotelEntity {
     }
 
     /**
-     * Gets the description of the price describer.
+     * Gets the description of the {@link PriceDescriber}.
      * 
      * @return thet description
      */
@@ -26,7 +27,7 @@ public class PriceDescriber implements Comparable<PriceDescriber>, HotelEntity {
     }
 
     /**
-     * Gets the price of the price describer.
+     * Gets the price of the {@link PriceDescriber}.
      * 
      * @return the price
      */
@@ -34,14 +35,21 @@ public class PriceDescriber implements Comparable<PriceDescriber>, HotelEntity {
         return price;
     }
 
+    /**
+     * Sets the price to a new value.
+     * 
+     * @param value
+     *            the value to be set
+     */
+    protected void setPrice(final double value) {
+        this.price = value;
+    }
+
     @Override
     public int hashCode() {
         final int prime = 31;
         int result = 1;
         result = prime * result + ((description == null) ? 0 : description.hashCode());
-        long temp;
-        temp = Double.doubleToLongBits(price);
-        result = prime * result + (int) (temp ^ (temp >>> 32));
         return result;
     }
 
@@ -64,7 +72,7 @@ public class PriceDescriber implements Comparable<PriceDescriber>, HotelEntity {
         } else if (!description.equals(other.description)) {
             return false;
         }
-        return Double.doubleToLongBits(price) == Double.doubleToLongBits(other.price);
+        return true;
     }
 
     @Override

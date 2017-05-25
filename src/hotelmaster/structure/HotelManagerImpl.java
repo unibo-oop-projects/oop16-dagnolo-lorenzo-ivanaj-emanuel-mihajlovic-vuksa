@@ -3,13 +3,13 @@ package hotelmaster.structure;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Optional;
 
 import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.exceptions.RoomRemovalException;
 import hotelmaster.pricing.PriceDescriber;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
-import hotelmaster.utility.collections.TypeSetMap;
 
 /**
  * The implementation of HotelManager.
@@ -25,17 +25,26 @@ public class HotelManagerImpl implements HotelManager {
 
     @Override
     public <T extends PriceDescriber> boolean addPriceDescriber(final T priceDescriber) {
-        return ModifiableHotel.instance().getPricesOf(TypeSetMap.typeCast(priceDescriber)).add(priceDescriber);
+        // TODO: create price describer in data
+        return ModifiableHotel.instance().getPriceManager().add(priceDescriber);
     }
 
     @Override
-    public <T extends PriceDescriber> boolean setPriceDescriber(final T priceDescriber) {
-        return false;
+    public <T extends PriceDescriber> boolean setPriceDescriber(final T priceDescriber, final double value) {
+        final Optional<T> foundPrice = ModifiableHotel.instance().getPriceManager().getOfInstance(priceDescriber)
+                .stream().filter(price -> price.getClass().equals(priceDescriber.getClass())
+                        && price.getDescription().equals(priceDescriber.getDescription()))
+                .findAny();
+        if (foundPrice.isPresent()) {
+            ModifiableHotel.instance().getPriceManager().setPriceValue(priceDescriber, value);
+        }
+        return true;
     }
 
     @Override
     public <T extends PriceDescriber> boolean removePriceDescriber(final T priceDescriber) {
-        return ModifiableHotel.instance().getPricesOf(TypeSetMap.typeCast(priceDescriber)).remove(priceDescriber);
+        // TODO: remove price describer from data
+        return ModifiableHotel.instance().getPriceManager().getOfInstance(priceDescriber).remove(priceDescriber);
     }
 
     @Override

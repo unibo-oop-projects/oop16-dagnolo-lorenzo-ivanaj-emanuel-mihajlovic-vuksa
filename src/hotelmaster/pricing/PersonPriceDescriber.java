@@ -1,13 +1,12 @@
 package hotelmaster.pricing;
 
-
 /**
- * The price for a type of person. Not single-type.
+ * The price for a type of person.
  */
 public class PersonPriceDescriber extends PriceDescriber {
 
     /**
-     * Create a new PersonPriceDescriber for a certain type of person.
+     * Create a new {@link PersonPriceDescriber} for a certain type of person.
      * 
      * @param description
      *            a short description

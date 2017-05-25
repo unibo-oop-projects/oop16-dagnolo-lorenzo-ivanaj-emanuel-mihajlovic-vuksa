@@ -1,5 +1,6 @@
 package hotelmaster.utility.collections;
 
+import java.util.Collection;
 import java.util.Set;
 
 /**
@@ -21,6 +22,17 @@ public interface TypeSetMap<T> {
      * @return whether the element has been added or not
      */
     <E extends T> boolean add(E element);
+
+    /**
+     * Adds all the elements in the given collection.
+     * 
+     * @param <E>
+     *            the type of the elements
+     * @param elements
+     *            the elements to be added
+     * @return the elements o
+     */
+    <E extends T> boolean addAll(Collection<E> elements);
 
     /**
      * Adds an element to the collection.
@@ -59,6 +71,18 @@ public interface TypeSetMap<T> {
     <E extends T> Set<E> get(Class<E> elementType);
 
     /**
+     * Returns all the elements of a certain type in the collection, from an
+     * instance of the element.
+     * 
+     * @param <E>
+     *            the type of the elements
+     * @param element
+     *            the element of the type to be returned.
+     * @return an ordered set of elements of the given type
+     */
+    <E extends T> Set<E> getOfInstance(E element);
+
+    /**
      * Instances a new TypeSetMap.
      * 
      * @param <T>
@@ -67,21 +91,5 @@ public interface TypeSetMap<T> {
      */
     static <T> TypeSetMap<T> create() {
         return new TypeSetMapImpl<T>();
-    }
-
-    /**
-     * Supporting function for casting from an instance. This function is needed
-     * when calling {@link TypeSetMap#get(Class)} since element#getClass()
-     * returns a Class<?> instancet.
-     * 
-     * @param <T>
-     *            the type of the element
-     * @param element
-     *            the element instance
-     * @return the type
-     */
-    @SuppressWarnings("unchecked")
-    static <T> Class<T> typeCast(final T element) {
-        return (Class<T>) element.getClass();
     }
 }

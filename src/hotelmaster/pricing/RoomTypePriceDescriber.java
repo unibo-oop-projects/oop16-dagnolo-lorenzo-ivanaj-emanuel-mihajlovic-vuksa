@@ -9,7 +9,7 @@ public class RoomTypePriceDescriber extends RoomPriceDescriber {
     private final int maxPeople;
 
     /**
-     * Create a new RoomTypePriceDescriber.
+     * Create a new {@link RoomTypePriceDescriber}.
      * 
      * @param description
      *            a short description

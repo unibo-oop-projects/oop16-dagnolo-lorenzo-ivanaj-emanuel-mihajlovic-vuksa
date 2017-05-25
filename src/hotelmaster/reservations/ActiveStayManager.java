@@ -1,12 +1,15 @@
 package hotelmaster.reservations;
 
+import hotelmaster.structure.Hotel;
+
 /**
- * A stay manager which allows modifying an active stay's state and parameters.
+ * A {@link StayManager} which allows modifying an active {@link Stay}'s state
+ * and parameters.
  */
 public class ActiveStayManager extends StayManager {
 
     /**
-     * Instantiates a new StayManager for active stays.
+     * Instantiates a new {@link ActiveStayManager}.
      * 
      * @param stay
      *            the stay to be managed
@@ -16,9 +19,9 @@ public class ActiveStayManager extends StayManager {
     }
 
     /**
-     * Concludes the stay, removing it from the hotel and returning its total
-     * cost. If the end date is not today's date, it is set to today's date and
-     * the price is calculated as such.
+     * Concludes the {@link Stay}, removing it from the {@link Hotel} and
+     * returning its total cost. If the end date is not today's date, it is set
+     * to today's date and the price is calculated as such.
      * 
      * @throws IllegalStateException
      *             the stay is not active

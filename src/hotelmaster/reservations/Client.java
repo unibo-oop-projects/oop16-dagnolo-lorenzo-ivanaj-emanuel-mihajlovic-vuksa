@@ -8,56 +8,56 @@ import hotelmaster.structure.HotelEntity;
 public interface Client extends Comparable<Client>, HotelEntity {
 
     /**
-     * Returns the nominative given by the client.
+     * Returns the nominative given by the {@link Client}.
      * 
      * @return the nominative
      */
     String getNominative();
 
     /**
-     * Returns the residence country of the client.
+     * Returns the residence country of the {@link Client}.
      * 
      * @return the country
      */
     String getCountry();
 
     /**
-     * Returns the type of the document that the client used to register the
-     * stay.
+     * Returns the type of the document that the {@link Client} used to register
+     * the stay.
      * 
-     * @return this client's document's type
+     * @return this {@link Client}'s document's type
      */
     DocumentType getDocumentType();
 
     /**
-     * Returns the document of this client.
+     * Returns the document of this {@link Client}.
      * 
-     * @return this client's document
+     * @return this {@link Client}'s document
      */
     String getDocument();
 
     /**
-     * Returns the client's phone number.
+     * Returns the {@link Client}'s phone number.
      * 
-     * @return this client's phone number
+     * @return this {@link Client}'s phone number
      */
     String getPhoneNumber();
 
     /**
-     * Creates a new client instance from the given parameters.
+     * Creates a new {@link Client} instance from the given parameters.
      * 
      * @param nominative
      *            the nominative
      * @param country
-     *            the residence country of the client
+     *            the residence country of the {@link Client}
      * @param document
      *            the document string
      * @param documentType
      *            the document type
      * @param phoneNumber
-     *            the phone number of the client
+     *            the phone number of the {@link Client}
      * 
-     * @return the instanced Client
+     * @return the instanced {@link Client}
      * @throws IllegalArgumentException
      *             the document string's length must be the same as the
      *             documentType.getFieldLength() value

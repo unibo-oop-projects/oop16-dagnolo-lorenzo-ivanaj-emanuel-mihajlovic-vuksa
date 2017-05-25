@@ -2,45 +2,41 @@ package hotelmaster.utility.collections;
 
 import java.util.Collection;
 import java.util.Iterator;
-import java.util.function.Consumer;
 import java.util.function.Predicate;
 
-import com.google.common.collect.HashMultimap;
-import com.google.common.collect.Multimap;
-
 /**
- * A {@link NoDupsList} which triggers certain actions whenever elements are
+ * A {@link DistinctList} which triggers certain actions whenever elements are
  * added or removed.
  * 
  * @param <E>
  *            the type of the list's elements
  */
-public class TriggeringNoDupsList<E> extends NoDupsList<E> implements TriggeringList<E> {
+public class TriggeringDistinctList<E> extends DistinctList<E> implements TriggeringList<E> {
 
     /**
      * 
      */
     private static final long serialVersionUID = 6808821050347330256L;
 
-    private final Multimap<CollectionOperation, Consumer<E>> actions;
+    private final transient TriggerManager<E> actions;
 
     /**
      * Creates a new TriggeringArrayList.
      */
-    public TriggeringNoDupsList() {
+    public TriggeringDistinctList() {
         super();
-        this.actions = HashMultimap.create();
+        this.actions = TriggerManager.create();
     }
 
     @Override
-    public void addConsumer(final CollectionOperation operation, final Consumer<E> action) {
-        this.actions.put(operation, action);
+    public void addTrigger(final Trigger<E> trigger) {
+        this.actions.add(trigger);
     }
 
     @Override
     public boolean add(final E element) {
         if (super.add(element)) {
-            execute(CollectionOperation.ADD, element);
+            this.actions.execute(TriggeringOperation.ADD, element);
             return true;
         }
         return false;
@@ -48,7 +44,7 @@ public class TriggeringNoDupsList<E> extends NoDupsList<E> implements Triggering
 
     @Override
     public void add(final int index, final E element) {
-        execute(CollectionOperation.ADD, element);
+        this.actions.execute(TriggeringOperation.ADD, element);
         super.add(index, element);
     }
 
@@ -76,7 +72,7 @@ public class TriggeringNoDupsList<E> extends NoDupsList<E> implements Triggering
         final int sizeBefore = this.size();
         final E element = super.remove(index);
         if (element != null && this.size() != sizeBefore) {
-            execute(CollectionOperation.REMOVE, (E) element);
+            this.actions.execute(TriggeringOperation.REMOVE, element);
         }
         return element;
     }
@@ -85,7 +81,7 @@ public class TriggeringNoDupsList<E> extends NoDupsList<E> implements Triggering
     @Override
     public boolean remove(final Object element) {
         if (super.remove(element)) {
-            execute(CollectionOperation.REMOVE, (E) element);
+            this.actions.execute(TriggeringOperation.REMOVE, (E) element);
             return true;
         }
         return false;
@@ -109,10 +105,6 @@ public class TriggeringNoDupsList<E> extends NoDupsList<E> implements Triggering
         final int prevSize = this.size();
         c.forEach(other -> this.removeIf(elem -> elem.equals(other)));
         return prevSize != this.size();
-    }
-
-    private void execute(final CollectionOperation operation, final E element) {
-        this.actions.get(operation).forEach(consumer -> consumer.accept(element));
     }
 
 }

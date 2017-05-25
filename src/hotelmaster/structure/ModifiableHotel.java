@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import hotelmaster.pricing.PriceDescriber;
+import hotelmaster.pricing.PriceManager;
 import hotelmaster.reservations.Client;
 import hotelmaster.reservations.ModifiableStay;
 
@@ -57,15 +57,12 @@ public interface ModifiableHotel extends Hotel {
     Iterator<Integer> getFloorGaps(int floor) throws IllegalArgumentException;
 
     /**
-     * Returns a modifiable set of the prices of the given type.
+     * Returns the {@link PriceManager} of this hotel, containing all of this
+     * hotel's prices.
      * 
-     * @param <T>
-     *            the type of prices to retrieve
-     * @param priceType
-     *            the type of prices to retrieve
-     * @return the set of prices
+     * @return the {@link PriceManager}
      */
-    <T extends PriceDescriber> Set<T> getPricesOf(Class<T> priceType);
+    PriceManager getPriceManager();
 
     /**
      * Returns a modifiable list of all the rooms in the hotel. The list does

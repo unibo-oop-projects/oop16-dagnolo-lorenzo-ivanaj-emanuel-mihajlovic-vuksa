@@ -1,7 +1,7 @@
 package hotelmaster.pricing;
 
 /**
- * A price describer for stays.
+ * A {@link PriceDescriber} for stays.
  */
 public abstract class StayPriceDescriber extends PriceDescriber {
 

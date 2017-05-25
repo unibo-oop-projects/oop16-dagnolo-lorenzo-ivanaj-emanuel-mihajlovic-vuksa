@@ -9,7 +9,7 @@ import hotelmaster.reservations.Stay;
 public interface PriceCalculation {
 
     /**
-     * Returns the price of a stay.
+     * Returns the price of a {@link Stay}.
      * 
      * @param stay
      *            the stay
