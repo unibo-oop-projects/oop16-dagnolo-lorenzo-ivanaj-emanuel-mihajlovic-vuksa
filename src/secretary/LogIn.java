@@ -29,7 +29,6 @@ import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 
 import com.google.common.base.Optional;
-import com.sun.javafx.sg.prism.GrowableDataBuffer;
 
 import adminpackage.mainview.Crea;
 import hotelmaster.database.login.LoginManager;
