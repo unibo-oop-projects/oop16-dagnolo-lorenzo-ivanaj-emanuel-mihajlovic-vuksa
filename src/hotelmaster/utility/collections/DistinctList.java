@@ -42,7 +42,7 @@ public class DistinctList<E> extends ArrayList<E> {
          * 1. Removes all elements that already exist in the list or are null
          * 2. Removes duplicates
          */
-        return super.addAll(index, c.stream().filter(other -> other != null && this.contains(other)).distinct()
+        return super.addAll(index, c.stream().filter(other -> other != null && !this.contains(other)).distinct()
                 .collect(Collectors.toList()));
     }
 

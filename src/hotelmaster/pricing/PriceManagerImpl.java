@@ -29,7 +29,7 @@ public class PriceManagerImpl extends TriggeringTypeSetMapImpl<PriceDescriber> i
             this.ownTriggers.add(trigger);
             break;
         default:
-            throw new IllegalArgumentException("Invalid CollectionOperation operation");
+            throw new IllegalArgumentException("Invalid TriggeringOperation");
         }
     }
 

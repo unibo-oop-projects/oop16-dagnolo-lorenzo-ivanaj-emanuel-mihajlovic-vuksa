@@ -17,11 +17,6 @@ public interface TriggerManager<E> {
     void add(Trigger<E> trigger);
 
     /**
-     * Clears all triggers from this manager.
-     */
-    void clear();
-
-    /**
      * Executes all of the triggers associated with the given
      * {@link TriggeringOperation}.
      * 

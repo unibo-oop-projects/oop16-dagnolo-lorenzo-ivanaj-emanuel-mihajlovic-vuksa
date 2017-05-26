@@ -23,11 +23,6 @@ public class TriggerManagerImpl<E> implements TriggerManager<E> {
     }
 
     @Override
-    public void clear() {
-        triggers.clear();
-    }
-
-    @Override
     public void execute(final TriggeringOperation operation, final E element) {
         triggers.stream().filter(trigger -> trigger.getOperation().equals(operation))
                 .forEach(trigger -> trigger.execute(element));

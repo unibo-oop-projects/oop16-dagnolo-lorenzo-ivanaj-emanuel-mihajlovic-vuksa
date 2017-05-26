@@ -10,53 +10,7 @@ import java.util.Set;
  * @param <T>
  *            the upper bound type for the collection
  */
-public interface TypeSetMap<T> {
-    /**
-     * Adds an element to the collection.
-     * 
-     * @param <E>
-     *            the type of the element
-     * 
-     * @param element
-     *            the element to be added
-     * @return whether the element has been added or not
-     */
-    <E extends T> boolean add(E element);
-
-    /**
-     * Adds all the elements in the given collection.
-     * 
-     * @param <E>
-     *            the type of the elements
-     * @param elements
-     *            the elements to be added
-     * @return the elements o
-     */
-    <E extends T> boolean addAll(Collection<E> elements);
-
-    /**
-     * Adds an element to the collection.
-     * 
-     * @param <E>
-     *            the type of the element
-     * 
-     * @param element
-     *            the element to be removed
-     * @return whether the element has been removed or not
-     */
-    <E extends T> boolean remove(E element);
-
-    /**
-     * Returns whether the collection contains a certain element.
-     * 
-     * @param <E>
-     *            the type of the element
-     * 
-     * @param element
-     *            the element to be checked
-     * @return whether the element is in the collection or not
-     */
-    <E extends T> boolean contains(E element);
+public interface TypeSetMap<T> extends Collection<T> {
 
     /**
      * Returns all the elements of a certain type in the collection.

@@ -1,7 +1,9 @@
 package hotelmaster.utility.collections;
 
 import java.util.Collection;
+import java.util.Iterator;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import com.google.common.collect.Ordering;
 import com.google.common.collect.SetMultimap;
@@ -10,54 +12,108 @@ import com.google.common.collect.TreeMultimap;
 /**
  * A TypeMap implemented with guava's SetMultimap.
  * 
- * @param <T>
+ * @param <E>
  *            the upper bound type
  */
-public class TypeSetMapImpl<T> implements TypeSetMap<T> {
+public class TypeSetMapImpl<E> implements TypeSetMap<E> {
 
-    private final SetMultimap<Class<? extends T>, ? extends T> elements;
+    private final SetMultimap<Class<? extends E>, ? extends E> elements;
 
     TypeSetMapImpl() {
         elements = TreeMultimap.create(Ordering.arbitrary(), Ordering.natural());
     }
 
     @Override
-    public <E extends T> boolean add(final E element) {
+    public boolean add(final E element) {
         return this.innerGet(element.getClass()).add(element);
     }
 
     @Override
-    public <E extends T> boolean addAll(final Collection<E> elements) {
+    public boolean addAll(final Collection<? extends E> elements) {
         boolean modified = false;
         for (final E element : elements) {
-            modified = this.add(element) && !modified ? true : false;
+            if (this.add(element)) {
+                modified = true;
+            }
         }
         return modified;
     }
 
     @Override
-    public <E extends T> boolean remove(final E element) {
+    public boolean remove(final Object element) {
         return this.innerGet(element.getClass()).remove(element);
     }
 
     @Override
-    public <E extends T> boolean contains(final E element) {
+    public boolean contains(final Object element) {
         return this.innerGet(element.getClass()).contains(element);
     }
 
     @Override
-    public <E extends T> Set<E> get(final Class<E> elementType) {
+    public <T extends E> Set<T> get(final Class<T> elementType) {
         return this.innerGet(elementType);
     }
 
     @Override
-    public <E extends T> Set<E> getOfInstance(final E element) {
+    public <T extends E> Set<T> getOfInstance(final T element) {
         return this.innerGet(element.getClass());
     }
 
     @SuppressWarnings("unchecked")
-    private <E extends T, S extends Set<E>> S innerGet(final Object elementType) {
+    private <T extends E, S extends Set<T>> S innerGet(final Object elementType) {
         return (S) elements.get((Class<E>) elementType);
+    }
+
+    @Override
+    public void clear() {
+        this.elements.clear();
+    }
+
+    @Override
+    public boolean containsAll(final Collection<?> collection) {
+        return this.elements.values().containsAll(collection);
+    }
+
+    @Override
+    public boolean isEmpty() {
+        return this.elements.isEmpty();
+    }
+
+    @Override
+    public Iterator<E> iterator() {
+        return elements.values().stream().map(elem -> (E) elem).iterator();
+    }
+
+    @Override
+    public boolean removeAll(final Collection<?> collection) {
+        boolean modified = false;
+        for (final Object element : collection) {
+            if (this.remove(element)) {
+                modified = true;
+            }
+        }
+        return modified;
+    }
+
+    @Override
+    public boolean retainAll(final Collection<?> collection) {
+        return this.removeAll(this.elements.values().stream().filter(elem -> !collection.contains(elem))
+                .collect(Collectors.toList()));
+    }
+
+    @Override
+    public int size() {
+        return this.elements.size();
+    }
+
+    @Override
+    public Object[] toArray() {
+        return this.elements.values().toArray();
+    }
+
+    @Override
+    public <T> T[] toArray(final T[] array) {
+        return this.elements.values().toArray(array);
     }
 
 }

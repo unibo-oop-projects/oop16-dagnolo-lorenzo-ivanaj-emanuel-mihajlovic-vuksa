@@ -18,6 +18,9 @@ public interface Triggering<E> {
      * 
      * @param trigger
      *            the action to perform
+     * @throws IllegalArgumentException
+     *             the given {@link Trigger}'s {@link TriggeringOperation} is
+     *             not supported by this implementation of Triggering
      */
-    void addTrigger(Trigger<E> trigger);
+    void addTrigger(Trigger<E> trigger) throws IllegalArgumentException;
 }

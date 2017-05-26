@@ -22,10 +22,10 @@ public class RoomTest {
      * Instancing tests.
      */
     @org.junit.Test
-    public void equals() {
+    public void id() {
         final ModifiableRoom room = ModifiableRoom.create(0, 0);
         room.setType(new RoomTypePriceDescriber("some name", 0, 0, 1));
-        assertEquals("2 rooms with same ID should be equal", room, equals(ModifiableRoom.create(0, 0)));
+        assertEquals("2 rooms with same ID should be equal", room, ModifiableRoom.create(0, 0));
         assertEquals("2 rooms with same ID should be equal", room.getID(), ModifiableRoom.create(0, 0).getID());
         assertEquals("Room and ModifiableRoom with same ID should be equal", ModifiableRoom.create(0, 1),
                 (Room) ModifiableRoom.create(0, 1));

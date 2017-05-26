@@ -11,7 +11,7 @@ import java.util.function.Predicate;
  * @param <E>
  *            the type of the list's elements
  */
-public class TriggeringDistinctList<E> extends DistinctList<E> implements TriggeringList<E> {
+public class TriggeringDistinctList<E> extends DistinctList<E> implements Triggering<E> {
 
     /**
      * 
@@ -30,7 +30,15 @@ public class TriggeringDistinctList<E> extends DistinctList<E> implements Trigge
 
     @Override
     public void addTrigger(final Trigger<E> trigger) {
-        this.actions.add(trigger);
+        switch (trigger.getOperation()) {
+        case ADD:
+        case REMOVE:
+            this.actions.add(trigger);
+            break;
+        default:
+            throw new IllegalArgumentException("Unsupported TriggeringOperation");
+        }
+
     }
 
     @Override

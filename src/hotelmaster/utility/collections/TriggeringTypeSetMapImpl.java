@@ -20,7 +20,7 @@ public class TriggeringTypeSetMapImpl<T> extends TypeSetMapImpl<T> implements Tr
     }
 
     @Override
-    public <E extends T> boolean add(final E element) {
+    public boolean add(final T element) {
         if (super.add(element)) {
             this.triggers.execute(TriggeringOperation.ADD, element);
             return true;
@@ -28,18 +28,30 @@ public class TriggeringTypeSetMapImpl<T> extends TypeSetMapImpl<T> implements Tr
         return false;
     }
 
+    @SuppressWarnings("unchecked") // cast is safe, since if the element has
+                                   // been removed it was also in the
+                                   // collection, and therefore of type T (or a
+                                   // subtype of T)
     @Override
-    public <E extends T> boolean remove(final E element) {
+    public boolean remove(final Object element) {
         if (super.remove(element)) {
-            this.triggers.execute(TriggeringOperation.REMOVE, element);
+            this.triggers.execute(TriggeringOperation.REMOVE, (T) element);
             return true;
         }
         return false;
     }
 
     @Override
-    public void addTrigger(final Trigger<T> trigger) {
-        this.triggers.add(trigger);
+    public void addTrigger(final Trigger<T> trigger) throws IllegalArgumentException {
+        switch (trigger.getOperation()) {
+        case ADD:
+        case REMOVE:
+            this.triggers.add(trigger);
+            break;
+        default:
+            throw new IllegalArgumentException("Unsupported TriggeringOperation");
+        }
+
     }
 
 }
