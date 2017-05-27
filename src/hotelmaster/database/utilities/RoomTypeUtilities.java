@@ -8,8 +8,6 @@ import java.util.Set;
 
 import hotelmaster.db.controller.QueryManagerImpl;
 import hotelmaster.pricing.RoomTypePriceDescriber;
-import hotelmaster.utility.numbers.Product;
-import hotelmaster.utility.numbers.Sum;
 
 /**
  * Utilities for room types.
@@ -25,21 +23,26 @@ public class RoomTypeUtilities extends PriceDescriberUtility<RoomTypePriceDescri
     }
 
     @Override
-    public Set<RoomTypePriceDescriber> getAll() throws SQLException { 
+    public Set<RoomTypePriceDescriber> getAll()  { 
         String query = "SELECT descrizione,prezzo,prezzoAggiuntivo,maxPosti FROM TipoCamera";
         Set<RoomTypePriceDescriber> types = new HashSet<>();
-        ResultSet rs = manager.createQuery().selectNotPrepared(query);
-
-        while (rs.next()) {
-            types.add(new RoomTypePriceDescriber(rs.getString(1), Sum.ofValue(rs.getDouble(2)), Product.ofValue(rs.getDouble(3)), rs.getInt(4)));
+        ResultSet rs;
+        try {
+            rs = manager.createQuery().selectNotPrepared(query);
+            while (rs.next()) {
+                types.add(new RoomTypePriceDescriber(rs.getString(1), rs.getDouble(2),
+                        rs.getDouble(3), rs.getInt(4)));
+            }
+            rs.close();
+            manager.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
-        rs.close();
-        manager.close();
 
         return (types.isEmpty() ? Collections.emptySet() : Collections.unmodifiableSet(types));
     }
     @Override
-    int getId(final RoomTypePriceDescriber t) throws SQLException {
+    public int getId(final RoomTypePriceDescriber t) {
         return this.findPrimaryKey(t, "TipoCamera", "idTipoCamera");
     }
 

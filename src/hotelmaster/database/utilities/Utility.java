@@ -1,17 +1,37 @@
 package hotelmaster.database.utilities;
 
-import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Set;
 
 /**
  * A generic class for utilities.
- * @param <T> 
+ * 
+ * @param <T>
  */
-public abstract class Utility <T> {
+public abstract class Utility<T> {
+
+    /**
+     * 
+     */
+    public Utility() { }
+
     /**
      * Get all the available instances of T.
+     * 
      * @return a set of {@link T}
-     * @throws SQLException if a database access error occurs
      */
-    abstract Set<T> getAll() throws SQLException;
+    public abstract Set<T> getAll();
+
+    /**
+     * Converts a string to a LocalDate, according to a format pattern.
+     * 
+     * @param date
+     *            the date to be converted
+     * @return the {@link LocalDate}
+     */
+    static LocalDate toLocalDate(final String date) {
+        final LocalDate dt = LocalDate.parse(date, DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+        return dt;
+    }
 }

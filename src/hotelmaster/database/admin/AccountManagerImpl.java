@@ -26,7 +26,7 @@ public class AccountManagerImpl implements AccountManager {
 
     @Override
     public void addUserAccount(final String username, final String password) throws AccountException {
-        String query = "INSERT INTO Account (tipo, username, password) VALUES (?,?,?)";
+        final String query = "INSERT INTO Account (tipo, username, password) VALUES (?,?,?)";
         try {
             manager.prepareQuery(query).integer(1, 1)
                                        .string(2, username)

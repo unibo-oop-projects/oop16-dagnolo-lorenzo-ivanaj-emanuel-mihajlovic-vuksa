@@ -13,7 +13,7 @@ import hotelmaster.structure.Room;
 import hotelmaster.utility.time.FixedPeriod;
 
 /**
- *
+ * Utilities for a reservation.
  */
 public interface BasicReservationUtilities {
 

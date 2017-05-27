@@ -9,7 +9,6 @@ import java.util.Set;
 import hotelmaster.db.controller.QueryManager;
 import hotelmaster.db.controller.QueryManagerImpl;
 import hotelmaster.pricing.StayExtraPriceDescriber;
-import hotelmaster.utility.numbers.Sum;
 
 /**
  * Utilities for stay extras.
@@ -26,22 +25,28 @@ public class StayExtraUtilities extends PriceDescriberUtility<StayExtraPriceDesc
     }
 
     @Override
-    public Set<StayExtraPriceDescriber> getAll() throws SQLException {
+    public Set<StayExtraPriceDescriber> getAll()  {
         final String query = "SELECT descrizione,prezzo,aPersona FROM Supplemento";
         Set<StayExtraPriceDescriber> extras = new HashSet<>();
-        ResultSet rs = manager.createQuery().selectNotPrepared(query);
+        ResultSet rs;
+        try {
+            rs = manager.createQuery().selectNotPrepared(query);
+            while (rs.next()) {
+                extras.add(
+                        new StayExtraPriceDescriber(rs.getString(1), rs.getDouble(2), rs.getBoolean(3)));
+            }
+            rs.close();
+            manager.close();
 
-        while (rs.next()) {
-            extras.add(new StayExtraPriceDescriber(rs.getString(1), Sum.ofValue(rs.getDouble(2)), rs.getBoolean(3))); 
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
-        rs.close();
-        manager.close();
 
         return (extras.isEmpty() ? Collections.emptySet() : Collections.unmodifiableSet(extras));
     }
 
     @Override
-    public int getId(final StayExtraPriceDescriber extra) throws SQLException {
+    public int getId(final StayExtraPriceDescriber extra)  {
         return this.findPrimaryKey(extra, "Supplemento", "idSupplemento");
     }
 

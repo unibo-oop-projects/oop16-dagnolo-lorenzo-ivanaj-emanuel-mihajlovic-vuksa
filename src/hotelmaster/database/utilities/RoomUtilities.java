@@ -12,8 +12,6 @@ import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
 import hotelmaster.structure.ModifiableRoom;
 import hotelmaster.structure.Room;
-import hotelmaster.utility.numbers.Product;
-import hotelmaster.utility.numbers.Sum;
 
 /**
  * Utilities for the rooms.
@@ -21,6 +19,7 @@ import hotelmaster.utility.numbers.Sum;
 public class RoomUtilities extends Utility<Room> {
 
     private final QueryManager manager;
+
     /**
      * 
      */
@@ -29,59 +28,65 @@ public class RoomUtilities extends Utility<Room> {
     }
 
     @Override
-    public Set<Room> getAll() throws SQLException {
+    public Set<Room> getAll() {
         final String query = "SELECT numero, piano, TipoCamera.descrizione, TipoCamera.prezzo, "
-                                                         + "TipoCamera.maxPosti, TipoCamera.prezzoAggiuntivo " 
-                           + "FROM Camera, TipoCamera " 
-                           + "WHERE Camera.codTipo = TipoCamera.idTipo";
+                + "TipoCamera.maxPosti, TipoCamera.prezzoAggiuntivo " 
+                + "FROM Camera, TipoCamera "
+                + "WHERE Camera.codTipo = TipoCamera.idTipo";
 
-        ResultSet rs = manager.createQuery().selectNotPrepared(query);
-
+        ResultSet rs;
         Set<Room> rooms = new HashSet<>();
         Set<RoomExtraPriceDescriber> extras = null;
+        try {
+            rs = manager.createQuery().selectNotPrepared(query);
 
-        while (rs.next()) {
-            ModifiableRoom newRoom = ModifiableRoom.create(rs.getInt(2), rs.getInt(1));
-            newRoom.setType(new RoomTypePriceDescriber(rs.getString(3), 
-                                          Sum.ofValue(rs.getDouble(4)),
-                                               Product.ofValue(rs.getDouble(6)),
-                                                                        rs.getInt(5)));
-            extras = this.getExtras(newRoom.getID().getNumberOnFloor(), newRoom.getID().getFloor());
-            for (RoomExtraPriceDescriber room : extras) {
-                newRoom.getExtras().add(room);
+            while (rs.next()) {
+                ModifiableRoom newRoom = ModifiableRoom.create(rs.getInt(2), rs.getInt(1));
+                newRoom.setType(
+                        new RoomTypePriceDescriber(rs.getString(3), rs.getDouble(4), rs.getDouble(6), rs.getInt(5)));
+                extras = this.getExtras(newRoom.getID().getNumberOnFloor(), newRoom.getID().getFloor());
+                for (RoomExtraPriceDescriber room : extras) {
+                    newRoom.getExtras().add(room);
+                }
+                rooms.add(newRoom);
             }
-            rooms.add(newRoom);
+            rs.close();
+            manager.close();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
-        rs.close();
-        manager.close();
- 
+
         return (rooms.isEmpty() ? Collections.emptySet() : Collections.unmodifiableSet(rooms));
 
     }
-    /**
-     * Get all the extras associated with a certain room
-     * @param room the room identified by number on floor - number of its floor
-     * @return a {@link Set} of {@link RoomExtraPriceDescriber}
-     * @throws SQLException if a database access error occurs
-     */
 
-    private Set<RoomExtraPriceDescriber> getExtras(final int number, final int floor) throws SQLException {
+    /**
+     * Get all the extras associated with a certain room.
+     * @param number the number of the room on its floor
+     * @param floor the number of the floor 
+     * @return a {@link Set} of rooms
+     */
+    public Set<RoomExtraPriceDescriber> getExtras(final int number, final int floor) {
+
         final String query = "SELECT ExtraCamera.descrizione, ExtraCamera.prezzo "
-                           + "FROM Camera, ExtraCamera, CameraSupplemento " 
-                           + "WHERE ExtraCamera.idExtra = CameraSupplemento.codExtra "
-                           + "AND Camera.numero = CameraSupplemento.codCamera "
-                           + "AND Camera.piano = CameraSupplemento.codPiano "
-                           + "AND numero = ? "
-                           + "AND piano = ?";
-        final ResultSet rs = manager.prepareQuery(query).integer(1, number)
-                                                  .integer(2, floor)
-                                                  .selectPrepared();
+                + "FROM Camera, ExtraCamera, CameraSupplemento "
+                + "WHERE ExtraCamera.idExtra = CameraSupplemento.codExtra "
+                + "AND Camera.numero = CameraSupplemento.codCamera " + "AND Camera.piano = CameraSupplemento.codPiano "
+                + "AND numero = ? " + "AND piano = ?";
         Set<RoomExtraPriceDescriber> extras = new HashSet<>();
-        while (rs.next()) {
-            extras.add(new RoomExtraPriceDescriber(rs.getString(1), Sum.ofValue(rs.getDouble(2))));
+        ResultSet rs;
+        try {
+            rs = manager.prepareQuery(query).integer(1, number).integer(2, floor).selectPrepared();
+            while (rs.next()) {
+                extras.add(new RoomExtraPriceDescriber(rs.getString(1), rs.getDouble(2)));
+            }
+            rs.close();
+            manager.close();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
-        rs.close();
-        manager.close();
 
         return (extras.isEmpty() ? Collections.emptySet() : Collections.unmodifiableSet(extras));
     }
