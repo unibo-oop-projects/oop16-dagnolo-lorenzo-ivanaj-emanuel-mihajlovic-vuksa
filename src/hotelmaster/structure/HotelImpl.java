@@ -4,7 +4,6 @@ import java.time.LocalTime;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Iterator;
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -24,8 +23,8 @@ import hotelmaster.reservations.ModifiableStay;
 import hotelmaster.reservations.Stay;
 import hotelmaster.reservations.StayCleanup;
 import hotelmaster.utility.collections.Trigger;
-import hotelmaster.utility.collections.TriggeringDistinctList;
 import hotelmaster.utility.collections.TriggeringOperation;
+import hotelmaster.utility.collections.TriggeringSet;
 
 /**
  * The implementation of Hotel.
@@ -34,7 +33,7 @@ public class HotelImpl implements ModifiableHotel {
 
     private final PriceManager priceManager;
     private final Map<Integer, Integer> floors;
-    private final TriggeringDistinctList<ModifiableRoom> rooms;
+    private final TriggeringSet<ModifiableRoom> rooms;
     private final Set<Client> clients;
     private final Set<ModifiableStay> stays;
     private final TreeMultimap<Integer, Integer> floorGaps;
@@ -53,7 +52,7 @@ public class HotelImpl implements ModifiableHotel {
          */
         this.stays = Collections.synchronizedSet(new TreeSet<>());
         this.floorGaps = TreeMultimap.create(Ordering.natural(), Ordering.natural());
-        this.rooms = new TriggeringDistinctList<ModifiableRoom>();
+        this.rooms = TriggeringSet.create();
         /*
          * Triggers for updating the floorGaps multimap when rooms are added and removed
          */
@@ -84,8 +83,8 @@ public class HotelImpl implements ModifiableHotel {
     }
 
     @Override
-    public List<Room> getRoomView() {
-        return Collections.unmodifiableList(this.rooms);
+    public Set<Room> getRoomView() {
+        return Collections.unmodifiableSet(this.rooms);
     }
 
     @Override
@@ -135,7 +134,7 @@ public class HotelImpl implements ModifiableHotel {
     }
 
     @Override
-    public List<ModifiableRoom> getRooms() {
+    public Set<ModifiableRoom> getRooms() {
         return this.rooms;
     }
 

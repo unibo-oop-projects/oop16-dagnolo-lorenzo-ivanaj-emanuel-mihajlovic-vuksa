@@ -2,7 +2,6 @@ package hotelmaster.structure;
 
 import java.time.LocalTime;
 import java.util.Iterator;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -70,7 +69,7 @@ public interface ModifiableHotel extends Hotel {
      * 
      * @return the set of rooms
      */
-    List<ModifiableRoom> getRooms();
+    Set<ModifiableRoom> getRooms();
 
     /**
      * Returns a modifiable set of all the stays in the hotel. This is a
