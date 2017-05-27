@@ -58,7 +58,8 @@ public class ReservationUtilities implements BasicReservationUtilities {
         Set<Client> clients = new HashSet<>();
 
         final String query = "SELECT nominativo, idDocumento, TipoDocumento.descrizione, "
-                + "TipoDocumento.numeroCaratteri,residenza,telefono " + "FROM Cliente, TipoDocumento "
+                + "TipoDocumento.numeroCaratteri,residenza,telefono " 
+                + "FROM Cliente, TipoDocumento "
                 + "WHERE Cliente.codTipoDocumento = TipoDocumento.idTipoDoc";
 
         try {
@@ -81,7 +82,8 @@ public class ReservationUtilities implements BasicReservationUtilities {
         Map<PersonPriceDescriber, Integer> people = new HashMap<>();
 
         final String query = "SELECT TipoPersona.descrizione, TipoPersona.prezzo, CameraPrenotata.numeroPersone "
-                + "FROM CameraPrenotata, TipoPersona " + "WHERE CameraPrenotata.codCliente = ? "
+                + "FROM CameraPrenotata, TipoPersona " 
+                + "WHERE CameraPrenotata.codCliente = ? "
                 + "AND CameraPrenotata.codCamera = ? AND CameraPrenotata.codPiano = ? "
                 + "AND TipoPersona.idTipoPersona = CameraPrenotata.codTipoPersona";
         try {
@@ -105,9 +107,12 @@ public class ReservationUtilities implements BasicReservationUtilities {
 
         final String query = "SELECT Camera.numero, Camera.piano, TipoCamera.descrizione, "
                 + "TipoCamera.prezzo, TipoCamera.maxPosti, TipoCamera.prezzoAggiuntivo "
-                + "FROM Camera, CameraPrenotata,TipoCamera " + "WHERE CameraPrenotata.codCliente = ? "
-                + "AND Camera.codTipo = TipoCamera.idTipo " + "AND CameraPrenotata.codCamera = Camera.numero "
-                + "AND CameraPrenotata.codPiano = Camera.piano " + "GROUP BY numero, piano";
+                + "FROM Camera, CameraPrenotata,TipoCamera " 
+                + "WHERE CameraPrenotata.codCliente = ? "
+                + "AND Camera.codTipo = TipoCamera.idTipo " 
+                + "AND CameraPrenotata.codCamera = Camera.numero "
+                + "AND CameraPrenotata.codPiano = Camera.piano " 
+                + "GROUP BY numero, piano";
         try {
             final ResultSet rs = manager.prepareQuery(query).string(1, c.getDocument()).selectPrepared();
             while (rs.next()) {
@@ -126,7 +131,6 @@ public class ReservationUtilities implements BasicReservationUtilities {
     @Override
     public Set<RoomExtraPriceDescriber> getRoomExtras(final Room r) {
         Set<RoomExtraPriceDescriber> extras = new HashSet<>();
-
         final String query = "SELECT DISTINCT ExtraCamera.descrizione, ExtraCamera.prezzo "
                 + "FROM ExtraCamera, CameraSupplemento,CameraPrenotata "
                 + "WHERE CameraSupplemento.codCamera = ? AND CameraSupplemento.codPiano = ? "
@@ -151,7 +155,8 @@ public class ReservationUtilities implements BasicReservationUtilities {
     public FixedPeriod getDates(final Client c) {
         FixedPeriod period = null;
         final String query = "SELECT Soggiorno.dataPartenza, Soggiorno.dataArrivo, Soggiorno.codStato "
-                + "FROM Soggiorno  " + "WHERE codCliente = ?";
+                + "FROM Soggiorno  " 
+                + "WHERE codCliente = ?";
         try {
             final ResultSet rs = manager.prepareQuery(query).string(1, c.getDocument()).selectPrepared();
             if (rs.next()) {
@@ -170,7 +175,8 @@ public class ReservationUtilities implements BasicReservationUtilities {
     public Set<StayExtraPriceDescriber> getExtras(final Client c) {
         Set<StayExtraPriceDescriber> extras = new HashSet<>();
         final String query = "SELECT Supplemento.descrizione, Supplemento.aPersona, Supplemento.prezzo "
-                + "FROM Supplemento, SoggiornoSupplemento " + "WHERE SoggiornoSupplemento.codCliente = ? "
+                + "FROM Supplemento, SoggiornoSupplemento " 
+                + "WHERE SoggiornoSupplemento.codCliente = ? "
                 + "AND Supplemento.idSupplemento = SoggiornoSupplemento.codSupplemento";
 
         try {
@@ -191,8 +197,10 @@ public class ReservationUtilities implements BasicReservationUtilities {
     @Override
     public StayTypePriceDescriber getType(final Client c) {
         StayTypePriceDescriber type = null;
-        final String query = "SELECT Pensione.descrizione, Pensione.prezzo " + "FROM Pensione, Soggiorno "
-                + "WHERE Soggiorno.codCliente = ? " + "AND Soggiorno.codPensione = Pensione.idPensione";
+        final String query = "SELECT Pensione.descrizione, Pensione.prezzo " 
+                + "FROM Pensione, Soggiorno "
+                + "WHERE Soggiorno.codCliente = ? " 
+                + "AND Soggiorno.codPensione = Pensione.idPensione";
         try {
             ResultSet rs = manager.prepareQuery(query).string(1, c.getDocument()).selectPrepared();
             if (rs.next()) {

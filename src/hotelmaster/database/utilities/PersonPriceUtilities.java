@@ -9,7 +9,6 @@ import java.util.Set;
 import hotelmaster.db.controller.QueryManager;
 import hotelmaster.db.controller.QueryManagerImpl;
 import hotelmaster.pricing.PersonPriceDescriber;
-import hotelmaster.utility.numbers.Product;
 
 /**
  * Utilities for person prices.
@@ -26,23 +25,29 @@ public class PersonPriceUtilities extends PriceDescriberUtility<PersonPriceDescr
     }
 
     @Override
-    public Set<PersonPriceDescriber> getAll() throws SQLException {
-        String query = "SELECT descrizione, prezzo FROM TipoPersona";
-        ResultSet rs = manager.createQuery().selectNotPrepared(query);
+    public Set<PersonPriceDescriber> getAll() {
+        final String query = "SELECT descrizione, prezzo FROM TipoPersona";
+        ResultSet rs;
         Set<PersonPriceDescriber> prices = new HashSet<>();
-        while (rs.next()) {
-            prices.add(new PersonPriceDescriber(rs.getString(1), Product.ofValue(rs.getDouble(2))));
+        try {
+            rs = manager.createQuery().selectNotPrepared(query);
+
+            while (rs.next()) {
+                prices.add(new PersonPriceDescriber(rs.getString(1), rs.getDouble(2)));
+            }
+            rs.close();
+            manager.close();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
-        rs.close();
-        manager.close();
 
         return (prices.isEmpty() ? Collections.emptySet() : Collections.unmodifiableSet(prices));
     }
 
     @Override
-    public int getId(final PersonPriceDescriber t) throws SQLException {
-       return this.findPrimaryKey(t, "TipoPersona", "idTipoPersona");
+    public int getId(final PersonPriceDescriber t) {
+        return this.findPrimaryKey(t, "TipoPersona", "idTipoPersona");
     }
-
 
 }

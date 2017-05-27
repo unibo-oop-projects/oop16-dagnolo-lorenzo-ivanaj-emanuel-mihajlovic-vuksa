@@ -23,7 +23,7 @@ public interface Rooms {
      * @param r the room that has to be modified
      * @throws SQLException if a database access error occurs
      */
-    void modifyTypeOfRoom(Room r) throws SQLException;
+    void modifyTypeOfRoom(Room r);
 
     /**
      * Associate an existing extra with a room. 

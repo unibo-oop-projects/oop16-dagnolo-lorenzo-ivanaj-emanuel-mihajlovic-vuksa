@@ -16,6 +16,7 @@ import hotelmaster.reservations.DocumentType;
 public class DocumentUtilities extends Utility<DocumentType> {
 
     private final QueryManager manager;
+
     /**
      * 
      */
@@ -23,16 +24,23 @@ public class DocumentUtilities extends Utility<DocumentType> {
         this.manager = new QueryManagerImpl();
 
     }
+
     @Override
-    public Set<DocumentType> getAll() throws SQLException {
+    public Set<DocumentType> getAll() {
         Set<DocumentType> documents = new HashSet<>();
         final String query = "SELECT descrizione, numeroCaratteri FROM TipoDocumento";
-        ResultSet rs = manager.createQuery().selectNotPrepared(query);
-        while (rs.next()) {
-            documents.add(new DocumentType(rs.getString(1), rs.getInt(2)));
+        ResultSet rs;
+        try {
+            rs = manager.createQuery().selectNotPrepared(query);
+            while (rs.next()) {
+                documents.add(new DocumentType(rs.getString(1), rs.getInt(2)));
+            }
+            rs.close();
+            manager.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
-        rs.close();
-        manager.close();
+
         return (documents.isEmpty() ? Collections.emptySet() : Collections.unmodifiableSet(documents));
     }
 

@@ -9,7 +9,6 @@ import java.util.Set;
 import hotelmaster.db.controller.QueryManager;
 import hotelmaster.db.controller.QueryManagerImpl;
 import hotelmaster.pricing.StayTypePriceDescriber;
-import hotelmaster.utility.numbers.Product;
 
 /**
  * Utilities for stay types.
@@ -17,37 +16,36 @@ import hotelmaster.utility.numbers.Product;
 public class StayTypeUtilities extends PriceDescriberUtility<StayTypePriceDescriber> {
 
     private final QueryManager manager;
+
     /**
      * 
      */
-    public StayTypeUtilities() { 
+    public StayTypeUtilities() {
         this.manager = new QueryManagerImpl();
     }
 
     @Override
-    public int getId(final StayTypePriceDescriber t) throws SQLException {
-       return this.findPrimaryKey(t, "Pensione", "idPensione");
+    public int getId(final StayTypePriceDescriber t) {
+        return this.findPrimaryKey(t, "Pensione", "idPensione");
     }
 
     @Override
-    public Set<StayTypePriceDescriber> getAll() throws SQLException {
-        String query = "SELECT descrizione, prezzo FROM Pensione";
-        ResultSet rs = manager.createQuery().selectNotPrepared(query);
+    public Set<StayTypePriceDescriber> getAll() {
+        final String query = "SELECT descrizione, prezzo FROM Pensione";
+        ResultSet rs;
         Set<StayTypePriceDescriber> stays = new HashSet<>();
-
-        while (rs.next()) {
-            stays.add(new StayTypePriceDescriber(rs.getString(1), Product.ofValue(rs.getDouble(2))));
+        try {
+            rs = manager.createQuery().selectNotPrepared(query);
+            while (rs.next()) {
+                stays.add(new StayTypePriceDescriber(rs.getString(1), rs.getDouble(2)));
+            }
+            rs.close();
+            manager.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
-        rs.close();
-        manager.close();
 
         return (stays.isEmpty() ? Collections.emptySet() : Collections.unmodifiableSet(stays));
     }
 
-
-
-
-
-    }
-
-
+}

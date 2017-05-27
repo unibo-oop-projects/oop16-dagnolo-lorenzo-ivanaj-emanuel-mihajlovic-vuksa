@@ -19,14 +19,22 @@ public class QueryManagerImpl implements QueryManager {
     private final Connection conn = DatabaseConnectionImpl.getSingleton().getConnection();
 
     @Override
-    public QueryManager integer(final int index, final int value) throws SQLException {
-        this.pstmt.setInt(index, value);
+    public QueryManager integer(final int index, final int value) {
+        try {
+            this.pstmt.setInt(index, value);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return this;
     }
 
     @Override
-    public QueryManager price(final int index, final double value) throws SQLException {
-        this.pstmt.setDouble(index, value);
+    public QueryManager price(final int index, final double value) {
+        try {
+            this.pstmt.setDouble(index, value);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return this;
     }
 
@@ -39,12 +47,18 @@ public class QueryManagerImpl implements QueryManager {
         }
         return this;
     }
+
     @Override
-    public QueryManager date(final int index, final LocalDate date) throws SQLException {
+    public QueryManager date(final int index, final LocalDate date) {
         final DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-        this.pstmt.setString(index, format.format(date));
+        try {
+            this.pstmt.setString(index, format.format(date));
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return this;
     }
+
     @Override
     public void update() throws SQLException {
         this.pstmt.executeUpdate();
@@ -52,13 +66,18 @@ public class QueryManagerImpl implements QueryManager {
     }
 
     @Override
-    public ResultSet selectPrepared() throws SQLException {
-        final ResultSet rs = this.pstmt.executeQuery();
+    public ResultSet selectPrepared() {
+        ResultSet rs = null;
+        try {
+            rs = this.pstmt.executeQuery();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return rs;
     }
 
     @Override
-    public void close()  {
+    public void close() {
         try {
             if (this.stmt != null && !this.stmt.isClosed()) {
                 try {
@@ -86,20 +105,33 @@ public class QueryManagerImpl implements QueryManager {
     }
 
     @Override
-    public ResultSet selectNotPrepared(final String query) throws SQLException {
-        final ResultSet rs = this.stmt.executeQuery(query);
+    public ResultSet selectNotPrepared(final String query) {
+        ResultSet rs = null;
+        try {
+            rs = this.stmt.executeQuery(query);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return rs;
     }
 
     @Override
     public QueryManager prepareQuery(final String query) throws SQLException {
-        this.pstmt = this.conn.prepareStatement(query);
+        try {
+            this.pstmt = this.conn.prepareStatement(query);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return this;
     }
 
     @Override
-    public QueryManager createQuery() throws SQLException {
-        this.stmt = this.conn.createStatement();
+    public QueryManager createQuery() {
+        try {
+            this.stmt = this.conn.createStatement();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return this;
     }
 
@@ -107,6 +139,7 @@ public class QueryManagerImpl implements QueryManager {
     public void delete() throws SQLException {
         this.pstmt.execute();
         this.pstmt.close();
+
     }
 
 }

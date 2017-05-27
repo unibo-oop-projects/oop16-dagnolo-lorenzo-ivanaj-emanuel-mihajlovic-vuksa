@@ -9,7 +9,6 @@ import java.util.Set;
 import hotelmaster.db.controller.QueryManager;
 import hotelmaster.db.controller.QueryManagerImpl;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
-import hotelmaster.utility.numbers.Sum;
 
 /**
  * Utilities for room extras.
@@ -17,30 +16,35 @@ import hotelmaster.utility.numbers.Sum;
 public class RoomExtraUtilities extends PriceDescriberUtility<RoomExtraPriceDescriber> {
 
     private final QueryManager manager;
+
     /**
      * 
      */
-    public RoomExtraUtilities() { 
+    public RoomExtraUtilities() {
         this.manager = new QueryManagerImpl();
     }
 
     @Override
-    public Set<RoomExtraPriceDescriber> getAll() throws SQLException { 
+    public Set<RoomExtraPriceDescriber> getAll() {
         String query = "SELECT descrizione,prezzo FROM ExtraCamera";
         Set<RoomExtraPriceDescriber> extras = new HashSet<>();
-        ResultSet rs = manager.createQuery().selectNotPrepared(query);
-
-        while (rs.next()) {
-            extras.add(new RoomExtraPriceDescriber(rs.getString(1), Sum.ofValue(rs.getDouble(2)))); 
+        ResultSet rs;
+        try {
+            rs = manager.createQuery().selectNotPrepared(query);
+            while (rs.next()) {
+                extras.add(new RoomExtraPriceDescriber(rs.getString(1), rs.getDouble(2)));
+            }
+            rs.close();
+            manager.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
-        rs.close();
-        manager.close();
 
         return (extras.isEmpty() ? Collections.emptySet() : Collections.unmodifiableSet(extras));
     }
 
     @Override
-    int getId(final RoomExtraPriceDescriber t) throws SQLException {
+    public int getId(final RoomExtraPriceDescriber t) {
         return this.findPrimaryKey(t, "ExtraCamera", "idExtra");
     }
 
