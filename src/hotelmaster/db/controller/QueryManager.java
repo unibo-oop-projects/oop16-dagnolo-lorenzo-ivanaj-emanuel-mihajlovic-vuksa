@@ -59,7 +59,9 @@ public interface QueryManager {
 
     /**
      * Execute the INSERT or UPDATE query into the database.
-     * @throws SQLException if a database error occurs
+     * 
+     * @throws SQLException
+     *             if a database error occurs
      */
     void update() throws SQLException;
 
@@ -97,7 +99,9 @@ public interface QueryManager {
 
     /**
      * Performs a DELETE operation when using a {@link PreparedStatement}.
-     * @throws SQLException if a database error occurs
+     * 
+     * @throws SQLException
+     *             if a database error occurs
      */
     void delete() throws SQLException;
 
@@ -105,5 +109,7 @@ public interface QueryManager {
      * Close the Statement and the PreparedStatement.
      */
     void close();
+
+    void createTable(String query);
 
 }

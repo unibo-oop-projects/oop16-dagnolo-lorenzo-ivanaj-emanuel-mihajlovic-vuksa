@@ -142,4 +142,16 @@ public class QueryManagerImpl implements QueryManager {
 
     }
 
+    @Override
+    public void createTable(final String query) {
+        try {
+            this.stmt = this.conn.createStatement();
+            this.stmt.execute(query);
+            stmt.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+    }
+
 }
