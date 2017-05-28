@@ -104,6 +104,19 @@ public interface HotelManager {
     void addRooms(int floor, int amount, RoomTemplate template) throws MissingEntityException, IllegalArgumentException;
 
     /**
+     * Updates a room, setting its properties as the given {@link RoomTemplate}.
+     * 
+     * @param room
+     *            the room to update
+     * @param template
+     *            the template of the room
+     * @throws MissingEntityException
+     *             a PriceDescriber in the given RoomTemplate is not in the
+     *             hotel, or the room is not in this hotel
+     */
+    void updateRoom(Room room, RoomTemplate template) throws MissingEntityException;
+
+    /**
      * Removes a room from the hotel. This operation can fail if the room has
      * stays associated to it.
      * 

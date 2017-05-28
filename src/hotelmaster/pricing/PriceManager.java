@@ -25,6 +25,6 @@ public interface PriceManager extends TriggeringTypeSetMap<PriceDescriber> {
      * @return the new instance
      */
     static PriceManager create() {
-        return null;
+        return new PriceManagerImpl();
     }
 }
