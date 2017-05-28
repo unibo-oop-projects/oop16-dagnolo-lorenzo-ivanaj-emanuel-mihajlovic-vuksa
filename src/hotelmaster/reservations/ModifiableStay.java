@@ -55,9 +55,12 @@ public interface ModifiableStay extends Stay {
     Set<StayExtraPriceDescriber> getExtras();
 
     /**
-     * Activates the stay.
+     * Sets the state of the stay.
+     * 
+     * @param state
+     *            the new state
      */
-    void activate();
+    void setState(StayState state);
 
     /**
      * Instances a new {@link ModifiableStay}.

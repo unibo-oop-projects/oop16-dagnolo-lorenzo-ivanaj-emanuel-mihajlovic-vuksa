@@ -1,4 +1,4 @@
-package hotelmaster.login;
+package hotelmaster.database.login;
 
 import java.util.HashMap;
 import java.util.Map;

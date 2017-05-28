@@ -48,4 +48,9 @@ public class UnboundStayBuilderImpl extends StayBuilderImpl implements UnboundSt
         return this;
     }
 
+    @Override
+    public UnboundStayBuilder setState(final StayState state) {
+        return this;
+    }
+
 }

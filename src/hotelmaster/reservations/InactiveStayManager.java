@@ -37,7 +37,7 @@ public class InactiveStayManager extends StayManager {
      */
     public void checkin() throws IllegalStateException {
         this.checkState();
-        this.getStay().activate();
+        this.getStay().setState(StayState.ACTIVE);
     }
 
     /**

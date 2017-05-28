@@ -98,10 +98,8 @@ public class StayImpl implements ModifiableStay {
     }
 
     @Override
-    public void activate() {
-        if (this.state == StayState.INACTIVE) {
-            this.state = StayState.ACTIVE;
-        }
+    public void setState(final StayState state) {
+        this.state = state;
     }
 
     @Override

@@ -30,6 +30,7 @@ public class StayBuilderImpl implements StayBuilder {
     private final Map<ModifiableRoom, Map<PersonPriceDescriber, Integer>> occupations;
     private Client client;
     private FixedPeriod dates;
+    private StayState state;
     private boolean firstStep;
     private boolean finalized;
 
@@ -124,8 +125,10 @@ public class StayBuilderImpl implements StayBuilder {
         for (final StayExtraPriceDescriber extra : extras) {
             stay.getExtras().add(extra);
         }
-        if (this.dates.getBeginning().isAfter(LocalDate.now())) {
-            stay.activate();
+        if (this.state != null) {
+            stay.setState(this.state);
+        } else {
+            stay.setState(this.dates.getBeginning().isAfter(LocalDate.now()) ? StayState.INACTIVE : StayState.ACTIVE);
         }
         synchronized (ModifiableHotel.instance().getStays()) {
             ModifiableHotel.instance().getStays().add(stay);
@@ -214,6 +217,16 @@ public class StayBuilderImpl implements StayBuilder {
      */
     protected void innerSetType(final StayTypePriceDescriber stayType) {
         this.type = stayType;
+    }
+
+    /**
+     * Sets the state of the stay.
+     * 
+     * @param state
+     *            the state of the stay
+     */
+    protected void innerSetStay(final StayState state) {
+        this.state = state;
     }
 
     /**

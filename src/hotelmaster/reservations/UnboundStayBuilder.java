@@ -65,6 +65,15 @@ public interface UnboundStayBuilder extends StayBuilder {
     UnboundStayBuilder addExtra(StayExtraPriceDescriber stayExtra);
 
     /**
+     * Sets the stay to the given state.
+     * 
+     * @param state
+     *            the state of the stay
+     * @return this StayBuilder instance
+     */
+    UnboundStayBuilder setState(StayState state);
+
+    /**
      * Completes the StayBuilder, disabling further function calls and writing
      * the stay to the hotel.
      * 

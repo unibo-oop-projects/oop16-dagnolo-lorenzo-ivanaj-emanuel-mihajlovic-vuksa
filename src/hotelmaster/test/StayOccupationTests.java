@@ -27,9 +27,7 @@ public class StayOccupationTests {
     public void active() {
         final ModifiableStay stay = ModifiableStay.create();
         assertEquals(stay.getState(), StayState.INACTIVE);
-        stay.activate();
-        assertEquals(stay.getState(), StayState.ACTIVE);
-        stay.activate();
+        stay.setState(StayState.ACTIVE);
         assertEquals(stay.getState(), StayState.ACTIVE);
     }
 
