@@ -9,7 +9,10 @@ public class RoomIDImpl implements RoomID {
     private final int numberOnFloor;
     private static final char ROOM_FLOOR_SEPARATOR = ':';
 
-    RoomIDImpl(final int floor, final int numberOnFloor) {
+    RoomIDImpl(final int floor, final int numberOnFloor) throws IllegalArgumentException {
+        if (floor < 0 || numberOnFloor < 0) {
+            throw new IllegalArgumentException("A RoomID cannot have negative fields");
+        }
         this.floor = floor;
         this.numberOnFloor = numberOnFloor;
     }
@@ -26,14 +29,14 @@ public class RoomIDImpl implements RoomID {
 
     @Override
     public String getFullID() {
-        /*final StringBuilder fullID = new StringBuilder();
+        final StringBuilder fullID = new StringBuilder();
         final int highestRoomNumber = Hotel.instance().getFloorView().values().stream().max(Integer::compare).get()
                 .intValue();
         final int highestFloorNumber = Hotel.instance().getFloorView().size();
-        int roomZeros = (int) (highestRoomNumber == 0 ? 1
-                : Math.log10(highestRoomNumber) - numberOnFloor == 0 ? 1 : Math.log10(numberOnFloor));
-        int floorZeros = (int) (highestFloorNumber == 0 ? 1
-                : Math.log10(highestFloorNumber) - floor == 0 ? 1 : Math.log10(floor));
+        int roomZeros = (int) (highestRoomNumber == 0 ? 1 : (Math.log10(highestRoomNumber) + 1))
+                - (int) (numberOnFloor == 0 ? 1 : (Math.log10(numberOnFloor) + 1));
+        int floorZeros = (int) (highestFloorNumber == 0 ? 1 : (Math.log10(highestFloorNumber) + 1))
+                - (int) (floor == 0 ? 1 : (Math.log10(floor) + 1));
         final String trailingZero = "0";
         while (floorZeros > 0) {
             floorZeros--;
@@ -46,8 +49,7 @@ public class RoomIDImpl implements RoomID {
             fullID.append(trailingZero);
         }
         fullID.append(numberOnFloor);
-        return fullID.toString();*/
-        return new StringBuilder().append(floor).append(ROOM_FLOOR_SEPARATOR).append(numberOnFloor).toString();
+        return fullID.toString();
     }
 
     @Override
@@ -71,10 +73,7 @@ public class RoomIDImpl implements RoomID {
             return false;
         }
         final RoomIDImpl other = (RoomIDImpl) obj;
-        if (floor != other.floor) {
-            return false;
-        }
-        return numberOnFloor == other.numberOnFloor;
+        return this.toString().equals(other.toString());
     }
 
     @Override

@@ -59,6 +59,11 @@ public class TypeSetMapImpl<E> implements TypeSetMap<E> {
         return this.innerGet(element.getClass());
     }
 
+    @Override
+    public Collection<E> getAll() {
+        return this.elements.values().stream().map(elem -> (E) elem).collect(Collectors.toList());
+    }
+
     @SuppressWarnings("unchecked")
     private <T extends E, S extends Set<T>> S innerGet(final Object elementType) {
         return (S) elements.get((Class<E>) elementType);

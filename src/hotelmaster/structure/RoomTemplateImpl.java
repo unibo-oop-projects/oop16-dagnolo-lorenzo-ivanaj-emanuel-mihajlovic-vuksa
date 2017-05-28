@@ -1,9 +1,9 @@
 package hotelmaster.structure;
 
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
-import java.util.TreeSet;
 
 import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
@@ -19,7 +19,7 @@ public class RoomTemplateImpl implements RoomTemplate {
 
     RoomTemplateImpl() {
         this.type = null;
-        this.extras = new TreeSet<>();
+        this.extras = new HashSet<>();
     }
 
     @Override

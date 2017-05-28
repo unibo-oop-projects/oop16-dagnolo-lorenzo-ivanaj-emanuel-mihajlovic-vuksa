@@ -2,26 +2,34 @@ package hotelmaster.structure;
 
 import java.time.LocalTime;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import java.util.TreeMap;
-import java.util.TreeSet;
 import java.util.function.Consumer;
 
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Ordering;
 import com.google.common.collect.TreeMultimap;
 
+import hotelmaster.database.admin.PriceUtilities;
+import hotelmaster.database.admin.PriceUtilitiesImpl;
+import hotelmaster.database.utilities.BasicReservationUtilities;
+import hotelmaster.database.utilities.DocumentUtilities;
+import hotelmaster.database.utilities.ReservationUtilities;
+import hotelmaster.database.utilities.RoomUtilities;
+import hotelmaster.exceptions.PriceDescriberRemovalException;
+import hotelmaster.exceptions.UnmodifiablePriceDescriberException;
+import hotelmaster.pricing.PriceCollection;
 import hotelmaster.pricing.PriceDescriber;
-import hotelmaster.pricing.PriceManager;
 import hotelmaster.reservations.Client;
+import hotelmaster.reservations.ClientCollection;
 import hotelmaster.reservations.DocumentType;
-import hotelmaster.reservations.ModifiableStay;
 import hotelmaster.reservations.Stay;
 import hotelmaster.reservations.StayCleanup;
+import hotelmaster.reservations.StayCollection;
 import hotelmaster.utility.collections.Trigger;
 import hotelmaster.utility.collections.TriggeringOperation;
 import hotelmaster.utility.collections.TriggeringSet;
@@ -31,35 +39,65 @@ import hotelmaster.utility.collections.TriggeringSet;
  */
 public class HotelImpl implements ModifiableHotel {
 
-    private final PriceManager priceManager;
-    private final Map<Integer, Integer> floors;
-    private final TriggeringSet<ModifiableRoom> rooms;
-    private final Set<Client> clients;
-    private final Set<ModifiableStay> stays;
-    private final TreeMultimap<Integer, Integer> floorGaps;
-    private final Set<DocumentType> documents;
-    private StayCleanup stayCleanup;
     private static final ModifiableHotel SINGLETON = new HotelImpl();
+    private final PriceCollection priceManager;
+    private final RoomCollection rooms;
+    private final ClientCollection clients;
+    private final StayCollection stays;
+    private Set<DocumentType> documents;
+
+    private StayCleanup stayCleanup;
+    private final Map<Integer, Integer> floors;
+    private final TreeMultimap<Integer, Integer> floorGaps;
+
+    private final PriceUtilities priceDataSource;
+    private final BasicReservationUtilities reservationsDataSource;
 
     HotelImpl() {
-        this.floors = new TreeMap<>();
-        this.clients = new TreeSet<>();
-        this.documents = new HashSet<>();
-        this.priceManager = PriceManager.create();
+        this.priceDataSource = new PriceUtilitiesImpl();
+        this.reservationsDataSource = new ReservationUtilities();
+        this.floors = new HashMap<>();
+        this.floorGaps = TreeMultimap.create(Ordering.natural(), Ordering.natural());
         /*
          * Since the StayCleanup object relies on a thread in order to remove
          * old stays, the structure needs to be synchronized
          */
-        this.stays = Collections.synchronizedSet(new TreeSet<>());
-        this.floorGaps = TreeMultimap.create(Ordering.natural(), Ordering.natural());
-        this.rooms = TriggeringSet.create();
         /*
          * Triggers for updating the floorGaps multimap when rooms are added and removed
          */
+        this.loadData();
+    }
+
+    private void loadData() {
+        this.priceManager = PriceCollection.create();
+        this.rooms = TriggeringSet.fromCollection(new RoomUtilities().getAll());
+        this.clients = new HashSet<>(reservationsDataSource.getClients());
+        this.stays = Collections.synchronizedSet(new HashSet<>());
+        this.documents = new HashSet<>(new DocumentUtilities().getAll());
+        this.reservationsDataSource.loadStays();
+        this.triggerBinding();
+    }
+
+    private void triggerBinding() {
         this.rooms.addTrigger(Trigger.create(TriggeringOperation.REMOVE, new AddGaps()));
         this.rooms.addTrigger(Trigger.create(TriggeringOperation.ADD, new RemoveGaps()));
-        this.bindToData();
-        this.refreshData();
+        this.priceManager.addTrigger(Trigger.create(TriggeringOperation.ADD, price -> priceDataSource.create(price)));
+        this.priceManager.addTrigger(Trigger.create(TriggeringOperation.REMOVE, price -> {
+            try {
+                priceDataSource.delete(price);
+            } catch (PriceDescriberRemovalException e) {
+                // TODO questo serve?
+                e.printStackTrace();
+            }
+        }));
+        this.priceManager.addTrigger(Trigger.create(TriggeringOperation.UPDATE_ELEMENT, price -> {
+            try {
+                priceDataSource.update(price);
+            } catch (UnmodifiablePriceDescriberException e) {
+                // TODO questo serve?
+                e.printStackTrace();
+            }
+        }));
     }
 
     @Override
@@ -84,17 +122,17 @@ public class HotelImpl implements ModifiableHotel {
 
     @Override
     public Set<Room> getRoomView() {
-        return Collections.unmodifiableSet(this.rooms);
+        return ImmutableSet.copyOf(this.rooms);
     }
 
     @Override
     public Set<Stay> getStayView() {
-        return Collections.unmodifiableSet(this.stays);
+        return ImmutableSet.copyOf(this.stays);
     }
 
     @Override
     public Set<Client> getClientView() {
-        return Collections.unmodifiableSet(this.clients);
+        return ImmutableSet.copyOf(this.clients);
     }
 
     @Override
@@ -129,22 +167,22 @@ public class HotelImpl implements ModifiableHotel {
     }
 
     @Override
-    public PriceManager getPriceManager() {
+    public PriceCollection getPriceManager() {
         return this.priceManager;
     }
 
     @Override
-    public Set<ModifiableRoom> getRooms() {
+    public RoomCollection getRooms() {
         return this.rooms;
     }
 
     @Override
-    public Set<ModifiableStay> getStays() {
+    public StayCollection getStays() {
         return this.stays;
     }
 
     @Override
-    public Set<Client> getClients() {
+    public ClientCollection getClients() {
         return this.clients;
     }
 
@@ -154,14 +192,6 @@ public class HotelImpl implements ModifiableHotel {
             this.stayCleanup.abort();
         }
         this.stayCleanup = StayCleanup.create(callTime);
-    }
-
-    private void bindToData() {
-        // TODO: add triggers to write to the data source
-    }
-
-    private void refreshData() {
-        // TODO: fetch data from the data source
     }
 
     /**
@@ -174,8 +204,11 @@ public class HotelImpl implements ModifiableHotel {
     }
 
     private Optional<ModifiableRoom> highestRoomOnFloor(final int floor) {
-        // TODO: test
-        if (this.rooms.stream().mapToInt(room -> room.getID().getFloor()).distinct().count() < floor) {
+        if (floor < 0) {
+            throw new IllegalArgumentException("Floor cannot be negative");
+        }
+        if (this.rooms.stream().mapToInt(room -> room.getID().getFloor()).distinct().max()
+                .orElseGet(() -> 0) < floor) {
             return Optional.empty();
         }
         return rooms.stream().filter(room -> room.getID().getFloor() == floor)

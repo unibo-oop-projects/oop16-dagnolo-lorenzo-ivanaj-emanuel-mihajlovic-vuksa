@@ -24,6 +24,13 @@ public class TriggeringSetImpl<E> implements TriggeringSet<E> {
         triggers = TriggerManager.create();
     }
 
+    TriggeringSetImpl(final Collection<? extends E> collection) {
+        this();
+        for (final E elem : collection) {
+            elements.put(elem, BLANK);
+        }
+    }
+
     @Override
     public void addTrigger(final Trigger<E> trigger) throws IllegalArgumentException {
         switch (trigger.getOperation()) {

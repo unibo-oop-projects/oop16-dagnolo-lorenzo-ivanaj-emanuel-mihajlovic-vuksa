@@ -2,7 +2,7 @@ package hotelmaster.reservations;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.Set;
+import java.util.Collection;
 import java.util.stream.Collectors;
 
 import hotelmaster.structure.ModifiableHotel;
@@ -23,8 +23,8 @@ public interface StayCleanup {
      * Cleans the stays.
      */
     static void call() {
-        final Set<ModifiableStay> allStays = ModifiableHotel.instance().getStays();
-        final Set<ModifiableStay> toRemove = allStays.stream().filter(stay -> stay.getState() == StayState.INACTIVE
+        final Collection<ModifiableStay> allStays = ModifiableHotel.instance().getStays();
+        final Collection<ModifiableStay> toRemove = allStays.stream().filter(stay -> stay.getState() == StayState.INACTIVE
                 && stay.getDates().getBeginning().isAfter(LocalDate.now())).collect(Collectors.toSet());
         for (final ModifiableStay stay : toRemove) {
             final StayManager manager = stay.getStayManager();

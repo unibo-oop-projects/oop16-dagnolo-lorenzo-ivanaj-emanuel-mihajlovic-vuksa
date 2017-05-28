@@ -12,6 +12,7 @@ import java.util.stream.Collectors;
 
 import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.exceptions.RoomRemovalException;
+import hotelmaster.pricing.DummyPrice;
 import hotelmaster.pricing.PersonPriceDescriber;
 import hotelmaster.pricing.PriceDescriber;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
@@ -65,8 +66,7 @@ public class HotelManagerImpl implements HotelManager {
 
     HotelManagerImpl() {
         /*
-         * No fields need to be set, since the HotelManager operates on the
-         * static Hotel instance.
+         * Nothing to do here
          */
     }
 
@@ -83,15 +83,18 @@ public class HotelManagerImpl implements HotelManager {
                         && price.getDescription().equals(priceDescriber.getDescription()))
                 .findAny();
         if (foundPrice.isPresent()) {
-            ModifiableHotel.instance().getPriceManager().setPriceValue(priceDescriber, value);
+            ModifiableHotel.instance().getPriceManager().setElement(priceDescriber, new DummyPrice(value));
         }
         return true;
     }
 
     @Override
     public <T extends PriceDescriber> boolean removePriceDescriber(final T priceDescriber) {
-        // TODO: remove price describer from data
-        return ModifiableHotel.instance().getPriceManager().getOfInstance(priceDescriber).remove(priceDescriber);
+        if (PRICE_IN_USE.get(instanceToType(priceDescriber)).apply(priceDescriber)) {
+            PRICE_REMOVAL.get(instanceToType(priceDescriber)).accept(priceDescriber);
+            return true;
+        }
+        return false;
     }
 
     @Override
@@ -199,5 +202,10 @@ public class HotelManagerImpl implements HotelManager {
         if (!room.getOccupationsView().isEmpty()) {
             throw new RoomRemovalException("The room has stays associated to it");
         }
+    }
+
+    @SuppressWarnings("unchecked")
+    private <T extends PriceDescriber> Class<T> instanceToType(final T priceDescriber) {
+        return (Class<T>) priceDescriber.getClass();
     }
 }

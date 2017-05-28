@@ -1,7 +1,7 @@
 package hotelmaster.structure;
 
+import java.util.HashSet;
 import java.util.Set;
-import java.util.TreeSet;
 
 import com.google.common.collect.ImmutableSet;
 
@@ -25,8 +25,8 @@ public class RoomImpl implements ModifiableRoom {
 
     RoomImpl(final int floor, final int numberOnFloor) {
         this.id = RoomID.create(floor, numberOnFloor);
-        this.extras = new TreeSet<>();
-        occupations = new TreeSet<>();
+        this.extras = new HashSet<>();
+        this.occupations = new HashSet<>();
     }
 
     @Override

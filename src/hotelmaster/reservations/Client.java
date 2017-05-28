@@ -59,8 +59,9 @@ public interface Client extends Comparable<Client>, HotelEntity {
      * 
      * @return the instanced {@link Client}
      * @throws IllegalArgumentException
-     *             the document string's length must be the same as the
-     *             documentType.getFieldLength() value
+     *             there must be no empty fields, and the document string's
+     *             length must be the same as the documentType.getFieldLength()
+     *             value
      */
     @SuppressWarnings("PMD.UseObjectForClearerAPI") // this is the containing
                                                     // object.

@@ -37,6 +37,13 @@ public interface TypeSetMap<T> extends Collection<T> {
     <E extends T> Set<E> getOfInstance(E element);
 
     /**
+     * Returns all the elements in this {@link TypeSetMap}.
+     * 
+     * @return the elements
+     */
+    Collection<T> getAll();
+
+    /**
      * Instances a new TypeSetMap.
      * 
      * @param <T>

@@ -4,6 +4,7 @@ import java.time.LocalDate;
 
 import hotelmaster.exceptions.OccupiedRoomException;
 import hotelmaster.structure.ModifiableHotel;
+import hotelmaster.structure.ModifiableRoom;
 import hotelmaster.utility.time.FixedPeriod;
 
 /**
@@ -13,9 +14,13 @@ public class StayManager {
 
     private final ModifiableStay stay;
     private final StayState managedState;
+    private boolean closed;
 
-    StayManager(final ModifiableStay stay, final StayState managedState) {
-        this.stay = stay;
+    StayManager(final Stay stay, final StayState managedState) throws IllegalArgumentException {
+        if (stay == null) {
+            throw new IllegalArgumentException("Invalid parameters for StayManager");
+        }
+        this.stay = (ModifiableStay) stay;
         this.managedState = managedState;
     }
 
@@ -32,12 +37,18 @@ public class StayManager {
      * Removes all references of this stay in the hotel and closes the stay.
      */
     protected void closeStay() {
+        if (this.closed) {
+            return;
+        }
         for (final ModifiableOccupation occupation : this.stay.getOccupations()) {
             occupation.getRoom().getOccupations().remove(occupation);
         }
         ModifiableHotel.instance().getClients().remove(this.stay.getClient());
-        ModifiableHotel.instance().getRooms()
-                .forEach(room -> room.getOccupations().removeIf(occ -> occ.getStay().equals(this.stay)));
+        for (final ModifiableRoom room : ModifiableHotel.instance().getRooms()) {
+            room.getOccupations().removeIf(occ -> occ.getStay().equals(this.stay));
+        }
+        ModifiableHotel.instance().getStays().remove(this.stay);
+        this.closed = true;
         // TODO: test this
     }
 
@@ -70,8 +81,8 @@ public class StayManager {
      *             the stay is not in the expected state
      */
     protected void checkState() throws IllegalStateException {
-        if (this.stay.getState() != this.managedState) {
-            throw new IllegalStateException("Stay is not " + this.managedState.name());
+        if (this.stay.getState() != this.managedState || this.closed) {
+            throw new IllegalStateException("Invalid stay state");
         }
     }
 
@@ -98,13 +109,15 @@ public class StayManager {
      * @param stay
      *            the stay of whose stay manager will be returned
      * @return the stay manager
+     * @throws IllegalArgumentException
+     *             the stay is null
      */
-    public static StayManager getStayManager(final Stay stay) {
+    public static StayManager getStayManager(final Stay stay) throws IllegalArgumentException {
         switch (stay.getState()) {
         case ACTIVE:
-            return new ActiveStayManager((ModifiableStay) stay);
+            return new ActiveStayManager(stay);
         case INACTIVE:
-            return new InactiveStayManager((ModifiableStay) stay);
+            return new InactiveStayManager(stay);
         default:
             return null;
         }

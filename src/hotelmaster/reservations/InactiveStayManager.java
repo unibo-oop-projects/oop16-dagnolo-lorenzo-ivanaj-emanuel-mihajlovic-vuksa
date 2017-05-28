@@ -22,7 +22,7 @@ import hotelmaster.utility.time.FixedPeriod;
  */
 public class InactiveStayManager extends StayManager {
 
-    InactiveStayManager(final ModifiableStay stay) {
+    InactiveStayManager(final Stay stay) throws IllegalArgumentException {
         super(stay, StayState.INACTIVE);
     }
 

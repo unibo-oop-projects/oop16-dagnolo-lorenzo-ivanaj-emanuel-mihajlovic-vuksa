@@ -2,10 +2,10 @@ package hotelmaster.reservations;
 
 import java.time.LocalDate;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import java.util.TreeSet;
 
 import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.exceptions.OccupiedRoomException;
@@ -34,7 +34,7 @@ public class StayBuilderImpl implements StayBuilder {
     private boolean finalized;
 
     StayBuilderImpl() {
-        this.extras = new TreeSet<>();
+        this.extras = new HashSet<>();
         this.occupations = new HashMap<>();
         this.firstStep = true;
         this.finalized = false;

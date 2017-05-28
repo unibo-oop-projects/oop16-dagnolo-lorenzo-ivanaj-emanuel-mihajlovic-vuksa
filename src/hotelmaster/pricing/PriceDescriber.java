@@ -12,7 +12,10 @@ public class PriceDescriber implements Comparable<PriceDescriber>, HotelEntity {
     private final String description;
     private double price;
 
-    PriceDescriber(final String description, final double price) {
+    PriceDescriber(final String description, final double price) throws IllegalArgumentException {
+        if (description.isEmpty()) {
+            throw new IllegalArgumentException("Cannot have empty description");
+        }
         this.description = description;
         this.price = price;
     }

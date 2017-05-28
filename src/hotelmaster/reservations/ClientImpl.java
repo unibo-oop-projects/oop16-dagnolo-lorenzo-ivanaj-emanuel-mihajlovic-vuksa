@@ -12,7 +12,14 @@ public class ClientImpl implements Client {
     private final String phoneNumber;
 
     ClientImpl(final String nominative, final String country, final DocumentType docType, final String document,
-            final String phoneNumber) {
+            final String phoneNumber) throws IllegalArgumentException {
+        if (nominative.isEmpty() || country.isEmpty() || docType == null || document.isEmpty()
+                || phoneNumber.isEmpty()) {
+            throw new IllegalArgumentException("Cannot have empty fields");
+        }
+        if (document.length() != docType.getFieldLength()) {
+            throw new IllegalArgumentException("Document must have the same length as stated in DocumentType");
+        }
         this.nominative = nominative;
         this.country = country;
         this.docType = docType;

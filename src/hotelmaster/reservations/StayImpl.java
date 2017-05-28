@@ -3,7 +3,6 @@ package hotelmaster.reservations;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
-import java.util.TreeSet;
 
 import hotelmaster.pricing.SimplePriceCalculation;
 import hotelmaster.pricing.StayExtraPriceDescriber;
@@ -23,7 +22,7 @@ public class StayImpl implements ModifiableStay {
     private final Set<ModifiableOccupation> occupations;
 
     StayImpl() {
-        extras = new TreeSet<>();
+        extras = new HashSet<>();
         occupations = new HashSet<>();
         state = StayState.INACTIVE;
     }

@@ -3,11 +3,10 @@ package hotelmaster.structure;
 import java.time.LocalTime;
 import java.util.Iterator;
 import java.util.Map;
-import java.util.Set;
 
-import hotelmaster.pricing.PriceManager;
-import hotelmaster.reservations.Client;
-import hotelmaster.reservations.ModifiableStay;
+import hotelmaster.pricing.PriceCollection;
+import hotelmaster.reservations.ClientCollection;
+import hotelmaster.reservations.StayCollection;
 
 /**
  * A modifiable Hotel. All fields are modifiable through getters and modifiable
@@ -56,12 +55,12 @@ public interface ModifiableHotel extends Hotel {
     Iterator<Integer> getFloorGaps(int floor) throws IllegalArgumentException;
 
     /**
-     * Returns the {@link PriceManager} of this hotel, containing all of this
+     * Returns the {@link PriceCollection} of this hotel, containing all of this
      * hotel's prices.
      * 
-     * @return the {@link PriceManager}
+     * @return the {@link PriceCollection}
      */
-    PriceManager getPriceManager();
+    PriceCollection getPriceManager();
 
     /**
      * Returns a modifiable list of all the rooms in the hotel. The list does
@@ -69,7 +68,7 @@ public interface ModifiableHotel extends Hotel {
      * 
      * @return the set of rooms
      */
-    Set<ModifiableRoom> getRooms();
+    RoomCollection getRooms();
 
     /**
      * Returns a modifiable set of all the stays in the hotel. This is a
@@ -78,14 +77,14 @@ public interface ModifiableHotel extends Hotel {
      * 
      * @return the set of stays
      */
-    Set<ModifiableStay> getStays();
+    StayCollection getStays();
 
     /**
      * Returns a modifiable set of all the clients in the hotel.
      * 
      * @return the set of clients
      */
-    Set<Client> getClients();
+    ClientCollection getClients();
 
     /**
      * Activates a stay cleanup with the given time.

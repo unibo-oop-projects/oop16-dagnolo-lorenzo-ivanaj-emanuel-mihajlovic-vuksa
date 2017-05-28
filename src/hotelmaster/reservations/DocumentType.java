@@ -19,8 +19,13 @@ public class DocumentType {
      * @param fieldLength
      *            the required amount of characters for this
      *            {@link DocumentType}
+     * @throws IllegalArgumentException
+     *             the given arguments are not valid
      */
-    public DocumentType(final String description, final int fieldLength) {
+    public DocumentType(final String description, final int fieldLength) throws IllegalArgumentException {
+        if (description.isEmpty() || fieldLength < 1) {
+            throw new IllegalArgumentException("Invalid arguments for DocumentType");
+        }
         this.description = description;
         this.fieldLength = fieldLength;
     }

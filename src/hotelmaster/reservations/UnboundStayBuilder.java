@@ -11,9 +11,9 @@ import hotelmaster.utility.time.FixedPeriod;
 
 /**
  * Builds a stay without performing any checks on the integrity of the stay,
- * except for the finalizing {@link UnboundStayBuilder#complete()} method. To be
- * used when loading the Hotel date from a reliable data source. Use
- * {@link StayBuilder} for user-side adding.
+ * except for the finalizing {@link UnboundStayBuilder#complete()} method, and
+ * without writing to the data source. To be used when loading the Hotel date
+ * from a reliable data source. Use {@link StayBuilder} for user-side adding.
  */
 public interface UnboundStayBuilder extends StayBuilder {
     /**

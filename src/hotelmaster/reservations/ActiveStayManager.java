@@ -8,13 +8,7 @@ import hotelmaster.structure.Hotel;
  */
 public class ActiveStayManager extends StayManager {
 
-    /**
-     * Instantiates a new {@link ActiveStayManager}.
-     * 
-     * @param stay
-     *            the stay to be managed
-     */
-    ActiveStayManager(final ModifiableStay stay) {
+    ActiveStayManager(final Stay stay) throws IllegalArgumentException {
         super(stay, StayState.ACTIVE);
     }
 

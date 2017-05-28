@@ -19,6 +19,9 @@ public class OccupationImpl implements ModifiableOccupation {
 
     OccupationImpl(final ModifiableStay stay, final ModifiableRoom room,
             final Map<PersonPriceDescriber, Integer> people) {
+        if (stay == null || room == null || people == null || people.values().stream().anyMatch(val -> val < 1)) {
+            throw new IllegalArgumentException("Invalid arguments for Occupation");
+        }
         this.stay = stay;
         this.room = room;
         this.people = new HashMap<>(people);
@@ -41,6 +44,9 @@ public class OccupationImpl implements ModifiableOccupation {
 
     @Override
     public int compareTo(final Occupation o) {
+        if (this.stay.getDates() == null || o.getStay().getDates() == null) {
+            return 0;
+        }
         return this.stay.getDates().compareTo(o.getStay().getDates());
     }
 

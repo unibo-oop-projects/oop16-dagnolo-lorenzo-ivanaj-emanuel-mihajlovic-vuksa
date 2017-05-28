@@ -1,5 +1,6 @@
 package hotelmaster.utility.collections;
 
+import java.util.Collection;
 import java.util.Set;
 
 /**
@@ -19,5 +20,18 @@ public interface TriggeringSet<E> extends Triggering<E>, Set<E> {
      */
     static <E> TriggeringSet<E> create() {
         return new TriggeringSetImpl<>();
+    }
+
+    /**
+     * Instances a new {@link TriggeringSet} with the given elements.
+     * 
+     * @param <E>
+     *            the type of the elements
+     * @param collection
+     *            the elements
+     * @return the new instance
+     */
+    static <E> TriggeringSet<E> fromCollection(Collection<? extends E> collection) {
+        return new TriggeringSetImpl<>(collection);
     }
 }

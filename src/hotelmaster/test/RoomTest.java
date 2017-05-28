@@ -9,6 +9,7 @@ import java.util.Set;
 
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
+import hotelmaster.structure.ModifiableHotel;
 import hotelmaster.structure.ModifiableRoom;
 import hotelmaster.structure.Room;
 import hotelmaster.structure.RoomID;
@@ -29,6 +30,7 @@ public class RoomTest {
         assertEquals("2 rooms with same ID should be equal", room.getID(), ModifiableRoom.create(0, 0).getID());
         assertEquals("Room and ModifiableRoom with same ID should be equal", ModifiableRoom.create(0, 1),
                 (Room) ModifiableRoom.create(0, 1));
+        ModifiableHotel.instance().getRooms().add(room);
     }
 
     /**
