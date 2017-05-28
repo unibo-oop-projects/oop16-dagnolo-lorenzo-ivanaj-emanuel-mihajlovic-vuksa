@@ -11,12 +11,11 @@ import hotelmaster.db.controller.QueryManagerImpl;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
 import hotelmaster.structure.ModifiableRoom;
-import hotelmaster.structure.Room;
 
 /**
  * Utilities for the rooms.
  */
-public class RoomUtilities extends Utility<Room> {
+public class RoomUtilities extends Utility<ModifiableRoom> {
 
     private final QueryManager manager;
 
@@ -28,14 +27,14 @@ public class RoomUtilities extends Utility<Room> {
     }
 
     @Override
-    public Set<Room> getAll() {
+    public Set<ModifiableRoom> getAll() {
         final String query = "SELECT numero, piano, TipoCamera.descrizione, TipoCamera.prezzo, "
                 + "TipoCamera.maxPosti, TipoCamera.prezzoAggiuntivo " 
                 + "FROM Camera, TipoCamera "
                 + "WHERE Camera.codTipo = TipoCamera.idTipo";
 
         ResultSet rs;
-        Set<Room> rooms = new HashSet<>();
+        Set<ModifiableRoom> rooms = new HashSet<>();
         Set<RoomExtraPriceDescriber> extras = null;
         try {
             rs = manager.createQuery().selectNotPrepared(query);
