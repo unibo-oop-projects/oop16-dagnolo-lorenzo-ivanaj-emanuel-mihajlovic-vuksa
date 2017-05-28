@@ -1,20 +1,67 @@
 package hotelmaster.structure;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.exceptions.RoomRemovalException;
+import hotelmaster.pricing.PersonPriceDescriber;
 import hotelmaster.pricing.PriceDescriber;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
+import hotelmaster.pricing.SeasonPriceDescriber;
+import hotelmaster.pricing.StayExtraPriceDescriber;
+import hotelmaster.pricing.StayTypePriceDescriber;
 
 /**
  * The implementation of HotelManager.
  */
 public class HotelManagerImpl implements HotelManager {
+
+    private static final Map<Class<? extends PriceDescriber>, Function<PriceDescriber, Boolean>> PRICE_IN_USE = new HashMap<>();
+    private static final Map<Class<? extends PriceDescriber>, Consumer<PriceDescriber>> PRICE_REMOVAL = new HashMap<>();
+
+    static {
+        // loading is done in a static block in order to avoid race conditions
+        // and synchronized blocks
+        PRICE_IN_USE.put(RoomExtraPriceDescriber.class, roomExtra -> Hotel.instance().getRoomView().stream()
+                .anyMatch(room -> (room.getExtrasView().contains(roomExtra) && !room.getOccupationsView().isEmpty())));
+        PRICE_IN_USE.put(RoomTypePriceDescriber.class,
+                roomType -> Hotel.instance().getRoomView().stream().anyMatch(room -> room.getType().equals(roomType)));
+        PRICE_IN_USE.put(StayExtraPriceDescriber.class, stayExtra -> Hotel.instance().getStayView().stream()
+                .anyMatch(stay -> stay.getExtrasView().contains(stayExtra)));
+        PRICE_IN_USE.put(StayTypePriceDescriber.class,
+                stayType -> Hotel.instance().getStayView().stream().anyMatch(stay -> stay.getType().equals(stayType)));
+        PRICE_IN_USE.put(PersonPriceDescriber.class, person -> Hotel.instance().getStayView().stream().anyMatch(
+                stay -> stay.getOccupationsView().stream().anyMatch(occ -> occ.getPeopleView().containsKey(person))));
+        PRICE_IN_USE.put(SeasonPriceDescriber.class, season -> Hotel.instance().getStayView().stream()
+                .anyMatch(stay -> stay.getDates().overlaps(((SeasonPriceDescriber) season).getPeriod())));
+
+        PRICE_REMOVAL.put(RoomExtraPriceDescriber.class, (roomExtra) -> {
+            for (final ModifiableRoom room : ModifiableHotel.instance().getRooms().stream()
+                    .filter(room -> room.getExtras().contains(roomExtra)).collect(Collectors.toList())) {
+                room.getExtras().remove(roomExtra);
+            }
+            ModifiableHotel.instance().getPriceManager().remove(roomExtra);
+        });
+        PRICE_REMOVAL.put(RoomTypePriceDescriber.class,
+                roomType -> ModifiableHotel.instance().getPriceManager().remove(roomType));
+        PRICE_REMOVAL.put(StayExtraPriceDescriber.class,
+                stayExtra -> ModifiableHotel.instance().getPriceManager().remove(stayExtra));
+        PRICE_REMOVAL.put(StayTypePriceDescriber.class,
+                stayType -> ModifiableHotel.instance().getPriceManager().remove(stayType));
+        PRICE_REMOVAL.put(PersonPriceDescriber.class,
+                person -> ModifiableHotel.instance().getPriceManager().remove(person));
+        PRICE_REMOVAL.put(SeasonPriceDescriber.class,
+                season -> ModifiableHotel.instance().getPriceManager().remove(season));
+    }
 
     HotelManagerImpl() {
         /*
@@ -121,6 +168,27 @@ public class HotelManagerImpl implements HotelManager {
             roomsToAdd.add(newRoom);
         }
         ModifiableHotel.instance().getRooms().addAll(roomsToAdd);
+    }
+
+    @Override
+    public void updateRoom(final Room room, final RoomTemplate template) throws MissingEntityException {
+        if (template.getRoomType().isPresent() && !Hotel.instance().getPriceView(RoomTypePriceDescriber.class)
+                .contains(template.getRoomType().get())) {
+            throw new MissingEntityException(RoomTypePriceDescriber.class);
+        }
+        if (!template.getRoomExtras().stream()
+                .allMatch(extra -> Hotel.instance().getPriceView(RoomTypePriceDescriber.class).contains(extra))) {
+            throw new MissingEntityException(RoomExtraPriceDescriber.class);
+        }
+        if (!Hotel.instance().getRoomView().contains(room)) {
+            throw new MissingEntityException(Room.class);
+        }
+        final ModifiableRoom modifiable = (ModifiableRoom) room;
+        if (template.getRoomType().isPresent()) {
+            modifiable.setType(template.getRoomType().get());
+        }
+        modifiable.getExtras().clear();
+        modifiable.getExtras().addAll(template.getRoomExtras());
     }
 
     @Override

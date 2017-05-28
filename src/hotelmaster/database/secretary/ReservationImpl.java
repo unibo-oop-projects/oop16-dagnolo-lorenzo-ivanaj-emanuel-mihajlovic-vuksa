@@ -33,7 +33,7 @@ public class ReservationImpl implements Reservation {
         final String cliente = "INSERT INTO Cliente(idDocumento, nominativo, residenza, "
                 + "codTipoDocumento, telefono) VALUES (?,?,?, (SELECT idTipoDoc " + "FROM TipoDocumento "
                 + "WHERE descrizione = ?), ?)";
-        final String soggiorno = "INSERT INTO Soggiorno (codCliente, dataArrivo, dataPartenza, codStato, codPensione) "
+        final String soggiorno = "INSERT INTO Soggiorno (codCliente, dataArrivo, dataPartenza, stato, codPensione) "
                 + "VALUES(?,?,?,0,?)";
         try {
             manager.prepareQuery(cliente).string(1, stay.getClient().getDocument())
@@ -57,7 +57,7 @@ public class ReservationImpl implements Reservation {
 
     @Override
     public void confirmStay(final ModifiableStay stay) {
-        final String query = "UPDATE Soggiorno SET codStato = 1 WHERE codCliente = ?";
+        final String query = "UPDATE Soggiorno SET stato = 1 WHERE codCliente = ?";
         try {
             manager.prepareQuery(query).string(1, stay.getClient().getDocument());
         } catch (SQLException e) {

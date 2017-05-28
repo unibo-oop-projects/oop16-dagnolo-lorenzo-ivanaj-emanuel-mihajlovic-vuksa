@@ -1,6 +1,5 @@
 package hotelmaster.structure;
 
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -58,7 +57,7 @@ public interface Hotel {
      * 
      * @return the unmodifiable set of rooms
      */
-    List<Room> getRoomView();
+    Set<Room> getRoomView();
 
     /**
      * Returns all the stays in the hotel. This Set may not be modified.

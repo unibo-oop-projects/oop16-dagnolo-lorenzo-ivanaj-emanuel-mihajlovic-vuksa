@@ -99,12 +99,12 @@ public class StayManager {
      *            the stay of whose stay manager will be returned
      * @return the stay manager
      */
-    public static StayManager getStayManager(final ModifiableStay stay) {
+    public static StayManager getStayManager(final Stay stay) {
         switch (stay.getState()) {
         case ACTIVE:
-            return new ActiveStayManager(stay);
+            return new ActiveStayManager((ModifiableStay) stay);
         case INACTIVE:
-            return new InactiveStayManager(stay);
+            return new InactiveStayManager((ModifiableStay) stay);
         default:
             return null;
         }
