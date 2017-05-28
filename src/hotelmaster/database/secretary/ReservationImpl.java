@@ -35,7 +35,6 @@ public class ReservationImpl implements Reservation {
                 + "WHERE descrizione = ?), ?)";
         final String soggiorno = "INSERT INTO Soggiorno (codCliente, dataArrivo, dataPartenza, stato, codPensione) "
                 + "VALUES(?,?,?,0,?)";
-
         try {
             manager.prepareQuery(cliente).string(1, stay.getClient().getDocument())
             .string(2, stay.getClient().getNominative()).string(3, stay.getClient().getCountry())
