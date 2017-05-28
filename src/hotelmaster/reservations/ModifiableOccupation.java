@@ -4,6 +4,7 @@ import java.util.Map;
 
 import hotelmaster.pricing.PersonPriceDescriber;
 import hotelmaster.structure.ModifiableRoom;
+import hotelmaster.structure.Room;
 
 /**
  * An occupation with getters of its modifiable fields.
@@ -45,8 +46,8 @@ public interface ModifiableOccupation extends Occupation {
      *            the people of the occupation
      * @return the instance
      */
-    static ModifiableOccupation create(final ModifiableStay stay, final ModifiableRoom room,
+    static ModifiableOccupation create(final Stay stay, final Room room,
             final Map<PersonPriceDescriber, Integer> people) {
-        return new OccupationImpl(stay, room, people);
+        return new OccupationImpl((ModifiableStay) stay, (ModifiableRoom) room, people);
     }
 }

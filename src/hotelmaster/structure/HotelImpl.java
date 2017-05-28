@@ -9,30 +9,24 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Consumer;
+import java.util.stream.Collectors;
 
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Ordering;
 import com.google.common.collect.TreeMultimap;
 
-import hotelmaster.database.admin.PriceUtilities;
-import hotelmaster.database.admin.PriceUtilitiesImpl;
-import hotelmaster.database.utilities.BasicReservationUtilities;
+import hotelmaster.database.admin.DataFactory;
+import hotelmaster.database.admin.DatabaseFactory;
 import hotelmaster.database.utilities.DocumentUtilities;
-import hotelmaster.database.utilities.ReservationUtilities;
-import hotelmaster.database.utilities.RoomUtilities;
-import hotelmaster.exceptions.PriceDescriberRemovalException;
-import hotelmaster.exceptions.UnmodifiablePriceDescriberException;
 import hotelmaster.pricing.PriceCollection;
 import hotelmaster.pricing.PriceDescriber;
 import hotelmaster.reservations.Client;
-import hotelmaster.reservations.ClientCollection;
 import hotelmaster.reservations.DocumentType;
 import hotelmaster.reservations.Stay;
 import hotelmaster.reservations.StayCleanup;
 import hotelmaster.reservations.StayCollection;
 import hotelmaster.utility.collections.Trigger;
 import hotelmaster.utility.collections.TriggeringOperation;
-import hotelmaster.utility.collections.TriggeringSet;
 
 /**
  * The implementation of Hotel.
@@ -40,9 +34,8 @@ import hotelmaster.utility.collections.TriggeringSet;
 public class HotelImpl implements ModifiableHotel {
 
     private static final ModifiableHotel SINGLETON = new HotelImpl();
-    private final PriceCollection priceManager;
+    private PriceCollection priceManager;
     private final RoomCollection rooms;
-    private final ClientCollection clients;
     private final StayCollection stays;
     private Set<DocumentType> documents;
 
@@ -50,54 +43,25 @@ public class HotelImpl implements ModifiableHotel {
     private final Map<Integer, Integer> floors;
     private final TreeMultimap<Integer, Integer> floorGaps;
 
-    private final PriceUtilities priceDataSource;
-    private final BasicReservationUtilities reservationsDataSource;
+    private final DataFactory data;
 
     HotelImpl() {
-        this.priceDataSource = new PriceUtilitiesImpl();
-        this.reservationsDataSource = new ReservationUtilities();
+        data = new DatabaseFactory();
         this.floors = new HashMap<>();
         this.floorGaps = TreeMultimap.create(Ordering.natural(), Ordering.natural());
-        /*
-         * Since the StayCleanup object relies on a thread in order to remove
-         * old stays, the structure needs to be synchronized
-         */
-        /*
-         * Triggers for updating the floorGaps multimap when rooms are added and removed
-         */
         this.loadData();
     }
 
     private void loadData() {
         this.priceManager = PriceCollection.create();
-        this.rooms = TriggeringSet.fromCollection(new RoomUtilities().getAll());
-        this.clients = new HashSet<>(reservationsDataSource.getClients());
-        this.stays = Collections.synchronizedSet(new HashSet<>());
         this.documents = new HashSet<>(new DocumentUtilities().getAll());
-        this.reservationsDataSource.loadStays();
+        this.data.getReservations().loadStays();
         this.triggerBinding();
     }
 
     private void triggerBinding() {
         this.rooms.addTrigger(Trigger.create(TriggeringOperation.REMOVE, new AddGaps()));
         this.rooms.addTrigger(Trigger.create(TriggeringOperation.ADD, new RemoveGaps()));
-        this.priceManager.addTrigger(Trigger.create(TriggeringOperation.ADD, price -> priceDataSource.create(price)));
-        this.priceManager.addTrigger(Trigger.create(TriggeringOperation.REMOVE, price -> {
-            try {
-                priceDataSource.delete(price);
-            } catch (PriceDescriberRemovalException e) {
-                // TODO questo serve?
-                e.printStackTrace();
-            }
-        }));
-        this.priceManager.addTrigger(Trigger.create(TriggeringOperation.UPDATE_ELEMENT, price -> {
-            try {
-                priceDataSource.update(price);
-            } catch (UnmodifiablePriceDescriberException e) {
-                // TODO questo serve?
-                e.printStackTrace();
-            }
-        }));
     }
 
     @Override
@@ -132,7 +96,7 @@ public class HotelImpl implements ModifiableHotel {
 
     @Override
     public Set<Client> getClientView() {
-        return ImmutableSet.copyOf(this.clients);
+        return this.stays.stream().map(stay -> stay.getClient()).collect(Collectors.toSet());
     }
 
     @Override
@@ -182,16 +146,16 @@ public class HotelImpl implements ModifiableHotel {
     }
 
     @Override
-    public ClientCollection getClients() {
-        return this.clients;
-    }
-
-    @Override
     public void activateStayCleanupTimer(final LocalTime callTime) {
         if (this.stayCleanup != null) {
             this.stayCleanup.abort();
         }
         this.stayCleanup = StayCleanup.create(callTime);
+    }
+
+    @Override
+    public DataFactory getData() {
+        return this.data;
     }
 
     /**
@@ -203,19 +167,18 @@ public class HotelImpl implements ModifiableHotel {
         return SINGLETON;
     }
 
-    private Optional<ModifiableRoom> highestRoomOnFloor(final int floor) {
+    private Optional<Room> highestRoomOnFloor(final int floor) {
         if (floor < 0) {
             throw new IllegalArgumentException("Floor cannot be negative");
         }
-        if (this.rooms.stream().mapToInt(room -> room.getID().getFloor()).distinct().max()
-                .orElseGet(() -> 0) < floor) {
+        if (this.rooms.stream().mapToInt(room -> room.getID().getFloor()).distinct().max().orElseGet(() -> 0) < floor) {
             return Optional.empty();
         }
         return rooms.stream().filter(room -> room.getID().getFloor() == floor)
                 .max((room1, room2) -> room1.compareTo(room2));
     }
 
-    private class AddGaps implements Consumer<ModifiableRoom> {
+    private class AddGaps implements Consumer<Room> {
         /*
          * Adds a room to the gaps, if it was between rooms (if it
          * is the last room on the floor, there is no gap when it gets
@@ -224,13 +187,13 @@ public class HotelImpl implements ModifiableHotel {
         private final TreeMultimap<Integer, Integer> innerFloorGaps = floorGaps;
 
         @Override
-        public void accept(final ModifiableRoom t) {
+        public void accept(final Room t) {
             /*
              * 1. Finds the room "A" on t's floor with the highest
              * number-on-floor 2. Checks if t's number-on-floor is A's
              * number-on-floor 3. Adds the gap if A and t are not the same
              */
-            final Optional<ModifiableRoom> highestRoom = highestRoomOnFloor(t.getID().getFloor());
+            final Optional<Room> highestRoom = highestRoomOnFloor(t.getID().getFloor());
             if (highestRoom.isPresent()
                     && highestRoom.get().getID().getNumberOnFloor() < t.getID().getNumberOnFloor()) {
                 innerFloorGaps.get(t.getID().getFloor()).add(t.getID().getNumberOnFloor());
@@ -242,15 +205,15 @@ public class HotelImpl implements ModifiableHotel {
 
     }
 
-    private class RemoveGaps implements Consumer<ModifiableRoom> {
+    private class RemoveGaps implements Consumer<Room> {
         /* Removes the room from the gaps, if it was between rooms */
 
         private final TreeMultimap<Integer, Integer> innerFloorGaps = floorGaps;
 
         @Override
-        public void accept(final ModifiableRoom t) {
+        public void accept(final Room t) {
             innerFloorGaps.get(t.getID().getFloor()).remove(t.getID().getNumberOnFloor());
-            final Optional<ModifiableRoom> highestRoom = highestRoomOnFloor(t.getID().getFloor());
+            final Optional<Room> highestRoom = highestRoomOnFloor(t.getID().getFloor());
             if (highestRoom.isPresent() && highestRoom.get().equals(t)) {
                 floors.put(t.getID().getFloor(), t.getID().getNumberOnFloor());
             }

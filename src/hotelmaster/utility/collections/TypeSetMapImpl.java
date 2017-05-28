@@ -25,6 +25,9 @@ public class TypeSetMapImpl<E> implements TypeSetMap<E> {
 
     @Override
     public boolean add(final E element) {
+        if (this.elements.containsValue(element)) {
+            return false;
+        }
         return this.innerGet(element.getClass()).add(element);
     }
 

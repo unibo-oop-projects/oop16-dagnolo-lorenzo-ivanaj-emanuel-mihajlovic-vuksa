@@ -1,9 +1,7 @@
 package hotelmaster.reservations;
 
 import java.time.LocalDate;
-import java.util.HashMap;
 import java.util.Map;
-import java.util.Optional;
 
 import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.exceptions.OccupiedRoomException;
@@ -12,7 +10,7 @@ import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.pricing.StayTypePriceDescriber;
 import hotelmaster.structure.Hotel;
-import hotelmaster.structure.ModifiableRoom;
+import hotelmaster.structure.ModifiableHotel;
 import hotelmaster.structure.Room;
 import hotelmaster.utility.time.FixedPeriod;
 
@@ -37,7 +35,7 @@ public class InactiveStayManager extends StayManager {
      */
     public void checkin() throws IllegalStateException {
         this.checkState();
-        this.getStay().setState(StayState.ACTIVE);
+        ModifiableHotel.instance().getStays().activate(this.getStay());
     }
 
     /**
@@ -75,7 +73,8 @@ public class InactiveStayManager extends StayManager {
             throw new IllegalArgumentException("The beginning date can't be before today");
         }
         this.checkConflicts(FixedPeriod.of(beginningDate, this.getStay().getDates().getEnd()));
-        this.getStay().setDates(FixedPeriod.of(beginningDate, this.getStay().getDates().getEnd()));
+        ModifiableHotel.instance().getStays().setDates(this.getStay(),
+                FixedPeriod.of(beginningDate, this.getStay().getDates().getEnd()));
     }
 
     /**
@@ -100,36 +99,8 @@ public class InactiveStayManager extends StayManager {
     public boolean addRoom(final Room room, final Map<PersonPriceDescriber, Integer> people)
             throws MissingEntityException, OccupiedRoomException, IllegalStateException, IllegalArgumentException {
         this.checkState();
-        final Optional<ModifiableOccupation> existing = this.getStay().getOccupations().stream()
-                .filter(occupation -> occupation.getRoom().equals(room)).findAny();
-        if (existing.isPresent()) {
-            final int amountOfPeople = people.values().stream().mapToInt(num -> num).sum();
-            if (amountOfPeople < 0 || amountOfPeople > room.getType().getMaxPeople()) {
-                throw new IllegalArgumentException("Invalid amount of people");
-            }
-            existing.get().setPeople(new HashMap<PersonPriceDescriber, Integer>(people));
-            return true;
-        }
-        if (room.getOccupationsView().stream().map(occupation -> occupation.getStay().getDates())
-                .anyMatch(period -> period.overlaps(this.getStay().getDates()))) {
-            throw new OccupiedRoomException("The given room is occupied during this stay's dates");
-        }
-        if (!Hotel.instance().getRoomView().contains(room)) {
-            throw new MissingEntityException(Room.class);
-        }
-        if (people.keySet().stream()
-                .anyMatch(personPrice -> !Hotel.instance().getPriceView(PersonPriceDescriber.class).contains(people))) {
-            throw new MissingEntityException(PersonPriceDescriber.class);
-        }
-        final int amountOfPeople = people.values().stream().mapToInt(num -> num).sum();
-        if (amountOfPeople < 0 || amountOfPeople > room.getType().getMaxPeople()) {
-            throw new IllegalArgumentException("Invalid amount of people");
-        }
-        final ModifiableOccupation newOccupation = ModifiableOccupation.create(this.getStay(), (ModifiableRoom) room,
-                people);
-        ((ModifiableRoom) room).getOccupations().add(newOccupation);
-        return this.getStay().getOccupations().add(newOccupation);
-
+        // TODO: review
+        return false;
     }
 
     /**
@@ -148,7 +119,7 @@ public class InactiveStayManager extends StayManager {
         if (!Hotel.instance().getRoomView().contains(room)) {
             throw new MissingEntityException(Room.class);
         }
-        return this.getStay().getOccupations().removeIf(occupation -> occupation.getRoom().equals(room));
+        return this.getStay().getOccupationsView().removeIf(occupation -> occupation.getRoom().equals(room));
     }
 
     /**
@@ -168,7 +139,7 @@ public class InactiveStayManager extends StayManager {
         if (!Hotel.instance().getPriceView(RoomExtraPriceDescriber.class).contains(stayExtra)) {
             throw new MissingEntityException(RoomExtraPriceDescriber.class);
         }
-        return this.getStay().getExtras().add(stayExtra);
+        return ModifiableHotel.instance().getStays().addExtra(this.getStay(), stayExtra);
     }
 
     /**
@@ -188,7 +159,7 @@ public class InactiveStayManager extends StayManager {
         if (!Hotel.instance().getPriceView(RoomExtraPriceDescriber.class).contains(stayExtra)) {
             throw new MissingEntityException(RoomExtraPriceDescriber.class);
         }
-        return this.getStay().getExtras().remove(stayExtra);
+        return ModifiableHotel.instance().getStays().removeExtra(this.getStay(), stayExtra);
     }
 
     /**
@@ -206,6 +177,6 @@ public class InactiveStayManager extends StayManager {
         if (!Hotel.instance().getPriceView(RoomExtraPriceDescriber.class).contains(stayType)) {
             throw new MissingEntityException(RoomExtraPriceDescriber.class);
         }
-        this.getStay().setType(stayType);
+        ModifiableHotel.instance().getStays().setType(this.getStay(), stayType);
     }
 }

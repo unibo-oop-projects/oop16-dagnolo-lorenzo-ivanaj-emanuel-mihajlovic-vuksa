@@ -23,16 +23,14 @@ public interface StayCleanup {
      * Cleans the stays.
      */
     static void call() {
-        final Collection<ModifiableStay> allStays = ModifiableHotel.instance().getStays();
-        final Collection<ModifiableStay> toRemove = allStays.stream().filter(stay -> stay.getState() == StayState.INACTIVE
+        final Collection<Stay> allStays = ModifiableHotel.instance().getStays();
+        final Collection<Stay> toRemove = allStays.stream().filter(stay -> stay.getState() == StayState.INACTIVE
                 && stay.getDates().getBeginning().isAfter(LocalDate.now())).collect(Collectors.toSet());
-        for (final ModifiableStay stay : toRemove) {
+        for (final Stay stay : toRemove) {
             final StayManager manager = stay.getStayManager();
             if (manager instanceof InactiveStayManager) {
                 ((InactiveStayManager) manager).cancel();
-                synchronized (allStays) {
-                    allStays.remove(stay);
-                }
+                allStays.remove(stay);
             }
         }
     }

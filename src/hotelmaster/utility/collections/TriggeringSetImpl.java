@@ -27,7 +27,7 @@ public class TriggeringSetImpl<E> implements TriggeringSet<E> {
     TriggeringSetImpl(final Collection<? extends E> collection) {
         this();
         for (final E elem : collection) {
-            elements.put(elem, BLANK);
+            this.elements.put(elem, BLANK);
         }
     }
 

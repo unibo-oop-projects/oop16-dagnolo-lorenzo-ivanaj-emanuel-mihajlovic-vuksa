@@ -23,15 +23,15 @@ public interface TriggeringSet<E> extends Triggering<E>, Set<E> {
     }
 
     /**
-     * Instances a new {@link TriggeringSet} with the given elements.
+     * Instances a new {@link TriggeringSet} from a given collection.
      * 
      * @param <E>
      *            the type of the elements
      * @param collection
-     *            the elements
+     *            the collection
      * @return the new instance
      */
-    static <E> TriggeringSet<E> fromCollection(Collection<? extends E> collection) {
+    static <E> TriggeringSet<E> from(Collection<? extends E> collection) {
         return new TriggeringSetImpl<>(collection);
     }
 }

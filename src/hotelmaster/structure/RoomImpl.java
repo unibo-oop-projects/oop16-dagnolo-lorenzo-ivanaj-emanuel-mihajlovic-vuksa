@@ -7,8 +7,6 @@ import com.google.common.collect.ImmutableSet;
 
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
-import hotelmaster.reservations.ModifiableOccupation;
-import hotelmaster.reservations.Occupation;
 import hotelmaster.utility.time.FixedPeriod;
 
 /**
@@ -21,12 +19,10 @@ public class RoomImpl implements ModifiableRoom {
     private final RoomID id;
     private RoomTypePriceDescriber type;
     private final Set<RoomExtraPriceDescriber> extras;
-    private final Set<ModifiableOccupation> occupations;
 
     RoomImpl(final int floor, final int numberOnFloor) {
         this.id = RoomID.create(floor, numberOnFloor);
         this.extras = new HashSet<>();
-        this.occupations = new HashSet<>();
     }
 
     @Override
@@ -45,22 +41,6 @@ public class RoomImpl implements ModifiableRoom {
     }
 
     @Override
-    public Set<Occupation> getOccupationsView() {
-        return ImmutableSet.copyOf(occupations);
-    }
-
-    @Override
-    public boolean isOccupiedOn(final FixedPeriod dates) {
-        return this.getOccupations().stream().filter(occupation -> occupation.getStay().getDates().overlaps(dates))
-                .count() > 0;
-    }
-
-    @Override
-    public Set<ModifiableOccupation> getOccupations() {
-        return this.occupations;
-    }
-
-    @Override
     public void setType(final RoomTypePriceDescriber type) {
         this.type = type;
     }
@@ -68,6 +48,19 @@ public class RoomImpl implements ModifiableRoom {
     @Override
     public Set<RoomExtraPriceDescriber> getExtras() {
         return this.extras;
+    }
+
+    @Override
+    public boolean hasOccupations() {
+        return Hotel.instance().getStayView().stream().anyMatch(
+                stay -> stay.getOccupationsView().stream().anyMatch(occupation -> occupation.getRoom().equals(this)));
+    }
+
+    @Override
+    public boolean isOccupiedDuring(final FixedPeriod dates) {
+        return Hotel.instance().getStayView().stream().filter(stay -> stay.getDates().overlaps(dates))
+                .map(stay -> stay.getOccupationsView().stream())
+                .anyMatch(innerStream -> innerStream.anyMatch(occupation -> occupation.getRoom().equals(this)));
     }
 
     @Override
@@ -104,5 +97,4 @@ public class RoomImpl implements ModifiableRoom {
         }
         return true;
     }
-
 }

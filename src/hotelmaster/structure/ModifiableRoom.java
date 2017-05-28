@@ -4,19 +4,11 @@ import java.util.Set;
 
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
-import hotelmaster.reservations.ModifiableOccupation;
 
 /**
  * A room whose occupations can be modified according to certain rules.
  */
 public interface ModifiableRoom extends Room {
-
-    /**
-     * Returns the occupations of this room.
-     * 
-     * @return the occupations
-     */
-    Set<ModifiableOccupation> getOccupations();
 
     /**
      * Returns the extras of this room.

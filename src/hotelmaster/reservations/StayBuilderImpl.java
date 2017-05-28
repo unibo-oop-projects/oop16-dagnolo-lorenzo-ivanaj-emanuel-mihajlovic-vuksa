@@ -45,12 +45,13 @@ public class StayBuilderImpl implements StayBuilder {
     public StayBuilder addRoom(final Room room, final Map<PersonPriceDescriber, Integer> people)
             throws MissingEntityException, IllegalStateException, OccupiedRoomException {
         secondStepCheck();
-        for (final Occupation otherOccupation : room.getOccupationsView()) {
-            if (this.dates.overlaps(otherOccupation.getStay().getDates())) {
-                throw new OccupiedRoomException("The room is occupied during this stay's dates");
-            }
+        if (Hotel.instance().getStayView().stream().filter(stay -> stay.getDates().overlaps(this.dates)).anyMatch(
+                stay -> stay.getOccupationsView().stream().anyMatch(occupation -> occupation.getRoom().equals(room)))) {
+            throw new OccupiedRoomException("The room is occupied during this stay's dates");
         }
-        for (final PersonPriceDescriber personPrice : people.keySet()) {
+        for (
+
+        final PersonPriceDescriber personPrice : people.keySet()) {
             if (!Hotel.instance().hasPriceDescriber(personPrice)) {
                 throw new MissingEntityException(PersonPriceDescriber.class);
             }
@@ -120,7 +121,6 @@ public class StayBuilderImpl implements StayBuilder {
         for (final ModifiableRoom room : occupations.keySet()) {
             final ModifiableOccupation occupation = ModifiableOccupation.create(stay, room, occupations.get(room));
             stay.getOccupations().add(occupation);
-            room.getOccupations().add(occupation);
         }
         for (final StayExtraPriceDescriber extra : extras) {
             stay.getExtras().add(extra);

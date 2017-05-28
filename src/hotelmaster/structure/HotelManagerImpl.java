@@ -12,7 +12,6 @@ import java.util.stream.Collectors;
 
 import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.exceptions.RoomRemovalException;
-import hotelmaster.pricing.DummyPrice;
 import hotelmaster.pricing.PersonPriceDescriber;
 import hotelmaster.pricing.PriceDescriber;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
@@ -26,14 +25,16 @@ import hotelmaster.pricing.StayTypePriceDescriber;
  */
 public class HotelManagerImpl implements HotelManager {
 
+    // map which contains the logic for whether a price can be removed
     private static final Map<Class<? extends PriceDescriber>, Function<PriceDescriber, Boolean>> PRICE_IN_USE = new HashMap<>();
+    // map which contains the logic for removing a price
     private static final Map<Class<? extends PriceDescriber>, Consumer<PriceDescriber>> PRICE_REMOVAL = new HashMap<>();
 
     static {
         // loading is done in a static block in order to avoid race conditions
         // and synchronized blocks
         PRICE_IN_USE.put(RoomExtraPriceDescriber.class, roomExtra -> Hotel.instance().getRoomView().stream()
-                .anyMatch(room -> (room.getExtrasView().contains(roomExtra) && !room.getOccupationsView().isEmpty())));
+                .anyMatch(room -> (room.getExtrasView().contains(roomExtra) && !room.hasOccupations())));
         PRICE_IN_USE.put(RoomTypePriceDescriber.class,
                 roomType -> Hotel.instance().getRoomView().stream().anyMatch(room -> room.getType().equals(roomType)));
         PRICE_IN_USE.put(StayExtraPriceDescriber.class, stayExtra -> Hotel.instance().getStayView().stream()
@@ -46,9 +47,9 @@ public class HotelManagerImpl implements HotelManager {
                 .anyMatch(stay -> stay.getDates().overlaps(((SeasonPriceDescriber) season).getPeriod())));
 
         PRICE_REMOVAL.put(RoomExtraPriceDescriber.class, (roomExtra) -> {
-            for (final ModifiableRoom room : ModifiableHotel.instance().getRooms().stream()
-                    .filter(room -> room.getExtras().contains(roomExtra)).collect(Collectors.toList())) {
-                room.getExtras().remove(roomExtra);
+            for (final Room room : Hotel.instance().getRoomView().stream()
+                    .filter(room -> room.getExtrasView().contains(roomExtra)).collect(Collectors.toList())) {
+                ModifiableHotel.instance().getRooms().removeExtra(room, (RoomExtraPriceDescriber) roomExtra);
             }
             ModifiableHotel.instance().getPriceManager().remove(roomExtra);
         });
@@ -83,7 +84,7 @@ public class HotelManagerImpl implements HotelManager {
                         && price.getDescription().equals(priceDescriber.getDescription()))
                 .findAny();
         if (foundPrice.isPresent()) {
-            ModifiableHotel.instance().getPriceManager().setElement(priceDescriber, new DummyPrice(value));
+            ModifiableHotel.instance().getPriceManager().setPrice(priceDescriber, value);
         }
         return true;
     }
@@ -108,7 +109,7 @@ public class HotelManagerImpl implements HotelManager {
             throw new IllegalArgumentException("The floor must be a positive integer or 0");
         }
         if (Hotel.instance().getRoomView().stream().filter(room -> room.getID().getFloor() == floorToRemove)
-                .anyMatch(room -> !room.getOccupationsView().isEmpty())) {
+                .anyMatch(room -> room.hasOccupations())) {
             throw new RoomRemovalException("Cannot remove floor " + floorToRemove);
         }
         ModifiableHotel.instance().getRooms().removeIf(room -> room.getID().getFloor() == floorToRemove);
@@ -122,8 +123,7 @@ public class HotelManagerImpl implements HotelManager {
         while (toRemove > 0) {
             final int floorToRemove = Hotel.instance().getFloorView().size() - toRemove;
             if (Hotel.instance().getRoomView().stream()
-                    .filter(room -> room.getID().getFloor() == floorToRemove && !room.getOccupationsView().isEmpty())
-                    .count() > 0) {
+                    .filter(room -> room.getID().getFloor() == floorToRemove && room.hasOccupations()).count() > 0) {
                 throw new RoomRemovalException("Cannot remove floor " + floorToRemove + ": it has occupied rooms");
             }
             toRemove--;
@@ -186,12 +186,13 @@ public class HotelManagerImpl implements HotelManager {
         if (!Hotel.instance().getRoomView().contains(room)) {
             throw new MissingEntityException(Room.class);
         }
-        final ModifiableRoom modifiable = (ModifiableRoom) room;
         if (template.getRoomType().isPresent()) {
-            modifiable.setType(template.getRoomType().get());
+            ModifiableHotel.instance().getRooms().setType(room, template.getRoomType().get());
         }
-        modifiable.getExtras().clear();
-        modifiable.getExtras().addAll(template.getRoomExtras());
+        ModifiableHotel.instance().getRooms().clearExtras(room);
+        for (final RoomExtraPriceDescriber extra : template.getRoomExtras()) {
+            ModifiableHotel.instance().getRooms().addExtra(room, extra);
+        }
     }
 
     @Override
@@ -199,9 +200,10 @@ public class HotelManagerImpl implements HotelManager {
         if (!Hotel.instance().getRoomView().contains(room)) {
             throw new IllegalArgumentException("The room does not exist in the hotel");
         }
-        if (!room.getOccupationsView().isEmpty()) {
+        if (room.hasOccupations()) {
             throw new RoomRemovalException("The room has stays associated to it");
         }
+        ModifiableHotel.instance().getRooms().remove(room);
     }
 
     @SuppressWarnings("unchecked")

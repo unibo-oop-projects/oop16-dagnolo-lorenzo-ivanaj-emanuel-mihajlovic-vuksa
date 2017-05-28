@@ -3,9 +3,11 @@ package hotelmaster.structure;
 import java.time.LocalTime;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.Set;
 
+import hotelmaster.database.admin.DataFactory;
 import hotelmaster.pricing.PriceCollection;
-import hotelmaster.reservations.ClientCollection;
+import hotelmaster.reservations.Client;
 import hotelmaster.reservations.StayCollection;
 
 /**
@@ -84,7 +86,7 @@ public interface ModifiableHotel extends Hotel {
      * 
      * @return the set of clients
      */
-    ClientCollection getClients();
+    Set<Client> getClients();
 
     /**
      * Activates a stay cleanup with the given time.
@@ -93,6 +95,13 @@ public interface ModifiableHotel extends Hotel {
      *            the time at which to clean the stays
      */
     void activateStayCleanupTimer(LocalTime callTime);
+
+    /**
+     * Returns the {@link DataFactory} used by the hotel.
+     * 
+     * @return the DataFactory
+     */
+    DataFactory getData();
 
     /**
      * Returns the singleton instance of ModifiableHotel. The instances of Hotel

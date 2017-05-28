@@ -4,7 +4,6 @@ import java.util.Set;
 
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
-import hotelmaster.reservations.Occupation;
 import hotelmaster.utility.time.FixedPeriod;
 
 /**
@@ -35,20 +34,18 @@ public interface Room extends Comparable<Room>, HotelEntity {
     Set<RoomExtraPriceDescriber> getExtrasView();
 
     /**
-     * Returns the occupations of this room.
+     * Returns whether the room has any occupations.
      * 
-     * @return the occupations in a unmodifiable set
-     */
-    Set<Occupation> getOccupationsView();
-
-    /**
-     * Returns whether this room is occupied during the given dates. This method
-     * is a commodity method which can be achieved through the
-     * getOccupationsView and various stream operations.
-     * 
-     * @param dates
-     *            the dates to check
      * @return the boolean
      */
-    boolean isOccupiedOn(FixedPeriod dates);
+    boolean hasOccupations();
+
+    /**
+     * Returns whether the room is occupied during the given period.
+     * 
+     * @param dates
+     *            the period
+     * @return the boolean
+     */
+    boolean isOccupiedDuring(FixedPeriod dates);
 }

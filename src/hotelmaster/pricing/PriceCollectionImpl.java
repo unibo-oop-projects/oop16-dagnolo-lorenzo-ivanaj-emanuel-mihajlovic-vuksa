@@ -1,13 +1,13 @@
 package hotelmaster.pricing;
 
 import java.util.Collection;
-import java.util.HashMap;
 import java.util.Iterator;
-import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
 
-import hotelmaster.database.admin.BasicPriceDescriberOperation;
+import hotelmaster.exceptions.PriceDescriberRemovalException;
+import hotelmaster.exceptions.UnmodifiablePriceDescriberException;
+import hotelmaster.structure.ModifiableHotel;
 import hotelmaster.utility.collections.Trigger;
 import hotelmaster.utility.collections.TriggerManager;
 import hotelmaster.utility.collections.TriggeringOperation;
@@ -22,36 +22,42 @@ public class PriceCollectionImpl implements PriceCollection {
 
     private final TriggeringTypeSetMap<PriceDescriber> prices;
     private final TriggerManager<PriceDescriber> ownTriggers;
-    private final Map<Class<? extends PriceDescriber>, BasicPriceDescriberOperation> priceDataTransfer;
 
     PriceCollectionImpl() {
-        super();
         this.ownTriggers = TriggerManager.create();
         this.prices = TriggeringTypeSetMap.create();
-        this.priceDataTransfer = new HashMap<>();
-        // TODO: load the map, if necessary
-        this.setTriggers();
-    }
-
-    private void setTriggers() {
+        this.prices.addAll(ModifiableHotel.instance().getData().getRoomExtraUtilities().getAll());
+        this.prices.addAll(ModifiableHotel.instance().getData().getRoomTypeUtilities().getAll());
+        this.prices.addAll(ModifiableHotel.instance().getData().getStayExtraUtilities().getAll());
+        this.prices.addAll(ModifiableHotel.instance().getData().getStayTypeUtilities().getAll());
+        this.prices.addAll(ModifiableHotel.instance().getData().getPersonPriceUtilities().getAll());
+        this.prices.addAll(ModifiableHotel.instance().getData().getSeasonUtilities().getAll());
         this.prices.addTrigger(Trigger.create(TriggeringOperation.ADD, (price) -> {
-            // TODO: write to data
+            ModifiableHotel.instance().getData().getPrices().create(price);
         }));
         this.prices.addTrigger(Trigger.create(TriggeringOperation.REMOVE, (price) -> {
-            // TODO: delete from data
+            try {
+                ModifiableHotel.instance().getData().getPrices().delete(price);
+            } catch (PriceDescriberRemovalException e) {
+                e.printStackTrace();
+            }
         }));
         this.ownTriggers.add(Trigger.create(TriggeringOperation.UPDATE_ELEMENT, (price) -> {
-            // TODO: update data
+            try {
+                ModifiableHotel.instance().getData().getPrices().update(price);
+            } catch (UnmodifiablePriceDescriberException e) {
+                e.printStackTrace();
+            }
         }));
     }
 
     @Override
-    public boolean setElement(final PriceDescriber oldVal, final PriceDescriber newVal) {
-        if (!prices.contains(oldVal)) {
+    public boolean setPrice(final PriceDescriber price, final double newValue) {
+        if (!prices.contains(price)) {
             return false;
         }
-        oldVal.setPrice(newVal.getPrice());
-        this.ownTriggers.execute(TriggeringOperation.UPDATE_ELEMENT, oldVal);
+        price.setPrice(newValue);
+        this.ownTriggers.execute(TriggeringOperation.UPDATE_ELEMENT, price);
         return true;
     }
 

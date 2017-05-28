@@ -59,7 +59,6 @@ public class OccupationImpl implements ModifiableOccupation {
     public int hashCode() {
         final int prime = 31;
         int result = 1;
-        result = prime * result + ((people == null) ? 0 : people.hashCode());
         result = prime * result + ((room == null) ? 0 : room.hashCode());
         return result;
     }
@@ -76,13 +75,6 @@ public class OccupationImpl implements ModifiableOccupation {
             return false;
         }
         final OccupationImpl other = (OccupationImpl) obj;
-        if (people == null) {
-            if (other.people != null) {
-                return false;
-            }
-        } else if (!people.equals(other.people)) {
-            return false;
-        }
         if (room == null) {
             if (other.room != null) {
                 return false;

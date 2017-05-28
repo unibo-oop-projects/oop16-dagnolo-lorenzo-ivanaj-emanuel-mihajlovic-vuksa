@@ -4,7 +4,6 @@ import java.time.LocalDate;
 
 import hotelmaster.exceptions.OccupiedRoomException;
 import hotelmaster.structure.ModifiableHotel;
-import hotelmaster.structure.ModifiableRoom;
 import hotelmaster.utility.time.FixedPeriod;
 
 /**
@@ -12,7 +11,7 @@ import hotelmaster.utility.time.FixedPeriod;
  */
 public class StayManager {
 
-    private final ModifiableStay stay;
+    private final Stay stay;
     private final StayState managedState;
     private boolean closed;
 
@@ -20,7 +19,7 @@ public class StayManager {
         if (stay == null) {
             throw new IllegalArgumentException("Invalid parameters for StayManager");
         }
-        this.stay = (ModifiableStay) stay;
+        this.stay = stay;
         this.managedState = managedState;
     }
 
@@ -29,7 +28,7 @@ public class StayManager {
      * 
      * @return the stay
      */
-    protected ModifiableStay getStay() {
+    protected Stay getStay() {
         return this.stay;
     }
 
@@ -40,14 +39,8 @@ public class StayManager {
         if (this.closed) {
             return;
         }
-        for (final ModifiableOccupation occupation : this.stay.getOccupations()) {
-            occupation.getRoom().getOccupations().remove(occupation);
-        }
-        ModifiableHotel.instance().getClients().remove(this.stay.getClient());
-        for (final ModifiableRoom room : ModifiableHotel.instance().getRooms()) {
-            room.getOccupations().removeIf(occ -> occ.getStay().equals(this.stay));
-        }
-        ModifiableHotel.instance().getStays().remove(this.stay);
+        // TODO: complete
+        ModifiableHotel.instance().getStays().close(this.stay);
         this.closed = true;
         // TODO: test this
     }
@@ -67,9 +60,8 @@ public class StayManager {
          * (which might be conflicting) for each occupation 5. check if the
          * other stay's dates conflict with the new dates
          */
-        if (this.stay.getOccupationsView().stream().map(ownOccupation -> ownOccupation.getRoom().getOccupationsView())
-                .anyMatch(occupationSet -> occupationSet.stream()
-                        .anyMatch(otherOccupation -> otherOccupation.getStay().getDates().overlaps(newDuration)))) {
+        if (this.stay.getOccupationsView().stream().map(occupation -> occupation.getRoom())
+                .anyMatch(room -> room.isOccupiedDuring(newDuration))) {
             throw new OccupiedRoomException("One or more rooms are occupied during the new period of time");
         }
     }
