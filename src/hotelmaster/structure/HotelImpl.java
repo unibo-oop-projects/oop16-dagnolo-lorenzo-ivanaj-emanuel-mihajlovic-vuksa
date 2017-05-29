@@ -34,9 +34,9 @@ import hotelmaster.utility.collections.TriggeringOperation;
 public class HotelImpl implements ModifiableHotel {
 
     private static final ModifiableHotel SINGLETON = new HotelImpl();
-    private PriceCollection priceManager;
-    private final RoomCollection rooms;
-    private final StayCollection stays;
+    private PriceCollection prices;
+    private RoomCollection rooms;
+    private StayCollection stays;
     private Set<DocumentType> documents;
 
     private StayCleanup stayCleanup;
@@ -46,16 +46,17 @@ public class HotelImpl implements ModifiableHotel {
     private final DataFactory data;
 
     HotelImpl() {
-        data = new DatabaseFactory();
+        this.data = new DatabaseFactory();
         this.floors = new HashMap<>();
         this.floorGaps = TreeMultimap.create(Ordering.natural(), Ordering.natural());
         this.loadData();
     }
 
     private void loadData() {
-        this.priceManager = PriceCollection.create();
+        this.prices = PriceCollection.create();
+        this.rooms = RoomCollection.create();
+        this.stays = StayCollection.create();
         this.documents = new HashSet<>(new DocumentUtilities().getAll());
-        this.data.getReservations().loadStays();
         this.triggerBinding();
     }
 
@@ -76,12 +77,12 @@ public class HotelImpl implements ModifiableHotel {
 
     @Override
     public <T extends PriceDescriber> Set<T> getPriceView(final Class<T> priceType) {
-        return Collections.unmodifiableSet(this.priceManager.get(priceType));
+        return Collections.unmodifiableSet(this.prices.get(priceType));
     }
 
     @Override
     public <T extends PriceDescriber> boolean hasPriceDescriber(final T price) {
-        return this.priceManager.contains(price);
+        return this.prices.contains(price);
     }
 
     @Override
@@ -101,11 +102,17 @@ public class HotelImpl implements ModifiableHotel {
 
     @Override
     public int addFloors(final int amount) {
-        int toRemove = amount;
-        while (toRemove > 0) {
-            this.floors.put(this.floors.size() + 1, 0);
-            toRemove--;
+        int toAdd = amount;
+        while (toAdd > 0) {
+            this.floors.put(this.floors.size(), 0);
+            toAdd--;
         }
+        return this.floors.size();
+    }
+
+    @Override
+    public int removeFloor(final int floorToRemove) {
+        this.floors.remove(floorToRemove);
         return this.floors.size();
     }
 
@@ -132,7 +139,7 @@ public class HotelImpl implements ModifiableHotel {
 
     @Override
     public PriceCollection getPriceManager() {
-        return this.priceManager;
+        return this.prices;
     }
 
     @Override
@@ -202,7 +209,6 @@ public class HotelImpl implements ModifiableHotel {
                 floors.put(t.getID().getFloor(), 0);
             }
         }
-
     }
 
     private class RemoveGaps implements Consumer<Room> {
@@ -218,7 +224,5 @@ public class HotelImpl implements ModifiableHotel {
                 floors.put(t.getID().getFloor(), t.getID().getNumberOnFloor());
             }
         }
-
     }
-
 }

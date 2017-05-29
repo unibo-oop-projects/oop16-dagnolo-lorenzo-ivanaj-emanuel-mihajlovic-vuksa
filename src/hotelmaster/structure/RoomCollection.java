@@ -48,4 +48,13 @@ public interface RoomCollection extends HotelCollection<Room>, TriggeringSet<Roo
      *            the room
      */
     void clearExtras(Room room);
+
+    /**
+     * Instances a new collection of stays.
+     * 
+     * @return the new instance
+     */
+    static RoomCollection create() {
+        return new RoomCollectionImpl();
+    }
 }

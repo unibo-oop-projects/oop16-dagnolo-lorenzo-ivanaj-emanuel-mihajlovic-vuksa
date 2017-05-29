@@ -73,7 +73,6 @@ public class HotelManagerImpl implements HotelManager {
 
     @Override
     public <T extends PriceDescriber> boolean addPriceDescriber(final T priceDescriber) {
-        // TODO: create price describer in data
         return ModifiableHotel.instance().getPriceManager().add(priceDescriber);
     }
 

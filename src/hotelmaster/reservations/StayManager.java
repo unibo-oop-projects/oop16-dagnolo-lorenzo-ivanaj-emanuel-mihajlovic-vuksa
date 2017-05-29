@@ -11,7 +11,7 @@ import hotelmaster.utility.time.FixedPeriod;
  */
 public class StayManager {
 
-    private final Stay stay;
+    private final ModifiableStay stay;
     private final StayState managedState;
     private boolean closed;
 
@@ -19,7 +19,7 @@ public class StayManager {
         if (stay == null) {
             throw new IllegalArgumentException("Invalid parameters for StayManager");
         }
-        this.stay = stay;
+        this.stay = (ModifiableStay) stay;
         this.managedState = managedState;
     }
 
@@ -28,7 +28,7 @@ public class StayManager {
      * 
      * @return the stay
      */
-    protected Stay getStay() {
+    protected ModifiableStay getStay() {
         return this.stay;
     }
 
@@ -39,10 +39,9 @@ public class StayManager {
         if (this.closed) {
             return;
         }
-        // TODO: complete
-        ModifiableHotel.instance().getStays().close(this.stay);
+        ModifiableHotel.instance().getStays().remove(this.stay);
         this.closed = true;
-        // TODO: test this
+        // TODO: test closeStay
     }
 
     /**
@@ -104,7 +103,7 @@ public class StayManager {
      * @throws IllegalArgumentException
      *             the stay is null
      */
-    public static StayManager getStayManager(final Stay stay) throws IllegalArgumentException {
+    protected static StayManager getStayManager(final Stay stay) throws IllegalArgumentException {
         switch (stay.getState()) {
         case ACTIVE:
             return new ActiveStayManager(stay);

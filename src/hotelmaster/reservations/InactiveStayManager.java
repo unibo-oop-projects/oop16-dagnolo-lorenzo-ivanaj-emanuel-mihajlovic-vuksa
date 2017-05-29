@@ -99,8 +99,22 @@ public class InactiveStayManager extends StayManager {
     public boolean addRoom(final Room room, final Map<PersonPriceDescriber, Integer> people)
             throws MissingEntityException, OccupiedRoomException, IllegalStateException, IllegalArgumentException {
         this.checkState();
-        // TODO: review
-        return false;
+        if (!Hotel.instance().getRoomView().contains(room)) {
+            throw new MissingEntityException(Room.class);
+        }
+        if (!Hotel.instance().getPriceView(PersonPriceDescriber.class).containsAll(people.keySet())) {
+            throw new MissingEntityException(PersonPriceDescriber.class);
+        }
+        if (this.getStay().getOccupationsView().stream().anyMatch(occ -> occ.getRoom().equals(room))) {
+            this.getStay().getOccupations().stream().filter(occ -> occ.getRoom().equals(room)).findFirst().get()
+                    .setPeople(people);
+            return true;
+        }
+        if (room.isOccupiedDuring(this.getStay().getDates())) {
+            throw new OccupiedRoomException("The given stay is occupied during the dates");
+        }
+        return this.getStay().getOccupations().add(ModifiableOccupation.create(this.getStay(),
+                Hotel.instance().getRoomView().stream().filter(r -> r.equals(room)).findFirst().get(), people));
     }
 
     /**

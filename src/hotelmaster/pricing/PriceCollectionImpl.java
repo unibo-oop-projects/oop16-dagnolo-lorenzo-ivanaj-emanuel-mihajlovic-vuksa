@@ -9,7 +9,6 @@ import hotelmaster.exceptions.PriceDescriberRemovalException;
 import hotelmaster.exceptions.UnmodifiablePriceDescriberException;
 import hotelmaster.structure.ModifiableHotel;
 import hotelmaster.utility.collections.Trigger;
-import hotelmaster.utility.collections.TriggerManager;
 import hotelmaster.utility.collections.TriggeringOperation;
 import hotelmaster.utility.collections.TriggeringTypeSetMap;
 import hotelmaster.utility.collections.TypeSetMap;
@@ -21,10 +20,8 @@ import hotelmaster.utility.collections.TypeSetMap;
 public class PriceCollectionImpl implements PriceCollection {
 
     private final TriggeringTypeSetMap<PriceDescriber> prices;
-    private final TriggerManager<PriceDescriber> ownTriggers;
 
     PriceCollectionImpl() {
-        this.ownTriggers = TriggerManager.create();
         this.prices = TriggeringTypeSetMap.create();
         this.prices.addAll(ModifiableHotel.instance().getData().getRoomExtraUtilities().getAll());
         this.prices.addAll(ModifiableHotel.instance().getData().getRoomTypeUtilities().getAll());
@@ -42,13 +39,6 @@ public class PriceCollectionImpl implements PriceCollection {
                 e.printStackTrace();
             }
         }));
-        this.ownTriggers.add(Trigger.create(TriggeringOperation.UPDATE_ELEMENT, (price) -> {
-            try {
-                ModifiableHotel.instance().getData().getPrices().update(price);
-            } catch (UnmodifiablePriceDescriberException e) {
-                e.printStackTrace();
-            }
-        }));
     }
 
     @Override
@@ -57,7 +47,11 @@ public class PriceCollectionImpl implements PriceCollection {
             return false;
         }
         price.setPrice(newValue);
-        this.ownTriggers.execute(TriggeringOperation.UPDATE_ELEMENT, price);
+        try {
+            ModifiableHotel.instance().getData().getPrices().update(price);
+        } catch (UnmodifiablePriceDescriberException e) {
+            e.printStackTrace();
+        }
         return true;
     }
 
@@ -99,7 +93,7 @@ public class PriceCollectionImpl implements PriceCollection {
 
     @Override
     public void clear() {
-        this.prices.clear();
+        throw new UnsupportedOperationException();
     }
 
     @Override

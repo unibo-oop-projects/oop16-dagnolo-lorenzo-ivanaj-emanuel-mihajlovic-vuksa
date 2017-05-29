@@ -20,7 +20,7 @@ public interface PriceCollection extends HotelCollection<PriceDescriber>, TypeSe
     boolean setPrice(PriceDescriber price, double newValue);
 
     /**
-     * Creates a new PriceManager.
+     * Instances a new collection of prices.
      * 
      * @return the new instance
      */

@@ -1,13 +1,14 @@
 package hotelmaster.structure;
 
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.Iterator;
+import java.util.Set;
 
 import hotelmaster.exceptions.RoomRemovalException;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
 import hotelmaster.utility.collections.Trigger;
-import hotelmaster.utility.collections.TriggerManager;
 import hotelmaster.utility.collections.TriggeringOperation;
 import hotelmaster.utility.collections.TriggeringSet;
 
@@ -17,21 +18,15 @@ import hotelmaster.utility.collections.TriggeringSet;
 public class RoomCollectionImpl implements RoomCollection {
 
     private final TriggeringSet<Room> rooms;
-    private final TriggerManager<Room> ownTriggers;
-
-    // TODO: find a way to accept multiple parameters!
 
     RoomCollectionImpl() {
         this.rooms = TriggeringSet.from(ModifiableHotel.instance().getData().getRoomUtilities().getAll());
-        this.ownTriggers = TriggerManager.create();
         this.rooms.addTrigger(Trigger.create(TriggeringOperation.ADD, room -> {
             try {
                 ModifiableHotel.instance().getData().getRooms().createRoom(room);
             } catch (RoomRemovalException e) {
-                // TODO Auto-generated catch block
                 e.printStackTrace();
             } catch (IllegalArgumentException e) {
-                // TODO Auto-generated catch block
                 e.printStackTrace();
             }
         }));
@@ -39,7 +34,6 @@ public class RoomCollectionImpl implements RoomCollection {
             try {
                 ModifiableHotel.instance().getData().getRooms().removeRoom(room);
             } catch (RoomRemovalException e) {
-                // TODO Auto-generated catch block
                 e.printStackTrace();
             }
         }));
@@ -58,7 +52,7 @@ public class RoomCollectionImpl implements RoomCollection {
 
     @Override
     public void clear() {
-        this.rooms.clear();
+        throw new UnsupportedOperationException();
     }
 
     @Override
@@ -78,7 +72,7 @@ public class RoomCollectionImpl implements RoomCollection {
 
     @Override
     public Iterator<Room> iterator() {
-        return this.rooms.iterator();
+        return this.rooms.stream().map(room -> (Room) room).iterator();
     }
 
     @Override
@@ -118,26 +112,52 @@ public class RoomCollectionImpl implements RoomCollection {
 
     @Override
     public void setType(final Room room, final RoomTypePriceDescriber type) {
-        ((ModifiableRoom) room).setType(type);
-
+        if (this.rooms.contains(room)) {
+            ((ModifiableRoom) this.rooms.stream().filter(r -> room.equals(r)).findFirst().get()).setType(type);
+        }
     }
 
     @Override
     public boolean addExtra(final Room room, final RoomExtraPriceDescriber extra) {
-        // TODO Auto-generated method stub
+        if (this.rooms.contains(room) && this.rooms.stream().filter(r -> r.equals(room)).map(r -> (ModifiableRoom) r)
+                .findFirst().get().getExtras().add(extra)) {
+            ModifiableHotel.instance().getData().getRooms().addExtra(room, extra);
+            return true;
+        }
+
         return false;
     }
 
     @Override
     public boolean removeExtra(final Room room, final RoomExtraPriceDescriber extra) {
-        // TODO Auto-generated method stub
+        if (this.rooms.contains(room) && this.rooms.stream().filter(r -> r.equals(room)).map(r -> (ModifiableRoom) r)
+                .findFirst().get().getExtras().remove(extra)) {
+            try {
+                ModifiableHotel.instance().getData().getRooms().removeExtra(room, extra);
+            } catch (RoomRemovalException e) {
+                e.printStackTrace();
+            }
+            return true;
+        }
         return false;
     }
 
     @Override
     public void clearExtras(final Room room) {
-        // TODO Auto-generated method stub
-
+        if (this.rooms.contains(room)) {
+            final ModifiableRoom foundRoom = (ModifiableRoom) this.rooms.stream().filter(r -> r.equals(room))
+                    .findFirst().get();
+            final Set<RoomExtraPriceDescriber> toRemove = new HashSet<>();
+            for (final RoomExtraPriceDescriber extra : foundRoom.getExtras()) {
+                try {
+                    ModifiableHotel.instance().getData().getRooms().removeExtra(room, extra);
+                    toRemove.add(extra);
+                } catch (RoomRemovalException e) {
+                    e.printStackTrace();
+                }
+            }
+            foundRoom.getExtras().removeAll(toRemove);
+        }
     }
 
 }

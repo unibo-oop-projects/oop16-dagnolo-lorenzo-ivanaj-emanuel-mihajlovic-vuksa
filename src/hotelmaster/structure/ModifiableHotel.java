@@ -3,11 +3,9 @@ package hotelmaster.structure;
 import java.time.LocalTime;
 import java.util.Iterator;
 import java.util.Map;
-import java.util.Set;
 
 import hotelmaster.database.admin.DataFactory;
 import hotelmaster.pricing.PriceCollection;
-import hotelmaster.reservations.Client;
 import hotelmaster.reservations.StayCollection;
 
 /**
@@ -24,6 +22,15 @@ public interface ModifiableHotel extends Hotel {
      * @return the amount of floors in the hotel
      */
     int addFloors(int amount);
+
+    /**
+     * Removes the given floor from the hotel.
+     * 
+     * @param floorToRemove
+     *            the floor to remove
+     * @return the amount of floors in the hotel
+     */
+    int removeFloor(int floorToRemove);
 
     /**
      * Removes a certain amount of floors from the hotel.
@@ -80,13 +87,6 @@ public interface ModifiableHotel extends Hotel {
      * @return the set of stays
      */
     StayCollection getStays();
-
-    /**
-     * Returns a modifiable set of all the clients in the hotel.
-     * 
-     * @return the set of clients
-     */
-    Set<Client> getClients();
 
     /**
      * Activates a stay cleanup with the given time.

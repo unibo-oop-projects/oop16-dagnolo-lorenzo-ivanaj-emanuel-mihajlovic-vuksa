@@ -133,7 +133,6 @@ public class StayBuilderImpl implements StayBuilder {
         synchronized (ModifiableHotel.instance().getStays()) {
             ModifiableHotel.instance().getStays().add(stay);
         }
-        ModifiableHotel.instance().getClients().add(this.client);
         finalized = true;
     }
 

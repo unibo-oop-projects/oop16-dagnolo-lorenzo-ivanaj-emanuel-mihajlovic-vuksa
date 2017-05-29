@@ -1,5 +1,7 @@
 package hotelmaster.reservations;
 
+import java.util.Set;
+
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.pricing.StayTypePriceDescriber;
 import hotelmaster.structure.HotelCollection;
@@ -8,7 +10,7 @@ import hotelmaster.utility.time.FixedPeriod;
 /**
  * A collection of stays.
  */
-public interface StayCollection extends HotelCollection<Stay> {
+public interface StayCollection extends HotelCollection<Stay>, Set<Stay> {
 
     /**
      * Activates the given stay.
@@ -17,14 +19,6 @@ public interface StayCollection extends HotelCollection<Stay> {
      *            the stay
      */
     void activate(Stay stay);
-
-    /**
-     * Closes the given stay.
-     * 
-     * @param stay
-     *            the stay
-     */
-    void close(Stay stay);
 
     /**
      * Adds the given extra to the given stay.
@@ -77,7 +71,7 @@ public interface StayCollection extends HotelCollection<Stay> {
      *            the occupation
      * @return true if the stay has been modified
      */
-    boolean addOccupation(Stay stay, Occupation occupation);
+    boolean addOccupation(Stay stay, ModifiableOccupation occupation);
 
     /**
      * Removes an occupation from the stay.
@@ -88,7 +82,7 @@ public interface StayCollection extends HotelCollection<Stay> {
      *            the occupation
      * @return true if the stay has been modified
      */
-    boolean removeOccupation(Stay stay, Occupation occupation);
+    boolean removeOccupation(Stay stay, ModifiableOccupation occupation);
 
     /**
      * Sets an existing occupation of the stay to new values.
@@ -99,5 +93,14 @@ public interface StayCollection extends HotelCollection<Stay> {
      *            the occupation
      * @return true if the stay has been modified
      */
-    boolean setOccupation(Stay stay, Occupation occupation);
+    boolean setOccupation(Stay stay, ModifiableOccupation occupation);
+
+    /**
+     * Instances a new collection of stays.
+     * 
+     * @return the new instance
+     */
+    static StayCollection create() {
+        return new StayCollectionImpl();
+    }
 }
