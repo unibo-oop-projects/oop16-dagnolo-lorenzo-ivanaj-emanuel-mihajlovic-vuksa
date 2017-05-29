@@ -2,8 +2,6 @@ package hotelmaster.database.login;
 
 import com.google.common.base.Optional;
 
-import hotelmaster.login.AccountLevel;
-
 /**
  * Manages the login within the database.
  */

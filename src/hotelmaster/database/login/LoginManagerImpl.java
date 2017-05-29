@@ -7,7 +7,6 @@ import com.google.common.base.Optional;
 
 import hotelmaster.db.controller.QueryManager;
 import hotelmaster.db.controller.QueryManagerImpl;
-import hotelmaster.login.AccountLevel;
 
 /**
  * Manages the login within the database.
