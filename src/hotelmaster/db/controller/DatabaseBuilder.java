@@ -61,7 +61,7 @@ public class DatabaseBuilder {
                                                       + "descrizione TEXT NOT NULL UNIQUE, "
                                                       + "maxPosti INTEGER NOT NULL, "
                                                       + "prezzoAggiuntivo REAL, "
-                                                      + "PRIMARY KEY (idTipo))";
+                                                      + "PRIMARY KEY (idTipoCamera))";
         this.create(roomType);
     }
 
