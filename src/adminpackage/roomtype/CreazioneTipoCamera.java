@@ -5,7 +5,6 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
-import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.Insets;
 import java.awt.Toolkit;
@@ -19,11 +18,15 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import adminpackage.mainview.Crea;
-import adminpackage.mainview.Modify;
-import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
 import hotelmaster.structure.HotelManager;
 
+//CHECKSTYLE:OFF
+/**
+ * 
+ * here the admin can create a specific room type.
+ *
+ */
 public class CreazioneTipoCamera {
     private JFrame frame;
     private JPanel panel;
@@ -42,13 +45,14 @@ public class CreazioneTipoCamera {
     private Dimension screenSize;
     private Image okIcon;
     private Image backIcon;
-    private Crea opz;
-    private HotelManager hotelmanager;
     private String rispTipo;
     private Double prezzoPersonaMancante;
     private Double prezzoTipo;
     private Integer numeroMaxPersone;
 
+    /**
+     * 
+     */
     public CreazioneTipoCamera() {
         this.frame = new JFrame("Creazione tipo per camera");
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -128,9 +132,8 @@ public class CreazioneTipoCamera {
                     this.prezzoTipo = Double.parseDouble(this.textPrezzo.getText());
                     this.prezzoPersonaMancante = Double.parseDouble(this.textPrezzoPersoneMancanti.getText());
                     this.numeroMaxPersone = Integer.parseInt(this.textNumeroMaxPersone.getText());
-                    boolean val = HotelManager.create()
-                            .addPriceDescriber(new RoomTypePriceDescriber(this.rispTipo, (this.prezzoTipo),
-                                    (this.prezzoPersonaMancante), this.numeroMaxPersone));
+                    boolean val = HotelManager.create().addPriceDescriber(new RoomTypePriceDescriber(this.rispTipo,
+                            (this.prezzoTipo), (this.prezzoPersonaMancante), this.numeroMaxPersone));
                     if (val) {
                         JOptionPane.showMessageDialog(frame,
                                 "Creazione di " + this.rispTipo + " eseguita con successo!");
@@ -138,9 +141,6 @@ public class CreazioneTipoCamera {
                         JOptionPane.showMessageDialog(frame, "Qualcosa è andato storto, riprova per favore",
                                 "Errore creazione supplemento camera", JOptionPane.ERROR_MESSAGE);
                     }
-                    this.frame.setVisible(false);
-                    this.frame.dispose();
-                    this.opz = new Crea();
                 }
             }
         });
@@ -162,8 +162,6 @@ public class CreazioneTipoCamera {
     }
 
     public static void main(final String[] args) {
-
         new CreazioneTipoCamera();
     }
-
 }

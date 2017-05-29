@@ -9,7 +9,6 @@ import java.awt.GridBagLayout;
 import java.awt.Image;
 import java.awt.Insets;
 import java.awt.Toolkit;
-import java.awt.event.ActionListener;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -22,9 +21,10 @@ import javax.swing.JPanel;
 import adminpackage.mainview.Cancella;
 import adminpackage.mainview.Scelte;
 
+//CHECKSTYLE:OFF
 /**
  * 
- * emanu.
+ * This is a template method for all classes that use the delete operation.
  *
  */
 public abstract class DeleteOperation {
@@ -40,18 +40,18 @@ public abstract class DeleteOperation {
     private Image ok;
     private Image exit;
     private Image backIcon;
-    private String rispEliminazione;
     private GridBagConstraints grid;
     private Font font;
 
     /**
      * 
-     * @return
+     * @return the element of combo box.
      */
     public abstract String[] getElements();
 
     /**
-     * 
+     * call the method in all classes to pass the selected item from the combo
+     * box to data base.
      */
     public abstract void sendData();
 
@@ -102,8 +102,8 @@ public abstract class DeleteOperation {
                     "Confermare la cancellazione di " + this.combo.getSelectedItem() + " ?", "Conferma",
                     JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
-                // System.out.println(this.combo.getSelectedItem().toString());
                 this.sendData();
+                this.combo.removeItem(this.combo.getSelectedItem());
             }
         });
         this.annulla.addActionListener(b -> {
@@ -111,6 +111,7 @@ public abstract class DeleteOperation {
                     JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
                 this.frame.setVisible(false);
+                this.frame.dispose();
                 new Cancella();
             }
         });
@@ -118,6 +119,7 @@ public abstract class DeleteOperation {
             int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi uscire?", "Uscita", JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
                 this.frame.setVisible(false);
+                this.frame.dispose();
                 new Scelte();
             }
         });
@@ -129,10 +131,11 @@ public abstract class DeleteOperation {
         this.frame.setResizable(false);
         this.frame.setVisible(true);
     }
-/**
- * 
- * @return
- */
+
+    /**
+     * 
+     * @return the selected item from the combo box
+     */
     public String getElementoScelto() {
         return this.combo.getSelectedItem().toString();
     }

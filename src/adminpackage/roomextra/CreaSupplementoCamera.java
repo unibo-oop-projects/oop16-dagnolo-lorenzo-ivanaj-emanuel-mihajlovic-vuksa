@@ -18,14 +18,17 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import adminpackage.mainview.Crea;
-import adminpackage.mainview.Modify;
 import adminpackage.mainview.Scelte;
-import hotelmaster.structure.Hotel;
 import hotelmaster.structure.HotelManager;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 
+//CHECKSTYLE:OFF
+/**
+ * 
+ * here the admin can create a specific room extra.
+ *
+ */
 public class CreaSupplementoCamera {
-
     private JFrame frame;
     private JPanel panel;
     private JPanel southPanel;
@@ -35,6 +38,7 @@ public class CreaSupplementoCamera {
     private JLabel labelPrezzo;
     private JButton conferma;
     private JButton annulla;
+    private JButton esci;
     private GridBagConstraints grid;
     private Dimension screenSize;
     private Image okIcon;
@@ -42,9 +46,11 @@ public class CreaSupplementoCamera {
     private String rispSupp;
     private String rispPrezzo;
     private double risprezzo;
-    private Crea opz;
-    private HotelManager hotelmanager;
+    private Image exitIcon;
 
+    /**
+     * 
+     */
     public CreaSupplementoCamera() {
         this.frame = new JFrame("Creazione supplemento per camera");
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -58,10 +64,13 @@ public class CreaSupplementoCamera {
         this.southPanel.setBackground(Color.cyan);
         this.okIcon = new ImageIcon(this.getClass().getResource("/icons/add.png")).getImage();
         this.backIcon = new ImageIcon(this.getClass().getResource("/icons/back.png")).getImage();
+        this.exitIcon = new ImageIcon(this.getClass().getResource("/icons/exit.png")).getImage();
         this.conferma = new JButton("");
         this.annulla = new JButton("");
         this.conferma.setIcon(new ImageIcon(this.okIcon));
         this.annulla.setIcon(new ImageIcon(this.backIcon));
+        this.esci = new JButton("");
+        this.esci.setIcon(new ImageIcon(this.exitIcon));
         this.grid = new GridBagConstraints();
         this.labelDescrizione = new JLabel("Inserisci un nuovo supplemento");
         this.grid.gridx = 0;
@@ -108,26 +117,26 @@ public class CreaSupplementoCamera {
                         JOptionPane.showMessageDialog(frame, "Qualcosa è andato storto, riprova per favore",
                                 "Errore creazione supplemento camera", JOptionPane.ERROR_MESSAGE);
                     }
-                    this.frame.setVisible(false);
-                    this.frame.dispose();
-                    new Scelte();
                 }
             }
         });
         this.annulla.addActionListener(a -> {
-                this.frame.setVisible(false);
-                this.frame.dispose();
-                new Crea();
+            this.frame.setVisible(false);
+            this.frame.dispose();
+            new Crea();
+        });
+        this.esci.addActionListener(e -> {
+            this.frame.setVisible(false);
+            this.frame.dispose();
+            new Scelte();
         });
         this.southPanel.add(this.annulla);
+        this.southPanel.add(this.esci);
         this.southPanel.add(this.conferma);
         this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
         this.frame.getContentPane().add(this.panel);
         this.frame.setResizable(false);
         this.frame.setVisible(true);
 
-    }
-    public static void main(String[] args) {
-        new CreaSupplementoCamera();
     }
 }

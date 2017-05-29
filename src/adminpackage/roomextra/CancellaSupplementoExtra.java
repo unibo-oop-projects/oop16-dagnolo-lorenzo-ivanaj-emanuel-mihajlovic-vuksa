@@ -1,16 +1,24 @@
 package adminpackage.roomextra;
 
+import java.util.Optional;
+
 import adminpackage.template.DeleteOperation;
+import hotelmaster.pricing.RoomExtraPriceDescriber;
+import hotelmaster.structure.Hotel;
+import hotelmaster.structure.HotelManager;
 
-/*
+/**
  * 
- * */
-
+ * here the admin can delete a specific room extra.
+ *
+ */
 public class CancellaSupplementoExtra extends DeleteOperation {
     /**
      * 
      * @param testo
+     *            is the text of the label
      * @param titolo
+     *            is the title of the frame
      */
     public CancellaSupplementoExtra(final String testo, final String titolo) {
         super(testo, titolo);
@@ -18,14 +26,16 @@ public class CancellaSupplementoExtra extends DeleteOperation {
 
     @Override
     public String[] getElements() {
-        String[] ciao = { "VUUUksa" };
-        ;
-        return ciao;
+        String[] array = Hotel.instance().getPriceView(RoomExtraPriceDescriber.class).stream()
+                .map(type -> type.getDescription()).toArray(String[]::new);
+        return array;
     }
 
     @Override
     public void sendData() {
-        System.out.println(this.getElementoScelto());
+        Optional<RoomExtraPriceDescriber> opt = Hotel.instance().getPriceView(RoomExtraPriceDescriber.class).stream()
+                .filter(stay -> stay.getDescription().equals(this.getElementoScelto())).findFirst();
+        HotelManager.create().removePriceDescriber(opt.get());
 
     }
 }

@@ -14,11 +14,11 @@ import javax.swing.JPanel;
 
 import adminpackage.account.ModificaAccount;
 import adminpackage.rooms.SingolaModificaExtraCamera;
-import adminpackage.roomtype.ModificaTipoCamera;
 
+//CHECKSTYLE:OFF
 /**
  * 
- * emanu.
+ * Here the admin can choose an option from the checkbox.
  *
  */
 public class Modify {
@@ -37,12 +37,12 @@ public class Modify {
      */
     public Modify() {
         this.frame = new JFrame("Hotel Master - Modifica");
-        this.frame.setSize(new Dimension(400, 400));
+        this.frame.setSize(new Dimension(500, 250));
         this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         this.frame.setLocation((screenSize.width / 2) - (this.frame.getWidth() / 2),
                 (this.screenSize.height / 2) - (this.frame.getHeight() / 2));
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.panel = new JPanel(new GridLayout(2, 2));
+        this.panel = new JPanel(new GridLayout(1, 2));
         this.panel.setBackground(Color.CYAN);
         this.southPanel = new JPanel();
         this.southPanel.setBackground(Color.CYAN);
@@ -55,11 +55,6 @@ public class Modify {
         });
         this.tipoCamera = new JButton("Tipo camera");
         this.tipoCamera.setBackground(Color.cyan);
-        this.tipoCamera.addActionListener(c -> {
-            this.frame.setVisible(false);
-            this.frame.dispose();
-            new ModificaTipoCamera();
-        });
         this.account = new JButton("Modifica Account");
         this.account.setBackground(Color.CYAN);
         this.account.addActionListener(i -> {
@@ -68,7 +63,6 @@ public class Modify {
             new ModificaAccount();
         });
         this.panel.add(this.singolacamera);
-        this.panel.add(this.tipoCamera);
         this.panel.add(this.account);
         this.backIcon = new ImageIcon(this.getClass().getResource("/icons/back.png")).getImage();
         this.indietro = new JButton("");
@@ -83,9 +77,5 @@ public class Modify {
         this.frame.getContentPane().add(this.panel);
         this.frame.setResizable(false);
         this.frame.setVisible(true);
-    }
-
-    public static void main(final String[] args) {
-        new Modify();
     }
 }

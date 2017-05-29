@@ -19,12 +19,21 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
+import com.sun.org.apache.xalan.internal.xsltc.compiler.Template;
+
 import admin.AggiuntaTipoCamera;
 import adminpackage.mainview.Modify;
 import hotelmaster.pricing.RoomTypePriceDescriber;
 import hotelmaster.structure.Hotel;
+import hotelmaster.structure.Room;
+import hotelmaster.structure.RoomTemplate;
 
-/*Da fare i controlli se non viene inserito niente nelle textField*/
+//TODO
+/**
+ * 
+ * here the admin can modify the type of a specific room.
+ *
+ */
 public class ModificaTipoCamera {
     private JFrame frame;
     private JPanel panel;
@@ -39,12 +48,20 @@ public class ModificaTipoCamera {
     private Dimension screenSize;
     private Image okIcon;
     private Image backIcon;
-
     private String[] str;
     private String rispSupp;
     private Integer numCamera;
+    private Room room;
+    private RoomTemplate template;
 
-    public ModificaTipoCamera() {
+    /**
+     * 
+     * @param room
+     * @param template
+     */
+    public ModificaTipoCamera(final Room room, final RoomTemplate template) {
+        this.room = room;
+        this.template = template;
         this.frame = new JFrame("Tipo Camera");
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.frame.setSize(new Dimension(300, 300));
@@ -104,13 +121,9 @@ public class ModificaTipoCamera {
             }
         });
         this.annulla.addActionListener(a -> {
-            int risp = JOptionPane.showConfirmDialog(this.frame, "Sei sicuro di volere tornare indietro?", "Uscita",
-                    JOptionPane.YES_OPTION);
-            if (risp == JOptionPane.YES_OPTION) {
-                this.frame.setVisible(false);
-                this.frame.dispose();
-                new Modify();
-            }
+            this.frame.setVisible(false);
+            this.frame.dispose();
+            new Modify();
         });
         this.southPanel.add(this.annulla);
         this.southPanel.add(this.conferma);
@@ -118,9 +131,5 @@ public class ModificaTipoCamera {
         this.frame.getContentPane().add(this.panel);
         this.frame.setResizable(false);
         this.frame.setVisible(true);
-    }
-
-    public static void main(final String[] args) {
-        new ModificaTipoCamera();
     }
 }

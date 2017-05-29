@@ -20,6 +20,12 @@ import adminpackage.prices.PricePerson;
 import adminpackage.prices.PriceSeason;
 import adminpackage.prices.PriceStayExtra;
 
+//CHECKSTYLE:OFF
+/**
+ * 
+ * Here the admin can choose an option from a checkbox.
+ *
+ */
 public class ModificaPrezzo {
     private JFrame frame;
     private JPanel panel;
@@ -34,6 +40,9 @@ public class ModificaPrezzo {
     private JButton indietro;
     private Image backIcon;
 
+    /**
+     * 
+     */
     public ModificaPrezzo() {
         this.frame = new JFrame("Modifica prezzo");
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -97,9 +106,5 @@ public class ModificaPrezzo {
         this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
         this.frame.setResizable(false);
         this.frame.setVisible(true);
-    }
-
-    public static void main(final String[] args) {
-        new ModificaPrezzo();
     }
 }

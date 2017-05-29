@@ -1,4 +1,4 @@
-package secretary;
+package secretary.documentamplate;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -22,9 +22,15 @@ import javax.swing.JTextField;
 import hotelmaster.reservations.Client;
 import hotelmaster.reservations.StayState;
 import hotelmaster.structure.Hotel;
+import secretary.Modifica;
 import secretary.mainview.SceltaOpzione;
 
-public class AggiungiSupplemento {
+/**
+ * 
+ * emanu Here, the secretary, will put the number of a specific document
+ *
+ */
+public abstract class DocumentTemplate {
     private JFrame frame;
     private JPanel panel;
     private JPanel southPanel;
@@ -40,14 +46,24 @@ public class AggiungiSupplemento {
     private Image backIcon;
     private GridBagConstraints grid;
 
-    public AggiungiSupplemento() {
-        this.frame = new JFrame("Conferma prenotazione");
+    /**
+     * when the secretary insert the number of document, if that document exist,
+     * then will open a new frame.
+     */
+    public abstract void nextOperations(final String document);
+
+    /**
+     * 
+     * @param testo
+     *            testo is the text of the frame
+     */
+    public DocumentTemplate(final String testo) {
+        this.frame = new JFrame(testo);
         this.frame.setSize(new Dimension(650, 200));
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         this.frame.setLocation((this.screenSize.width / 2) - (this.frame.getWidth() / 2),
                 (this.screenSize.height / 2) - (this.frame.getHeight() / 2));
-
         this.ok = new ImageIcon(this.getClass().getResource("/icons/ok.png")).getImage();
         this.exit = new ImageIcon(this.getClass().getResource("/icons/exit.png")).getImage();
         this.backIcon = new ImageIcon(this.getClass().getResource("/icons/back.png")).getImage();
@@ -87,21 +103,19 @@ public class AggiungiSupplemento {
                 JOptionPane.showMessageDialog(this.frame, "Inserisci un numero di documento valido!",
                         "Errore inserimento", JOptionPane.ERROR_MESSAGE);
             } else {
-                int risp = JOptionPane.showConfirmDialog(this.frame, "Sei sicuro di voler confermare la prenotazione?",
-                        "Conferma", JOptionPane.YES_OPTION);
+                int risp = JOptionPane.showConfirmDialog(this.frame, "Sei sicuro di voler procedere?", "Conferma",
+                        JOptionPane.YES_OPTION);
                 if (risp == JOptionPane.YES_OPTION) {
                     this.risp = this.text.getText();
                     Optional<Client> opt = Hotel.instance().getClientView().stream()
                             .filter(client -> client.getDocument().equals(this.risp)).findAny();
-
                     if (opt.isPresent() && Hotel.instance().getStayView().stream().filter(
                             stay -> stay.getClient().equals(opt.get()) && stay.getState().equals(StayState.INACTIVE))
                             .count() == 1) {
                         this.frame.setVisible(false);
-                        // TODO
+                        this.nextOperations(this.risp);
                     } else {
-                        JOptionPane.showMessageDialog(frame, "Prenotazione non trovata", "Errore conferma prenotazione",
-                                JOptionPane.ERROR_MESSAGE);
+                        JOptionPane.showMessageDialog(frame, "Errore", "Errore", JOptionPane.ERROR_MESSAGE);
                     }
                 }
             }
@@ -116,6 +130,7 @@ public class AggiungiSupplemento {
     }
 
     public static void main(final String[] args) {
-        new AggiungiSupplemento();
+
     }
+
 }

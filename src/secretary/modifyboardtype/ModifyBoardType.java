@@ -1,4 +1,4 @@
-package secretary.modify;
+package secretary.modifyboardtype;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -16,15 +16,20 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
+import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.pricing.StayTypePriceDescriber;
+import hotelmaster.reservations.InactiveStayManager;
+import hotelmaster.reservations.Stay;
 import hotelmaster.structure.Hotel;
 import secretary.mainview.SceltaOpzione;
+
 /**
  * 
- *  emanu.
+ * emanu.
  *
  */
 public class ModifyBoardType {
@@ -47,10 +52,12 @@ public class ModifyBoardType {
     private String[] str;
     private JLabel labelType;
     private String numDoc;
-/**
- * 
- * @param doc
- */
+    private String scelta;
+
+    /**
+     * 
+     * @param doc
+     */
     public ModifyBoardType(final String doc) {
         this.frame = new JFrame();
         this.numDoc = doc;
@@ -88,11 +95,19 @@ public class ModifyBoardType {
         this.annulla = new JButton("");
         this.annulla.setIcon(new ImageIcon(this.backIcon));
         this.font = new Font("Baskerville", Font.HANGING_BASELINE, 60);
-        this.annulla.addActionListener(e -> {
-            this.frame.setVisible(false);
-            new ConfermaPrenotazione("Modifica tipo pensione");
-        });
         this.conferma.addActionListener(e -> {
+            this.scelta = this.combo.getSelectedItem().toString();
+            StayTypePriceDescriber nuovotipo = Hotel.instance().getPriceView(StayTypePriceDescriber.class).stream()
+                    .filter(tipo -> tipo.getDescription().equals(this.scelta)).findFirst().get();
+            Stay sogg = Hotel.instance().getStayView().stream()
+                    .filter(soggiorno -> soggiorno.getClient().getDocument().equals(numDoc)).findFirst().get();
+            try {
+                ((InactiveStayManager) sogg.getStayManager()).setType(nuovotipo);
+            } catch (MissingEntityException e1) {
+                JOptionPane.showMessageDialog(this.frame, "Pensione non trovata");
+            } catch (IllegalStateException e1) {
+                JOptionPane.showMessageDialog(this.frame, "Pensione non piu valida");
+            }
             new SceltaOpzione();
         });
         this.southPanel.add(this.annulla);

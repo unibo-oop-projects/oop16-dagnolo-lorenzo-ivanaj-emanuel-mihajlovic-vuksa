@@ -14,9 +14,14 @@ import javax.swing.JPanel;
 
 import com.jtattoo.plaf.JTattooUtilities;
 
+import secretary.confirmreservation.ConfermaPrenotazione;
 import secretary.mainview.SceltaOpzione;
-import secretary.modify.ConfermaPrenotazione;
 
+/**
+ * 
+ * emanu.
+ *
+ */
 public class VisualizzazioneCamerePrenotate {
     private JFrame frame;
     private JPanel panel;
@@ -28,9 +33,10 @@ public class VisualizzazioneCamerePrenotate {
     private JButton annulla;
     private Font font;
     private Dimension screenSize;
-    
-    // LISTA DI CAMERE PRENOTATE IN BASE A UN NUM DOC. LISTA DI "NUMERO CAMERE,
-    // INDICE CAMERA"
+
+    /**
+     * 
+     */
     public VisualizzazioneCamerePrenotate() {
         this.frame = new JFrame();
         this.frame.setSize(new Dimension(500, 500));

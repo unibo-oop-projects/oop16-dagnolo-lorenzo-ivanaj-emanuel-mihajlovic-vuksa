@@ -6,6 +6,7 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image;
 import java.awt.Toolkit;
+import java.io.IOException;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -76,8 +77,7 @@ public class Pagamento {
                 JOptionPane.showMessageDialog(frame, "Inserisci un numero di documento", "Errore di inserimento",
                         JOptionPane.ERROR_MESSAGE);
             } else {
-                int risp = JOptionPane.showConfirmDialog(this.frame,
-                        "Vuoi confermare il pagamento della camera " + this.text.getText() + " ?", "Conferma",
+                int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi confermare il pagamento ?", "Conferma",
                         JOptionPane.YES_OPTION);
                 if (risp == JOptionPane.YES_OPTION) {
                     this.panel.setVisible(true);
@@ -97,7 +97,7 @@ public class Pagamento {
                     JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
                 this.frame.setVisible(false);
-                this.log = new LogIn();
+                new LogIn();
             }
         });
         this.ok.addActionListener(d -> {
@@ -112,7 +112,7 @@ public class Pagamento {
                                 "Conferma", JOptionPane.YES_OPTION);
                 if (risp == JOptionPane.YES_OPTION) {
                     this.frame.setVisible(false);
-                    this.log = new LogIn();
+                    new LogIn();
                 }
             }
         });

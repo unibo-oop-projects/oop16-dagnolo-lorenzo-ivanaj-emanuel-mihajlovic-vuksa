@@ -20,14 +20,13 @@ import adminpackage.mainview.Scelte;
 import hotelmaster.database.admin.AccountManager;
 import hotelmaster.database.admin.AccountManagerImpl;
 import hotelmaster.exceptions.AccountException;
-import secretary.LogIn;
 
-/* *
- * Qui l'admin crea un nuovo account inserendo una mail e una password. Se non inserisce niente oppure
- * inserisce i dati solo in una textfield e nell'altra no, e preme il bottone
- * conferma, uscira una JOption di errore. Il bottone indietro torna al frame opzioni mentre il bottone esci ti fa 
- * tornare alla schermata di login
- * */
+//CHECKSTYLE:OFF
+/**
+ * 
+ * Here the admin, can create a new secretary account
+ *
+ */
 public class NewAccount {
     private JFrame frame;
     private JPanel panel;
@@ -43,13 +42,14 @@ public class NewAccount {
     private Dimension screenSize;
     private String rispMail;
     private String rispPw;
-    private Crea opz;
-    private LogIn log;
     private Image adduser;
     private Image backIcon;
     private Image exitIcon;
     private AccountManager accountmanager;
 
+    /**
+     * 
+     */
     public NewAccount() {
         this.frame = new JFrame("Hotel Master - Crea Account");
         this.frame.setSize(new Dimension(500, 200));
@@ -100,14 +100,16 @@ public class NewAccount {
             }
         });
         this.indietro.addActionListener(b -> {
-                this.frame.setVisible(false);
-                this.opz = new Crea();
+            this.frame.setVisible(false);
+            this.frame.dispose();
+            new Crea();
         });
         this.esci.addActionListener(c -> {
             int risp = JOptionPane.showConfirmDialog(this.frame, "Sei sicuro di volere uscire?", "Uscita",
                     JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
                 this.frame.setVisible(false);
+                this.frame.dispose();
                 new Scelte();
             }
         });
@@ -123,9 +125,5 @@ public class NewAccount {
         this.frame.getContentPane().add(this.southpanel, BorderLayout.SOUTH);
         this.frame.setResizable(false);
         this.frame.setVisible(true);
-    }
-
-    public static void main(final String[] args) {
-        new NewAccount();
     }
 }

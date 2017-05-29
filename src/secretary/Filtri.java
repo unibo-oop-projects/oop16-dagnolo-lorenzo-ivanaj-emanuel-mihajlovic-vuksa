@@ -1,48 +1,69 @@
 package secretary;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.Toolkit;
-import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JTextField;
 
-import hotelmaster.database.utilities.RoomExtraUtilities;
+import hotelmaster.pricing.PersonPriceDescriber;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
+import hotelmaster.pricing.StayTypePriceDescriber;
+import hotelmaster.structure.Hotel;
 
+/**
+ * 
+ * emanu.
+ *
+ */
 public class Filtri {
     private JFrame frame;
     private JPanel panel;
     private JPanel southPanel;
-    private JLabel labelExtra;
+    private JLabel labelTipoCamera;
     private List<String> selezione;
     private Set<String> lista;
     private Dimension screenSize;
     private JButton conferma;
+    private JComboBox<String> combo;
+    private JPanel northPanel;
+    private JButton indietro;
+    private Map<JTextField, PersonPriceDescriber> personeselezionate;
 
-    public Filtri() throws SQLException {
+    /**
+     * 
+     */
+    public Filtri(final SceltaCamere scelta) {
         this.frame = new JFrame("Modifica singola camera");
-        this.frame.setSize(500, 400);
+        this.frame.setSize(700, 600);
         this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         this.frame.setLocation((screenSize.width / 2) - (this.frame.getWidth() / 2),
                 (this.screenSize.height / 2) - (this.frame.getHeight() / 2));
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.panel = new JPanel();
         this.panel.setBackground(Color.CYAN);
+        this.northPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        this.northPanel.setBackground(Color.cyan);
         this.lista = new HashSet<>();
         List<String> extra = new ArrayList<>();
         this.selezione = new ArrayList<>();
-        RoomExtraUtilities rm = new RoomExtraUtilities();
-        Set<RoomExtraPriceDescriber> set = rm.getAll();
+        Set<RoomExtraPriceDescriber> set = Hotel.instance().getPriceView(RoomExtraPriceDescriber.class);
         for (RoomExtraPriceDescriber room : set) {
             extra.add(room.getDescription());
         }
@@ -59,21 +80,41 @@ public class Filtri {
             check.setBackground(Color.CYAN);
             this.panel.add(check);
         }
+        this.labelTipoCamera = new JLabel("Scegli tipo di camera da filtrare");
+        this.combo = new JComboBox<>(Hotel.instance().getPriceView(StayTypePriceDescriber.class).stream()
+                .map(type -> type.getDescription()).toArray(String[]::new));
+        for (PersonPriceDescriber persona : Hotel.instance().getPriceView(PersonPriceDescriber.class)) {
+            JLabel tipopersone = new JLabel(persona.getDescription());
+            JTextField numpersone = new JTextField(5);
+            personeselezionate.put(numpersone, persona);
+        }
         this.conferma = new JButton("");
         this.conferma.addActionListener(e -> {
-            int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare ?",
-                    "Conferma", JOptionPane.YES_OPTION);
+            int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare ?", "Conferma", JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
-                
-                //this.selezione(è una lista) contiene gli extra selezionati
+                Map<PersonPriceDescriber, Integer> personeinstanza = new HashMap<>();
+                for (JTextField num : personeselezionate.keySet()) {
+                    int numero = Integer.parseInt(num.getText().toString());
+                    if (numero > 0) {
+                        personeinstanza.put(personeselezionate.get(num), numero);
+                    }
+                }
+                scelta.setFilters(
+                        this.combo.getSelectedItem().toString().length() == 0 ? Optional.empty()
+                                : Optional.of(this.combo.getSelectedItem().toString()),
+                        this.selezione, personeinstanza);
+                // this.selezione(è una lista) contiene gli extra selezionati
                 this.panel.setVisible(true);
             }
         });
+        this.northPanel.add(this.labelTipoCamera);
+        this.northPanel.add(this.combo);
+        this.frame.getContentPane().add(this.northPanel, BorderLayout.NORTH);
         this.frame.getContentPane().add(this.panel);
         this.frame.setVisible(true);
     }
 
-    public static void main(final String[] args) throws SQLException {
-        new Filtri();
+    public static void main(String[] args) {
+        new Filtri(null);
     }
 }

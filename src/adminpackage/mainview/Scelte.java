@@ -12,11 +12,14 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 import admin.GuiFactory;
+import admin.Statistica;
 import adminpackage.account.NewAccount;
 import secretary.LogIn;
+
+//CHECKSTYLE:OFF
 /**
  * 
- *  emanu.
+ * Here the admin can choose an operation from some buttons
  *
  */
 public class Scelte {
@@ -34,9 +37,10 @@ public class Scelte {
     private NewAccount newaccount;
     private LogIn log;
     private Crea creaQualcosa;
-/**
- * 
- */
+
+    /**
+     * 
+     */
     public Scelte() {
         this.frame = new JFrame("Hotel Master - Amministratore");
         this.frame.setSize(new Dimension(600, 500));
@@ -50,30 +54,36 @@ public class Scelte {
         this.crea = GuiFactory.createButton("Crea");
         this.cancella = GuiFactory.createButton("Cancella");
         this.modificaPrezzo = GuiFactory.createButton("Modifica Prezzo");
-        this.modifica = GuiFactory.createButton("Modifica");
+        this.modifica = GuiFactory.createButton("Modifica Camera");
         this.storico = GuiFactory.createButton("Storico");
         this.statistica = GuiFactory.createButton("Statistica");
         this.crea.addActionListener(a -> {
             this.frame.setVisible(false);
+            this.frame.dispose();
             new Crea();
         });
         this.cancella.addActionListener(b -> {
             this.frame.setVisible(false);
+            this.frame.dispose();
             new Cancella();
         });
         this.modifica.addActionListener(c -> {
             this.frame.setVisible(false);
+            this.frame.dispose();
             new Modify();
         });
         this.modificaPrezzo.addActionListener(d -> {
             this.frame.setVisible(false);
+            this.frame.dispose();
             new ModificaPrezzo();
         });
         this.storico.addActionListener(e -> {
 
         });
         this.statistica.addActionListener(f -> {
-
+            this.frame.setVisible(false);
+            this.frame.dispose();
+            new Statistica();
         });
         this.esci = new JButton("Esci");
         this.esci.setBackground(Color.orange);
@@ -97,9 +107,5 @@ public class Scelte {
         this.frame.getContentPane().add(this.panel);
         this.frame.setResizable(false);
         this.frame.setVisible(true);
-    }
-
-    public static void main(final String[] args) {
-        new Scelte();
     }
 }

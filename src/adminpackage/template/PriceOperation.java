@@ -21,6 +21,13 @@ import javax.swing.JTextField;
 import adminpackage.mainview.ModificaPrezzo;
 import adminpackage.mainview.Scelte;
 
+//CHECKSTYLE:OFF
+/**
+ * 
+ * Here the admin can modify all prices of all classes that implements this
+ * tamplate method.
+ *
+ */
 public abstract class PriceOperation {
     private JFrame frame;
     private JPanel panel;
@@ -40,10 +47,27 @@ public abstract class PriceOperation {
     private String scelta;
     private Double prezzoScelto;
 
+    /**
+     * 
+     * @return an array with strings
+     */
     public abstract String[] getElements();
 
-    public PriceOperation(final String descrizione) {
+    /**
+     * 
+     * @param price
+     *            is the new price of a specific choose in combo box
+     * @param name
+     *            is the string of a specifi choose in combo box
+     */
+    public abstract void sendPrice(Double price, String name);
 
+    /**
+     * 
+     * @param descrizione
+     *            is the text of the label
+     */
+    public PriceOperation(final String descrizione) {
         this.frame = new JFrame();
         this.frame.setSize(new Dimension(400, 300));
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -96,7 +120,8 @@ public abstract class PriceOperation {
                         "Modifica Prezzo", JOptionPane.YES_OPTION);
                 if (risp == JOptionPane.YES_OPTION) {
                     this.scelta = (String) this.sceltaDescrizione.getSelectedItem();
-                    this.prezzoScelto = Double.parseDouble(this.textPrezzo.getText());
+                    this.prezzoScelto = Double.parseDouble(this.textPrezzo.getText().toString());
+                    this.sendPrice(this.prezzoScelto, this.scelta);
                 }
             }
         });

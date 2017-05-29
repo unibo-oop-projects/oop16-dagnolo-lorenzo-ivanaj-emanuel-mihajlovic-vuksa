@@ -1,10 +1,15 @@
 package adminpackage.roomtype;
 
+import java.util.Optional;
+
 import adminpackage.template.DeleteOperation;
+import hotelmaster.pricing.RoomTypePriceDescriber;
+import hotelmaster.structure.Hotel;
+import hotelmaster.structure.HotelManager;
 
 /**
  * 
- * emanu.
+ * here the admin can delete a specific type room.
  *
  */
 public class CancellaTipoCamera extends DeleteOperation {
@@ -20,18 +25,17 @@ public class CancellaTipoCamera extends DeleteOperation {
         super(testo, titolo);
     }
 
-    public static void main(final String[] args) {
-        new CancellaTipoCamera("Scegli tipo camera da cancellare", "Cancella tipo camera");
-    }
-
     @Override
     public String[] getElements() {
-        String[] ciao = { "VUKSAAAAAAAA" };
-        return ciao;
+        String[] array = Hotel.instance().getPriceView(RoomTypePriceDescriber.class).stream()
+                .map(type -> type.getDescription()).toArray(String[]::new);
+        return array;
     }
 
     @Override
     public void sendData() {
-        System.out.println(this.getElementoScelto());
+        Optional<RoomTypePriceDescriber> opt = Hotel.instance().getPriceView(RoomTypePriceDescriber.class).stream()
+                .filter(stay -> stay.getDescription().equals(this.getElementoScelto())).findFirst();
+        HotelManager.create().removePriceDescriber(opt.get());
     }
 }

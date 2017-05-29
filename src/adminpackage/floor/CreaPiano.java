@@ -22,9 +22,10 @@ import adminpackage.mainview.Scelte;
 import hotelmaster.structure.Hotel;
 import hotelmaster.structure.HotelManager;
 
+// CHECKSTYLE:OFF
 /**
  * 
- * emanu.
+ * Here the admin can create a floor or more floors
  *
  */
 public class CreaPiano {
@@ -85,14 +86,22 @@ public class CreaPiano {
         this.esci = new JButton("");
         this.esci.setIcon(new ImageIcon(this.exitIcon));
         this.conferma.addActionListener(a -> {
-            if (this.text.getText().length() == 0) {
+            if (this.text.getText().length() == 0 || Integer.parseInt(this.text.getText().toString()) < 0) {
                 JOptionPane.showMessageDialog(frame, "Inserisci un numero di camera", "Errore creazione account",
                         JOptionPane.ERROR_MESSAGE);
             } else {
                 int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare?", "Indietro", JOptionPane.YES_OPTION);
                 if (risp == JOptionPane.YES_OPTION) {
+                    this.labelNumPiani.setVisible(false);
                     this.numPiani = Integer.parseInt(this.text.getText());
                     HotelManager.create().addFloors(this.numPiani);
+                    this.labelNumPiani = new JLabel(
+                            "Numero di piani attualmente presenti: " + Hotel.instance().getFloorView().size());
+                    this.labelNumPiani.setVisible(true);
+                    this.grid.gridx = 0;
+                    this.grid.gridy = 2;
+                    this.grid.insets = new Insets(10, 10, 10, 10);
+                    this.panel.add(this.labelNumPiani, this.grid);
                 }
             }
         });
@@ -105,6 +114,7 @@ public class CreaPiano {
             int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi uscire?", "Uscita", JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
                 this.frame.setVisible(false);
+                this.frame.dispose();
                 new Scelte();
             }
         });
@@ -114,5 +124,9 @@ public class CreaPiano {
         this.frame.getContentPane().add(this.panel);
         this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
         this.frame.setVisible(true);
+    }
+
+    public static void main(final String[] args) {
+        new CreaPiano();
     }
 }

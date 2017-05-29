@@ -17,8 +17,13 @@ import javax.swing.JTextField;
 
 import adminpackage.mainview.Crea;
 import adminpackage.mainview.Scelte;
-import secretary.LogIn;
+//CHECKSTYLE:OFF
 
+/**
+ * 
+ * here the admin can create a room/rooms.
+ *
+ */
 public class CreaCamera {
     private JFrame frame;
     private JPanel panel;
@@ -36,17 +41,14 @@ public class CreaCamera {
     private Image backIcon;
     private Image exitIcon;
     private Dimension screenSize;
-    private LogIn log;
-    private Crea opz;
-    private Integer cont = 0;
-    private int temp;
     private String rispostaCamere;
     private String rispostaPiani;
     private Integer rispCamere;
     private Integer rispPiani;
-    private Integer contatore = 0;
-    private AggiuntaInterni aggiuntainterni;
 
+    /**
+     * 
+     */
     public CreaCamera() {
         this.frame = new JFrame("Hotel Master - Crea camera");
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -82,8 +84,9 @@ public class CreaCamera {
                     this.rispCamere = Integer.parseInt(this.rispostaCamere);
                     this.rispostaPiani = this.numeroPiani.getText();
                     this.rispPiani = Integer.parseInt(this.rispostaPiani);
-                    this.aggiuntainterni = new AggiuntaInterni(this.rispCamere, this.rispPiani);
+                    new AggiuntaInterni(this.rispCamere, this.rispPiani);
                     this.frame.setVisible(false);
+                    this.frame.dispose();
                 }
             }
         });
@@ -92,6 +95,7 @@ public class CreaCamera {
                     JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
                 this.frame.setVisible(false);
+                this.frame.dispose();
                 new Crea();
             }
         });
@@ -101,6 +105,7 @@ public class CreaCamera {
                     JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
                 this.frame.setVisible(false);
+                this.frame.dispose();
                 new Scelte();
             }
         });
@@ -117,9 +122,5 @@ public class CreaCamera {
         this.frame.getContentPane().add(this.panel);
         this.frame.setResizable(false);
         this.frame.setVisible(true);
-    }
-
-    public static void main(final String[] args) {
-        new CreaCamera();
     }
 }

@@ -26,7 +26,16 @@ import com.toedter.calendar.JDateChooser;
 
 import adminpackage.mainview.Crea;
 import adminpackage.mainview.Scelte;
+import hotelmaster.pricing.SeasonPriceDescriber;
+import hotelmaster.structure.HotelManager;
+import hotelmaster.utility.time.FixedPeriod;
 
+//CHECKSTYLE:OFF
+/**
+ * 
+ * here the admin can create a specific season.
+ *
+ */
 public class CreaStagione {
     private JFrame frame;
     private Dimension screenSize;
@@ -64,6 +73,9 @@ public class CreaStagione {
     private LocalDate ing;
     private LocalDate ex;
 
+    /**
+     * 
+     */
     public CreaStagione() {
         this.frame = new JFrame("Hotel Master - Amministratore");
         this.frame.setSize(new Dimension(600, 350));
@@ -150,8 +162,10 @@ public class CreaStagione {
                 this.rispaaFi = Integer.parseInt(this.dataAaFine.format(this.dateEnd.getDate()));
                 this.ing = LocalDate.of(this.rispaaIn, Month.of(this.rispmmIn), this.rispggIn);
                 this.ex = LocalDate.of(this.rispaaFi, Month.of(this.rispmmFi), this.rispggFi);
-                this.risp = this.textDescrizione.getText();
-                this.rispPrezzo = Double.parseDouble(this.textPrezzo.getText());
+                this.risp = this.textDescrizione.getText().toString();
+                this.rispPrezzo = Double.parseDouble(this.textPrezzo.getText().toString());
+                HotelManager.create().addPriceDescriber(
+                        new SeasonPriceDescriber(this.risp, this.rispPrezzo, FixedPeriod.of(this.ing, this.ex)));
             }
         });
         this.cancella.addActionListener(e -> {
@@ -169,9 +183,5 @@ public class CreaStagione {
         this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
         this.frame.setResizable(false);
         this.frame.setVisible(true);
-    }
-
-    public static void main(final String[] args) {
-        new CreaStagione();
     }
 }
