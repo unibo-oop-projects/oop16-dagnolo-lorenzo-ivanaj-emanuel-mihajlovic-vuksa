@@ -56,7 +56,7 @@ public class DatabaseBuilder {
 
 
     private void createRoomTypeTable() {
-        final String roomType = "CREATE TABLE TipoCamera (idTipo  INTEGER NOT NULL, "
+        final String roomType = "CREATE TABLE TipoCamera (idTipoCamera  INTEGER NOT NULL, "
                                                       + "prezzo  REAL NOT NULL, "
                                                       + "descrizione TEXT NOT NULL UNIQUE, "
                                                       + "maxPosti INTEGER NOT NULL, "
