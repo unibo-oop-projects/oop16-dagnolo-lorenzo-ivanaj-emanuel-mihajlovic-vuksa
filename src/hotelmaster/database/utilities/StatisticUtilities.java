@@ -1,5 +1,9 @@
 package hotelmaster.database.utilities;
 
+import java.sql.ResultSet;
+
+import com.google.common.base.Optional;
+
 import hotelmaster.utility.time.FixedPeriod;
 /**
  * Hotel statistic.
@@ -12,5 +16,10 @@ public interface StatisticUtilities {
      * @return the total revenue of this period
      */
     int getTotalEarnings(FixedPeriod period);
+    /**
+     * Get all the old stays of the hotel.
+     * @return a {@link ResultSet} that will be easily inserted in a table.
+     */
+    Optional<ResultSet> getOldStays();
 
 }
