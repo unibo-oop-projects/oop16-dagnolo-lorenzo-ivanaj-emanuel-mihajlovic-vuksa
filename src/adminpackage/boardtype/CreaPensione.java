@@ -11,16 +11,23 @@ import java.awt.Toolkit;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
-import javax.swing.JCheckBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-import adminpackage.mainview.Crea;
-import adminpackage.mainview.Modify;
-import adminpackage.mainview.Scelte;
 
+import adminpackage.mainview.Crea;
+import adminpackage.mainview.Scelte;
+import hotelmaster.pricing.StayTypePriceDescriber;
+import hotelmaster.structure.HotelManager;
+
+//CHECKSTYLE:OFF
+/**
+ * 
+ * Here the admin can create a new board type
+ *
+ */
 public class CreaPensione {
     private JFrame frame;
     private JPanel panel;
@@ -31,8 +38,6 @@ public class CreaPensione {
     private JLabel labelPrezzoSoggiorno;
     private JTextField textTipoSoggiorno;
     private JTextField textPrezzoSoggiorno;
-    private JCheckBox scelta;
-    private JCheckBox aPersona;
     private JButton conferma;
     private JButton annulla;
     private JButton indietro;
@@ -44,6 +49,9 @@ public class CreaPensione {
     private Image exit;
     private Image backIcon;
 
+    /**
+     * 
+     */
     public CreaPensione() {
         this.frame = new JFrame("Modifica - Tipo pensione");
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -78,7 +86,7 @@ public class CreaPensione {
         this.grid.gridy = 0;
         this.grid.insets = new Insets(10, 10, 10, 10);
         this.panel.add(this.textTipoSoggiorno, this.grid);
-        this.labelPrezzoSoggiorno = new JLabel("Inserisci il prezzo (es. 10.10)");
+        this.labelPrezzoSoggiorno = new JLabel("Prezzo percentuale (1 = 100%)");
         this.grid.gridx = 0;
         this.grid.gridy = 1;
         this.grid.insets = new Insets(10, 10, 10, 10);
@@ -90,33 +98,36 @@ public class CreaPensione {
         this.grid.insets = new Insets(10, 10, 10, 10);
         this.panel.add(this.textPrezzoSoggiorno, this.grid);
         this.conferma.addActionListener(a -> {
-            if (this.textPrezzoSoggiorno.getText().length() == 0 || this.textTipoSoggiorno.getText().length() == 0) {
+            if (Integer.parseInt(this.textPrezzoSoggiorno.getText()) <= 0
+                    || Integer.parseInt(this.textPrezzoSoggiorno.getText()) > 10) {
+                JOptionPane.showMessageDialog(frame, "Inserisci un prezzo in percentuale maggiore di pezzo", "Errore",
+                        JOptionPane.ERROR_MESSAGE);
+            } else if (this.textPrezzoSoggiorno.getText().length() == 0
+                    || this.textTipoSoggiorno.getText().length() == 0) {
                 JOptionPane.showMessageDialog(frame, "Qualcosa è andato storto, riprova per favore", "Errore",
                         JOptionPane.ERROR_MESSAGE);
-            } else {
-                this.rispTipoSogg = this.textTipoSoggiorno.getText();
-                this.rispPrezzoSogg = Double.parseDouble(this.textPrezzoSoggiorno.getText());
-                int risp = JOptionPane.showConfirmDialog(
-                        this.frame, "Vuoi confermare creazione di " + this.textTipoSoggiorno.getText()
-                                + " al prezzo di " + this.textPrezzoSoggiorno.getText() + " ?",
-                        "Conferma", JOptionPane.YES_OPTION);
-                if (risp == JOptionPane.YES_OPTION) {
-                    this.frame.setVisible(false);
-                    new Scelte();
-                }
+            }
+            int risp = JOptionPane
+                    .showConfirmDialog(
+                            this.frame, "Vuoi confermare creazione di " + this.textTipoSoggiorno.getText()
+                                    + " al prezzo di " + this.textPrezzoSoggiorno.getText() + " ?",
+                            "Conferma", JOptionPane.YES_OPTION);
+            if (risp == JOptionPane.YES_OPTION) {
+                this.rispTipoSogg = this.textTipoSoggiorno.getText().toString();
+                this.rispPrezzoSogg = Double.parseDouble(this.textPrezzoSoggiorno.getText().toString());
+                HotelManager.create()
+                        .addPriceDescriber(new StayTypePriceDescriber(this.rispTipoSogg, this.rispPrezzoSogg));
             }
         });
         this.annulla.addActionListener(b -> {
-            int risp = JOptionPane.showConfirmDialog(this.frame, "Uscire?", "Conferma",
-                    JOptionPane.YES_OPTION);
-            if (risp == JOptionPane.YES_OPTION) {
-                this.frame.setVisible(false);
-                new Scelte();
-            }
+            this.frame.setVisible(false);
+            this.frame.dispose();
+            new Scelte();
         });
         this.indietro.addActionListener(c -> {
-                this.frame.setVisible(false);
-                new Crea();
+            this.frame.setVisible(false);
+            this.frame.dispose();
+            new Crea();
         });
         this.panel.setBackground(Color.CYAN);
         this.southPanel.setBackground(Color.CYAN);
@@ -126,9 +137,5 @@ public class CreaPensione {
         this.frame.getContentPane().add(this.panel);
         this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
         this.frame.setVisible(true);
-    }
-
-    public static void main(String[] args) {
-        new CreaPensione();
     }
 }

@@ -1,35 +1,40 @@
 package adminpackage.person;
 
-import adminpackage.template.DeleteOperation;
+import java.util.Optional;
 
-//TODO
+import adminpackage.template.DeleteOperation;
+import hotelmaster.pricing.PersonPriceDescriber;
+import hotelmaster.structure.Hotel;
+import hotelmaster.structure.HotelManager;
+
+//CHECKSTYLE:OFF
 /**
  * 
- * emanu.
+ * Here the admin can delete a specific person.
  *
  */
 public class CancellaPersona extends DeleteOperation {
+    /**
+     * 
+     * @param testo is the text of label.
+     * @param titolo is the title of frame.
+     */
     public CancellaPersona(final String testo, final String titolo) {
         super(testo, titolo);
 
     }
 
-    /**
-     * 
-     * @param args
-     */
-    public static void main(final String[] args) {
-        new CancellaPersona("Scegli persona da cancellare", "Tipo persona da cancellare");
-    }
-
     @Override
     public String[] getElements() {
-        String[] ciao = { "Adulto", "Bambino", "Schiavo" };
-        return ciao;
+        String[] array = Hotel.instance().getPriceView(PersonPriceDescriber.class).stream()
+                .map(type -> type.getDescription()).toArray(String[]::new);
+        return array;
     }
 
     @Override
     public void sendData() {
-        System.out.println(this.getElementoScelto());
+        Optional<PersonPriceDescriber> opt = Hotel.instance().getPriceView(PersonPriceDescriber.class).stream()
+                .filter(stay -> stay.getDescription().equals(this.getElementoScelto())).findFirst();
+        HotelManager.create().removePriceDescriber(opt.get());
     }
 }

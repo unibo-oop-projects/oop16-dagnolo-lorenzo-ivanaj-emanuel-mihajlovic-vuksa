@@ -24,8 +24,11 @@ import adminpackage.mainview.Modify;
 import adminpackage.mainview.Scelte;
 import hotelmaster.database.login.LoginManager;
 import hotelmaster.database.login.LoginManagerImpl;
-import hotelmaster.login.AccountLevel;
 
+//CHECKSTYLE:OFF
+/**
+ * Here the admin can change his password
+ */
 public class ModificaAccount {
     private JFrame frame;
     private JPanel panel;
@@ -49,6 +52,9 @@ public class ModificaAccount {
     private String oldpw;
     private String newpw;
 
+    /**
+     * 
+     */
     public ModificaAccount() {
         this.loginManager = new LoginManagerImpl();
         this.frame = new JFrame();
@@ -113,7 +119,8 @@ public class ModificaAccount {
                 this.user = this.userMail.getText();
                 this.oldpw = new String(this.oldPw.getPassword());
                 this.newpw = new String(this.newPw.getPassword());
-                Optional<AccountLevel> opt = this.loginManager.changePassword(this.user, this.oldpw, this.newpw);
+                Optional<hotelmaster.database.login.AccountLevel> opt = this.loginManager.changePassword(this.user,
+                        this.oldpw, this.newpw);
                 if (opt.isPresent()) {
                     JOptionPane.showMessageDialog(frame, "Password modificata con successo da " + opt.get() + "!");
 
@@ -125,25 +132,20 @@ public class ModificaAccount {
             }
         });
         this.annulla.addActionListener(e -> {
-                this.frame.setVisible(false);
-                new Modify();
+            this.frame.setVisible(false);
+            new Modify();
         });
         this.esci.addActionListener(f -> {
             int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi uscire ?", "Conferma", JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
                 this.frame.setVisible(false);
                 new Scelte();
-                }
+            }
         });
         this.frame.getContentPane().add(this.panel);
         this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
         this.frame.setResizable(false);
         this.frame.setVisible(true);
-    }
-
-    public static void main(final String[] args) {
-        new ModificaAccount();
-
     }
 
 }

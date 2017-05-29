@@ -1,6 +1,6 @@
-package secretary.modify;
+package secretary.entryday;
 
-import secretary.DocumentTemplate;
+import secretary.documentamplate.DocumentTemplate;
 
 /**
  * 
@@ -17,8 +17,8 @@ public class ModificaDataIngresso extends DocumentTemplate {
     }
 
     @Override
-    public void nextOperations() {
-        new DataIngresso();
+    public void nextOperations(String documento) {
+        new DataIngresso(documento);
 
     }
 }

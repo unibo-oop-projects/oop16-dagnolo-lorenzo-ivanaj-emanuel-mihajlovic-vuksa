@@ -23,8 +23,8 @@ import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.pricing.StayTypePriceDescriber;
 import hotelmaster.structure.Hotel;
 import hotelmaster.structure.HotelManager;
+import secretary.confirmreservation.ConfermaPrenotazione;
 import secretary.mainview.SceltaOpzione;
-import secretary.modify.ConfermaPrenotazione;
 
 public class AggiuntaTipoCamera {
     private JFrame frame;

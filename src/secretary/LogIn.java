@@ -1,11 +1,5 @@
 package secretary;
 
-/**
- /* Interfaccia di login, la mail  e la password sono provvisorie e succssivamente saranno scambiate con i dati
- * nel database, se la mail o la password è sbagliata comparira un JOptionPane di errore altrimenti si aprira 
- * la classe di sceltaOpzione.java
- * 
- * */
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -17,8 +11,11 @@ import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.Insets;
 import java.awt.Toolkit;
+import java.io.File;
+import java.io.IOException;
 import java.sql.SQLException;
 
+import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -27,17 +24,25 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
+import javax.swing.UIManager;
+import javax.swing.UnsupportedLookAndFeelException;
 
 import com.google.common.base.Optional;
+import com.sun.prism.Graphics;
 
 import adminpackage.mainview.Crea;
+import adminpackage.mainview.Scelte;
 import hotelmaster.database.login.LoginManager;
 import hotelmaster.database.login.LoginManagerImpl;
 import hotelmaster.login.AccountLevel;
 import hotelmaster.login.Login;
 import secretary.mainview.SceltaOpzione;
+import sun.util.calendar.Gregorian;
 
-//import hotelmaster.login.LoginManager;
+/**
+ * Gui login, here, the secretary and admin can validate their account.
+ *
+ */
 public class LogIn {
     private JFrame frame;
     private JPanel northPanel;
@@ -54,20 +59,21 @@ public class LogIn {
     private JLabel icona;
     private String rispMail;
     private String password;
-    private SceltaOpzione scelta;
-    private Login logManager;
-    private Crea opz;
     private Dimension screenSize;
     private Image logg;
     private LoginManager loginmanager;
     private Optional<AccountLevel> account;
     private GridBagConstraints grid;
-
+    private Font font;
+    /**
+     * 
+     */
     public LogIn() {
         this.frame = new JFrame("Login");
         this.frame.setSize(500, 300);
         this.frame.setMinimumSize(new Dimension(200, 400));
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.frame.setLocationRelativeTo(null);
         this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         this.frame.setLocation((this.screenSize.width / 2) - (this.frame.getWidth() / 2),
                 (this.screenSize.height / 2) - (this.frame.getHeight() / 2));
@@ -86,7 +92,7 @@ public class LogIn {
         this.icona.setIcon(new ImageIcon(this.logg));
         this.southPanel.add(this.icona);
         this.southPanel.add(this.log);
-        Font font = new Font("Baskerville", Font.HANGING_BASELINE, 60);
+        this.font = new Font("Baskerville", Font.HANGING_BASELINE, 60);
         this.titolo.setFont(font);
         this.grid.gridx = 0;
         this.grid.gridy = 0;
@@ -123,10 +129,13 @@ public class LogIn {
                 switch (account.get()) {
                 case ADMIN:
                     this.frame.setVisible(false);
-                    this.opz = new Crea();
+                    this.frame.dispose();
+                    new Scelte();
                     break;
                 case SECRETARY:
-                    this.scelta = new SceltaOpzione();
+                    new SceltaOpzione();
+                    this.frame.setVisible(false);
+                    this.frame.dispose();
                 }
 
             } else {
@@ -134,16 +143,20 @@ public class LogIn {
                         "Errore login", JOptionPane.ERROR_MESSAGE);
             }
         });
-
         this.frame.getContentPane().add(this.northPanel, BorderLayout.NORTH);
         this.frame.getContentPane().add(this.pannelloDati);
         this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
-
         this.frame.setResizable(false);
         this.frame.setVisible(true);
     }
 
     public static void main(final String[] args) {
+        try {
+            UIManager.setLookAndFeel("com.jtattoo.plaf.mint.MintLookAndFeel");
+        } catch (ClassNotFoundException | InstantiationException | IllegalAccessException
+                | UnsupportedLookAndFeelException e) {
+            e.printStackTrace();
+        }
         new LogIn();
     }
 }

@@ -20,11 +20,14 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import adminpackage.mainview.Crea;
-import adminpackage.mainview.Modify;
 import adminpackage.mainview.Scelte;
+import hotelmaster.pricing.StayExtraPriceDescriber;
+import hotelmaster.structure.HotelManager;
+
+//CHECKSTYLE:OFF
 /**
  * 
- * emanu.
+ * here the admin can create a specific stay extra.
  *
  */
 public class CreaSupplementoSoggiorno {
@@ -44,7 +47,6 @@ public class CreaSupplementoSoggiorno {
     private Image okIcon;
     private Image backIcon;
     private Image exitIcon;
-    private Crea opz;
     private String supplemento;
     private double prezzo;
 
@@ -115,28 +117,18 @@ public class CreaSupplementoSoggiorno {
                 if (risp == JOptionPane.YES_OPTION) {
                     this.supplemento = this.textDescrizione.getText();
                     this.prezzo = Double.parseDouble(this.textPrezzo.getText());
-                    if (this.aPersona.isSelected()) {
-                        // Se la checkbox è selezionata succede qualcosa
-                    } else {
-                        this.aPersona.setSelected(false);
-                    }
+                    HotelManager.create().addPriceDescriber(
+                            new StayExtraPriceDescriber(this.supplemento, this.prezzo, this.aPersona.isSelected()));
                 }
             }
         });
         this.annulla.addActionListener(b -> {
-            int risp = JOptionPane.showConfirmDialog(this.frame, "Sei sicuro di volere tornare indietro?",
-                    "Tornare indietro", JOptionPane.YES_OPTION);
-            if (risp == JOptionPane.YES_OPTION) {
-                this.frame.setVisible(false);
-                new Crea();
-            }
+            this.frame.setVisible(false);
+            new Crea();
         });
         this.esci.addActionListener(c -> {
-            int risp = JOptionPane.showConfirmDialog(this.frame, "Uscire?", "Uscita", JOptionPane.YES_OPTION);
-            if (risp == JOptionPane.YES_OPTION) {
-                this.frame.setVisible(false);
-                new Scelte();
-            }
+            this.frame.setVisible(false);
+            new Scelte();
         });
         this.southPanel.add(this.annulla);
         this.southPanel.add(this.esci);
@@ -146,12 +138,4 @@ public class CreaSupplementoSoggiorno {
         this.frame.setResizable(false);
         this.frame.setVisible(true);
     }
-/**
- * 
- * @param args
- */
-    public static void main(final String[] args) {
-        new CreaSupplementoSoggiorno();
-    }
-
 }

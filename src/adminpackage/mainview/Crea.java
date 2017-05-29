@@ -1,18 +1,6 @@
 package adminpackage.mainview;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.GridLayout;
-import java.awt.Toolkit;
-import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
-import javax.swing.JButton;
-import javax.swing.JCheckBox;
-import javax.swing.JFrame;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
 
 import adminpackage.account.NewAccount;
 import adminpackage.boardtype.CreaPensione;
@@ -24,7 +12,6 @@ import adminpackage.roomtype.CreazioneTipoCamera;
 import adminpackage.season.CreaStagione;
 import adminpackage.stayextra.CreaSupplementoSoggiorno;
 import adminpackage.template.Operations;
-import secretary.LogIn;
 
 public class Crea extends Operations {
 

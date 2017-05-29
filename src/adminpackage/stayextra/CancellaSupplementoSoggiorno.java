@@ -1,28 +1,41 @@
 package adminpackage.stayextra;
 
+import java.util.Optional;
+
 import adminpackage.template.DeleteOperation;
+import hotelmaster.pricing.StayExtraPriceDescriber;
+import hotelmaster.structure.Hotel;
+import hotelmaster.structure.HotelManager;
 
 /**
  * 
- *  emanu.
+ * here the admin can delete specific stay extra.
  *
  */
 public class CancellaSupplementoSoggiorno extends DeleteOperation {
-    public CancellaSupplementoSoggiorno(String testo, String titolo) {
+    /**
+     * 
+     * @param testo
+     *            is the text of the label
+     * @param titolo
+     *            is the title of the frame
+     */
+    public CancellaSupplementoSoggiorno(final String testo, final String titolo) {
         super(testo, titolo);
     }
 
     @Override
     public String[] getElements() {
-        String[] ciao = { "Parcheggio", "Yacuzzi" };
-        return ciao;
+        String[] array = Hotel.instance().getPriceView(StayExtraPriceDescriber.class).stream()
+                .map(type -> type.getDescription()).toArray(String[]::new);
+        return array;
     }
 
     @Override
     public void sendData() {
+        Optional<StayExtraPriceDescriber> opt = Hotel.instance().getPriceView(StayExtraPriceDescriber.class).stream()
+                .filter(stay -> stay.getDescription().equals(this.getElementoScelto())).findFirst();
+        HotelManager.create().removePriceDescriber(opt.get());
         System.out.println(this.getElementoScelto());
-    }
-    public static void main(String[] args){
-        new CancellaSupplementoSoggiorno("Scegli supplemento da cancellare", "Cancellazione supplemento");
     }
 }

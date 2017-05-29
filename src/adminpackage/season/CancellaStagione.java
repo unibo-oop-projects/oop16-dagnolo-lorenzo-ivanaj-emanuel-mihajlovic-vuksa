@@ -1,46 +1,41 @@
 package adminpackage.season;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.Image;
-import java.awt.Toolkit;
-
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
+import java.util.Optional;
 
 import adminpackage.template.DeleteOperation;
+import hotelmaster.pricing.SeasonPriceDescriber;
+import hotelmaster.pricing.StayTypePriceDescriber;
+import hotelmaster.structure.Hotel;
+import hotelmaster.structure.HotelManager;
+
 /**
  * 
- *  emanu.
+ * here the admin can delete a specific season.
  *
  */
 public class CancellaStagione extends DeleteOperation {
-
-    public CancellaStagione(String testo, String titolo) {
+    /**
+     * 
+     * @param testo
+     *            is the text of a specific label
+     * @param titolo
+     *            is the text of the frame
+     */
+    public CancellaStagione(final String testo, final String titolo) {
         super(testo, titolo);
-    }
-/**
- * 
- * @param args
- */
-    public static void main(final String[] args) {
-        new CancellaStagione("Scegli tipo di stagione da cancellare", "Cancella stagione");
-
     }
 
     @Override
     public String[] getElements() {
-        String[] ciao = { "Estate" };
-        return ciao;
+        String[] array = Hotel.instance().getPriceView(SeasonPriceDescriber.class).stream()
+                .map(type -> type.getDescription()).toArray(String[]::new);
+        return array;
     }
 
     @Override
     public void sendData() {
-        System.out.println(this.getElementoScelto());
+        Optional<StayTypePriceDescriber> opt = Hotel.instance().getPriceView(StayTypePriceDescriber.class).stream()
+                .filter(stay -> stay.getDescription().equals(this.getElementoScelto())).findFirst();
+        HotelManager.create().removePriceDescriber(opt.get());
     }
 }

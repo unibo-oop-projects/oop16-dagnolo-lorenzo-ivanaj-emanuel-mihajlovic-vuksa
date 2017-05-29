@@ -1,29 +1,29 @@
 package adminpackage.account;
 
-import javax.swing.JComboBox;
-
-import adminpackage.person.CancellaPersona;
 import adminpackage.template.DeleteOperation;
+import hotelmaster.database.admin.AccountManager;
 import hotelmaster.database.admin.AccountManagerImpl;
 
+//CHESTYLE:OFF
 /**
- * Qui l'admin inserisce una mail valida da cancellare, se la mail esiste
- * apparira una JOption che ti avvisa se si vuole cancellare quella specifica
- * mail, se si decide di si apparirà una ShowMessageDialog nel quale bisogna
- * inserire la password dell'admin per poter confermare l'eliminazione della
- * mail.
+ * 
+ * here, admin, will choose an account to delete.
+ *
  */
 public class CancellaAccount extends DeleteOperation {
 
     private AccountManagerImpl accountmanager;
     private String[] array;
 
+    /**
+     * 
+     * @param testo
+     *            is the text of the label
+     * @param titolo
+     *            is the title of the frame
+     */
     public CancellaAccount(final String testo, final String titolo) {
         super(testo, titolo);
-    }
-
-    public static void main(final String[] args) {
-        new CancellaAccount("Scegli account da cancellare", "Cancella account");
     }
 
     @Override
@@ -35,6 +35,7 @@ public class CancellaAccount extends DeleteOperation {
 
     @Override
     public void sendData() {
-        System.out.println(this.getElementoScelto());
+        AccountManager account = new AccountManagerImpl();
+        account.removeUserAccount(this.getElementoScelto());
     }
 }

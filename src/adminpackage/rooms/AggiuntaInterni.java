@@ -1,11 +1,14 @@
 package adminpackage.rooms;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Image;
 import java.awt.Toolkit;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -14,20 +17,23 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
-import adminpackage.mainview.Crea;
-import adminpackage.roomextra.CreaSupplementoCamera;
+import adminpackage.mainview.Scelte;
 import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.structure.Hotel;
 import hotelmaster.structure.RoomTemplate;
 
+//CHECKSTYLE:OFF
+/**
+ * 
+ * here the admin can add extra component in room
+ *
+ */
 public class AggiuntaInterni {
-
     private JFrame frame;
     private JPanel panel;
     private JPanel southPanel;
     private Dimension screenSize;
-    private Map<JCheckBox, RoomExtraPriceDescriber> listBox;
     private Integer numCamere;
     private Integer piano;
     private JButton conferma;
@@ -36,7 +42,15 @@ public class AggiuntaInterni {
     private Image okIcon;
     private Image backIcon;
     private Image exitIcon;
+    private List<JCheckBox> checkBox;
 
+    /**
+     * 
+     * @param camere
+     *            is number of rooms that the admin want to create
+     * @param piani
+     *            is the number of floor/floors that the admin want to create
+     */
     public AggiuntaInterni(final int camere, final int piani) {
         this.frame = new JFrame();
         this.frame.setSize(new Dimension(500, 500));
@@ -44,19 +58,23 @@ public class AggiuntaInterni {
         this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         this.frame.setLocation((screenSize.width / 2) - (this.frame.getWidth() / 2),
                 (this.screenSize.height / 2) - (this.frame.getHeight() / 2));
+        this.checkBox = new ArrayList<>();
         this.panel = new JPanel();
+        this.panel.setBackground(Color.cyan);
         this.southPanel = new JPanel();
+        this.southPanel.setBackground(Color.cyan);
         this.numCamere = camere;
         this.piano = piani;
-        this.listBox = new HashMap<>();
         this.okIcon = new ImageIcon(this.getClass().getResource("/icons/add.png")).getImage();
         this.backIcon = new ImageIcon(this.getClass().getResource("/icons/back.png")).getImage();
         this.exitIcon = new ImageIcon(this.getClass().getResource("/icons/exit.png")).getImage();
-        for (final RoomExtraPriceDescriber priceDescriber : Hotel.instance()
-                .getPriceView(RoomExtraPriceDescriber.class)) {
-            JCheckBox tmp = new JCheckBox(priceDescriber.getDescription());
-            listBox.put(tmp, priceDescriber);
-            this.panel.add(tmp);
+        this.checkBox = Hotel.instance().getPriceView(RoomExtraPriceDescriber.class).stream().map((extra) -> {
+            JCheckBox tmp = new JCheckBox(extra.getDescription());
+            tmp.setBackground(Color.cyan);
+            return tmp;
+        }).collect(Collectors.toList());
+        for (int i = 0; i < this.checkBox.size(); i++) {
+            this.panel.add(this.checkBox.get(i));
         }
         this.conferma = new JButton("");
         this.conferma.setIcon(new ImageIcon(this.okIcon));
@@ -68,18 +86,23 @@ public class AggiuntaInterni {
             int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare?", "Conferma", JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
                 RoomTemplate template = RoomTemplate.create();
-                for (final JCheckBox priceCheckbox : listBox.keySet()) {
+                for (final JCheckBox priceCheckbox : checkBox) {
                     if (priceCheckbox.isSelected()) {
                         try {
-                            template.addRoomExtra(listBox.get(priceCheckbox));
+                            Optional<RoomExtraPriceDescriber> opt = Hotel.instance()
+                                    .getPriceView(RoomExtraPriceDescriber.class).stream()
+                                    .filter(extra -> extra.getDescription().equals(priceCheckbox.getText()))
+                                    .findFirst();
+                            template.addRoomExtra(opt.get());
                         } catch (MissingEntityException | IllegalArgumentException e) {
                             e.printStackTrace();
                         }
+                        System.out.println(priceCheckbox.getText());
                     }
                 }
+                new TipoCamera(this.piano, this.numCamere, template);
                 this.frame.setVisible(false);
                 this.frame.dispose();
-                new TipoCamera(this.piano, this.numCamere, template);
             }
         });
         this.annulla.addActionListener(b -> {
@@ -97,7 +120,7 @@ public class AggiuntaInterni {
             if (risp == JOptionPane.YES_OPTION) {
                 this.frame.setVisible(false);
                 this.frame.dispose();
-                new Crea();
+                new Scelte();
             }
         });
         this.southPanel.add(this.annulla);
@@ -107,9 +130,5 @@ public class AggiuntaInterni {
         this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
         this.frame.setResizable(false);
         this.frame.setVisible(true);
-    }
-
-    public static void main(final String[] args) {
-        new AggiuntaInterni(0, 0);
     }
 }

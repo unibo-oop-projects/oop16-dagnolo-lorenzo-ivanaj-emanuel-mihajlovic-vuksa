@@ -3,6 +3,7 @@ package adminpackage.floor;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Image;
@@ -18,16 +19,15 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import adminpackage.mainview.Cancella;
-import adminpackage.mainview.Crea;
 import adminpackage.mainview.Scelte;
 import hotelmaster.exceptions.RoomRemovalException;
 import hotelmaster.structure.Hotel;
 import hotelmaster.structure.HotelManager;
 
-//TODO
+//CHECKSTYLE:OFF
 /**
  * 
- * emanu.
+ * Here the admin can delete a floor or more floors
  *
  */
 public class RimuoviPiano {
@@ -46,13 +46,14 @@ public class RimuoviPiano {
     private Image backIcon;
     private Image exitIcon;
     private Image okIcon;
+    private Font font;
 
     /**
      * 
      */
     public RimuoviPiano() {
         this.frame = new JFrame("Hotel Master - Modifica");
-        this.frame.setSize(new Dimension(350, 300));
+        this.frame.setSize(new Dimension(500, 300));
         this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         this.frame.setLocation((screenSize.width / 2) - (this.frame.getWidth() / 2),
                 (this.screenSize.height / 2) - (this.frame.getHeight() / 2));
@@ -60,6 +61,7 @@ public class RimuoviPiano {
         this.backIcon = new ImageIcon(this.getClass().getResource("/icons/back.png")).getImage();
         this.exitIcon = new ImageIcon(this.getClass().getResource("/icons/exit.png")).getImage();
         this.okIcon = new ImageIcon(this.getClass().getResource("/icons/ok.png")).getImage();
+        this.font = new Font("Baskerville", Font.HANGING_BASELINE, 20);
         this.panel = new JPanel(new GridBagLayout());
         this.panel.setBackground(Color.CYAN);
         this.grid = new GridBagConstraints();
@@ -67,16 +69,20 @@ public class RimuoviPiano {
         this.southPanel.setBackground(Color.CYAN);
         this.labelNumPiani = new JLabel(
                 "Numero di piani attualmente presenti: " + Hotel.instance().getFloorView().size());
+        this.labelNumPiani.setFont(font);
+        Integer max = Hotel.instance().getFloorView().size();
         this.grid.gridx = 0;
         this.grid.gridy = 0;
         this.grid.insets = new Insets(10, 10, 10, 10);
         this.panel.add(this.labelNumPiani, this.grid);
         this.label = new JLabel("Inserisci numero di piani da rimuovere");
+        this.label.setFont(font);
         this.grid.gridx = 0;
         this.grid.gridy = 1;
         this.grid.insets = new Insets(10, 10, 10, 10);
         this.panel.add(this.label, this.grid);
         this.text = new JTextField(5);
+        this.text.setBackground(Color.yellow);
         this.grid.gridx = 1;
         this.grid.gridy = 1;
         this.grid.insets = new Insets(10, 10, 10, 10);
@@ -88,13 +94,25 @@ public class RimuoviPiano {
         this.esci = new JButton("");
         this.esci.setIcon(new ImageIcon(this.exitIcon));
         this.conferma.addActionListener(a -> {
-            int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare?", "Indietro", JOptionPane.YES_OPTION);
-            if (risp == JOptionPane.YES_OPTION) {
-                this.numPiani = Integer.parseInt(this.text.getText());
-                try {
-                    HotelManager.create().removeFloors(this.numPiani);
-                } catch (RoomRemovalException e) {
-                    e.printStackTrace();
+            if (this.text.getText().length() == 0 || max < Integer.parseInt(this.text.getText())) {
+                JOptionPane.showMessageDialog(this.frame, "Inserisci un numero di piano valido", "Errore",
+                        JOptionPane.ERROR_MESSAGE);
+            } else {
+                int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare?", "Conferma", JOptionPane.YES_OPTION);
+                if (risp == JOptionPane.YES_OPTION) {
+                    this.numPiani = Integer.parseInt(this.text.getText().toString());
+                    try {
+                        HotelManager.create().removeFloors(this.numPiani);
+                        this.labelNumPiani = new JLabel(
+                                "Numero di piani attualmente presenti: " + Hotel.instance().getFloorView().size());
+                        this.grid.gridx = 0;
+                        this.grid.gridy = 2;
+                        this.grid.insets = new Insets(10, 10, 10, 10);
+                        this.panel.add(this.labelNumPiani, this.grid);
+                    } catch (RoomRemovalException e) {
+                        JOptionPane.showMessageDialog(this.frame, "Impossibile rimuovere piano", "Errore",
+                                JOptionPane.ERROR_MESSAGE);
+                    }
                 }
             }
         });
@@ -111,6 +129,9 @@ public class RimuoviPiano {
                 new Scelte();
             }
         });
+        this.southPanel.add(this.indietro);
+        this.southPanel.add(this.esci);
+        this.southPanel.add(this.conferma);
         this.frame.getContentPane().add(this.panel);
         this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
         this.frame.setVisible(true);

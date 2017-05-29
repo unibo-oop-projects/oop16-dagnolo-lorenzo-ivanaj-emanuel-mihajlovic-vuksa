@@ -1,6 +1,7 @@
 package adminpackage.template;
 
 import java.awt.BorderLayout;
+
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.Toolkit;
@@ -12,6 +13,12 @@ import javax.swing.JPanel;
 
 import admin.GuiFactory;
 
+//CHECKSTYLE:OFF
+/**
+ * 
+ * this is a template method of all classes that use this class.
+ *
+ */
 public abstract class Operations {
     private JFrame frame;
     private JPanel panel;
@@ -30,61 +37,61 @@ public abstract class Operations {
 
     /**
      * 
-     * @return
+     * @return an action listener of room.
      */
     public abstract ActionListener camera();
 
     /**
      * 
-     * @return
+     * @return an action listener of floor.
      */
     public abstract ActionListener piano();
 
     /**
      * 
-     * @return
+     * @return an action listener of account.
      */
     public abstract ActionListener account();
 
     /**
      * 
-     * @return
+     * @return an action listener of stay supplement.
      */
     public abstract ActionListener supplementoSoggiorno();
 
     /**
      * 
-     * @return
+     * @return supplement room.
      */
     public abstract ActionListener supplementoCamera();
 
     /**
      * 
-     * @return
+     * @return an action listener of season room type.
      */
     public abstract ActionListener tipoCamera();
 
     /**
      * 
-     * @return
+     * @return an action listener of person type.
      */
     public abstract ActionListener tipoPensione();
 
     /**
      * 
-     * @return
+     * @return an action listener of person.
      */
     public abstract ActionListener persone();
 
     /**
      * 
-     * @return
+     * @return an action listener of season.
      */
     public abstract ActionListener stagione();
 
     /**
      * 
-     * @return
+     * @return an action listener of exit.
      */
     public abstract ActionListener esci();
 
@@ -126,6 +133,9 @@ public abstract class Operations {
         this.frame.setVisible(true);
     }
 
+    /**
+     * this method, close the frame.
+     */
     public void shut() {
         this.frame.setVisible(false);
         this.frame.dispose();

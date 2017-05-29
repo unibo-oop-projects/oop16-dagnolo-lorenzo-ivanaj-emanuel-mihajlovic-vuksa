@@ -1,34 +1,40 @@
 package adminpackage.boardtype;
 
+import java.util.Optional;
+
 import adminpackage.template.DeleteOperation;
+import hotelmaster.pricing.StayTypePriceDescriber;
+import hotelmaster.structure.Hotel;
+import hotelmaster.structure.HotelManager;
 
 /**
  * 
- * @author emanu.
+ * Here the admin can delete one or more board type.
  *
  */
 public class CancellaPensione extends DeleteOperation {
     /**
      * 
      * @param testo
+     *            is the text of the label
      * @param titolo
+     *            is the title of the frame
      */
     public CancellaPensione(final String testo, final String titolo) {
         super(testo, titolo);
     }
 
-    public static void main(final String[] args) {
-        new CancellaPensione("Seleziona pensione da cancellare", "Cancella pensione");
-    }
-
     @Override
     public String[] getElements() {
-        String[] ciao = { "pensione completa", "vuksa" };
-        return ciao;
+        String[] array = Hotel.instance().getPriceView(StayTypePriceDescriber.class).stream()
+                .map(type -> type.getDescription()).toArray(String[]::new);
+        return array;
     }
 
     @Override
     public void sendData() {
-        System.out.println(this.getElementoScelto());
+        Optional<StayTypePriceDescriber> opt = Hotel.instance().getPriceView(StayTypePriceDescriber.class).stream()
+                .filter(stay -> stay.getDescription().equals(this.getElementoScelto())).findFirst();
+        HotelManager.create().removePriceDescriber(opt.get());
     }
 }

@@ -15,7 +15,7 @@ import adminpackage.template.Operations;
 
 /**
  * 
- * emanu.
+ * Here the admin choose the options for deleting something.
  *
  */
 public class Cancella extends Operations {

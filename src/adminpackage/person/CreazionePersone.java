@@ -17,12 +17,17 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-import adminpackage.mainview.Cancella;
 import adminpackage.mainview.Crea;
 import adminpackage.mainview.Scelte;
 import hotelmaster.pricing.PersonPriceDescriber;
 import hotelmaster.structure.HotelManager;
 
+//CHECKSTYLE:OFF
+/**
+ * 
+ * here the admin can create a specific person.
+ *
+ */
 public class CreazionePersone {
     private JFrame frame;
     private JPanel panel;
@@ -46,9 +51,11 @@ public class CreazionePersone {
     private Double prezzo;
     private String da;
     private String a;
-    private Double rispPrezzo;
     private GridBagConstraints grid;
 
+    /**
+     * 
+     */
     public CreazionePersone() {
         this.frame = new JFrame();
         this.frame.setSize(new Dimension(600, 300));
@@ -58,7 +65,6 @@ public class CreazionePersone {
         this.panel.setBackground(Color.cyan);
         this.southPanel = new JPanel();
         this.southPanel.setBackground(Color.cyan);
-        String[] ciao = { "ciao", "boh", "non lo so" };
         this.ok = new ImageIcon(this.getClass().getResource("/icons/ok.png")).getImage();
         this.exit = new ImageIcon(this.getClass().getResource("/icons/exit.png")).getImage();
         this.backIcon = new ImageIcon(this.getClass().getResource("/icons/back.png")).getImage();
@@ -130,10 +136,8 @@ public class CreazionePersone {
                     this.prezzo = Double.parseDouble(this.textPrezzo.getText());
                     this.da = this.textDa.getText();
                     this.a = this.textA.getText();
-                    HotelManager.create()
-                            .addPriceDescriber(new PersonPriceDescriber(
-                                    this.rispCreazionePersona + " (" + this.da + "-" + this.a + ")",
-                                    (this.prezzo)));
+                    HotelManager.create().addPriceDescriber(new PersonPriceDescriber(
+                            this.rispCreazionePersona + " (" + this.da + "-" + this.a + ")", (this.prezzo)));
                 }
             }
         });
@@ -163,9 +167,4 @@ public class CreazionePersone {
         this.frame.setResizable(false);
         this.frame.setVisible(true);
     }
-
-    public static void main(final String[] args) {
-        new CreazionePersone();
-    }
-
 }
