@@ -31,7 +31,7 @@ public class RoomUtilities extends Utility<ModifiableRoom> {
         final String query = "SELECT numero, piano, TipoCamera.descrizione, TipoCamera.prezzo, "
                 + "TipoCamera.maxPosti, TipoCamera.prezzoAggiuntivo " 
                 + "FROM Camera, TipoCamera "
-                + "WHERE Camera.codTipo = TipoCamera.idTipo";
+                + "WHERE Camera.codTipo = TipoCamera.idTipoCamera";
 
         ResultSet rs;
         Set<ModifiableRoom> rooms = new HashSet<>();
