@@ -9,6 +9,7 @@ import hotelmaster.db.controller.QueryManagerImpl;
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.reservations.ModifiableOccupation;
 import hotelmaster.reservations.ModifiableStay;
+import hotelmaster.reservations.Stay;
 
 /**
  * A reservation that can be modified.
@@ -54,7 +55,7 @@ public class ModifiableReservationImpl implements ModifiableReservation {
     }
 
     @Override
-    public void deleteReservation(final ModifiableStay stay) {
+    public void deleteReservation(final Stay stay) {
         final String query = "DELETE FROM Cliente WHERE idDocumento = ?";
             try {
                 manager.prepareQuery(query).string(1, stay.getClient().getDocument()).delete();

@@ -1,7 +1,7 @@
 package hotelmaster.database.secretary;
 
 import hotelmaster.exceptions.GuestException;
-import hotelmaster.reservations.ModifiableStay;
+import hotelmaster.reservations.Stay;
 /**
  * A stay that cannot be modified.
  */
@@ -11,16 +11,16 @@ public interface Reservation {
      * @param stay the new stay to be registered
      * @throws GuestException if a clients books twice.
      */
-    void registerStay(ModifiableStay stay) throws GuestException;
+    void registerStay(Stay stay) throws GuestException;
     /**
      * Confirm a stay.
      * @param stay the stay to be registered
      */
-    void confirmStay(ModifiableStay stay);
+    void confirmStay(Stay stay);
     /**
      * Close a finished stay.
      * @param stay the stay to be closed
      */
-    void closeStay(ModifiableStay stay);
+    void closeStay(Stay stay);
 
 }

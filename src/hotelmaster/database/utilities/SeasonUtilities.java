@@ -38,7 +38,7 @@ public class SeasonUtilities extends PriceDescriberUtility<SeasonPriceDescriber>
             ResultSet rs = manager.createQuery().selectNotPrepared(query);
             while (rs.next()) {
                 seasons.add(new SeasonPriceDescriber(rs.getString(1), rs.getDouble(4),
-                        FixedPeriod.of(Utility.toLocalDate(rs.getString(2)), Utility.toLocalDate(rs.getString(3)))));
+                        FixedPeriod.of(QueryManager.toLocalDate(rs.getString(2)), QueryManager.toLocalDate(rs.getString(3)))));
 
             }
             rs.close();

@@ -160,7 +160,7 @@ public class ReservationUtilities implements BasicReservationUtilities {
         try {
             final ResultSet rs = manager.prepareQuery(query).string(1, c.getDocument()).selectPrepared();
             if (rs.next()) {
-                period = FixedPeriod.of(Utility.toLocalDate(rs.getString(2)), Utility.toLocalDate(rs.getString(1)));
+                period = FixedPeriod.of(QueryManager.toLocalDate(rs.getString(2)), QueryManager.toLocalDate(rs.getString(1)));
             }
             rs.close();
             manager.close();

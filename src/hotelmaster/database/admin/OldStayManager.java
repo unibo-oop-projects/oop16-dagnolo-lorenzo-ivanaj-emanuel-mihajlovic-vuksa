@@ -4,7 +4,7 @@ import java.sql.SQLException;
 
 import hotelmaster.db.controller.QueryManager;
 import hotelmaster.db.controller.QueryManagerImpl;
-import hotelmaster.reservations.ModifiableStay;
+import hotelmaster.reservations.Stay;
 /**
  * Manager for closed stays.
  */
@@ -22,7 +22,7 @@ public class OldStayManager {
      * Save the main data of a closed stay.
      * @param stay the stay
      */
-    public void saveClosedStay(final ModifiableStay stay) {
+    public void saveClosedStay(final Stay stay) {
 
         final String query = "INSERT INTO Storico (dataInzio, dataFine, ricavo, numeroPersone) VALUES " + "(?,?,?,?)";
         try {

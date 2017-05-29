@@ -12,8 +12,8 @@ import hotelmaster.db.controller.QueryManagerImpl;
 import hotelmaster.exceptions.GuestException;
 import hotelmaster.pricing.PersonPriceDescriber;
 import hotelmaster.pricing.StayExtraPriceDescriber;
-import hotelmaster.reservations.ModifiableStay;
 import hotelmaster.reservations.Occupation;
+import hotelmaster.reservations.Stay;
 /**
  * A stay that cannot be modified.
  */
@@ -29,7 +29,7 @@ public class ReservationImpl implements Reservation {
     }
 
     @Override
-    public void registerStay(final ModifiableStay stay) throws GuestException {
+    public void registerStay(final Stay stay) throws GuestException {
         final String cliente = "INSERT INTO Cliente(idDocumento, nominativo, residenza, "
                 + "codTipoDocumento, telefono) VALUES (?,?,?, (SELECT idTipoDoc " + "FROM TipoDocumento "
                 + "WHERE descrizione = ?), ?)";
@@ -37,7 +37,8 @@ public class ReservationImpl implements Reservation {
                 + "VALUES(?,?,?,0,?)";
         try {
             manager.prepareQuery(cliente).string(1, stay.getClient().getDocument())
-            .string(2, stay.getClient().getNominative()).string(3, stay.getClient().getCountry())
+            .string(2, stay.getClient().getNominative())
+            .string(3, stay.getClient().getCountry())
             .string(4, stay.getClient().getDocumentType().getDescription())
             .string(5, stay.getClient().getPhoneNumber())
             .update();
@@ -56,7 +57,7 @@ public class ReservationImpl implements Reservation {
     }
 
     @Override
-    public void confirmStay(final ModifiableStay stay) {
+    public void confirmStay(final Stay stay) {
         final String query = "UPDATE Soggiorno SET stato = 1 WHERE codCliente = ?";
         try {
             manager.prepareQuery(query).string(1, stay.getClient().getDocument());
@@ -66,7 +67,7 @@ public class ReservationImpl implements Reservation {
     }
 
     @Override
-    public void closeStay(final ModifiableStay stay) {
+    public void closeStay(final Stay stay) {
         new ModifiableReservationImpl().deleteReservation(stay);
         new OldStayManager().saveClosedStay(stay);
     }
@@ -74,9 +75,9 @@ public class ReservationImpl implements Reservation {
      * Set the stay extras to a stay.
      * @param stay the stay to be created.
      */
-    protected void setExtras(final ModifiableStay stay) {
+    protected void setExtras(final Stay stay) {
         final String query = "INSERT INTO SoggiornoSupplemento (codCliente, codSupplemento) " + "VALUES (?,?)";
-        for (StayExtraPriceDescriber extras : stay.getExtras()) {
+        for (StayExtraPriceDescriber extras : stay.getExtrasView()) {
             try {
                 manager.prepareQuery(query).string(1, stay.getClient().getDocument())
                         .integer(2, new StayExtraUtilities().getId(extras)).update();
@@ -89,7 +90,7 @@ public class ReservationImpl implements Reservation {
      * Set a room occupation to a stay.
      * @param stay the stay to be created.
      */
-    protected void setRooms(final ModifiableStay stay) {
+    protected void setRooms(final Stay stay) {
         final String query = "INSERT INTO CameraPrenotata (codCamera,codPiano,codTipoPersona,codCliente,numeroPersone) "
                 + "VALUES (?,?,?,?,?)";
         for (Occupation occ : stay.getOccupationsView()) {
@@ -98,7 +99,8 @@ public class ReservationImpl implements Reservation {
                     manager.prepareQuery(query).integer(1, occ.getRoom().getID().getNumberOnFloor())
                             .integer(2, occ.getRoom().getID().getFloor())
                             .integer(3, new PersonPriceUtilities().getId(people.getKey()))
-                            .string(4, stay.getClient().getDocument()).integer(5, people.getValue()).update();
+                            .string(4, stay.getClient().getDocument())
+                            .integer(5, people.getValue()).update();
                 } catch (SQLException e) {
                     e.printStackTrace();
                 }

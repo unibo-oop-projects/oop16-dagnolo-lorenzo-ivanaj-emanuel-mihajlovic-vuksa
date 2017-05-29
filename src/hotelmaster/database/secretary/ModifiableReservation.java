@@ -5,6 +5,7 @@ import java.sql.SQLException;
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.reservations.ModifiableOccupation;
 import hotelmaster.reservations.ModifiableStay;
+import hotelmaster.reservations.Stay;
 /**
  * A reservation that can be modified.
  */
@@ -31,7 +32,7 @@ public interface ModifiableReservation {
      * Delete a reservation before it has been confirmed.
      * @param stay the stay to be removed
      */
-    void deleteReservation(ModifiableStay stay);
+    void deleteReservation(Stay stay);
     /**
      * Modify the dates of a reservation.
      * @param stay the stay with new dates.
