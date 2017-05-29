@@ -25,7 +25,7 @@ public class ModifiableReservationImpl implements ModifiableReservation {
     }
 
     @Override
-    public void addExtra(final ModifiableStay stay, final StayExtraPriceDescriber extra) {
+    public void addExtra(final Stay stay, final StayExtraPriceDescriber extra) {
         ModifiableStay temp = ModifiableStay.create();
         temp.getExtras().add(extra);
         temp.setClient(stay.getClient());
@@ -33,7 +33,7 @@ public class ModifiableReservationImpl implements ModifiableReservation {
     }
 
     @Override
-    public void removeExtra(final ModifiableStay stay, final StayExtraPriceDescriber extra) {
+    public void removeExtra(final Stay stay, final StayExtraPriceDescriber extra) {
         final String query = "DELETE FROM SoggiornoSupplemento WHERE codCliente = ? AND codSupplemento = ?";
         try {
             manager.prepareQuery(query).string(1, stay.getClient().getDocument())
@@ -44,7 +44,7 @@ public class ModifiableReservationImpl implements ModifiableReservation {
     }
 
     @Override
-    public void modifyStayType(final ModifiableStay stay)  {
+    public void modifyStayType(final Stay stay)  {
         final String query = "UPDATE Soggiorno SET codPensione = ? WHERE codCliente = ?";
         try {
             manager.prepareQuery(query).integer(1, new StayTypeUtilities().getId(stay.getType()))
@@ -65,7 +65,7 @@ public class ModifiableReservationImpl implements ModifiableReservation {
     }
 
     @Override
-    public void modifyDates(final ModifiableStay stay) {
+    public void modifyDates(final Stay stay) {
         final String query = "UPDATE Soggiorno SET dataArrivo  = ?, dataPartenza = ? WHERE codCliente = ?";
         try {
             manager.prepareQuery(query).date(1, stay.getDates().getBeginning()).date(2, stay.getDates().getEnd())
@@ -76,7 +76,7 @@ public class ModifiableReservationImpl implements ModifiableReservation {
     }
 
     @Override
-    public void addRoomOccupation(final ModifiableStay stay, final ModifiableOccupation occ)  {
+    public void addRoomOccupation(final Stay stay, final ModifiableOccupation occ)  {
         ModifiableStay temp = ModifiableStay.create();
         temp.setClient(stay.getClient());
         temp.getOccupations().add(occ);
@@ -84,7 +84,7 @@ public class ModifiableReservationImpl implements ModifiableReservation {
     }
 
     @Override
-    public void removeRoomOccupation(final ModifiableStay stay, final ModifiableOccupation occ)  {
+    public void removeRoomOccupation(final Stay stay, final ModifiableOccupation occ)  {
         final String query = "DELETE FROM CameraPrenotata WHERE codCamera = ? AND codPiano = ? AND codCliente = ?";
         try {
             manager.prepareQuery(query).integer(1, occ.getRoom().getID().getNumberOnFloor())
@@ -97,7 +97,7 @@ public class ModifiableReservationImpl implements ModifiableReservation {
     }
 
     @Override
-    public void modifyPeople(final ModifiableStay stay, final ModifiableOccupation newOccupation) {
+    public void modifyPeople(final Stay stay, final ModifiableOccupation newOccupation) {
         this.removeRoomOccupation(stay, newOccupation);
         this.addRoomOccupation(stay, newOccupation);
     }

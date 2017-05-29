@@ -8,6 +8,7 @@ import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.pricing.StayTypePriceDescriber;
 import hotelmaster.reservations.Client;
+import hotelmaster.reservations.ModifiableStay;
 import hotelmaster.structure.ModifiableRoom;
 import hotelmaster.structure.Room;
 import hotelmaster.utility.time.FixedPeriod;
@@ -18,9 +19,11 @@ import hotelmaster.utility.time.FixedPeriod;
 public interface BasicReservationUtilities {
 
     /**
-     * Load all the stays into the Hotel.
+     * Get all the inactive bookings as well as confirmed reservations.
+     * 
+     * @return a {@link Set} of {@link ModifiableStay}
      */
-    void loadStays();
+    Set<ModifiableStay> loadStays();
 
     /**
      * Get all the clients with a reservation.
@@ -64,9 +67,11 @@ public interface BasicReservationUtilities {
      * 
      * @param c
      *            the client with a booking
+     * @param stay
+     *            the stay associated with a guest.
      * @return the arrival date and the departure date
      */
-    FixedPeriod getDates(Client c);
+    FixedPeriod getDates(Client c, ModifiableStay stay);
 
     /**
      * Get all the stay extras linked with a client.

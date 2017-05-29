@@ -17,6 +17,9 @@ import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.pricing.StayTypePriceDescriber;
 import hotelmaster.reservations.Client;
 import hotelmaster.reservations.DocumentType;
+import hotelmaster.reservations.ModifiableOccupation;
+import hotelmaster.reservations.ModifiableStay;
+import hotelmaster.reservations.StayState;
 import hotelmaster.reservations.UnboundStayBuilder;
 import hotelmaster.structure.ModifiableRoom;
 import hotelmaster.structure.Room;
@@ -38,19 +41,21 @@ public class ReservationUtilities implements BasicReservationUtilities {
     }
 
     @Override
-    public void loadStays() {
+    public Set<ModifiableStay> loadStays() {
+        Set<ModifiableStay> stays = new HashSet<>();
         this.getClients().stream().forEach(client -> {
-            UnboundStayBuilder stay = UnboundStayBuilder.create();
+            ModifiableStay stay = ModifiableStay.create();
             stay.setClient(client);
             stay.setType(this.getType(client));
-            this.getExtras(client).stream().forEach(t -> stay.addExtra(t));
-            stay.setDates(this.getDates(client));
+            this.getExtras(client).stream().forEach(t -> stay.getExtras().add(t));
+            stay.setDates(this.getDates(client, stay));
             this.getRooms(client).stream().forEach(room -> {
                 room.getExtras().addAll(this.getRoomExtras(room));
-                stay.addRoom(room, this.getPeople(client, room));
+                stay.getOccupations().add(ModifiableOccupation.create(stay, room, this.getPeople(client, room)));
             });
-            stay.complete();
+            stays.add(stay);
         });
+        return (stays.isEmpty() ? Collections.emptySet() : Collections.unmodifiableSet(stays));
     }
 
     @Override
@@ -152,15 +157,16 @@ public class ReservationUtilities implements BasicReservationUtilities {
     }
 
     @Override
-    public FixedPeriod getDates(final Client c) {
+    public FixedPeriod getDates(final Client c, ModifiableStay stay) {
         FixedPeriod period = null;
-        final String query = "SELECT Soggiorno.dataPartenza, Soggiorno.dataArrivo, Soggiorno.codStato "
+        final String query = "SELECT Soggiorno.dataPartenza, Soggiorno.dataArrivo, Soggiorno.stato "
                 + "FROM Soggiorno  " 
                 + "WHERE codCliente = ?";
         try {
             final ResultSet rs = manager.prepareQuery(query).string(1, c.getDocument()).selectPrepared();
             if (rs.next()) {
                 period = FixedPeriod.of(QueryManager.toLocalDate(rs.getString(2)), QueryManager.toLocalDate(rs.getString(1)));
+                stay.setState(rs.getBoolean(3) ? StayState.ACTIVE : StayState.INACTIVE);
             }
             rs.close();
             manager.close();
