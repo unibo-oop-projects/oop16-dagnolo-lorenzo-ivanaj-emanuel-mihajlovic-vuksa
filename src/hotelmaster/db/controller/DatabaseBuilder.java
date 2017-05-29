@@ -26,7 +26,7 @@ public class DatabaseBuilder {
         final String room = "CREATE TABLE Camera (numero  INTEGER NOT NULL,"
                                                + "piano   INTEGER NOT NULL," 
                                                + "codTipo INTEGER NOT NULL,"
-                                               + "FOREIGN KEY (codTipo) REFERENCES TipoCamera (idTipo) ON DELETE NO ACTION," 
+                                               + "FOREIGN KEY (codTipo) REFERENCES TipoCamera (idTipoCamera) ON DELETE NO ACTION," 
                                                + "PRIMARY KEY (numero, piano))";
         this.create(room);
     }
