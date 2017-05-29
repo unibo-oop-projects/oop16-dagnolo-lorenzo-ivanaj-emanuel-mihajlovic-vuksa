@@ -1,5 +1,7 @@
-package hotelmaster.database.admin;
+package hotelmaster.database.factory;
 
+import hotelmaster.database.admin.PriceUtilities;
+import hotelmaster.database.admin.Rooms;
 import hotelmaster.database.secretary.ModifiableReservation;
 import hotelmaster.database.secretary.Reservation;
 import hotelmaster.database.utilities.BasicReservationUtilities;
