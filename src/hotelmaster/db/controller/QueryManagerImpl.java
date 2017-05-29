@@ -153,5 +153,14 @@ public class QueryManagerImpl implements QueryManager {
         }
 
     }
+    /**
+     * 
+     * @param date
+     * @return
+     */
+    static LocalDate toLocalDate(final String date) {
+        final LocalDate dt = LocalDate.parse(date, DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+        return dt;
+    }
 
 }

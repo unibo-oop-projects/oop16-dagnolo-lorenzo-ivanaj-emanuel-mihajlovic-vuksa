@@ -5,6 +5,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 /**
  * Manages the interaction with the database when working with data.
@@ -110,6 +111,20 @@ public interface QueryManager {
      */
     void close();
 
-    void createTable(String query);
+    /**
+     * Converts a string to a LocalDate, according to a format pattern.
+     * 
+     * @param date
+     *            the date to be converted
+     * @return the {@link LocalDate}
+     */
+    static LocalDate toLocalDate(final String date) {
+        return LocalDate.parse(date, DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+    }
+    /**
+     * Performs a CREATE TABLE query on the database.
+     * @param query the query to be executed.
+     */
+    void createTable(String query);;
 
 }

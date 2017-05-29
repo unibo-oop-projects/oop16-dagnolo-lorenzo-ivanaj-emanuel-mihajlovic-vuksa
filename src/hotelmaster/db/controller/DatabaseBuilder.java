@@ -10,6 +10,10 @@ public class DatabaseBuilder {
         this.manager = new QueryManagerImpl();
     }
 
+    private void create(final String query) {
+        manager.createQuery().createTable(query);
+    }
+
     private void createAccountTable() {
         String account = "CREATE TABLE Account (idAccount INTEGER PRIMARY KEY, " 
                                             + "tipo BOOLEAN NOT NULL, "
@@ -49,9 +53,7 @@ public class DatabaseBuilder {
         this.create(stayExtra);
     }
 
-    private void create(final String query) {
-        manager.createQuery().createTable(query);
-    }
+
 
     private void createRoomTypeTable() {
         final String roomType = "CREATE TABLE TipoCamera (idTipo  INTEGER NOT NULL, "
