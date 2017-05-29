@@ -15,8 +15,8 @@ import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Ordering;
 import com.google.common.collect.TreeMultimap;
 
-import hotelmaster.database.admin.DataFactory;
-import hotelmaster.database.admin.DatabaseFactory;
+import hotelmaster.database.factory.DataFactory;
+import hotelmaster.database.factory.DatabaseFactory;
 import hotelmaster.database.utilities.DocumentUtilities;
 import hotelmaster.pricing.PriceCollection;
 import hotelmaster.pricing.PriceDescriber;
@@ -33,7 +33,6 @@ import hotelmaster.utility.collections.TriggeringOperation;
  */
 public class HotelImpl implements ModifiableHotel {
 
-    private static final ModifiableHotel SINGLETON = new HotelImpl();
     private PriceCollection prices;
     private RoomCollection rooms;
     private StayCollection stays;
@@ -43,13 +42,15 @@ public class HotelImpl implements ModifiableHotel {
     private final Map<Integer, Integer> floors;
     private final TreeMultimap<Integer, Integer> floorGaps;
 
-    private final DataFactory data;
+    private DataFactory data;
+
+    static class SingletonHolder {
+        private static final HotelImpl SINGLETON = new HotelImpl();
+    }
 
     HotelImpl() {
-        this.data = new DatabaseFactory();
         this.floors = new HashMap<>();
         this.floorGaps = TreeMultimap.create(Ordering.natural(), Ordering.natural());
-        this.loadData();
     }
 
     private void loadData() {
@@ -165,13 +166,25 @@ public class HotelImpl implements ModifiableHotel {
         return this.data;
     }
 
+    @Override
+    public void setDataSource(final DataFactory data) throws IllegalStateException {
+        if (this.data != null) {
+            throw new IllegalStateException("Data source is already set");
+        }
+        this.data = data;
+        this.loadData();
+    }
+
     /**
      * Returns the singleton instance of Hotel.
      * 
      * @return the singleton
      */
     protected static ModifiableHotel instance() {
-        return SINGLETON;
+        if (SingletonHolder.SINGLETON.data == null) {
+            SingletonHolder.SINGLETON.setDataSource(new DatabaseFactory());
+        }
+        return SingletonHolder.SINGLETON;
     }
 
     private Optional<Room> highestRoomOnFloor(final int floor) {

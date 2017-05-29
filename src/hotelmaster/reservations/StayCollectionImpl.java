@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.Set;
 
+import hotelmaster.exceptions.GuestException;
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.pricing.StayTypePriceDescriber;
 import hotelmaster.structure.ModifiableHotel;
@@ -21,10 +22,15 @@ public class StayCollectionImpl implements StayCollection {
     private final Set<Stay> stays;
 
     StayCollectionImpl() {
-        final TriggeringSet<Stay> temporary = TriggeringSet.create();
-        // TODO: load stays
-        temporary.addTrigger(Trigger.create(TriggeringOperation.ADD,
-                (stay) -> ModifiableHotel.instance().getData().getReservation().registerStay(stay)));
+        final TriggeringSet<Stay> temporary = TriggeringSet
+                .from(ModifiableHotel.instance().getData().getReservations().loadStays());
+        temporary.addTrigger(Trigger.create(TriggeringOperation.ADD, (stay) -> {
+            try {
+                ModifiableHotel.instance().getData().getReservation().registerStay(stay);
+            } catch (GuestException e) {
+                e.printStackTrace();
+            }
+        }));
         temporary.addTrigger(Trigger.create(TriggeringOperation.REMOVE, (stay) -> {
             if (stay.getState() == StayState.ACTIVE) {
                 ModifiableHotel.instance().getData().getReservation().closeStay(stay);

@@ -1,6 +1,7 @@
 package hotelmaster.structure;
 
 import hotelmaster.exceptions.MissingEntityException;
+import hotelmaster.exceptions.PriceDescriberRemovalException;
 import hotelmaster.exceptions.RoomRemovalException;
 import hotelmaster.pricing.PriceDescriber;
 
@@ -41,9 +42,13 @@ public interface HotelManager {
      *            the type of the PriceDescriber to be added
      * @param priceDescriber
      *            the priceDescriber already present in the hotel
-     * @return whether the operation failed or succeeded
+     * @return true if the collection has been modified, false if the price
+     *         didn't exist
+     * 
+     * @throws PriceDescriberRemovalException
+     *             the price is in use
      */
-    <T extends PriceDescriber> boolean removePriceDescriber(T priceDescriber);
+    <T extends PriceDescriber> boolean removePriceDescriber(T priceDescriber) throws PriceDescriberRemovalException;
 
     /**
      * Adds a certain amount of top floors to the hotel.

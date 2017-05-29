@@ -3,6 +3,7 @@ package hotelmaster.structure;
 import java.util.Map;
 import java.util.Set;
 
+import hotelmaster.database.factory.DataFactory;
 import hotelmaster.pricing.PriceDescriber;
 import hotelmaster.reservations.Client;
 import hotelmaster.reservations.DocumentType;
@@ -73,6 +74,16 @@ public interface Hotel {
      * @return the unmodifiable set of clients
      */
     Set<Client> getClientView();
+
+    /**
+     * Sets the hotel's data source to a given {@link DataFactory}.
+     * 
+     * @param data
+     *            the data factory
+     * @throws IllegalStateException
+     *             the hotel is already in use
+     */
+    void setDataSource(DataFactory data) throws IllegalStateException;
 
     /**
      * Returns the singleton instance of the hotel, accordingly loaded.

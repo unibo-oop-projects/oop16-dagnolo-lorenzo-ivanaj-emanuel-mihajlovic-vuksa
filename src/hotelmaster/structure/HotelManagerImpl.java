@@ -6,11 +6,11 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import hotelmaster.exceptions.MissingEntityException;
+import hotelmaster.exceptions.PriceDescriberRemovalException;
 import hotelmaster.exceptions.RoomRemovalException;
 import hotelmaster.pricing.PersonPriceDescriber;
 import hotelmaster.pricing.PriceDescriber;
@@ -28,13 +28,11 @@ public class HotelManagerImpl implements HotelManager {
     // map which contains the logic for whether a price can be removed
     private static final Map<Class<? extends PriceDescriber>, Function<PriceDescriber, Boolean>> PRICE_IN_USE = new HashMap<>();
     // map which contains the logic for removing a price
-    private static final Map<Class<? extends PriceDescriber>, Consumer<PriceDescriber>> PRICE_REMOVAL = new HashMap<>();
+    private static final Map<Class<? extends PriceDescriber>, Function<PriceDescriber, Boolean>> PRICE_REMOVAL = new HashMap<>();
 
     static {
-        // loading is done in a static block in order to avoid race conditions
-        // and synchronized blocks
         PRICE_IN_USE.put(RoomExtraPriceDescriber.class, roomExtra -> Hotel.instance().getRoomView().stream()
-                .anyMatch(room -> (room.getExtrasView().contains(roomExtra) && !room.hasOccupations())));
+                .anyMatch(room -> (room.getExtrasView().contains(roomExtra) && room.hasOccupations())));
         PRICE_IN_USE.put(RoomTypePriceDescriber.class,
                 roomType -> Hotel.instance().getRoomView().stream().anyMatch(room -> room.getType().equals(roomType)));
         PRICE_IN_USE.put(StayExtraPriceDescriber.class, stayExtra -> Hotel.instance().getStayView().stream()
@@ -51,7 +49,7 @@ public class HotelManagerImpl implements HotelManager {
                     .filter(room -> room.getExtrasView().contains(roomExtra)).collect(Collectors.toList())) {
                 ModifiableHotel.instance().getRooms().removeExtra(room, (RoomExtraPriceDescriber) roomExtra);
             }
-            ModifiableHotel.instance().getPriceManager().remove(roomExtra);
+            return ModifiableHotel.instance().getPriceManager().remove(roomExtra);
         });
         PRICE_REMOVAL.put(RoomTypePriceDescriber.class,
                 roomType -> ModifiableHotel.instance().getPriceManager().remove(roomType));
@@ -89,12 +87,12 @@ public class HotelManagerImpl implements HotelManager {
     }
 
     @Override
-    public <T extends PriceDescriber> boolean removePriceDescriber(final T priceDescriber) {
+    public <T extends PriceDescriber> boolean removePriceDescriber(final T priceDescriber)
+            throws PriceDescriberRemovalException {
         if (PRICE_IN_USE.get(instanceToType(priceDescriber)).apply(priceDescriber)) {
-            PRICE_REMOVAL.get(instanceToType(priceDescriber)).accept(priceDescriber);
-            return true;
+            throw new PriceDescriberRemovalException();
         }
-        return false;
+        return PRICE_REMOVAL.get(instanceToType(priceDescriber)).apply(priceDescriber);
     }
 
     @Override
@@ -118,7 +116,7 @@ public class HotelManagerImpl implements HotelManager {
     @Override
     public int removeFloors(final int amount) throws RoomRemovalException {
         int toRemove = amount;
-        // gets the rooms on the last floor and checks if they have any stays
+        // gets the rooms on the floors to remove and checks if they have any stays
         while (toRemove > 0) {
             final int floorToRemove = Hotel.instance().getFloorView().size() - toRemove;
             if (Hotel.instance().getRoomView().stream()
