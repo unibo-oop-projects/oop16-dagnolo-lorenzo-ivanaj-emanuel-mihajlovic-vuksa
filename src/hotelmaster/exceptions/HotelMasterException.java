@@ -15,7 +15,6 @@ public class HotelMasterException extends Exception {
      */
     public HotelMasterException() {
         super();
-        // TODO Auto-generated constructor stub
     }
 
     /**
@@ -27,7 +26,6 @@ public class HotelMasterException extends Exception {
      */
     public HotelMasterException(final String arg0, final Throwable arg1) {
         super(arg0, arg1);
-        // TODO Auto-generated constructor stub
     }
 
     /**
@@ -37,7 +35,6 @@ public class HotelMasterException extends Exception {
      */
     public HotelMasterException(final String arg0) {
         super(arg0);
-        // TODO Auto-generated constructor stub
     }
 
     /**
@@ -47,7 +44,6 @@ public class HotelMasterException extends Exception {
      */
     public HotelMasterException(final Throwable arg0) {
         super(arg0);
-        // TODO Auto-generated constructor stub
     }
 
 }
