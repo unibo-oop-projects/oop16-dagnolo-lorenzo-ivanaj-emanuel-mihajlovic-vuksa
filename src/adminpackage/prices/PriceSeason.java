@@ -30,7 +30,10 @@ public class PriceSeason extends PriceOperation {
     }
 
     @Override
-    public void sendPrice(final Double price, final String name) {
+    public void sendPrice(final Double price, final String name) throws IllegalArgumentException {
+        if (price <= 0) {
+            throw new IllegalArgumentException();
+        }
         Optional<SeasonPriceDescriber> opt = Hotel.instance().getPriceView(SeasonPriceDescriber.class).stream()
                 .filter(type -> type.getDescription().equals(name)).findFirst();
         HotelManager.create().setPriceDescriber(opt.get(), price);

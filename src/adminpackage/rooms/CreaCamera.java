@@ -17,7 +17,7 @@ import javax.swing.JTextField;
 
 import adminpackage.mainview.Crea;
 import adminpackage.mainview.Scelte;
-//CHECKSTYLE:OFF
+//CHECKSTYLE:OFF: MagicNumber
 
 /**
  * 
@@ -80,6 +80,7 @@ public class CreaCamera {
             } else {
                 int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare?", "Conferma", JOptionPane.YES_OPTION);
                 if (risp == JOptionPane.YES_OPTION) {
+                    try{
                     this.rispostaCamere = this.numeroCamere.getText();
                     this.rispCamere = Integer.parseInt(this.rispostaCamere);
                     this.rispostaPiani = this.numeroPiani.getText();
@@ -87,17 +88,17 @@ public class CreaCamera {
                     new AggiuntaInterni(this.rispCamere, this.rispPiani);
                     this.frame.setVisible(false);
                     this.frame.dispose();
+                    }catch(NumberFormatException e){
+                        JOptionPane.showMessageDialog(frame, "Opsss, qualcosa e andato storto, riprova per favore",
+                                "Errore login", JOptionPane.ERROR_MESSAGE);
+                    }
                 }
             }
         });
         this.indietro.addActionListener(b -> {
-            int risp = JOptionPane.showConfirmDialog(this.frame, "Sei sicuro di volere tornare indietro?", "Uscita",
-                    JOptionPane.YES_OPTION);
-            if (risp == JOptionPane.YES_OPTION) {
-                this.frame.setVisible(false);
-                this.frame.dispose();
-                new Crea();
-            }
+            this.frame.setVisible(false);
+            this.frame.dispose();
+            new Crea();
         });
 
         this.esci.addActionListener(c -> {

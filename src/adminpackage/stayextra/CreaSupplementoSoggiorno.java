@@ -24,7 +24,7 @@ import adminpackage.mainview.Scelte;
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.structure.HotelManager;
 
-//CHECKSTYLE:OFF
+//CHECKSTYLE:OFF: MagicNumber
 /**
  * 
  * here the admin can create a specific stay extra.
@@ -115,10 +115,15 @@ public class CreaSupplementoSoggiorno {
                 int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare?", "Tornare indietro",
                         JOptionPane.YES_OPTION);
                 if (risp == JOptionPane.YES_OPTION) {
-                    this.supplemento = this.textDescrizione.getText();
-                    this.prezzo = Double.parseDouble(this.textPrezzo.getText());
-                    HotelManager.create().addPriceDescriber(
-                            new StayExtraPriceDescriber(this.supplemento, this.prezzo, this.aPersona.isSelected()));
+                    try {
+                        this.supplemento = this.textDescrizione.getText();
+                        this.prezzo = Double.parseDouble(this.textPrezzo.getText());
+                        HotelManager.create().addPriceDescriber(
+                                new StayExtraPriceDescriber(this.supplemento, this.prezzo, this.aPersona.isSelected()));
+                    } catch (Exception e) {
+                        JOptionPane.showMessageDialog(frame, "Qualcosa e andato storto, riprova per favore", "Errore",
+                                JOptionPane.ERROR_MESSAGE);
+                    }
                 }
             }
         });

@@ -3,6 +3,7 @@ package adminpackage.stayextra;
 import java.util.Optional;
 
 import adminpackage.template.DeleteOperation;
+import hotelmaster.exceptions.PriceDescriberRemovalException;
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.structure.Hotel;
 import hotelmaster.structure.HotelManager;
@@ -32,10 +33,9 @@ public class CancellaSupplementoSoggiorno extends DeleteOperation {
     }
 
     @Override
-    public void sendData() {
+    public void sendData() throws PriceDescriberRemovalException {
         Optional<StayExtraPriceDescriber> opt = Hotel.instance().getPriceView(StayExtraPriceDescriber.class).stream()
                 .filter(stay -> stay.getDescription().equals(this.getElementoScelto())).findFirst();
         HotelManager.create().removePriceDescriber(opt.get());
-        System.out.println(this.getElementoScelto());
     }
 }

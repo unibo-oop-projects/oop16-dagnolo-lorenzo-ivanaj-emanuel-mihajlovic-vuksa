@@ -25,7 +25,7 @@ import adminpackage.mainview.Scelte;
 import hotelmaster.database.login.LoginManager;
 import hotelmaster.database.login.LoginManagerImpl;
 
-//CHECKSTYLE:OFF
+//CHECKSTYLE:OFF: MagicNumber
 /**
  * Here the admin can change his password
  */

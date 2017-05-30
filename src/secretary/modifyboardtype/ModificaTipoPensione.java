@@ -4,17 +4,17 @@ import secretary.documentamplate.DocumentTemplate;
 
 /**
  * 
- * emanu.
+ * Modify board type.
  *
  */
 public class ModificaTipoPensione extends DocumentTemplate {
     /**
      * 
      * @param testo
+     *            is the text of label
      */
     public ModificaTipoPensione(final String testo) {
         super(testo);
-        // TODO Auto-generated constructor stub
     }
 
     @Override

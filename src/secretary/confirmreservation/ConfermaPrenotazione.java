@@ -1,24 +1,25 @@
 package secretary.confirmreservation;
 
-import secretary.VisualizzazioneCamerePrenotate;
 import secretary.documentamplate.DocumentTemplate;
 
+//CHECKSTYLE:OFF
 /**
  * 
- * emanu.
+ * the secretary confirm a specific reservation.
  *
  */
 public class ConfermaPrenotazione extends DocumentTemplate {
     /**
      * 
      * @param testo
+     *            is the text of label
      */
     public ConfermaPrenotazione(final String testo) {
         super(testo);
     }
 
     @Override
-    public void nextOperations(String documento) {
-        new VisualizzazioneCamerePrenotate();
+    public void nextOperations(final String documento) {
+        new ViewReservation(documento);
     }
 }

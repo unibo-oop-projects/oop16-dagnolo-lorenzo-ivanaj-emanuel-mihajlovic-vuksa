@@ -4,7 +4,7 @@ import adminpackage.template.DeleteOperation;
 import hotelmaster.database.admin.AccountManager;
 import hotelmaster.database.admin.AccountManagerImpl;
 
-//CHESTYLE:OFF
+//CHECKSTYLE:OFF: MagicNumber
 /**
  * 
  * here, admin, will choose an account to delete.

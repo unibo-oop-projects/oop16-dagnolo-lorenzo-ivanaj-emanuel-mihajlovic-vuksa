@@ -3,6 +3,7 @@ package secretary.confirmreservation;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.Image;
 import java.awt.Toolkit;
 
@@ -34,7 +35,8 @@ public class ViewReservation {
     private JButton conferma;
     private JButton esci;
     private String doc;
-
+    private Font font;
+    // CHECKSTYLE:OFF: MagicNumber
     /**
      * Show all rooms that a person has reserved.
      * 
@@ -55,9 +57,11 @@ public class ViewReservation {
         for (Occupation occupazione : Hotel.instance().getStayView().stream()
                 .filter(stay -> stay.getClient().getDocument().equals(this.doc)).findFirst().get()
                 .getOccupationsView()) {
-            this.panel.add(new JLabel(occupazione.getRoom().getID().getFullID()));
+            JLabel label = new JLabel(occupazione.getRoom().getID().getFullID());
+            label.setFont(this.font);
+            this.panel.add(label);
         }
-
+        this.font = new Font("Baskerville", Font.HANGING_BASELINE, 30);
         this.ok = new ImageIcon(this.getClass().getResource("/icons/ok.png")).getImage();
         this.exitIcon = new ImageIcon(this.getClass().getResource("/icons/exit.png")).getImage();
         this.conferma = new JButton("");

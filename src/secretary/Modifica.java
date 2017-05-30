@@ -11,13 +11,11 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JFrame;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 import secretary.closereservation.ConfirmCloseReservation;
 import secretary.confirmreservation.ConfermaPrenotazione;
 import secretary.entryday.ModificaDataIngresso;
-import secretary.exitdate.ModificaDurataSoggiorno;
 import secretary.exitdate.NewData;
 import secretary.mainview.SceltaOpzione;
 import secretary.modifyboardtype.ModifyBoardType;
@@ -25,9 +23,10 @@ import secretary.modifypassword.ModificaPassword;
 import secretary.modifypersonsinroom.AddRemovePerson;
 import secretary.staysupplement.AddStaySupplement;
 
+//CHECKSTYLE:OFF
 /**
  * 
- * emanu.
+ * Here, the secretary can modify something using the checkbox.
  *
  */
 public class Modifica {
@@ -44,7 +43,6 @@ public class Modifica {
     private JCheckBox checkRemoveInRoom;
     private JCheckBox checkChiudiPrenotazione;
     private JCheckBox checkAddSoggiorno;
-    private JCheckBox checkRemoveSoggiorno;
     private JButton indietro;
     private JButton ok;
     private Image backIcon;

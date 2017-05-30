@@ -27,7 +27,7 @@ import secretary.mainview.SceltaOpzione;
 
 /**
  * 
- * emanu Here, the secretary, will put the number of a specific document
+ * Here, the secretary, will put the number of a specific document.
  *
  */
 public abstract class DocumentTemplate {
@@ -46,6 +46,7 @@ public abstract class DocumentTemplate {
     private Image backIcon;
     private GridBagConstraints grid;
 
+    // CHECKSTYLE:OFF: MagicNumber
     /**
      * when the secretary insert the number of document, if that document exist,
      * then will open a new frame.
@@ -55,7 +56,7 @@ public abstract class DocumentTemplate {
     /**
      * 
      * @param testo
-     *            testo is the text of the frame
+     *            is the text of the frame
      */
     public DocumentTemplate(final String testo) {
         this.frame = new JFrame(testo);

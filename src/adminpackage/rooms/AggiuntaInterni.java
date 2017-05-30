@@ -23,7 +23,7 @@ import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.structure.Hotel;
 import hotelmaster.structure.RoomTemplate;
 
-//CHECKSTYLE:OFF
+//CHECKSTYLE:OFF: MagicNumber
 /**
  * 
  * here the admin can add extra component in room

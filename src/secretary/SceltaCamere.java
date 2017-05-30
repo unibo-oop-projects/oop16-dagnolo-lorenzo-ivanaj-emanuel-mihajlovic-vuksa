@@ -26,13 +26,11 @@ import hotelmaster.structure.Room;
 import secretary.mainview.SceltaOpzione;
 
 /**
- * In alto abbiamo i filtri che in base al numero delle persone, le camere,
- * vengono aggiornate. Cliccando sopra una camera, appare una JOption, che ti
- * avvisa se vuoi registrare/prenotare quella camera
+ * 
+ * here the secretary will choose the room/rooms that will be occupied.
+ *
  */
-
 public class SceltaCamere {
-
     private JFrame frame;
     private JFrame frameReg;
     private List<JButton> button;
@@ -70,43 +68,25 @@ public class SceltaCamere {
         this.pannelloFiltri.setPreferredSize(new Dimension(0, 40));
         this.pannelloFiltri.setBackground(Color.CYAN);
         this.pannelloBottoni = new JPanel(new GridLayout(15, 10));
-
-        /*
-         * int maxpersone = Hotel.instance().getRoomView().stream() .filter(room
-         * -> room.getOccupationsView().stream() .allMatch(occ ->
-         * occ.getStay().getDates().overlaps(staybuilder.getDates()))) .map(room
-         * -> room.getType().getMaxPeople()).max(Integer::max).get(); for
-         * (PersonPriceDescriber person :
-         * Hotel.instance().getPriceView(PersonPriceDescriber.class)) {
-         * person.getDescription(); }
-         */
         this.stanzeselezionate = new HashMap<>();
         this.filtri = new JCheckBox("Utilizza filtri");
         this.filtri.addActionListener(e -> {
             new Filtri(this);
         });
-        this.maxPersone = new JLabel("Numero persone");
-        this.combo = new JComboBox<>();
-        this.combo.addActionListener(e -> {
-
-        });
-        this.southPanel = new JPanel();
-        this.str = new Integer[] { 0, 1, 2, 3, 4, 5, 6 };
-        button = new ArrayList<>(); /*
-                                     * Set<Room> camereSelezionate = new
-                                     * HashSet<>(); for (final Room stanza :
-                                     * Hotel.instance().getRoomView()) { JButton
-                                     * b = new
-                                     * JButton(stanza.getID().getFullID());
-                                     * button.add(b); if
-                                     * (stanza.getOccupationsView().isEmpty()) {
-                                     * b.addActionListener(a -> {
-                                     * b.setBackground(Color.RED);
-                                     * camereSelezionate.add(stanza);
-                                     * b.setBackground(Color.GREEN); }); } else
-                                     * { b.setBackground(Color.RED); }
-                                     * this.pannelloBottoni.add(b); }
-                                     */
+        /*
+         * this.maxPersone = new JLabel("Numero persone"); this.combo = new
+         * JComboBox<>(); this.combo.addActionListener(e -> {
+         * 
+         * }); this.southPanel = new JPanel(); this.str = new Integer[] { 0, 1,
+         * 2, 3, 4, 5, 6 }; button = new ArrayList<>(); /* Set<Room>
+         * camereSelezionate = new HashSet<>(); for (final Room stanza :
+         * Hotel.instance().getRoomView()) { JButton b = new
+         * JButton(stanza.getID().getFullID()); button.add(b); if
+         * (stanza.getOccupationsView().isEmpty()) { b.addActionListener(a -> {
+         * b.setBackground(Color.RED); camereSelezionate.add(stanza);
+         * b.setBackground(Color.GREEN); }); } else {
+         * b.setBackground(Color.RED); } this.pannelloBottoni.add(b); }
+         */
         this.esci = new JButton("Esci");
         this.indietro = new JButton("Indietro");
         this.esci.addActionListener(b -> {
@@ -114,7 +94,6 @@ public class SceltaCamere {
                     JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
                 this.frame.setVisible(false);
-                // d = new frameCamere();
                 this.log = new LogIn();
             }
         });
@@ -140,10 +119,15 @@ public class SceltaCamere {
     /**
      * 
      * @param tipo
+     *            is type of room
      * @param suppl
+     *            is the supplement
      * @param persone
+     *            is the number of persons
      */
-    public void setFilters(Optional<String> tipo, List<String> suppl, Map<PersonPriceDescriber, Integer> persone) {
+
+    public void setFilters(final Optional<String> tipo, final List<String> suppl,
+            final Map<PersonPriceDescriber, Integer> persone) {
         this.pannelloBottoni.removeAll();
         List<Room> stanze = Hotel.instance().getRoomView().stream()
                 .filter(room -> room.isOccupiedOn(staybuilder.getDates().get())
@@ -158,7 +142,6 @@ public class SceltaCamere {
             b.setBackground(Color.GREEN);
             b.addActionListener(a -> {
                 if (this.stanzeselezionate.keySet().contains(stanza)) {
-                    /* la stanza è già selezionata */
                     this.stanzeselezionate.remove(stanza);
                 } else {
                     int risp = JOptionPane.showConfirmDialog(this.frame,
@@ -172,9 +155,5 @@ public class SceltaCamere {
             });
             this.pannelloBottoni.add(b);
         }
-    }
-
-    public static void main(final String[] args) {
-        new SceltaCamere(null);
     }
 }

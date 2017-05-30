@@ -26,7 +26,7 @@ import hotelmaster.database.utilities.StatisticUtilities;
 import hotelmaster.database.utilities.StatisticUtilitiesImpl;
 import hotelmaster.utility.time.FixedPeriod;
 
-//CHECKSTYLE:OFF
+//CHECKSTYLE:OFF: MagicNumber
 /**
  * 
  * Statistics for admin.
@@ -57,7 +57,7 @@ public class Statistica {
     private Image okIcon;
     private Image exitIcon;
     private JPanel labelPanel;
-    private Integer valoreTotale;
+    private Double valoreTotale;
     private final StatisticUtilities staticsDay;
     private FixedPeriod fp;
     private JLabel labelTotale;
@@ -78,6 +78,7 @@ public class Statistica {
         this.labelPanel = new JPanel();
         this.labelPanel.setBackground(Color.CYAN);
         this.southPanel = new JPanel();
+        this.southPanel.setBackground(Color.cyan);
         this.labelPanel.setVisible(false);
         Font font = new Font("Baskerville", Font.HANGING_BASELINE, 90);
         this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -116,11 +117,9 @@ public class Statistica {
                 this.fp = FixedPeriod.of(this.localDa, this.localA);
                 this.valoreTotale = this.staticsDay.getTotalEarnings(this.fp);
                 this.labelPanel.setVisible(true);
-                System.out.println(this.valoreTotale);
-                this.labelTotale = new JLabel(Integer.toString(this.valoreTotale) + " €");
+                this.labelTotale = new JLabel(Double.toString(this.valoreTotale) + " €");
                 this.labelTotale.setFont(font);
                 this.labelPanel.add(this.labelTotale);
-
             } catch (IllegalArgumentException e1) {
                 JOptionPane.showMessageDialog(this.frame, "Errore inserimento data", "Errore data",
                         JOptionPane.ERROR_MESSAGE);

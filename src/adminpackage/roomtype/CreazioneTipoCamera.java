@@ -21,7 +21,7 @@ import adminpackage.mainview.Crea;
 import hotelmaster.pricing.RoomTypePriceDescriber;
 import hotelmaster.structure.HotelManager;
 
-//CHECKSTYLE:OFF
+//CHECKSTYLE:OFF: MagicNumber
 /**
  * 
  * here the admin can create a specific room type.
@@ -128,10 +128,15 @@ public class CreazioneTipoCamera {
                                         + " a prezzo " + this.textPrezzo.getText() + " ?",
                                 "Uscita", JOptionPane.YES_OPTION);
                 if (risp == JOptionPane.YES_OPTION) {
+                    try{
                     this.rispTipo = this.textDescrizione.getText();
                     this.prezzoTipo = Double.parseDouble(this.textPrezzo.getText());
                     this.prezzoPersonaMancante = Double.parseDouble(this.textPrezzoPersoneMancanti.getText());
                     this.numeroMaxPersone = Integer.parseInt(this.textNumeroMaxPersone.getText());
+                    }catch(NumberFormatException e){
+                        JOptionPane.showMessageDialog(frame, "Qualcosa è andato storto, riprova per favore",
+                                "Errore creazione creazione tipo camera", JOptionPane.ERROR_MESSAGE);
+                    }
                     boolean val = HotelManager.create().addPriceDescriber(new RoomTypePriceDescriber(this.rispTipo,
                             (this.prezzoTipo), (this.prezzoPersonaMancante), this.numeroMaxPersone));
                     if (val) {

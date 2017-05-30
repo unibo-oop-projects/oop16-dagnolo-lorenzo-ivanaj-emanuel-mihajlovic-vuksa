@@ -30,7 +30,7 @@ import hotelmaster.pricing.SeasonPriceDescriber;
 import hotelmaster.structure.HotelManager;
 import hotelmaster.utility.time.FixedPeriod;
 
-//CHECKSTYLE:OFF
+//CHECKSTYLE:OFF: MagicNumber
 /**
  * 
  * here the admin can create a specific season.
@@ -150,22 +150,31 @@ public class CreaStagione {
         this.esci = new JButton("");
         this.esci.setIcon(new ImageIcon(this.exit));
         this.crea.addActionListener(e -> {
+            if (Integer.parseInt(this.textPrezzo.getText().toString()) <= 0) {
+                JOptionPane.showMessageDialog(this.frame, "Inserisci un prezzo maggiore di zero", "Errore inserimento",
+                        JOptionPane.ERROR_MESSAGE);
+            }
             int risp = JOptionPane.showConfirmDialog(this.frame,
                     "Sei sicuro di voler confermare la creazione di " + this.textDescrizione.getText() + " ?",
                     "Conferma", JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
-                this.rispggIn = Integer.parseInt(this.dataGgInizio.format(this.dateStart.getDate()));
-                this.rispmmIn = Integer.parseInt(this.dataMmInizio.format(this.dateStart.getDate()));
-                this.rispaaIn = Integer.parseInt(this.dataAaInizio.format(this.dateStart.getDate()));
-                this.rispggFi = Integer.parseInt(this.dataGgFine.format(this.dateEnd.getDate()));
-                this.rispmmFi = Integer.parseInt(this.dataMmFine.format(this.dateEnd.getDate()));
-                this.rispaaFi = Integer.parseInt(this.dataAaFine.format(this.dateEnd.getDate()));
-                this.ing = LocalDate.of(this.rispaaIn, Month.of(this.rispmmIn), this.rispggIn);
-                this.ex = LocalDate.of(this.rispaaFi, Month.of(this.rispmmFi), this.rispggFi);
-                this.risp = this.textDescrizione.getText().toString();
-                this.rispPrezzo = Double.parseDouble(this.textPrezzo.getText().toString());
-                HotelManager.create().addPriceDescriber(
-                        new SeasonPriceDescriber(this.risp, this.rispPrezzo, FixedPeriod.of(this.ing, this.ex)));
+                try {
+                    this.rispggIn = Integer.parseInt(this.dataGgInizio.format(this.dateStart.getDate()));
+                    this.rispmmIn = Integer.parseInt(this.dataMmInizio.format(this.dateStart.getDate()));
+                    this.rispaaIn = Integer.parseInt(this.dataAaInizio.format(this.dateStart.getDate()));
+                    this.rispggFi = Integer.parseInt(this.dataGgFine.format(this.dateEnd.getDate()));
+                    this.rispmmFi = Integer.parseInt(this.dataMmFine.format(this.dateEnd.getDate()));
+                    this.rispaaFi = Integer.parseInt(this.dataAaFine.format(this.dateEnd.getDate()));
+                    this.ing = LocalDate.of(this.rispaaIn, Month.of(this.rispmmIn), this.rispggIn);
+                    this.ex = LocalDate.of(this.rispaaFi, Month.of(this.rispmmFi), this.rispggFi);
+                    this.risp = this.textDescrizione.getText().toString();
+                    this.rispPrezzo = Double.parseDouble(this.textPrezzo.getText().toString());
+                    HotelManager.create().addPriceDescriber(
+                            new SeasonPriceDescriber(this.risp, this.rispPrezzo, FixedPeriod.of(this.ing, this.ex)));
+                } catch (Exception e1) {
+                    JOptionPane.showMessageDialog(this.frame, "Qualcosa e andato storto, riprova per favore", "Errore",
+                            JOptionPane.ERROR_MESSAGE);
+                }
             }
         });
         this.cancella.addActionListener(e -> {

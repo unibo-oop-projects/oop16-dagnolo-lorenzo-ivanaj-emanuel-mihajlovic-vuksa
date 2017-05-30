@@ -3,6 +3,7 @@ package adminpackage.roomtype;
 import java.util.Optional;
 
 import adminpackage.template.DeleteOperation;
+import hotelmaster.exceptions.PriceDescriberRemovalException;
 import hotelmaster.pricing.RoomTypePriceDescriber;
 import hotelmaster.structure.Hotel;
 import hotelmaster.structure.HotelManager;
@@ -33,7 +34,7 @@ public class CancellaTipoCamera extends DeleteOperation {
     }
 
     @Override
-    public void sendData() {
+    public void sendData() throws PriceDescriberRemovalException {
         Optional<RoomTypePriceDescriber> opt = Hotel.instance().getPriceView(RoomTypePriceDescriber.class).stream()
                 .filter(stay -> stay.getDescription().equals(this.getElementoScelto())).findFirst();
         HotelManager.create().removePriceDescriber(opt.get());

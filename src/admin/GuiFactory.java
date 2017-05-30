@@ -4,6 +4,7 @@ import java.awt.Color;
 
 import javax.swing.JButton;
 
+//CHECKSTYLE:OFF: MagicNumber
 /**
  * 
  * emanu Modify the button, cyan color and setting a text.
