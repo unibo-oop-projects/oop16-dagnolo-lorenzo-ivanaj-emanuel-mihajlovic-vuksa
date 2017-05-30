@@ -89,7 +89,7 @@ public interface QueryManager {
      *            the query to be executed
      * @return the class itself
      */
-    QueryManager prepareQuery(String query) throws SQLException;
+    QueryManager prepareQuery(String query);
 
     /**
      * Create the Statement.
@@ -121,10 +121,13 @@ public interface QueryManager {
     static LocalDate toLocalDate(final String date) {
         return LocalDate.parse(date, DateTimeFormatter.ofPattern("yyyy-MM-dd"));
     }
+
     /**
      * Performs a CREATE TABLE query on the database.
-     * @param query the query to be executed.
+     * 
+     * @param query
+     *            the query to be executed.
      */
-    void createTable(String query);;
+    void createTable(String query);
 
 }

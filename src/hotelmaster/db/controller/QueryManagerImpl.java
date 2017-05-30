@@ -5,7 +5,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
@@ -116,7 +115,7 @@ public class QueryManagerImpl implements QueryManager {
     }
 
     @Override
-    public QueryManager prepareQuery(final String query) throws SQLException {
+    public QueryManager prepareQuery(final String query) {
         try {
             this.pstmt = this.conn.prepareStatement(query);
         } catch (SQLException e) {
@@ -139,7 +138,6 @@ public class QueryManagerImpl implements QueryManager {
     public void delete() throws SQLException {
         this.pstmt.execute();
         this.pstmt.close();
-
     }
 
     @Override
@@ -152,15 +150,6 @@ public class QueryManagerImpl implements QueryManager {
             e.printStackTrace();
         }
 
-    }
-    /**
-     * 
-     * @param date
-     * @return
-     */
-    static LocalDate toLocalDate(final String date) {
-        final LocalDate dt = LocalDate.parse(date, DateTimeFormatter.ofPattern("yyyy-MM-dd"));
-        return dt;
     }
 
 }
