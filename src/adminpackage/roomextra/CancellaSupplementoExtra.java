@@ -3,6 +3,7 @@ package adminpackage.roomextra;
 import java.util.Optional;
 
 import adminpackage.template.DeleteOperation;
+import hotelmaster.exceptions.PriceDescriberRemovalException;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.structure.Hotel;
 import hotelmaster.structure.HotelManager;
@@ -35,7 +36,11 @@ public class CancellaSupplementoExtra extends DeleteOperation {
     public void sendData() {
         Optional<RoomExtraPriceDescriber> opt = Hotel.instance().getPriceView(RoomExtraPriceDescriber.class).stream()
                 .filter(stay -> stay.getDescription().equals(this.getElementoScelto())).findFirst();
-        HotelManager.create().removePriceDescriber(opt.get());
+        try {
+            HotelManager.create().removePriceDescriber(opt.get());
+        } catch (PriceDescriberRemovalException e) {
+            e.printStackTrace();
+        }
 
     }
 }

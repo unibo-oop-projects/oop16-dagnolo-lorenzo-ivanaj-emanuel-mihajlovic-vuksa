@@ -15,7 +15,7 @@ import javax.swing.JPanel;
 import adminpackage.account.ModificaAccount;
 import adminpackage.rooms.SingolaModificaExtraCamera;
 
-//CHECKSTYLE:OFF
+//CHECKSTYLE:OFF: MagicNumber
 /**
  * 
  * Here the admin can choose an option from the checkbox.
@@ -26,7 +26,6 @@ public class Modify {
     private JPanel panel;
     private JPanel southPanel;
     private JButton singolacamera;
-    private JButton tipoCamera;
     private JButton account;
     private JButton indietro;
     private Dimension screenSize;
@@ -53,11 +52,8 @@ public class Modify {
             this.frame.setVisible(false);
             this.frame.dispose();
         });
-        this.tipoCamera = new JButton("Tipo camera");
-        this.tipoCamera.setBackground(Color.cyan);
         this.account = new JButton("Modifica Account");
-        this.account.setBackground(Color.CYAN);
-        this.account.addActionListener(i -> {
+        this.account.addActionListener(e -> {
             this.frame.setVisible(false);
             this.frame.dispose();
             new ModificaAccount();
@@ -77,5 +73,9 @@ public class Modify {
         this.frame.getContentPane().add(this.panel);
         this.frame.setResizable(false);
         this.frame.setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        new Modify();
     }
 }

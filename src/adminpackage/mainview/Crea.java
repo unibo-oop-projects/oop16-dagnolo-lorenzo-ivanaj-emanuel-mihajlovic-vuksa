@@ -13,12 +13,12 @@ import adminpackage.season.CreaStagione;
 import adminpackage.stayextra.CreaSupplementoSoggiorno;
 import adminpackage.template.Operations;
 
+/**
+ * 
+ * this is the frame where the admin can create something.
+ *
+ */
 public class Crea extends Operations {
-
-    public static void main(final String[] args) {
-        new Crea();
-    }
-
     @Override
     public ActionListener camera() {
         return (l) -> {

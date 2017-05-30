@@ -22,7 +22,7 @@ import adminpackage.mainview.Scelte;
 import hotelmaster.pricing.PersonPriceDescriber;
 import hotelmaster.structure.HotelManager;
 
-//CHECKSTYLE:OFF
+//CHECKSTYLE:OFF: MagicNumber
 /**
  * 
  * here the admin can create a specific person.
@@ -123,6 +123,7 @@ public class CreazionePersone {
         this.grid.insets = new Insets(10, 10, 10, 10);
         this.panel.add(this.textA, this.grid);
         this.conferma.addActionListener(a -> {
+
             if (this.text.getText().length() == 0 || this.textPrezzo.getText().length() == 0
                     || this.textDa.getText().length() == 0 || this.textA.getText().length() == 0) {
                 JOptionPane.showMessageDialog(this.frame, "Completa tutti i campi", "Errore registrazione",
@@ -132,12 +133,18 @@ public class CreazionePersone {
                         "Vuoi confermare la cancellazione di di " + this.text.getText() + " ?", "Conferma",
                         JOptionPane.YES_OPTION);
                 if (risp == JOptionPane.YES_OPTION) {
-                    this.rispCreazionePersona = this.text.getText();
-                    this.prezzo = Double.parseDouble(this.textPrezzo.getText());
-                    this.da = this.textDa.getText();
-                    this.a = this.textA.getText();
-                    HotelManager.create().addPriceDescriber(new PersonPriceDescriber(
-                            this.rispCreazionePersona + " (" + this.da + "-" + this.a + ")", (this.prezzo)));
+                    try {
+                        this.rispCreazionePersona = this.text.getText();
+                        this.prezzo = Double.parseDouble(this.textPrezzo.getText());
+                        this.da = this.textDa.getText();
+                        this.a = this.textA.getText();
+                        HotelManager.create().addPriceDescriber(new PersonPriceDescriber(
+                                this.rispCreazionePersona + " (" + this.da + "-" + this.a + ")", (this.prezzo)));
+                    } catch (Exception e) {
+                        JOptionPane.showMessageDialog(this.frame,
+                                "Qualcosa è andato storto nella creazione della persona, riprova per favore", "Errore",
+                                JOptionPane.ERROR_MESSAGE);
+                    }
                 }
             }
         });
@@ -166,5 +173,9 @@ public class CreazionePersone {
         this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
         this.frame.setResizable(false);
         this.frame.setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        new CreazionePersone();
     }
 }

@@ -22,7 +22,7 @@ import hotelmaster.structure.Hotel;
 import hotelmaster.structure.HotelManager;
 import hotelmaster.structure.Room;
 
-//CHECKSTYLE:OFF
+//CHECKSTYLE:OFF: MagicNumber
 /**
  * 
  * here the admin can delete a specific room.

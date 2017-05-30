@@ -74,7 +74,6 @@ public class FaseRegistrazione {
     private String telNumber;
     private String boardType;
     private GridBagConstraints grid;
-    private GridBagConstraints grid2;
     private Font font;
     private Dimension screenSize;
     private JDateChooser dateEnter;
@@ -119,7 +118,6 @@ public class FaseRegistrazione {
         this.sud.add(this.esci);
         this.sud.add(this.continua);
         this.grid = new GridBagConstraints();
-        this.grid2 = new GridBagConstraints();
         final String[] tipiDiDoc = Hotel.instance().getDocuments().stream().map(doc -> doc.getDescription())
                 .toArray(String[]::new);
         final String[] tipoDiSoggiorno = Hotel.instance().getPriceView(StayTypePriceDescriber.class).stream()
@@ -218,19 +216,19 @@ public class FaseRegistrazione {
         this.grid.gridy = 3;
         this.grid.insets = new Insets(10, 10, 10, 10);
         this.pannelloPrenotazione.add(this.tipoDiSoggiorno, this.grid);
-        tipoSoggiorno = new JComboBox<>(tipoDiSoggiorno);
+        this.tipoSoggiorno = new JComboBox<>(tipoDiSoggiorno);
         this.tipoDiSoggiorno.setBackground(Color.yellow);
         this.grid.gridx = 1;
         this.grid.gridy = 3;
         this.grid.insets = new Insets(10, 10, 10, 10);
-        this.pannelloPrenotazione.add(this.tipoDiSoggiorno, this.grid);
+        this.pannelloPrenotazione.add(this.tipoSoggiorno, this.grid);
         this.checkSupp = new JCheckBox("Seleziona supplementi soggiorno");
         this.checkSupp.setBackground(Color.cyan);
         this.checkSupp.addActionListener(e -> {
             new SceltaSupplementiSoggiorno(extras);
             this.checkSupp.setSelected(false);
         });
-        this.grid.gridx = 2;
+        this.grid.gridx = 3;
         this.grid.gridy = 3;
         this.grid.insets = new Insets(10, 10, 10, 10);
         this.pannelloPrenotazione.add(this.checkSupp, this.grid);
@@ -264,6 +262,7 @@ public class FaseRegistrazione {
         this.grid.gridy = 4;
         this.pannelloPrenotazione.add(this.dateExit, this.grid);
         this.continua.addActionListener(a -> {
+            try{
             if (this.numeroDocumento.getText().length() == 0 || this.nome.getText().length() == 0
                     || this.cognome.getText().length() == 0 || this.telefono.getText().length() == 0) {
                 JOptionPane.showMessageDialog(this.frame, "Completa tutti i campi con *", "Errore registrazione",
@@ -319,6 +318,9 @@ public class FaseRegistrazione {
                     new SceltaCamere(this.staybuilder);
                 }
             }
+            }catch(NullPointerException e){
+                JOptionPane.showMessageDialog(this.frame, "Qualcosa e andato storto, riprova per favore");
+            }
         });
         this.esci.addActionListener(a -> {
             this.frame.setVisible(false);
@@ -335,5 +337,8 @@ public class FaseRegistrazione {
                 (this.screenSize.height / 2) - (this.frame.getHeight() / 2));
         this.frame.setResizable(false);
         this.frame.setVisible(true);
+    }
+    public static void main(String[] args){
+        new FaseRegistrazione();
     }
 }

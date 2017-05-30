@@ -13,7 +13,7 @@ import javax.swing.JPanel;
 
 import admin.GuiFactory;
 
-//CHECKSTYLE:OFF
+//CHECKSTYLE:OFF: MagicNumber
 /**
  * 
  * this is a template method of all classes that use this class.

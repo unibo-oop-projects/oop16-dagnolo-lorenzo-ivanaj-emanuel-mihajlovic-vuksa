@@ -21,7 +21,6 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.JTextField;
 
 import com.toedter.calendar.JDateChooser;
 
@@ -29,23 +28,20 @@ import hotelmaster.exceptions.OccupiedRoomException;
 import hotelmaster.reservations.InactiveStayManager;
 import hotelmaster.reservations.StayManager;
 import hotelmaster.structure.Hotel;
-import secretary.LogIn;
-import secretary.Modifica;
 import secretary.mainview.SceltaOpzione;
 
+//CHECKSTYLE:OFF: MagicNumber
 /**
  * 
- * emanu.
+ * Here the secretary can modify the entry day.
  *
  */
 public class DataIngresso {
     private JFrame frame;
     private JPanel panel;
     private JPanel southPanel;
-    private JPanel northPanel;
     private JButton indietro;
     private JButton ok;
-    private JButton ok2;
     private JButton esci;
     private Image backIcon;
     private Image okIcon;
@@ -53,12 +49,7 @@ public class DataIngresso {
     private JLabel label;
     private JLabel labelInfo;
     private JLabel label2;
-    private JLabel labelInserimento;
-    private JTextField text;
     private Image exitIcon;
-    private SceltaOpzione sceltaOpzione;
-    private LogIn log;
-    private Modifica modifica;
     private JDateChooser cal;
     private DateFormat nuovogg;
     private DateFormat nuovomm;
@@ -73,6 +64,7 @@ public class DataIngresso {
     /**
      * 
      * @param doc
+     *            is the number of a specific document.
      */
     public DataIngresso(final String doc) {
         this.documento = doc;
@@ -99,9 +91,11 @@ public class DataIngresso {
         this.grid.gridy = 0;
         this.grid.insets = new Insets(10, 10, 10, 10);
         this.panel.add(this.label, this.grid);
+
         this.labelInfo = new JLabel("" + Hotel.instance().getStayView().stream()
                 .filter(soggiorno -> soggiorno.getClient().getDocument().equals(this.documento)).findFirst().get()
                 .getDates().getBeginning().toString());
+
         this.grid.gridx = 1;
         this.grid.gridy = 0;
         this.grid.insets = new Insets(10, 10, 10, 10);
@@ -128,17 +122,13 @@ public class DataIngresso {
         this.esci = new JButton("");
         this.esci.setIcon(new ImageIcon(this.exitIcon));
         this.ok.addActionListener(a -> {
-            if (this.cal.getDate().toString().isEmpty()) {
-                JOptionPane.showMessageDialog(frame, "Non hai selezionato una data valida", "Errore data",
-                        JOptionPane.ERROR_MESSAGE);
-            } else {
-                int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi confermare la nuova data scelta?",
-                        "Conferma", JOptionPane.YES_OPTION);
-                if (risp == JOptionPane.YES_OPTION) {
+            int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi confermare la nuova data scelta?", "Conferma",
+                    JOptionPane.YES_OPTION);
+            if (risp == JOptionPane.YES_OPTION) {
+                try {
                     this.gg = Integer.parseInt(this.nuovogg.format(this.cal.getDate()));
                     this.mm = Integer.parseInt(this.nuovomm.format(this.cal.getDate()));
                     this.aa = Integer.parseInt(this.nuovoaa.format(this.cal.getDate()));
-                    System.out.println(this.mm);
                     this.local = LocalDate.of(this.aa, Month.of(this.mm), this.gg);
                     StayManager sogg = Hotel.instance().getStayView().stream()
                             .filter(soggiorno -> soggiorno.getClient().getDocument().equals(this.documento)).findFirst()
@@ -162,8 +152,12 @@ public class DataIngresso {
                         this.frame.dispose();
                         new SceltaOpzione();
                     }
+                } catch (NullPointerException e) {
+                    JOptionPane.showMessageDialog(frame, "Inserisci una data", "Errore data",
+                            JOptionPane.ERROR_MESSAGE);
                 }
             }
+
         });
         this.indietro.addActionListener(b -> {
             int risp = JOptionPane.showConfirmDialog(this.frame, "Tornare indietro?", "", JOptionPane.YES_OPTION);
@@ -187,5 +181,9 @@ public class DataIngresso {
         this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
         this.frame.setResizable(false);
         this.frame.setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        new DataIngresso("");
     }
 }

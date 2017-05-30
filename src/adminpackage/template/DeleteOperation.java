@@ -20,8 +20,9 @@ import javax.swing.JPanel;
 
 import adminpackage.mainview.Cancella;
 import adminpackage.mainview.Scelte;
+import hotelmaster.exceptions.PriceDescriberRemovalException;
 
-//CHECKSTYLE:OFF
+//CHECKSTYLE:OFF: MagicNumber
 /**
  * 
  * This is a template method for all classes that use the delete operation.
@@ -52,8 +53,9 @@ public abstract class DeleteOperation {
     /**
      * call the method in all classes to pass the selected item from the combo
      * box to data base.
+     * @throws PriceDescriberRemovalException 
      */
-    public abstract void sendData();
+    public abstract void sendData() throws PriceDescriberRemovalException;
 
     /**
      * 
@@ -102,7 +104,12 @@ public abstract class DeleteOperation {
                     "Confermare la cancellazione di " + this.combo.getSelectedItem() + " ?", "Conferma",
                     JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
-                this.sendData();
+                try {
+                    this.sendData();
+                } catch (PriceDescriberRemovalException e) {
+                    JOptionPane.showMessageDialog(frame, "questa proprieta e attualmente in uso",
+                            "Errore login", JOptionPane.ERROR_MESSAGE);
+                }
                 this.combo.removeItem(this.combo.getSelectedItem());
             }
         });

@@ -22,7 +22,7 @@ import adminpackage.mainview.Scelte;
 import hotelmaster.structure.HotelManager;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 
-//CHECKSTYLE:OFF
+//CHECKSTYLE:OFF: MagicNumber
 /**
  * 
  * here the admin can create a specific room extra.
@@ -95,9 +95,15 @@ public class CreaSupplementoCamera {
         this.grid.insets = new Insets(10, 10, 10, 10);
         this.panel.add(this.textPrezzo, this.grid);
         this.conferma.addActionListener(b -> {
-            this.rispSupp = this.textDescrizione.getText();
-            this.rispPrezzo = this.textPrezzo.getText();
-            this.risprezzo = Double.parseDouble(this.rispPrezzo);
+            try {
+                this.rispSupp = this.textDescrizione.getText();
+                this.rispPrezzo = this.textPrezzo.getText();
+                this.risprezzo = Double.parseDouble(this.rispPrezzo);
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(frame,
+                        "Qualcosa e andato storto nell'inserimento dei dati, riprova per favore",
+                        "Errore creazione supplemento camera", JOptionPane.ERROR_MESSAGE);
+            }
             if (this.textDescrizione.getText().length() == 0 || this.textPrezzo.getText().length() == 0) {
                 JOptionPane.showMessageDialog(frame, "Qualcosa è andato storto, riprova per favore",
                         "Errore creazione supplemento camera", JOptionPane.ERROR_MESSAGE);

@@ -21,7 +21,7 @@ import hotelmaster.database.admin.AccountManager;
 import hotelmaster.database.admin.AccountManagerImpl;
 import hotelmaster.exceptions.AccountException;
 
-//CHECKSTYLE:OFF
+//CHECKSTYLE:OFF: MagicNumber
 /**
  * 
  * Here the admin, can create a new secretary account

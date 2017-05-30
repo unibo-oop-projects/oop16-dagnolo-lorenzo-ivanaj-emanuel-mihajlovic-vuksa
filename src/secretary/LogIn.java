@@ -3,19 +3,12 @@ package secretary;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
-import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.Insets;
 import java.awt.Toolkit;
-import java.io.File;
-import java.io.IOException;
-import java.sql.SQLException;
-
-import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -28,17 +21,12 @@ import javax.swing.UIManager;
 import javax.swing.UnsupportedLookAndFeelException;
 
 import com.google.common.base.Optional;
-import com.sun.prism.Graphics;
-
-import adminpackage.mainview.Crea;
 import adminpackage.mainview.Scelte;
 import hotelmaster.database.login.LoginManager;
 import hotelmaster.database.login.LoginManagerImpl;
-import hotelmaster.login.AccountLevel;
-import hotelmaster.login.Login;
 import secretary.mainview.SceltaOpzione;
-import sun.util.calendar.Gregorian;
 
+//CHECKSTYLE:OFF
 /**
  * Gui login, here, the secretary and admin can validate their account.
  *
@@ -48,10 +36,8 @@ public class LogIn {
     private JPanel northPanel;
     private JPanel pannelloDati;
     private JPanel southPanel;
-    private JPanel south;
     private JButton log;
     private JTextField text;
-    private JTextField text2;
     private JPasswordField pass;
     private JLabel labelUtente;
     private JLabel labelPw;
@@ -62,9 +48,10 @@ public class LogIn {
     private Dimension screenSize;
     private Image logg;
     private LoginManager loginmanager;
-    private Optional<AccountLevel> account;
+    private Optional<hotelmaster.database.login.AccountLevel> account;
     private GridBagConstraints grid;
     private Font font;
+
     /**
      * 
      */
@@ -136,6 +123,7 @@ public class LogIn {
                     new SceltaOpzione();
                     this.frame.setVisible(false);
                     this.frame.dispose();
+                default:
                 }
 
             } else {

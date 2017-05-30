@@ -26,15 +26,14 @@ import hotelmaster.structure.Hotel;
  */
 public class ConfirmAddSupplement {
     private JFrame frame;
-    private String documento;
     private JPanel panel;
     private JPanel southPanel;
     private Map<JCheckBox, StayExtraPriceDescriber> map;
     private JButton conferma;
-    private JButton esci;
     private Dimension screenSize;
     private Stay soggiorno;
 
+    // CHECKSTYLE:OFF: MagicNumber
     /**
      * 
      * @param document
@@ -52,7 +51,6 @@ public class ConfirmAddSupplement {
         this.panel.setBackground(Color.CYAN);
         this.southPanel = new JPanel();
         this.southPanel.setBackground(Color.CYAN);
-        this.documento = document;
         this.map = new HashMap<>();
         this.soggiorno = Hotel.instance().getStayView().stream()
                 .filter(sogg -> sogg.getClient().getDocument().equals(document)).findFirst().get();

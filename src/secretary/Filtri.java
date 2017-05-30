@@ -4,15 +4,16 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Image;
 import java.awt.Toolkit;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
@@ -27,9 +28,10 @@ import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.StayTypePriceDescriber;
 import hotelmaster.structure.Hotel;
 
+//CHECKSTYLE:OFF
 /**
  * 
- * emanu.
+ * here, the secretary can find a specific room using filters.
  *
  */
 public class Filtri {
@@ -38,13 +40,12 @@ public class Filtri {
     private JPanel southPanel;
     private JLabel labelTipoCamera;
     private List<String> selezione;
-    private Set<String> lista;
     private Dimension screenSize;
     private JButton conferma;
     private JComboBox<String> combo;
     private JPanel northPanel;
-    private JButton indietro;
     private Map<JTextField, PersonPriceDescriber> personeselezionate;
+    private Image okIcon;
 
     /**
      * 
@@ -60,7 +61,8 @@ public class Filtri {
         this.panel.setBackground(Color.CYAN);
         this.northPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         this.northPanel.setBackground(Color.cyan);
-        this.lista = new HashSet<>();
+        this.southPanel = new JPanel();
+        this.southPanel.setBackground(Color.CYAN);
         List<String> extra = new ArrayList<>();
         this.selezione = new ArrayList<>();
         Set<RoomExtraPriceDescriber> set = Hotel.instance().getPriceView(RoomExtraPriceDescriber.class);
@@ -80,15 +82,19 @@ public class Filtri {
             check.setBackground(Color.CYAN);
             this.panel.add(check);
         }
+        this.okIcon = new ImageIcon(this.getClass().getResource("/icons/ok.png")).getImage();
         this.labelTipoCamera = new JLabel("Scegli tipo di camera da filtrare");
         this.combo = new JComboBox<>(Hotel.instance().getPriceView(StayTypePriceDescriber.class).stream()
                 .map(type -> type.getDescription()).toArray(String[]::new));
         for (PersonPriceDescriber persona : Hotel.instance().getPriceView(PersonPriceDescriber.class)) {
             JLabel tipopersone = new JLabel(persona.getDescription());
+            this.panel.add(tipopersone);
             JTextField numpersone = new JTextField(5);
+            this.panel.add(numpersone);
             personeselezionate.put(numpersone, persona);
         }
         this.conferma = new JButton("");
+        this.conferma.setIcon(new ImageIcon(this.okIcon));
         this.conferma.addActionListener(e -> {
             int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare ?", "Conferma", JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
@@ -103,18 +109,19 @@ public class Filtri {
                         this.combo.getSelectedItem().toString().length() == 0 ? Optional.empty()
                                 : Optional.of(this.combo.getSelectedItem().toString()),
                         this.selezione, personeinstanza);
-                // this.selezione(è una lista) contiene gli extra selezionati
                 this.panel.setVisible(true);
             }
         });
+        this.southPanel.add(conferma);
         this.northPanel.add(this.labelTipoCamera);
         this.northPanel.add(this.combo);
         this.frame.getContentPane().add(this.northPanel, BorderLayout.NORTH);
+        this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
         this.frame.getContentPane().add(this.panel);
         this.frame.setVisible(true);
     }
 
-    public static void main(String[] args) {
+    public static void main(final String[] args) {
         new Filtri(null);
     }
 }

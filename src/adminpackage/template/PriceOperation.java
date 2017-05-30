@@ -21,7 +21,7 @@ import javax.swing.JTextField;
 import adminpackage.mainview.ModificaPrezzo;
 import adminpackage.mainview.Scelte;
 
-//CHECKSTYLE:OFF
+//CHECKSTYLE:OFF: MagicNumber
 /**
  * 
  * Here the admin can modify all prices of all classes that implements this
@@ -60,7 +60,7 @@ public abstract class PriceOperation {
      * @param name
      *            is the string of a specifi choose in combo box
      */
-    public abstract void sendPrice(Double price, String name);
+    public abstract void sendPrice(Double price, String name) throws IllegalArgumentException;
 
     /**
      * 
@@ -111,7 +111,7 @@ public abstract class PriceOperation {
         this.esci = new JButton("");
         this.esci.setIcon(new ImageIcon(this.exitIcon));
         this.conferma.addActionListener(e -> {
-            if (this.textPrezzo.getText().isEmpty()) {
+            if (this.textPrezzo.getText().isEmpty() || Integer.parseInt(this.textPrezzo.getText().toString()) < 0) {
                 JOptionPane.showMessageDialog(this.frame, "Inserisci un prezzo", "Errore inserimento",
                         JOptionPane.ERROR_MESSAGE);
             } else {
@@ -119,9 +119,15 @@ public abstract class PriceOperation {
                         + this.sceltaDescrizione.getSelectedItem() + " al prezzo " + this.textPrezzo.getText() + " ?",
                         "Modifica Prezzo", JOptionPane.YES_OPTION);
                 if (risp == JOptionPane.YES_OPTION) {
-                    this.scelta = (String) this.sceltaDescrizione.getSelectedItem();
-                    this.prezzoScelto = Double.parseDouble(this.textPrezzo.getText().toString());
-                    this.sendPrice(this.prezzoScelto, this.scelta);
+                    try {
+                        this.scelta = (String) this.sceltaDescrizione.getSelectedItem();
+                        this.prezzoScelto = Double.parseDouble(this.textPrezzo.getText().toString());
+                        this.sendPrice(this.prezzoScelto, this.scelta);
+                    } catch (Exception e1) {
+                        JOptionPane.showMessageDialog(this.frame,
+                                "Non e stato possibile modificare il prezzo, riprova per favore", "Errore inserimento",
+                                JOptionPane.ERROR_MESSAGE);
+                    }
                 }
             }
         });
