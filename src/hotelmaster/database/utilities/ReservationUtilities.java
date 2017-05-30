@@ -20,7 +20,6 @@ import hotelmaster.reservations.DocumentType;
 import hotelmaster.reservations.ModifiableOccupation;
 import hotelmaster.reservations.ModifiableStay;
 import hotelmaster.reservations.StayState;
-import hotelmaster.reservations.UnboundStayBuilder;
 import hotelmaster.structure.ModifiableRoom;
 import hotelmaster.structure.Room;
 import hotelmaster.utility.time.FixedPeriod;
@@ -57,7 +56,7 @@ public class ReservationUtilities implements BasicReservationUtilities {
         });
         return (stays.isEmpty() ? Collections.emptySet() : Collections.unmodifiableSet(stays));
     }
-
+    //CHECKSTYLE:OFF: MagicNumber
     @Override
     public Set<Client> getClients() {
         Set<Client> clients = new HashSet<>();
@@ -81,6 +80,7 @@ public class ReservationUtilities implements BasicReservationUtilities {
         return (clients.isEmpty() ? Collections.emptySet() : Collections.unmodifiableSet(clients));
 
     }
+  //Check:ON: MagicNumber
 
     @Override
     public Map<PersonPriceDescriber, Integer> getPeople(final Client c, final Room r) {
@@ -93,7 +93,9 @@ public class ReservationUtilities implements BasicReservationUtilities {
                 + "AND TipoPersona.idTipoPersona = CameraPrenotata.codTipoPersona";
         try {
             final ResultSet rs = manager.prepareQuery(query).string(1, c.getDocument())
-                    .integer(2, r.getID().getNumberOnFloor()).integer(3, r.getID().getFloor()).selectPrepared();
+                                                            .integer(2, r.getID().getNumberOnFloor())
+                                                            .integer(3, r.getID().getFloor())
+                                                            .selectPrepared();
 
             while (rs.next()) {
                 people.put(new PersonPriceDescriber(rs.getString(1), rs.getDouble(2)), rs.getInt(3));
@@ -142,7 +144,8 @@ public class ReservationUtilities implements BasicReservationUtilities {
                 + "AND CameraSupplemento.codExtra = ExtraCamera.idExtra";
         try {
             final ResultSet rs = manager.prepareQuery(query).integer(1, r.getID().getNumberOnFloor())
-                    .integer(2, r.getID().getFloor()).selectPrepared();
+                                                            .integer(2, r.getID().getFloor())
+                                                            .selectPrepared();
             while (rs.next()) {
                 extras.add(new RoomExtraPriceDescriber(rs.getString(1), rs.getDouble(2)));
             }
@@ -157,7 +160,7 @@ public class ReservationUtilities implements BasicReservationUtilities {
     }
 
     @Override
-    public FixedPeriod getDates(final Client c, ModifiableStay stay) {
+    public FixedPeriod getDates(final Client c, final ModifiableStay stay) {
         FixedPeriod period = null;
         final String query = "SELECT Soggiorno.dataPartenza, Soggiorno.dataArrivo, Soggiorno.stato "
                 + "FROM Soggiorno  " 
@@ -186,7 +189,8 @@ public class ReservationUtilities implements BasicReservationUtilities {
                 + "AND Supplemento.idSupplemento = SoggiornoSupplemento.codSupplemento";
 
         try {
-            final ResultSet rs = manager.prepareQuery(query).string(1, c.getDocument()).selectPrepared();
+            final ResultSet rs = manager.prepareQuery(query).string(1, c.getDocument())
+                                                            .selectPrepared();
             while (rs.next()) {
                 extras.add(new StayExtraPriceDescriber(rs.getString(1), rs.getDouble(3), rs.getBoolean(2)));
             }
@@ -208,7 +212,8 @@ public class ReservationUtilities implements BasicReservationUtilities {
                 + "WHERE Soggiorno.codCliente = ? " 
                 + "AND Soggiorno.codPensione = Pensione.idPensione";
         try {
-            ResultSet rs = manager.prepareQuery(query).string(1, c.getDocument()).selectPrepared();
+            ResultSet rs = manager.prepareQuery(query).string(1, c.getDocument())
+                                                      .selectPrepared();
             if (rs.next()) {
                 type = new StayTypePriceDescriber(rs.getString(1), rs.getInt(2));
             }

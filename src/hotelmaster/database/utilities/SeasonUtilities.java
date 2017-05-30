@@ -26,7 +26,7 @@ public class SeasonUtilities extends PriceDescriberUtility<SeasonPriceDescriber>
     }
 
     @Override
-    int getId(final SeasonPriceDescriber t) {
+    public int getId(final SeasonPriceDescriber t) {
         return this.findPrimaryKey(t, "Stagione", "idStagione");
     }
 

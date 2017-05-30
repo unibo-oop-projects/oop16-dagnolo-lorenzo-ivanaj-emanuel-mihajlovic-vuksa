@@ -14,6 +14,10 @@ import hotelmaster.pricing.PriceDescriber;
  *            the {@link PriceDescriber}
  */
 public abstract class PriceDescriberUtility<T extends PriceDescriber> extends Utility<T> {
+    /**
+     * 
+     */
+    public PriceDescriberUtility() { }
 
     private final QueryManager manager = new QueryManagerImpl();
 
@@ -57,6 +61,6 @@ public abstract class PriceDescriberUtility<T extends PriceDescriber> extends Ut
      * price describer 
      * @return the primary key
      */
-    abstract int getId(T t);
+    public abstract int getId(T t);
 
 }
