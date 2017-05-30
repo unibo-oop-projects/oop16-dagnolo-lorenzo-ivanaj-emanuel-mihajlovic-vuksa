@@ -44,9 +44,10 @@ public abstract class BasicPriceDescriberOperation {
     protected void remove(final PriceDescriber type, final String tableName) throws PriceDescriberRemovalException {
         final String query = "DELETE FROM " + tableName + " WHERE descrizione = ?";
         try {
-            manager.prepareQuery(query).string(1, type.getDescription()).delete();
+            manager.prepareQuery(query).string(1, type.getDescription())
+                                       .delete();
         } catch (SQLException e) {
-            throw new PriceDescriberRemovalException("The person price cannot be removed", e);
+            throw new PriceDescriberRemovalException("This property cannot be removed", e);
         }
     }
 
@@ -63,7 +64,9 @@ public abstract class BasicPriceDescriberOperation {
             throws UnmodifiablePriceDescriberException {
         final String query = "UPDATE " + tableName + " SET prezzo = ? WHERE descrizione = ?";
         try {
-            manager.prepareQuery(query).price(1, type.getPrice()).string(2, type.getDescription()).update();
+            manager.prepareQuery(query).price(1, type.getPrice())
+                                       .string(2, type.getDescription())
+                                       .update();
         } catch (SQLException e) {
             throw new UnmodifiablePriceDescriberException("The price cannot be modified", e);
         }

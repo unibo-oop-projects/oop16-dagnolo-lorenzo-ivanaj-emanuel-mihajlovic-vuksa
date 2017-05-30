@@ -25,7 +25,9 @@ public class PersonPrice extends BasicPriceDescriberOperation {
     public void create(final PriceDescriber person) throws IllegalArgumentException {
         final String query = "INSERT INTO TipoPersona(descrizione, prezzo) VALUES (?,?)";
         try {
-            manager.prepareQuery(query).string(1, person.getDescription()).price(2, person.getPrice()).update();
+            manager.prepareQuery(query).string(1, person.getDescription())
+                                       .price(2, person.getPrice())
+                                       .update();
         } catch (SQLException e) {
             throw new IllegalArgumentException("This person price already exists", e);
         }

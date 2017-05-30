@@ -25,12 +25,16 @@ public class RoomType extends BasicPriceDescriberOperation {
 
     @Override
     public void create(final PriceDescriber type) throws IllegalArgumentException {
-        final String query = "INSERT INTO TipoCamera (prezzo, descrizione, maxPosti,prezzoAggiuntivo) VALUES (?,?,?,?)";
+        final String query = "INSERT INTO TipoCamera (prezzo, descrizione, maxPosti,prezzoAggiuntivo) "
+                           + "VALUES (?,?,?,?)";
         try {
             final RoomTypePriceDescriber roomType = (RoomTypePriceDescriber) type; 
 
-            manager.prepareQuery(query).price(1, roomType.getPrice()).string(2, roomType.getDescription())
-                    .integer(3, roomType.getMaxPeople()).price(4, roomType.getMissingPrice()).update();
+            manager.prepareQuery(query).price(1, roomType.getPrice())
+                    .string(2, roomType.getDescription())
+                    .integer(3, roomType.getMaxPeople())
+                    .price(4, roomType.getMissingPrice())
+                    .update();
         } catch (SQLException e) {
             throw new IllegalArgumentException("The type of room already exists", e);
         }

@@ -47,7 +47,8 @@ public class RoomsImpl implements Rooms {
         try {
             manager.prepareQuery(query).integer(1, new RoomTypeUtilities().getId(r.getType()))
                                        .integer(2, r.getID().getNumberOnFloor())
-                                       .integer(3, r.getID().getFloor()).update();
+                                       .integer(3, r.getID().getFloor())
+                                       .update();
         } catch (SQLException e) {
             throw new IllegalArgumentException("This room cannot be modified", e);
         }
@@ -56,13 +57,14 @@ public class RoomsImpl implements Rooms {
     @Override
     public void addExtra(final Room r, final RoomExtraPriceDescriber extra) {
         final String query = "INSERT INTO CameraSupplemento (codCamera, codPiano, codExtra) VALUES (?,?,?)";
-        try {
-            manager.prepareQuery(query).integer(1, r.getID().getNumberOnFloor())
-                                       .integer(2, r.getID().getFloor())
-                                       .integer(3, new RoomExtraUtilities().getId(extra));
-        } catch (SQLException e) {
-            throw new IllegalArgumentException("This extra is already associated with the room", e);
-        }
+            try {
+                manager.prepareQuery(query).integer(1, r.getID().getNumberOnFloor())
+                                           .integer(2, r.getID().getFloor())
+                                           .integer(3, new RoomExtraUtilities().getId(extra))
+                                           .update();
+            } catch (SQLException e) {
+                throw new IllegalArgumentException("This extra is already associated with the room", e);
+            }
     }
 
     @Override
@@ -71,7 +73,8 @@ public class RoomsImpl implements Rooms {
         try {
             manager.prepareQuery(query).integer(1, r.getID().getNumberOnFloor())
                                        .integer(2, r.getID().getFloor())
-                                       .integer(3, new RoomExtraUtilities().getId(extra));
+                                       .integer(3, new RoomExtraUtilities().getId(extra))
+                                       .delete();
         } catch (SQLException e) {
             throw new RoomRemovalException("This extra cannot be removed from the room", e);
         }
@@ -81,8 +84,9 @@ public class RoomsImpl implements Rooms {
     public void removeRoom(final Room r) throws RoomRemovalException {
         String query = "DELETE FROM Camera WHERE numero = ? AND piano = ?";
         try {
-            manager.prepareQuery(query).integer(1, r.getID().getNumberOnFloor()).integer(2, r.getID().getFloor())
-                    .delete();
+            manager.prepareQuery(query).integer(1, r.getID().getNumberOnFloor())
+                                       .integer(2, r.getID().getFloor())
+                                       .delete();
         } catch (SQLException e) {
             throw new RoomRemovalException("This room cannot be removed", e);
         }
