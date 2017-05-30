@@ -4,13 +4,14 @@ import secretary.documentamplate.DocumentTemplate;
 
 /**
  * 
- * emanu.
+ * here the secretary can add or remove person in a specific room.
  *
  */
 public class AddRemovePerson extends DocumentTemplate {
     /**
      * 
      * @param testo
+     *            is the text of label
      */
     public AddRemovePerson(final String testo) {
         super(testo);

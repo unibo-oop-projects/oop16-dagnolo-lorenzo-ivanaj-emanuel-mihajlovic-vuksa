@@ -27,7 +27,7 @@ import hotelmaster.structure.Hotel;
 import hotelmaster.structure.Room;
 import hotelmaster.structure.RoomTemplate;
 
-//CHECKSTYLE:OFF
+//CHECKSTYLE:OFF: MagicNumber
 /**
  * 
  * here the admin can modify the extra in a specific single room.
@@ -120,7 +120,7 @@ public class SingolaModificaExtraCamera {
                         }
                     }
                 }
-            } catch (NumberFormatException e) {
+            } catch (Exception e) {
                 JOptionPane.showMessageDialog(frame, "Errore inserimento", "Errore", JOptionPane.ERROR_MESSAGE);
             }
         });
@@ -147,13 +147,9 @@ public class SingolaModificaExtraCamera {
             }
         });
         this.indietro.addActionListener(b -> {
-            int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi confermare tornare indietro ?", "Conferma",
-                    JOptionPane.YES_OPTION);
-            if (risp == JOptionPane.YES_OPTION) {
-                this.frame.setVisible(false);
-                this.frame.dispose();
-                new Modify();
-            }
+            this.frame.setVisible(false);
+            this.frame.dispose();
+            new Modify();
         });
         this.esci.addActionListener(c -> {
             int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi confermare di uscire ?", "Conferma",

@@ -19,16 +19,14 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-import com.sun.org.apache.xalan.internal.xsltc.compiler.Template;
-
-import admin.AggiuntaTipoCamera;
 import adminpackage.mainview.Modify;
+import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.pricing.RoomTypePriceDescriber;
 import hotelmaster.structure.Hotel;
+import hotelmaster.structure.HotelManager;
 import hotelmaster.structure.Room;
 import hotelmaster.structure.RoomTemplate;
 
-//TODO
 /**
  * 
  * here the admin can modify the type of a specific room.
@@ -50,17 +48,15 @@ public class ModificaTipoCamera {
     private Image backIcon;
     private String[] str;
     private String rispSupp;
-    private Integer numCamera;
-    private Room room;
     private RoomTemplate template;
 
+    // CHECKSTYLE:OFF: MagicNumber
     /**
      * 
      * @param room
      * @param template
      */
     public ModificaTipoCamera(final Room room, final RoomTemplate template) {
-        this.room = room;
         this.template = template;
         this.frame = new JFrame("Tipo Camera");
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -108,16 +104,30 @@ public class ModificaTipoCamera {
         this.grid.insets = new Insets(10, 10, 10, 10);
         this.panel.add(this.descrizione, this.grid);
         this.conferma.addActionListener(b -> {
-            if (this.textCamera.getText().length() == 0) {
-                JOptionPane.showMessageDialog(frame, "Inserisci un numero di camera", "Errore registrazione",
-                        JOptionPane.ERROR_MESSAGE);
-                this.numCamera = Integer.parseInt(this.textCamera.getText());
-                this.rispSupp = (String) this.descrizione.getSelectedItem();
-                int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare?", "Uscita", JOptionPane.YES_OPTION);
-                if (risp == JOptionPane.YES_OPTION) {
-                    new AggiuntaTipoCamera(this.numCamera);
-                    this.frame.setVisible(false);
+            try {
+                if (this.textCamera.getText().length() == 0) {
+                    JOptionPane.showMessageDialog(frame, "Inserisci un numero di camera", "Errore registrazione",
+                            JOptionPane.ERROR_MESSAGE);
+
+                    int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare?", "Uscita",
+                            JOptionPane.YES_OPTION);
+                    if (risp == JOptionPane.YES_OPTION) {
+                        this.rispSupp = (String) this.descrizione.getSelectedItem();
+                        try {
+                            this.template.setRoomType(Hotel.instance().getPriceView(RoomTypePriceDescriber.class)
+                                    .stream().filter(sogg -> sogg.getDescription().equals(this.rispSupp)).findFirst()
+                                    .get());
+                            HotelManager.create().updateRoom(room, template);
+                        } catch (MissingEntityException e) {
+                            e.printStackTrace();
+                        }
+                        this.frame.setVisible(false);
+                    }
                 }
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(frame, "Qualcosa e andato storto, riprova per favore", "Errore",
+                        JOptionPane.ERROR_MESSAGE);
+
             }
         });
         this.annulla.addActionListener(a -> {

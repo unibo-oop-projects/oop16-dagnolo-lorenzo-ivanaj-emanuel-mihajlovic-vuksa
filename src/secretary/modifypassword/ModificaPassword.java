@@ -20,12 +20,18 @@ import javax.swing.JTextField;
 
 import com.google.common.base.Optional;
 
+import hotelmaster.database.login.AccountLevel;
 import hotelmaster.database.login.LoginManager;
 import hotelmaster.database.login.LoginManagerImpl;
-import hotelmaster.login.AccountLevel;
 import secretary.Modifica;
 import secretary.mainview.SceltaOpzione;
 
+//CHECKSTYLE:OFF: MagicNumber.
+/**
+ * 
+ * here the secretary can modify his password.
+ *
+ */
 public class ModificaPassword {
     private JFrame frame;
     private JPanel panel;

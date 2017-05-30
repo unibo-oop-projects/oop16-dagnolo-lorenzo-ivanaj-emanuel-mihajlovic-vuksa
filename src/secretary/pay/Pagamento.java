@@ -6,7 +6,6 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image;
 import java.awt.Toolkit;
-import java.io.IOException;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -16,9 +15,16 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
+import hotelmaster.structure.Hotel;
 import secretary.LogIn;
 import secretary.mainview.SceltaOpzione;
 
+//CHECKSTYLE:OFF: MagicNumber
+/**
+ * 
+ * here the secretary will read the price that a specific person will pay.
+ *
+ */
 public class Pagamento {
     private JFrame frame;
     private JPanel panel;
@@ -36,10 +42,10 @@ public class Pagamento {
     private Image okIcon;
     private Image exitIcon;
     private Image confirmIcon;
-    private SceltaOpzione scelta;
-    private LogIn log;
+    private String documento;
 
-    public Pagamento() {
+    public Pagamento(final String doc) {
+        this.documento = doc;
         this.frame = new JFrame("Pagamento");
         this.panel = new JPanel();
         this.panel.setBackground(Color.CYAN);
@@ -49,7 +55,6 @@ public class Pagamento {
         this.northPanel = new JPanel();
         this.northPanel.setBackground(Color.CYAN);
         this.frame.setSize(new Dimension(600, 350));
-        String ciao = "150€";
         this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         this.frame.setLocation((this.screenSize.width / 2) - (this.frame.getWidth() / 2),
                 (this.screenSize.height / 2) - (this.frame.getHeight() / 2));
@@ -61,7 +66,9 @@ public class Pagamento {
         this.text = new JTextField(20);
         this.text.setBackground(Color.yellow);
         this.label = new JLabel("Inserisci il numero del documento");
-        this.labelPagamento = new JLabel("" + ciao);
+        this.labelPagamento = new JLabel("" + Hotel.instance().getStayView().stream()
+                .filter(sogg -> sogg.getClient().getDocument().equals(this.documento)).findFirst().get()
+                .getTotalPrice());
         this.labelPagamento.setFont(font);
         this.panel.add(this.labelPagamento);
         this.conferma = new JButton("");
@@ -89,7 +96,7 @@ public class Pagamento {
                     "Conferma", JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
                 this.frame.setVisible(false);
-                this.scelta = new SceltaOpzione();
+                new SceltaOpzione();
             }
         });
         this.esci.addActionListener(c -> {
@@ -128,10 +135,4 @@ public class Pagamento {
         this.frame.setResizable(false);
         this.frame.setVisible(true);
     }
-
-    public static void main(final String[] args) {
-        new Pagamento();
-
-    }
-
 }

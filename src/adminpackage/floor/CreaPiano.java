@@ -22,7 +22,7 @@ import adminpackage.mainview.Scelte;
 import hotelmaster.structure.Hotel;
 import hotelmaster.structure.HotelManager;
 
-// CHECKSTYLE:OFF
+//CHECKSTYLE:OFF: MagicNumber
 /**
  * 
  * Here the admin can create a floor or more floors
@@ -86,23 +86,29 @@ public class CreaPiano {
         this.esci = new JButton("");
         this.esci.setIcon(new ImageIcon(this.exitIcon));
         this.conferma.addActionListener(a -> {
-            if (this.text.getText().length() == 0 || Integer.parseInt(this.text.getText().toString()) < 0) {
-                JOptionPane.showMessageDialog(frame, "Inserisci un numero di camera", "Errore creazione account",
-                        JOptionPane.ERROR_MESSAGE);
-            } else {
-                int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare?", "Indietro", JOptionPane.YES_OPTION);
-                if (risp == JOptionPane.YES_OPTION) {
-                    this.labelNumPiani.setVisible(false);
-                    this.numPiani = Integer.parseInt(this.text.getText());
-                    HotelManager.create().addFloors(this.numPiani);
-                    this.labelNumPiani = new JLabel(
-                            "Numero di piani attualmente presenti: " + Hotel.instance().getFloorView().size());
-                    this.labelNumPiani.setVisible(true);
-                    this.grid.gridx = 0;
-                    this.grid.gridy = 2;
-                    this.grid.insets = new Insets(10, 10, 10, 10);
-                    this.panel.add(this.labelNumPiani, this.grid);
+            try {
+                if (this.text.getText().length() == 0 || Integer.parseInt(this.text.getText().toString()) < 0) {
+                    JOptionPane.showMessageDialog(frame, "Inserisci un numero di camera", "Errore creazione piano",
+                            JOptionPane.ERROR_MESSAGE);
+                } else {
+                    int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare?", "Indietro",
+                            JOptionPane.YES_OPTION);
+                    if (risp == JOptionPane.YES_OPTION) {
+                        this.labelNumPiani.setVisible(false);
+                        this.numPiani = Integer.parseInt(this.text.getText());
+                        HotelManager.create().addFloors(this.numPiani);
+                        this.labelNumPiani = new JLabel(
+                                "Numero di piani attualmente presenti: " + Hotel.instance().getFloorView().size());
+                        this.labelNumPiani.setVisible(true);
+                        this.grid.gridx = 0;
+                        this.grid.gridy = 2;
+                        this.grid.insets = new Insets(10, 10, 10, 10);
+                        this.panel.add(this.labelNumPiani, this.grid);
+                    }
                 }
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(frame, "Errore nella creazione del piano", "Errore creazione piano",
+                        JOptionPane.ERROR_MESSAGE);
             }
         });
         this.indietro.addActionListener(b -> {

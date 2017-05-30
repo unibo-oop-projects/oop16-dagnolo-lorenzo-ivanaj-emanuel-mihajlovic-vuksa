@@ -17,12 +17,12 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 import hotelmaster.pricing.StayExtraPriceDescriber;
-import hotelmaster.reservations.StayBuilder;
 import hotelmaster.structure.Hotel;
 
+//CHECKSTYLE:OFF
 /**
  * 
- * emanu.
+ * here the secretary can choose the supplement of a room.
  *
  */
 public class SceltaSupplementiSoggiorno {
@@ -31,13 +31,17 @@ public class SceltaSupplementiSoggiorno {
     private JPanel southPanel;
     private Dimension screenSize;
     private List<JCheckBox> checkBox;
-    private List<String> extras;
     private JButton ok;
     private JButton indietro;
     private Image backIcon;
     private Image okIcon;
 
-    public SceltaSupplementiSoggiorno(List<String> extras) {
+    /**
+     * 
+     * @param extras
+     *            are the extras of a room
+     */
+    public SceltaSupplementiSoggiorno(final List<String> extras) {
         extras.clear();
         this.frame = new JFrame("Scelta supplementi soggiorno");
         this.frame.setSize(new Dimension(600, 600));
@@ -50,7 +54,7 @@ public class SceltaSupplementiSoggiorno {
         this.southPanel.setBackground(Color.CYAN);
         this.checkBox = Hotel.instance().getPriceView(StayExtraPriceDescriber.class).stream().map((stayExtra) -> {
             JCheckBox tmp = new JCheckBox();
-            JLabel label= new JLabel(stayExtra.getDescription());
+            JLabel label = new JLabel(stayExtra.getDescription());
             this.panel.add(label);
             this.panel.add(tmp);
             tmp.setBackground(Color.CYAN);

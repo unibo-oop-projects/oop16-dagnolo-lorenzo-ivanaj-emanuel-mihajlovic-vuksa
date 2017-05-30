@@ -26,7 +26,7 @@ import hotelmaster.structure.Hotel;
 import hotelmaster.structure.HotelManager;
 import hotelmaster.structure.RoomTemplate;
 
-//CHECKSTYLE:OFF
+//CHECKSTYLE:OFF: MagicNumber
 /**
  * 
  * here the admin can choose the type of a room/rooms that he want to create.
@@ -53,6 +53,7 @@ public class TipoCamera {
     private JComboBox<String> combo;
     private String[] array;
     private Map<JCheckBox, RoomTypePriceDescriber> listBox;
+
     /**
      * 
      * @param piano
@@ -104,32 +105,29 @@ public class TipoCamera {
         this.conferma.addActionListener(a -> {
             int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare?", "Conferma", JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
-                int risp1 = JOptionPane.showConfirmDialog(this.frame, "Confermare?", "Conferma", JOptionPane.YES_OPTION);
-                if (risp1 == JOptionPane.YES_OPTION) {
-                    if (listBox.keySet().stream().filter(checkbox -> checkbox.isSelected()).count() == 1) {
-                        try {
-                            this.room.setRoomType(listBox.get(listBox.keySet().stream()
-                                    .filter(checkbox -> checkbox.isSelected()).findAny().get()));
-                        } catch (MissingEntityException e) {
-
-                            e.printStackTrace();
-                        }
-                    } else {
-
-                        JOptionPane.showMessageDialog(frame, "Puoi selezionare solo un tipo", "Errore selezione",
-                                JOptionPane.ERROR_MESSAGE);
-                    }
+                if (listBox.keySet().stream().filter(checkbox -> checkbox.isSelected()).count() == 1) {
                     try {
-                        HotelManager.create().addRooms(this.piano, this.numCamere, this.room);
+                        this.room.setRoomType(listBox.get(
+                                listBox.keySet().stream().filter(checkbox -> checkbox.isSelected()).findAny().get()));
                     } catch (MissingEntityException e) {
+
                         e.printStackTrace();
-                    } catch (IllegalArgumentException e) {
-                        JOptionPane.showMessageDialog(frame, "Hai inserito un numero di camera o piano sbagliato",
-                                "Errore creazione supplemento camera", JOptionPane.ERROR_MESSAGE);
-                        this.frame.setVisible(false);
-                        this.frame.dispose();
-                        new CreaCamera();
                     }
+                } else {
+
+                    JOptionPane.showMessageDialog(frame, "Puoi selezionare solo un tipo", "Errore selezione",
+                            JOptionPane.ERROR_MESSAGE);
+                }
+                try {
+                    HotelManager.create().addRooms(this.piano, this.numCamere, this.room);
+                } catch (MissingEntityException e) {
+                    e.printStackTrace();
+                } catch (IllegalArgumentException e) {
+                    JOptionPane.showMessageDialog(frame, "Hai inserito un numero di camera o piano sbagliato",
+                            "Errore creazione supplemento camera", JOptionPane.ERROR_MESSAGE);
+                    this.frame.setVisible(false);
+                    this.frame.dispose();
+                    new CreaCamera();
                 }
             }
         });

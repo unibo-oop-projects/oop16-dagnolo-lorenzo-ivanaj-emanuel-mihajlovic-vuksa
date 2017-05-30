@@ -24,7 +24,7 @@ import hotelmaster.exceptions.RoomRemovalException;
 import hotelmaster.structure.Hotel;
 import hotelmaster.structure.HotelManager;
 
-//CHECKSTYLE:OFF
+//CHECKSTYLE:OFF: MagicNumber
 /**
  * 
  * Here the admin can delete a floor or more floors
@@ -94,26 +94,32 @@ public class RimuoviPiano {
         this.esci = new JButton("");
         this.esci.setIcon(new ImageIcon(this.exitIcon));
         this.conferma.addActionListener(a -> {
-            if (this.text.getText().length() == 0 || max < Integer.parseInt(this.text.getText())) {
-                JOptionPane.showMessageDialog(this.frame, "Inserisci un numero di piano valido", "Errore",
-                        JOptionPane.ERROR_MESSAGE);
-            } else {
-                int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare?", "Conferma", JOptionPane.YES_OPTION);
-                if (risp == JOptionPane.YES_OPTION) {
-                    this.numPiani = Integer.parseInt(this.text.getText().toString());
-                    try {
-                        HotelManager.create().removeFloors(this.numPiani);
-                        this.labelNumPiani = new JLabel(
-                                "Numero di piani attualmente presenti: " + Hotel.instance().getFloorView().size());
-                        this.grid.gridx = 0;
-                        this.grid.gridy = 2;
-                        this.grid.insets = new Insets(10, 10, 10, 10);
-                        this.panel.add(this.labelNumPiani, this.grid);
-                    } catch (RoomRemovalException e) {
-                        JOptionPane.showMessageDialog(this.frame, "Impossibile rimuovere piano", "Errore",
-                                JOptionPane.ERROR_MESSAGE);
+            try {
+                if (this.text.getText().length() == 0 || max < Integer.parseInt(this.text.getText())) {
+                    JOptionPane.showMessageDialog(this.frame, "Inserisci un numero di piano valido", "Errore",
+                            JOptionPane.ERROR_MESSAGE);
+                } else {
+                    int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare?", "Conferma",
+                            JOptionPane.YES_OPTION);
+                    if (risp == JOptionPane.YES_OPTION) {
+                        this.numPiani = Integer.parseInt(this.text.getText().toString());
+                        try {
+                            HotelManager.create().removeFloors(this.numPiani);
+                            this.labelNumPiani = new JLabel(
+                                    "Numero di piani attualmente presenti: " + Hotel.instance().getFloorView().size());
+                            this.grid.gridx = 0;
+                            this.grid.gridy = 2;
+                            this.grid.insets = new Insets(10, 10, 10, 10);
+                            this.panel.add(this.labelNumPiani, this.grid);
+                        } catch (RoomRemovalException | IllegalArgumentException e) {
+                            JOptionPane.showMessageDialog(this.frame, "Impossibile rimuovere piano", "Errore",
+                                    JOptionPane.ERROR_MESSAGE);
+                        }
                     }
                 }
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(frame, "Errore nella eliminazione del piano", "Errore eliminazione piano",
+                        JOptionPane.ERROR_MESSAGE);
             }
         });
         this.indietro.addActionListener(b -> {
@@ -122,12 +128,9 @@ public class RimuoviPiano {
             new Cancella();
         });
         this.esci.addActionListener(c -> {
-            int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi uscire?", "Uscita", JOptionPane.YES_OPTION);
-            if (risp == JOptionPane.YES_OPTION) {
-                this.frame.setVisible(false);
-                this.frame.dispose();
-                new Scelte();
-            }
+            this.frame.setVisible(false);
+            this.frame.dispose();
+            new Scelte();
         });
         this.southPanel.add(this.indietro);
         this.southPanel.add(this.esci);

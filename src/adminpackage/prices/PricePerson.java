@@ -6,7 +6,7 @@ import adminpackage.template.PriceOperation;
 import hotelmaster.pricing.PersonPriceDescriber;
 import hotelmaster.structure.Hotel;
 import hotelmaster.structure.HotelManager;
-//CHECKSTYLE:OFF
+//CHECKSTYLE:OFF: MagicNumber
 
 /**
  * 

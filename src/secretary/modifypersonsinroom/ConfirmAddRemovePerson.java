@@ -42,14 +42,14 @@ public class ConfirmAddRemovePerson {
     private Image exitIcon;
     private Image ok;
     private Map<JTextField, PersonPriceDescriber> personeselezionate;
-    private JLabel label;
     private JComboBox<String> combo;
-    private String scelta;
     private Map<String, Room> stanze;
 
+    // CHECKSTYLE:OFF: MagicNumber.
     /**
      * 
      * @param document
+     *            is the number of document.
      */
     public ConfirmAddRemovePerson(final String document) {
         this.personeselezionate = new HashMap<>();
@@ -75,13 +75,13 @@ public class ConfirmAddRemovePerson {
             this.stanze.put(stanza.getID().getFullID(), stanza);
         }
         this.combo = new JComboBox<>(this.stanze.keySet().toArray(new String[0]));
-
         this.esci.setIcon(new ImageIcon(this.exitIcon));
-        this.label = new JLabel("Scegli la camera alla quale cambiare il numero delle persone");
         for (PersonPriceDescriber persona : Hotel.instance().getPriceView(PersonPriceDescriber.class)) {
             JLabel tipopersone = new JLabel(persona.getDescription());
+            this.panel.add(tipopersone);
             JTextField numpersone = new JTextField(5);
-            personeselezionate.put(numpersone, persona);
+            this.panel.add(numpersone);
+            this.personeselezionate.put(numpersone, persona);
         }
         this.conferma.addActionListener(e -> {
             int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi confermare la prenotazione?", "Conferma",

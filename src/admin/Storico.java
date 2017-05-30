@@ -1,45 +1,51 @@
 package admin;
 
+import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
-import java.sql.ResultSet;
-import java.sql.SQLException;
 
 import javax.swing.JFrame;
-import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.JTable;
-import javax.swing.table.TableModel;
+import javax.swing.table.DefaultTableModel;
 
-import hotelmaster.db.controller.DatabaseConnectionImpl;
+import hotelmaster.database.utilities.StatisticUtilitiesImpl;
 import net.proteanit.sql.DbUtils;
-import javax.swing.JTable;
 
+//CHECKSTYLE:OFF: MagicNumber
+/**
+ * 
+ * here the admin can show the statics.
+ *
+ */
 public class Storico extends JFrame {
-    private JFrame frame;
-    private JPanel panel;
-    private JPanel southPanel;
-    private JTable table;
+    private static final long serialVersionUID = 1L;
 
+    /**
+     * 
+     */
     public Storico() {
-        this.frame = new JFrame();
-        this.frame.setSize(new Dimension(600, 500));
-        this.panel = new JPanel();
-        this.table = new JTable(new TableModel, cm);
-        try {
-            ResultSet stat = DatabaseConnectionImpl.getSingleton().getConnection().createStatement()
-                    .executeQuery("select * from Storico");
-            table.setModel(DbUtils.resultSetToTableModel(stat));
-        } catch (SQLException e1) {
-            // TODO Auto-generated catch block
-            e1.printStackTrace();
-        }
-        this.panel.add(this.table);
-        this.frame.getContentPane().add(this.panel);
-        this.frame.setVisible(true);
-    }
+        setLocation(400, 100);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        String[] colNames = { "data inizio", "data fine", "ricavo", "numero persone" };
+        DefaultTableModel dtm = new DefaultTableModel(null, colNames);
+        final JTable table = new JTable(dtm) {
+            public boolean isCellEditable(final int row, final int column) {
+                return false;
+            };
 
-    public static void main(final String[] args) {
-        new Storico();
+            private static final long serialVersionUID = 1L;
+        };
+        table.setRowHeight(40);
+        table.setBackground(Color.white);
+        table.setModel(DbUtils.resultSetToTableModel(new StatisticUtilitiesImpl().getOldStays().get()));
+        JScrollPane sp = new JScrollPane(table);
+        sp.setPreferredSize(new Dimension(300, 100));
+        getContentPane().add(sp, BorderLayout.CENTER);
+        setExtendedState(JFrame.MAXIMIZED_BOTH);
+        pack();
 
+        setVisible(true);
     }
 
 }

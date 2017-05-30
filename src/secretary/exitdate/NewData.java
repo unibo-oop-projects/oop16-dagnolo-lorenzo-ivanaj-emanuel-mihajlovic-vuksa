@@ -19,7 +19,7 @@ public class NewData extends DocumentTemplate {
     }
 
     @Override
-    public void nextOperations(String document) {
+    public void nextOperations(final String document) {
         new ModificaDurataSoggiorno(document);
     }
 }

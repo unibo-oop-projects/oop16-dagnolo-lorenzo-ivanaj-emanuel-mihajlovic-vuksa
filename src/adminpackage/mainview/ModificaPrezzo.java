@@ -20,7 +20,7 @@ import adminpackage.prices.PricePerson;
 import adminpackage.prices.PriceSeason;
 import adminpackage.prices.PriceStayExtra;
 
-//CHECKSTYLE:OFF
+//CHECKSTYLE:OFF: MagicNumber
 /**
  * 
  * Here the admin can choose an option from a checkbox.

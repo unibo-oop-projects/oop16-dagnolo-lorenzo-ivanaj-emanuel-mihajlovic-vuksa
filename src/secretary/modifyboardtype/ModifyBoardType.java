@@ -3,7 +3,6 @@ package secretary.modifyboardtype;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Image;
@@ -18,7 +17,6 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.JTextField;
 
 import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.pricing.StayTypePriceDescriber;
@@ -26,10 +24,10 @@ import hotelmaster.reservations.InactiveStayManager;
 import hotelmaster.reservations.Stay;
 import hotelmaster.structure.Hotel;
 import secretary.mainview.SceltaOpzione;
-
+//CHECKSTYLE:OFF: MagicNumber
 /**
  * 
- * emanu.
+ * here the secretary, can modify a board type.
  *
  */
 public class ModifyBoardType {
@@ -39,15 +37,10 @@ public class ModifyBoardType {
     private JLabel label;
     private JButton conferma;
     private JButton annulla;
-    private JButton esci;
-    private JTextField text;
-    private String risp;
     private Dimension screenSize;
     private Image ok;
-    private Image exit;
     private Image backIcon;
     private GridBagConstraints grid;
-    private Font font;
     private JComboBox<String> combo;
     private String[] str;
     private JLabel labelType;
@@ -56,7 +49,7 @@ public class ModifyBoardType {
 
     /**
      * 
-     * @param doc
+     * @param doc is the number of a specific document number.
      */
     public ModifyBoardType(final String doc) {
         this.frame = new JFrame();
@@ -94,7 +87,6 @@ public class ModifyBoardType {
         this.conferma.setIcon(new ImageIcon(this.ok));
         this.annulla = new JButton("");
         this.annulla.setIcon(new ImageIcon(this.backIcon));
-        this.font = new Font("Baskerville", Font.HANGING_BASELINE, 60);
         this.conferma.addActionListener(e -> {
             this.scelta = this.combo.getSelectedItem().toString();
             StayTypePriceDescriber nuovotipo = Hotel.instance().getPriceView(StayTypePriceDescriber.class).stream()
