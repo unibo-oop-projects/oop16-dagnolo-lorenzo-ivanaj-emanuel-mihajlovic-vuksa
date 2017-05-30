@@ -27,7 +27,7 @@ public class ReservationImpl implements Reservation {
     public ReservationImpl() {
         this.manager = new QueryManagerImpl();
     }
-
+    //CHECKSTYLE:OFF: MagicNumber
     @Override
     public void registerStay(final Stay stay) throws GuestException {
         final String cliente = "INSERT INTO Cliente(idDocumento, nominativo, residenza, "
@@ -55,15 +55,17 @@ public class ReservationImpl implements Reservation {
         this.setExtras(stay);
         this.setRooms(stay);
     }
+    //CHECKSTYLE:ON: MagicNumber
 
     @Override
     public void confirmStay(final Stay stay) {
         final String query = "UPDATE Soggiorno SET stato = 1 WHERE codCliente = ?";
-        try {
-            manager.prepareQuery(query).string(1, stay.getClient().getDocument());
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+            try {
+                manager.prepareQuery(query).string(1, stay.getClient().getDocument())
+                                           .update();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
     }
 
     @Override
@@ -76,23 +78,26 @@ public class ReservationImpl implements Reservation {
      * @param stay the stay to be created.
      */
     protected void setExtras(final Stay stay) {
-        final String query = "INSERT INTO SoggiornoSupplemento (codCliente, codSupplemento) " + "VALUES (?,?)";
+        final String query = "INSERT INTO SoggiornoSupplemento (codCliente, codSupplemento) " 
+                           + "VALUES (?,?)";
         for (StayExtraPriceDescriber extras : stay.getExtrasView()) {
             try {
                 manager.prepareQuery(query).string(1, stay.getClient().getDocument())
-                        .integer(2, new StayExtraUtilities().getId(extras)).update();
+                        .integer(2, new StayExtraUtilities().getId(extras))
+                        .update();
             } catch (SQLException e) {
                 e.printStackTrace();
             }
         }
     }
+    //CHECKSTYLE:OFF: MagicNumber
     /**
      * Set a room occupation to a stay.
      * @param stay the stay to be created.
      */
     protected void setRooms(final Stay stay) {
         final String query = "INSERT INTO CameraPrenotata (codCamera,codPiano,codTipoPersona,codCliente,numeroPersone) "
-                + "VALUES (?,?,?,?,?)";
+                           + "VALUES (?,?,?,?,?)";
         for (Occupation occ : stay.getOccupationsView()) {
             for (Entry<PersonPriceDescriber, Integer> people : occ.getPeopleView().entrySet()) {
                 try {
@@ -100,11 +105,13 @@ public class ReservationImpl implements Reservation {
                             .integer(2, occ.getRoom().getID().getFloor())
                             .integer(3, new PersonPriceUtilities().getId(people.getKey()))
                             .string(4, stay.getClient().getDocument())
-                            .integer(5, people.getValue()).update();
+                            .integer(5, people.getValue())
+                            .update();
                 } catch (SQLException e) {
                     e.printStackTrace();
                 }
             }
         }
     }
+   //CHECKSTYLE:ON: MagicNumber
 }

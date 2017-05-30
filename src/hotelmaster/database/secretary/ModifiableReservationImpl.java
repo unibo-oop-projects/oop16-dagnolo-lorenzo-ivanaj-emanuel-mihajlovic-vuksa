@@ -37,7 +37,8 @@ public class ModifiableReservationImpl implements ModifiableReservation {
         final String query = "DELETE FROM SoggiornoSupplemento WHERE codCliente = ? AND codSupplemento = ?";
         try {
             manager.prepareQuery(query).string(1, stay.getClient().getDocument())
-                    .integer(2, new StayExtraUtilities().getId(extra)).delete();
+                    .integer(2, new StayExtraUtilities().getId(extra))
+                    .delete();
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -48,7 +49,8 @@ public class ModifiableReservationImpl implements ModifiableReservation {
         final String query = "UPDATE Soggiorno SET codPensione = ? WHERE codCliente = ?";
         try {
             manager.prepareQuery(query).integer(1, new StayTypeUtilities().getId(stay.getType()))
-                                       .string(2, stay.getClient().getDocument()).update();
+                                       .string(2, stay.getClient().getDocument())
+                                       .update();
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -58,7 +60,8 @@ public class ModifiableReservationImpl implements ModifiableReservation {
     public void deleteReservation(final Stay stay) {
         final String query = "DELETE FROM Cliente WHERE idDocumento = ?";
             try {
-                manager.prepareQuery(query).string(1, stay.getClient().getDocument()).delete();
+                manager.prepareQuery(query).string(1, stay.getClient().getDocument())
+                                           .delete();
             } catch (SQLException e) {
                 e.printStackTrace();
             }
@@ -68,8 +71,10 @@ public class ModifiableReservationImpl implements ModifiableReservation {
     public void modifyDates(final Stay stay) {
         final String query = "UPDATE Soggiorno SET dataArrivo  = ?, dataPartenza = ? WHERE codCliente = ?";
         try {
-            manager.prepareQuery(query).date(1, stay.getDates().getBeginning()).date(2, stay.getDates().getEnd())
-                    .string(3, stay.getClient().getDocument()).update();
+            manager.prepareQuery(query).date(1, stay.getDates().getBeginning())
+                                       .date(2, stay.getDates().getEnd())
+                                       .string(3, stay.getClient().getDocument())
+                                       .update();
         } catch (SQLException e) {
             e.printStackTrace();
         }
