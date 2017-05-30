@@ -23,21 +23,18 @@ public class StatisticUtilitiesImpl implements StatisticUtilities {
     }
 
     @Override
-    public int getTotalEarnings(final FixedPeriod period) {
-        int sum = 0;
+    public double getTotalEarnings(final FixedPeriod period) {
+        double sum = 0;
         ResultSet rs = null;
-        final String query = "SELECT SUM (ricavo) FROM Storico WHERE date(dataInizio) BETWEEN ? AND ?";
+        final String query = "SELECT SUM (ricavo) FROM Storico WHERE date(dataFine) BETWEEN ? AND ? "
+                + "ORDER BY date(dataFine)";
         try {
             rs = manager.prepareQuery(query).date(1, period.getBeginning()).date(2, period.getEnd()).selectPrepared();
             if (rs.next()) {
-                sum = rs.getInt(1);
+                sum = rs.getDouble(1);
+                rs.close();
+                manager.close();
             }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        try {
-            rs.close();
-            manager.close();
         } catch (SQLException e) {
             e.printStackTrace();
         }

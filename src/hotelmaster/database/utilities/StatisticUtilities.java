@@ -15,7 +15,7 @@ public interface StatisticUtilities {
      * @param period the period
      * @return the total revenue of this period
      */
-    int getTotalEarnings(FixedPeriod period);
+    double getTotalEarnings(FixedPeriod period);
     /**
      * Get all the old stays of the hotel.
      * @return a {@link ResultSet} that will be easily inserted in a table.
