@@ -47,5 +47,5 @@ public interface Room extends Comparable<Room>, HotelEntity {
      *            the period
      * @return the boolean
      */
-    boolean isOccupiedDuring(FixedPeriod dates);
+    boolean isOccupiedOn(FixedPeriod dates);
 }

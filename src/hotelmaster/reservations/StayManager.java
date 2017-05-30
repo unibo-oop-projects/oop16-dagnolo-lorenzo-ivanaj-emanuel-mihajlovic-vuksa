@@ -60,7 +60,7 @@ public class StayManager {
          * other stay's dates conflict with the new dates
          */
         if (this.stay.getOccupationsView().stream().map(occupation -> occupation.getRoom())
-                .anyMatch(room -> room.isOccupiedDuring(newDuration))) {
+                .anyMatch(room -> room.isOccupiedOn(newDuration))) {
             throw new OccupiedRoomException("One or more rooms are occupied during the new period of time");
         }
     }

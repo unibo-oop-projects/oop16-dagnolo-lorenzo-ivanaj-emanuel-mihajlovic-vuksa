@@ -110,7 +110,7 @@ public class InactiveStayManager extends StayManager {
                     .setPeople(people);
             return true;
         }
-        if (room.isOccupiedDuring(this.getStay().getDates())) {
+        if (room.isOccupiedOn(this.getStay().getDates())) {
             throw new OccupiedRoomException("The given stay is occupied during the dates");
         }
         return this.getStay().getOccupations().add(ModifiableOccupation.create(this.getStay(),
