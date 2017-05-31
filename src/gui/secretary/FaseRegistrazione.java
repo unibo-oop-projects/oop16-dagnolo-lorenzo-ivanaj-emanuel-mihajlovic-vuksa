@@ -30,11 +30,11 @@ import javax.swing.JTextField;
 
 import com.toedter.calendar.JDateChooser;
 
-import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.pricing.StayTypePriceDescriber;
 import hotelmaster.reservations.Client;
 import hotelmaster.reservations.StayBuilder;
+import hotelmaster.reservations.StayBuilderFirstStep;
 import hotelmaster.structure.Hotel;
 import hotelmaster.utility.time.FixedPeriod;
 
@@ -92,7 +92,7 @@ public class FaseRegistrazione {
     private Integer rispaaEx;
     private LocalDate ing;
     private LocalDate ex;
-    private StayBuilder staybuilder;
+    private StayBuilderFirstStep staybuilder;
     private List<String> isoCountry;
     private List<String> countries;
     private JComboBox<Object> paese;
@@ -261,6 +261,7 @@ public class FaseRegistrazione {
         this.grid.gridx = 3;
         this.grid.gridy = 4;
         this.pannelloPrenotazione.add(this.dateExit, this.grid);
+        this.staybuilder = StayBuilder.create();
         this.continua.addActionListener(a -> {
             try {
                 if (this.numeroDocumento.getText().length() == 0 || this.nome.getText().length() == 0
@@ -293,26 +294,21 @@ public class FaseRegistrazione {
                                         .filter(document -> document.getDescription().equals(this.document)).findAny()
                                         .get(),
                                 this.docNumber, this.telNumber));
-                        try{
                         this.staybuilder.setDates(FixedPeriod.of(this.ing, this.ex));
-                        }catch(Exception e){
-                            JOptionPane.showMessageDialog(this.frame, "Qualcosa e andato stortooooo, riprova per favore");
-                        }
                         this.staybuilder.setType(Hotel.instance().getPriceView(StayTypePriceDescriber.class).stream()
                                 .filter(type -> type.getDescription().equals(this.boardType)).findAny().get());
                         this.frame.setVisible(false);
                         this.frame.dispose();
-                        new SceltaCamere(this.staybuilder);
                         for (StayExtraPriceDescriber extra : Hotel.instance()
                                 .getPriceView(StayExtraPriceDescriber.class).stream()
                                 .filter(extra -> extras.contains(extra.getDescription()))
                                 .collect(Collectors.toList())) {
                             this.staybuilder.addExtra(extra);
                         }
+                        new SceltaCamere(this.staybuilder.getSecondStep());
                     }
                 }
             } catch (Exception e) {
-                e.printStackTrace();
                 JOptionPane.showMessageDialog(this.frame, "Qualcosa e andato storto, riprova per favore");
             }
         });
