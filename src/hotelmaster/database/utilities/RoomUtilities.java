@@ -81,8 +81,6 @@ public class RoomUtilities extends Utility<ModifiableRoom> {
             while (rs.next()) {
                 extras.add(new RoomExtraPriceDescriber(rs.getString(1), rs.getDouble(2)));
             }
-            rs.close();
-            manager.close();
 
         } catch (SQLException e) {
             e.printStackTrace();
