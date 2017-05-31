@@ -81,4 +81,9 @@ public class RoomIDImpl implements RoomID {
         return this.toString().compareTo(other.toString());
     }
 
+    @Override
+    public String toString() {
+        return this.getFloor() + ":" + this.getNumberOnFloor();
+    }
+
 }

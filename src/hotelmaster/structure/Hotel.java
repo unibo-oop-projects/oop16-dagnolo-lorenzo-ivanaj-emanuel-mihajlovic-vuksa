@@ -11,7 +11,10 @@ import hotelmaster.reservations.Stay;
 
 /**
  * The hotel containing all of its {@link PriceDescriber}s, {@link Room}s,
- * {@link Stay}s and {@link Client}s.
+ * {@link Stay}s and {@link Client}s. The first thing any application relying on
+ * a {@link Hotel} should do is set a valid {@link DataFactory} through
+ * {@link Hotel#setDataSource(DataFactory)}. Failing to comply will result in
+ * some kind of exception or other unpleasant outcome.
  */
 public interface Hotel {
 

@@ -160,4 +160,9 @@ public class RoomCollectionImpl implements RoomCollection {
         }
     }
 
+    @Override
+    public String toString() {
+        return this.rooms.toString();
+    }
+
 }

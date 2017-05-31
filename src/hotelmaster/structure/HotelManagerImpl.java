@@ -1,9 +1,6 @@
 package hotelmaster.structure;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
@@ -116,7 +113,8 @@ public class HotelManagerImpl implements HotelManager {
     @Override
     public int removeFloors(final int amount) throws RoomRemovalException {
         int toRemove = amount;
-        // gets the rooms on the floors to remove and checks if they have any stays
+        // gets the rooms on the floors to remove and checks if they have any
+        // stays
         while (toRemove > 0) {
             final int floorToRemove = Hotel.instance().getFloorView().size() - toRemove;
             if (Hotel.instance().getRoomView().stream()
@@ -131,8 +129,8 @@ public class HotelManagerImpl implements HotelManager {
     @Override
     public void addRooms(final int floor, final int amount, final RoomTemplate template)
             throws MissingEntityException, IllegalArgumentException {
-        if (amount < 0 || floor < 0 || !template.getRoomType().isPresent()
-                || Hotel.instance().getFloorView().size() < floor) {
+        if (amount <= 0 || floor < 0 || !template.getRoomType().isPresent()
+                || Hotel.instance().getFloorView().size() <= floor) {
             throw new IllegalArgumentException("Invalid argument for function HotelManager#addRooms");
         }
         if (template.getRoomExtras().stream().anyMatch(extra -> !Hotel.instance().hasPriceDescriber(extra))) {
@@ -141,8 +139,7 @@ public class HotelManagerImpl implements HotelManager {
         if (!Hotel.instance().hasPriceDescriber(template.getRoomType().get())) {
             throw new MissingEntityException(RoomTypePriceDescriber.class);
         }
-        int amountOfRooms = amount;
-        final Iterator<Integer> gaps = ModifiableHotel.instance().getFloorGaps(floor);
+        int amountOfRooms = amount - 1;
         /*
          * While there are rooms to add:
          * 1.   Checks if there are gaps between the rooms for each room to add.
@@ -154,20 +151,16 @@ public class HotelManagerImpl implements HotelManager {
          * 
          * 4.   Adds the room to the hotel.
          */
-        final List<ModifiableRoom> roomsToAdd = new ArrayList<>(amount);
-        while (amountOfRooms > 0) {
-            amountOfRooms--;
-            final int roomNumber = gaps.hasNext() ? gaps.next()
-                    : (int) Hotel.instance().getRoomView().stream().filter(room -> room.getID().getFloor() == floor)
-                            .count();
+        while (amountOfRooms >= 0) {
+            final int roomNumber = ModifiableHotel.instance().nextRoomOnFloor(floor);
             final ModifiableRoom newRoom = ModifiableRoom.create(floor, roomNumber);
             for (final RoomExtraPriceDescriber extra : template.getRoomExtras()) {
                 newRoom.getExtras().add(extra);
             }
             newRoom.setType(template.getRoomType().get());
-            roomsToAdd.add(newRoom);
+            ModifiableHotel.instance().getRooms().add(newRoom);
+            amountOfRooms--;
         }
-        ModifiableHotel.instance().getRooms().addAll(roomsToAdd);
     }
 
     @Override

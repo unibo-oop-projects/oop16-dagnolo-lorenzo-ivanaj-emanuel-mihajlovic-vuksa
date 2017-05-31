@@ -1,8 +1,6 @@
 package hotelmaster.structure;
 
 import java.time.LocalTime;
-import java.util.Iterator;
-import java.util.Map;
 
 import hotelmaster.database.factory.DataFactory;
 import hotelmaster.pricing.PriceCollection;
@@ -42,26 +40,16 @@ public interface ModifiableHotel extends Hotel {
     int removeFloors(int amount);
 
     /**
-     * Returns the floors in the hotel and the highest room number in each
+     * Returns the number of the next room that will be created on a given
      * floor.
      * 
-     * @return the map representing the rooms on each floor
-     */
-    Map<Integer, Integer> getFloors();
-
-    /**
-     * Returns the number-on-floor integers of the non-existing rooms for the
-     * given floor. This iterator is immutable and, as such, does not reflect
-     * any changes on the data structure after it is instanced.
-     * 
      * @param floor
-     *            the floor to check for holes
-     * @return the map which has the floors as keys and the sets of ranges as
-     *         values
+     *            the floor
+     * @return the number of the room
      * @throws IllegalArgumentException
-     *             the given floor does not exist
+     *             the floor does not exist
      */
-    Iterator<Integer> getFloorGaps(int floor) throws IllegalArgumentException;
+    int nextRoomOnFloor(int floor) throws IllegalArgumentException;
 
     /**
      * Returns the {@link PriceCollection} of this hotel, containing all of this

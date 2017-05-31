@@ -97,4 +97,9 @@ public class RoomImpl implements ModifiableRoom {
         }
         return true;
     }
+
+    @Override
+    public String toString() {
+        return this.getID().toString();
+    }
 }

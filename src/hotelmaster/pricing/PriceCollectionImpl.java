@@ -146,4 +146,8 @@ public class PriceCollectionImpl implements PriceCollection {
         return this.prices.getAll();
     }
 
+    @Override
+    public String toString() {
+        return this.prices.toString();
+    }
 }

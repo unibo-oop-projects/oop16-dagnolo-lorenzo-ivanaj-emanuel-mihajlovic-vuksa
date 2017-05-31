@@ -199,4 +199,8 @@ public class StayCollectionImpl implements StayCollection {
         return false;
     }
 
+    @Override
+    public synchronized String toString() {
+        return this.stays.toString();
+    }
 }

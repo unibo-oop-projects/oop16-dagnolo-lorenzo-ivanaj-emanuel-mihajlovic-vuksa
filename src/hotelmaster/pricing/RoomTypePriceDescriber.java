@@ -3,7 +3,7 @@ package hotelmaster.pricing;
 /**
  * The price for the stay's type.
  */
-public class RoomTypePriceDescriber extends RoomPriceDescriber {
+public class RoomTypePriceDescriber extends PriceDescriber {
 
     private final double missingPrice;
     private final int maxPeople;
