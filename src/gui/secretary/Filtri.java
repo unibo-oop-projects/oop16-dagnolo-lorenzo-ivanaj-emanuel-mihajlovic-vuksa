@@ -102,16 +102,23 @@ public class Filtri {
             if (risp == JOptionPane.YES_OPTION) {
                 Map<PersonPriceDescriber, Integer> personeinstanza = new HashMap<>();
                 for (JTextField num : personeselezionate.keySet()) {
-                    int numero = Integer.parseInt(num.getText().toString());
-                    if (numero > 0) {
-                        personeinstanza.put(personeselezionate.get(num), numero);
+                    try {
+                        int numero = Integer.parseInt(num.getText().toString());
+
+                        if (numero > 0) {
+                            personeinstanza.put(personeselezionate.get(num), numero);
+                            this.frame.setVisible(false);
+                            this.frame.dispose();
+                        }
+
+                        scelta.setFilters(
+                                this.combo.getSelectedItem().toString().length() == 0 ? Optional.empty()
+                                        : Optional.of(this.combo.getSelectedItem().toString()),
+                                this.selezione, personeinstanza);
+                    } catch (Exception e1) {
+                        JOptionPane.showMessageDialog(this.frame, "Errore");
                     }
                 }
-                scelta.setFilters(
-                        this.combo.getSelectedItem().toString().length() == 0 ? Optional.empty()
-                                : Optional.of(this.combo.getSelectedItem().toString()),
-                        this.selezione, personeinstanza);
-                this.panel.setVisible(true);
             }
         });
         this.southPanel.add(conferma);
@@ -121,9 +128,5 @@ public class Filtri {
         this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
         this.frame.getContentPane().add(this.panel);
         this.frame.setVisible(true);
-    }
-
-    public static void main(final String[] args) {
-        new Filtri(null);
     }
 }
