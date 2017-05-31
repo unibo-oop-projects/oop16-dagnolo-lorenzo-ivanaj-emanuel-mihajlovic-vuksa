@@ -22,6 +22,7 @@ import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.reservations.StayBuilder;
 import hotelmaster.structure.Hotel;
 import hotelmaster.structure.Room;
+import jdk.nashorn.internal.runtime.regexp.joni.Option;
 
 /**
  * 
@@ -53,6 +54,9 @@ public class SceltaCamere {
         this.pannelloFiltri.setPreferredSize(new Dimension(0, 40));
         this.pannelloFiltri.setBackground(Color.CYAN);
         this.pannelloBottoni = new JPanel(new GridLayout(15, 10));
+        this.southPanel = new JPanel();
+        this.suppl = new ArrayList<>();
+        this.tipo = Optional.empty();
         this.stanzeselezionate = new HashMap<>();
         this.button = new ArrayList<>();
         this.filtri = new JCheckBox("Utilizza filtri");
