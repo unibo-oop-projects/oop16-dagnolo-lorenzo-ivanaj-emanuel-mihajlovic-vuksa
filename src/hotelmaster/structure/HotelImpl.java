@@ -7,12 +7,12 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 import com.google.common.collect.ImmutableSet;
 
 import hotelmaster.database.factory.DataFactory;
-import hotelmaster.database.utilities.DocumentUtilities;
 import hotelmaster.pricing.PriceCollection;
 import hotelmaster.pricing.PriceDescriber;
 import hotelmaster.reservations.Client;
@@ -20,6 +20,8 @@ import hotelmaster.reservations.DocumentType;
 import hotelmaster.reservations.Stay;
 import hotelmaster.reservations.StayCleanup;
 import hotelmaster.reservations.StayCollection;
+import hotelmaster.utility.collections.Trigger;
+import hotelmaster.utility.collections.TriggeringOperation;
 
 /**
  * The implementation of Hotel.
@@ -42,13 +44,45 @@ public class HotelImpl implements ModifiableHotel {
 
     HotelImpl() {
         this.floors = new HashMap<>();
+
     }
 
     private void loadData() {
         this.prices = PriceCollection.create();
         this.rooms = RoomCollection.create();
         this.stays = StayCollection.create();
-        this.documents = new HashSet<>(new DocumentUtilities().getAll());
+        this.documents = new HashSet<>(data.getDocumentUtilities().getAll());
+        for (final int floor : this.rooms.stream().mapToInt(room -> room.getID().getFloor()).distinct().boxed()
+                .collect(Collectors.toList())) {
+            this.floors.put(floor, this.rooms.stream().filter(room -> room.getID().getFloor() == floor)
+                    .mapToInt(room -> room.getID().getNumberOnFloor()).max().orElse(0));
+        }
+        triggerBinding();
+    }
+
+    private void triggerBinding() {
+        this.rooms.addTrigger(Trigger.create(TriggeringOperation.ADD, new Consumer<Room>() {
+
+            @Override
+            public void accept(final Room addedRoom) {
+                if (floors.get(addedRoom.getID().getFloor()) < addedRoom.getID().getNumberOnFloor()) {
+                    floors.put(addedRoom.getID().getFloor(), addedRoom.getID().getNumberOnFloor());
+                }
+            }
+
+        }));
+        this.rooms.addTrigger(Trigger.create(TriggeringOperation.REMOVE, new Consumer<Room>() {
+
+            @Override
+            public void accept(final Room removedRoom) {
+                if (floors.get(removedRoom.getID().getFloor()) == removedRoom.getID().getNumberOnFloor()) {
+                    floors.put(removedRoom.getID().getFloor(),
+                            rooms.stream().filter(room -> room.getID().getFloor() == removedRoom.getID().getFloor())
+                                    .mapToInt(room -> room.getID().getNumberOnFloor()).max().orElse(0));
+                }
+            }
+
+        }));
     }
 
     @Override
@@ -63,7 +97,7 @@ public class HotelImpl implements ModifiableHotel {
 
     @Override
     public <T extends PriceDescriber> Set<T> getPriceView(final Class<T> priceType) {
-        return Collections.unmodifiableSet(this.prices.get(priceType));
+        return this.prices.get(priceType);
     }
 
     @Override
@@ -119,7 +153,7 @@ public class HotelImpl implements ModifiableHotel {
     public int nextRoomOnFloor(final int floor) throws IllegalArgumentException {
         final Iterator<Integer> iter = this.rooms.stream().filter(room -> room.getID().getFloor() == floor)
                 .mapToInt(room -> room.getID().getNumberOnFloor()).sorted().iterator();
-        int roomNumber = 0;
+        int roomNumber = 1;
         while (iter.hasNext()) {
             if (iter.next() > roomNumber) {
                 return roomNumber;

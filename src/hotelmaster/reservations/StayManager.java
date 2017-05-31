@@ -41,7 +41,6 @@ public class StayManager {
         }
         ModifiableHotel.instance().getStays().remove(this.stay);
         this.closed = true;
-        // TODO: test closeStay
     }
 
     /**

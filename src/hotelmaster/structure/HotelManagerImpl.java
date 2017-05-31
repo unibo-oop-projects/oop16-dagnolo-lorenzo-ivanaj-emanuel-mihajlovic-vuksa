@@ -169,8 +169,7 @@ public class HotelManagerImpl implements HotelManager {
                 .contains(template.getRoomType().get())) {
             throw new MissingEntityException(RoomTypePriceDescriber.class);
         }
-        if (!template.getRoomExtras().stream()
-                .allMatch(extra -> Hotel.instance().getPriceView(RoomTypePriceDescriber.class).contains(extra))) {
+        if (!Hotel.instance().getPriceView(RoomExtraPriceDescriber.class).containsAll(template.getRoomExtras())) {
             throw new MissingEntityException(RoomExtraPriceDescriber.class);
         }
         if (!Hotel.instance().getRoomView().contains(room)) {

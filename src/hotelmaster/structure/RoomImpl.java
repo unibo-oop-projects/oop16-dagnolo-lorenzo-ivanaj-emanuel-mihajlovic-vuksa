@@ -58,9 +58,10 @@ public class RoomImpl implements ModifiableRoom {
 
     @Override
     public boolean isOccupiedOn(final FixedPeriod dates) {
-        return Hotel.instance().getStayView().stream().filter(stay -> stay.getDates().overlaps(dates))
-                .map(stay -> stay.getOccupationsView().stream())
-                .anyMatch(innerStream -> innerStream.anyMatch(occupation -> occupation.getRoom().equals(this)));
+        return Hotel.instance().getStayView().stream()
+                .filter(stay -> stay.getDates().overlaps(dates)
+                        && stay.getOccupationsView().stream().anyMatch(occupation -> occupation.getRoom().equals(this)))
+                .count() > 0;
     }
 
     @Override

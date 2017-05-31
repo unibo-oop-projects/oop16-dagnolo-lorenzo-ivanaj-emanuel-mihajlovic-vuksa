@@ -16,8 +16,9 @@ public interface RoomCollection extends HotelCollection<Room>, TriggeringSet<Roo
      *            the room to be updated
      * @param type
      *            the type of the room
+     * @return true if the room has been updated
      */
-    void setType(Room room, RoomTypePriceDescriber type);
+    boolean setType(Room room, RoomTypePriceDescriber type);
 
     /**
      * Adds an extra to the room.
@@ -48,6 +49,12 @@ public interface RoomCollection extends HotelCollection<Room>, TriggeringSet<Roo
      *            the room
      */
     void clearExtras(Room room);
+
+    @Override
+    default void clear() {
+        // TODO Auto-generated method stub
+        HotelCollection.super.clear();
+    }
 
     /**
      * Instances a new collection of stays.

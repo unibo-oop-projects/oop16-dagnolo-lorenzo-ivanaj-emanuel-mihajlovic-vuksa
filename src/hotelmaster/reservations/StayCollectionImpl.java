@@ -53,7 +53,7 @@ public class StayCollectionImpl implements StayCollection {
 
     @Override
     public void clear() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("Clearing a stay collection is not allowed.");
     }
 
     @Override

@@ -95,6 +95,12 @@ public interface StayCollection extends HotelCollection<Stay>, Set<Stay> {
      */
     boolean setOccupation(Stay stay, ModifiableOccupation occupation);
 
+    @Override
+    default void clear() {
+        // TODO Auto-generated method stub
+        HotelCollection.super.clear();
+    }
+
     /**
      * Instances a new collection of stays.
      * 

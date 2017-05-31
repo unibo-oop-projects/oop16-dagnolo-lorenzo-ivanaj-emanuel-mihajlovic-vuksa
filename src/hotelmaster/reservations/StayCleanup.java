@@ -30,7 +30,6 @@ public interface StayCleanup {
             final StayManager manager = stay.getStayManager();
             if (manager instanceof InactiveStayManager) {
                 ((InactiveStayManager) manager).cancel();
-                allStays.remove(stay);
             }
         }
     }

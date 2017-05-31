@@ -5,9 +5,8 @@ import java.util.Iterator;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import com.google.common.collect.Ordering;
+import com.google.common.collect.HashMultimap;
 import com.google.common.collect.SetMultimap;
-import com.google.common.collect.TreeMultimap;
 
 /**
  * A TypeMap implemented with guava's SetMultimap.
@@ -20,7 +19,7 @@ public class TypeSetMapImpl<E> implements TypeSetMap<E> {
     private final SetMultimap<Class<? extends E>, ? extends E> elements;
 
     TypeSetMapImpl() {
-        elements = TreeMultimap.create(Ordering.arbitrary(), Ordering.natural());
+        elements = HashMultimap.create();
     }
 
     @Override

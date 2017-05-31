@@ -111,10 +111,12 @@ public class RoomCollectionImpl implements RoomCollection {
     }
 
     @Override
-    public void setType(final Room room, final RoomTypePriceDescriber type) {
+    public boolean setType(final Room room, final RoomTypePriceDescriber type) {
         if (this.rooms.contains(room)) {
             ((ModifiableRoom) this.rooms.stream().filter(r -> room.equals(r)).findFirst().get()).setType(type);
+            return true;
         }
+        return false;
     }
 
     @Override
@@ -124,7 +126,6 @@ public class RoomCollectionImpl implements RoomCollection {
             ModifiableHotel.instance().getData().getRooms().addExtra(room, extra);
             return true;
         }
-
         return false;
     }
 

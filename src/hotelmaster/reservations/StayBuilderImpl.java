@@ -23,14 +23,13 @@ import hotelmaster.utility.time.FixedPeriod;
  * checking whether entities such as Price Describers exist/are active in the
  * hotel or not. Exposes protected methods to set its fields for its subclasses.
  */
-public class StayBuilderImpl implements StayBuilder {
+public class StayBuilderImpl implements StayBuilder, StayBuilderFirstStep, StayBuilderSecondStep {
 
     private StayTypePriceDescriber type;
     private final Set<StayExtraPriceDescriber> extras;
     private final Map<ModifiableRoom, Map<PersonPriceDescriber, Integer>> occupations;
     private Client client;
     private FixedPeriod dates;
-    private StayState state;
     private boolean firstStep;
     private boolean finalized;
 
@@ -59,7 +58,7 @@ public class StayBuilderImpl implements StayBuilder {
         if (room.getType().getMaxPeople() < people.values().stream().mapToInt((e) -> e).sum()) {
             throw new IllegalArgumentException("The room cannot hold the given amount of people");
         }
-        this.innerAddRoom(room, people);
+        this.occupations.put((ModifiableRoom) room, people);
         return this;
     }
 
@@ -69,14 +68,18 @@ public class StayBuilderImpl implements StayBuilder {
         if (Hotel.instance().getClientView().contains(client)) {
             throw new IllegalArgumentException("The given client already has a stay");
         }
-        this.innerSetClient(client);
+        this.client = client;
         return this;
     }
 
     @Override
-    public StayBuilder setDates(final FixedPeriod dates) throws IllegalStateException {
+    public StayBuilder setDates(final FixedPeriod dates) throws IllegalStateException, IllegalArgumentException {
         firstStepCheck();
-        this.innerSetDates(dates);
+        if (dates.getBeginning().isBefore(LocalDate.now())) {
+            System.out.println(dates);
+            throw new IllegalArgumentException("The stay cannot begin before today.");
+        }
+        this.dates = dates;
         return this;
     }
 
@@ -92,7 +95,7 @@ public class StayBuilderImpl implements StayBuilder {
         if (!Hotel.instance().hasPriceDescriber(stayType)) {
             throw new MissingEntityException(StayTypePriceDescriber.class);
         }
-        this.innerSetType(stayType);
+        this.type = stayType;
         return this;
     }
 
@@ -103,7 +106,7 @@ public class StayBuilderImpl implements StayBuilder {
         if (!Hotel.instance().hasPriceDescriber(stayExtra)) {
             throw new MissingEntityException(StayExtraPriceDescriber.class);
         }
-        this.innerAddExtra(stayExtra);
+        this.extras.add(stayExtra);
         return this;
     }
 
@@ -125,14 +128,7 @@ public class StayBuilderImpl implements StayBuilder {
         for (final StayExtraPriceDescriber extra : extras) {
             stay.getExtras().add(extra);
         }
-        if (this.state != null) {
-            stay.setState(this.state);
-        } else {
-            stay.setState(this.dates.getBeginning().isAfter(LocalDate.now()) ? StayState.INACTIVE : StayState.ACTIVE);
-        }
-        synchronized (ModifiableHotel.instance().getStays()) {
-            ModifiableHotel.instance().getStays().add(stay);
-        }
+        ModifiableHotel.instance().getStays().add(stay);
         finalized = true;
     }
 
@@ -158,7 +154,7 @@ public class StayBuilderImpl implements StayBuilder {
      */
     private void secondStepCheck() throws IllegalStateException {
         finalizedCheck();
-        firstStep = occupations.isEmpty() || client == null || dates == null || type == null;
+        firstStep = client == null || dates == null || type == null;
         if (this.firstStep) {
             throw new IllegalStateException("The builder is not in the second step yet");
         }
@@ -175,66 +171,10 @@ public class StayBuilderImpl implements StayBuilder {
         }
     }
 
-    /**
-     * Adds the room, or sets the people to the given value if the room already
-     * exists.
-     * 
-     * @param room
-     *            the room
-     * @param people
-     *            the people
-     */
-    protected void innerAddRoom(final Room room, final Map<PersonPriceDescriber, Integer> people) {
-        this.occupations.put((ModifiableRoom) room, people);
-    }
-
-    /**
-     * Sets the client.
-     * 
-     * @param client
-     *            the client
-     */
-    protected void innerSetClient(final Client client) {
-        this.client = client;
-    }
-
-    /**
-     * Sets the dates.
-     * 
-     * @param dates
-     *            the dates
-     */
-    protected void innerSetDates(final FixedPeriod dates) {
-        this.dates = dates;
-    }
-
-    /**
-     * Sets the type of the stay.
-     * 
-     * @param stayType
-     *            the type of the stay
-     */
-    protected void innerSetType(final StayTypePriceDescriber stayType) {
-        this.type = stayType;
-    }
-
-    /**
-     * Sets the state of the stay.
-     * 
-     * @param state
-     *            the state of the stay
-     */
-    protected void innerSetStay(final StayState state) {
-        this.state = state;
-    }
-
-    /**
-     * Adds an extra to the stay.
-     * 
-     * @param stayExtra
-     *            the extra
-     */
-    protected void innerAddExtra(final StayExtraPriceDescriber stayExtra) {
-        this.extras.add(stayExtra);
+    @Override
+    public StayBuilderSecondStep getSecondStep() throws IllegalStateException {
+        firstStepCheck();
+        this.firstStep = false;
+        return this;
     }
 }

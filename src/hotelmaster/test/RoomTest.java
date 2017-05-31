@@ -16,7 +16,7 @@ import hotelmaster.structure.RoomID;
 /**
  * Tests for {@link Room}, {@link ModifiableRoom} and {@link RoomID}.
  */
-public class RoomTest {
+public class RoomTest extends DataSourceTest {
 
     /**
      * Instancing tests.

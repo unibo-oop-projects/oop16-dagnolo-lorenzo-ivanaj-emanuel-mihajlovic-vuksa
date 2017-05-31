@@ -30,8 +30,7 @@ public class RoomIDImpl implements RoomID {
     @Override
     public String getFullID() {
         final StringBuilder fullID = new StringBuilder();
-        final int highestRoomNumber = Hotel.instance().getFloorView().values().stream().max(Integer::compare).get()
-                .intValue();
+        final int highestRoomNumber = Hotel.instance().getFloorView().get(floor);
         final int highestFloorNumber = Hotel.instance().getFloorView().size();
         int roomZeros = (int) (highestRoomNumber == 0 ? 1 : (Math.log10(highestRoomNumber) + 1))
                 - (int) (numberOnFloor == 0 ? 1 : (Math.log10(numberOnFloor) + 1));

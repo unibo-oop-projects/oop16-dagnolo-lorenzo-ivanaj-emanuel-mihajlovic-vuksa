@@ -2,12 +2,12 @@ package hotelmaster.test;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
 import java.util.HashSet;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import org.junit.Test;
 
@@ -63,7 +63,7 @@ public class HotelManagerTest extends DataSourceTest {
      * 
      */
     @Test
-    public void addNonExistingPriceDescriber() {
+    public void templateNonExistingPriceDescriber() {
         final RoomExtraPriceDescriber fridge = new RoomExtraPriceDescriber("fridge", 20);
         final RoomTemplate template = RoomTemplate.create();
         try {
@@ -128,7 +128,9 @@ public class HotelManagerTest extends DataSourceTest {
         } catch (IllegalArgumentException e1) {
             fail("Should have added the price describers");
         }
-        assertEquals("Should now have one floor", 1, hotelManager.addFloors(1));
+        final int previousFloors = Hotel.instance().getFloorView().size();
+        int previousRooms = Hotel.instance().getRoomView().size();
+        assertEquals("Should now have one more floor", previousFloors + 1, hotelManager.addFloors(1));
         try {
             hotelManager.addRooms(0, 0, template);
             fail("Shouldn't be able to \"add\" 0 or less rooms");
@@ -137,12 +139,11 @@ public class HotelManagerTest extends DataSourceTest {
         } catch (IllegalArgumentException e) {
         }
         try {
-            hotelManager.addRooms(1, 2, template);
+            hotelManager.addRooms(previousFloors + 2, 2, template);
             fail("Shouldn't be able to add rooms on a non-existing floor");
         } catch (MissingEntityException e) {
             fail("Should have all price describers");
         } catch (IllegalArgumentException e) {
-
         }
         try {
             hotelManager.addRooms(0, 2, template);
@@ -151,20 +152,21 @@ public class HotelManagerTest extends DataSourceTest {
         } catch (IllegalArgumentException e) {
             fail("Operation should have completed successfully");
         }
-        assertEquals("Should have 2 rooms in the hotel", 2, Hotel.instance().getRoomView().size());
+        assertEquals("Should have " + (int) (previousRooms + 2) + " rooms in the hotel", previousRooms + 2,
+                Hotel.instance().getRoomView().size());
         try {
-            assertEquals("Should now have 0 floors", 0, hotelManager.removeFloors(1));
+            assertEquals("Should now have " + previousFloors + " floors", previousFloors, hotelManager.removeFloors(1));
         } catch (RoomRemovalException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         } catch (IllegalArgumentException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
+        previousRooms = Hotel.instance().getRoomView().size();
         final int floors = 3;
         final int roomsPerFloor = 15;
         int i = 0;
-        assertEquals("Should now have 3 floors total", 3, hotelManager.addFloors(3));
+        assertEquals("Should now have " + floors + " more floors than before", previousFloors + floors,
+                hotelManager.addFloors(3));
         while (i < floors) {
             try {
                 hotelManager.addRooms(i, roomsPerFloor, template);
@@ -175,9 +177,14 @@ public class HotelManagerTest extends DataSourceTest {
             }
             i++;
         }
-        Set<Room> roomSnapshot = new HashSet<>(Hotel.instance().getRoomView());
+        assertSame("getFloorView should return the valid representation of a floor's maximum room number",
+                Hotel.instance().getRoomView().stream().filter(room -> room.getID().getFloor() == floors - 1)
+                        .mapToInt(room -> room.getID().getNumberOnFloor()).max().orElse(0),
+                Hotel.instance().getFloorView().get(floors - 1));
+        final Set<Room> roomSnapshot = new HashSet<>(Hotel.instance().getRoomView());
         final Room someRoom = Hotel.instance().getRoomView().iterator().next();
-        assertEquals("Incorrect amount of total rooms", floors * roomsPerFloor, Hotel.instance().getRoomView().size());
+        assertEquals("Incorrect amount of total rooms", previousRooms + floors * roomsPerFloor,
+                Hotel.instance().getRoomView().size());
         try {
             hotelManager.removeRoom(someRoom);
         } catch (RoomRemovalException e) {
@@ -196,30 +203,24 @@ public class HotelManagerTest extends DataSourceTest {
         }
         assertTrue("The snapshot and the hotel's rooms must be the same",
                 Hotel.instance().getRoomView().containsAll(roomSnapshot));
-        roomSnapshot = new HashSet<>(Hotel.instance().getRoomView());
-        final Set<Room> removedRooms = Hotel.instance().getRoomView().stream()
-                .filter(room -> room.getID().getNumberOnFloor() % 3 == 0).collect(Collectors.toSet());
-        for (final Room removed : removedRooms) {
-            try {
-                hotelManager.removeRoom(removed);
-            } catch (RoomRemovalException e) {
-                fail("Should be able to remove rooms");
-            } catch (IllegalArgumentException e) {
-                fail("The room exists in the hotel");
-            }
+    }
+
+    /**
+     * 
+     */
+    @Test
+    public void updateRoom() {
+        // CHECKSTYLE:OFF: checkstyle:magicnumber
+        final HotelManager hotelManager = HotelManager.create();
+        final Room room = TestHelper.createAndGetRoom();
+        final RoomTemplate template = RoomTemplate.create();
+        final int amountOfRooms = Hotel.instance().getRoomView().size();
+        try {
+            hotelManager.updateRoom(room, template);
+        } catch (MissingEntityException e) {
+            fail("Failed updating the room with the new template");
         }
-        i = 0;
-        while (i < floors) {
-            try {
-                hotelManager.addRooms(i, removedRooms.size() / floors, template);
-            } catch (MissingEntityException e) {
-                fail("Should have added the rooms");
-            } catch (IllegalArgumentException e) {
-                fail("Should have added the rooms");
-            }
-            i++;
-        }
-        assertTrue("The snapshot and the hotel's rooms must be the same",
-                Hotel.instance().getRoomView().containsAll(roomSnapshot));
+        assertEquals(amountOfRooms, Hotel.instance().getRoomView().size());
+        // CHECKSTYLE:ON: checkstyle:magicnumber
     }
 }

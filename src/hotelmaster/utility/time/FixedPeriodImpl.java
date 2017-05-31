@@ -120,4 +120,9 @@ public class FixedPeriodImpl implements FixedPeriod {
         return true;
     }
 
+    @Override
+    public String toString() {
+        return "[ " + this.beginning.toString() + " | " + this.end.toString() + " [";
+    }
+
 }
