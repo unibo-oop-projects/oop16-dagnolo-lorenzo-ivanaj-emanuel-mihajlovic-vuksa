@@ -116,7 +116,7 @@ public class ReservationUtilities implements BasicReservationUtilities {
                 + "TipoCamera.prezzo, TipoCamera.maxPosti, TipoCamera.prezzoAggiuntivo "
                 + "FROM Camera, CameraPrenotata,TipoCamera " 
                 + "WHERE CameraPrenotata.codCliente = ? "
-                + "AND Camera.codTipo = TipoCamera.idTipo " 
+                + "AND Camera.codTipo = TipoCamera.idTipoCamera " 
                 + "AND CameraPrenotata.codCamera = Camera.numero "
                 + "AND CameraPrenotata.codPiano = Camera.piano " 
                 + "GROUP BY numero, piano";

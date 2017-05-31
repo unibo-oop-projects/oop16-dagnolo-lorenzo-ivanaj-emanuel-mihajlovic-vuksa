@@ -195,7 +195,9 @@ public class EmptyDataFactory implements DataFactory {
         class EmptyDocumentUtilities extends DocumentUtilities {
             @Override
             public Set<DocumentType> getAll() {
-                return new HashSet<>();
+                Set<DocumentType> documents = new HashSet<>();
+                documents.add(new DocumentType("Passaporto", 10));
+                return documents;
             }
         }
         return new EmptyDocumentUtilities();

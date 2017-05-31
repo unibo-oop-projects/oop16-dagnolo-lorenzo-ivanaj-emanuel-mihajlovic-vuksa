@@ -31,6 +31,7 @@ public final class DatabaseConnectionImpl implements DatabaseConnection {
             System.out.println("Database " + this.dbName + " doesn't exist, it will be created in" + this.dbPath);
             isCreatingDB = true;
             new DatabaseBuilder().createDatabase();
+            new DemoVersion();
         }
         try {
             Class.forName(driver).newInstance();
@@ -72,6 +73,10 @@ public final class DatabaseConnectionImpl implements DatabaseConnection {
         } catch (SQLException e) {
             e.printStackTrace();
         }
+    }
+    
+    public static void main(String...args) {
+        new DatabaseConnectionImpl();
     }
 
 }

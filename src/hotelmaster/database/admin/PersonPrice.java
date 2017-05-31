@@ -2,6 +2,7 @@ package hotelmaster.database.admin;
 
 import java.sql.SQLException;
 
+import hotelmaster.db.controller.QueryManager;
 import hotelmaster.db.controller.QueryManagerImpl;
 import hotelmaster.exceptions.PriceDescriberRemovalException;
 import hotelmaster.exceptions.UnmodifiablePriceDescriberException;
@@ -12,7 +13,7 @@ import hotelmaster.pricing.PriceDescriber;
  */
 public class PersonPrice extends BasicPriceDescriberOperation {
 
-    private final QueryManagerImpl manager;
+    private final QueryManager manager;
 
     /**
      * 
@@ -23,7 +24,7 @@ public class PersonPrice extends BasicPriceDescriberOperation {
 
     @Override
     public void create(final PriceDescriber person) throws IllegalArgumentException {
-        final String query = "INSERT INTO TipoPersona(descrizione, prezzo) VALUES (?,?)";
+        final String query = "INSERT INTO TipoPersona (descrizione, prezzo) VALUES (?,?)";
         try {
             manager.prepareQuery(query).string(1, person.getDescription())
                                        .price(2, person.getPrice())
