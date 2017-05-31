@@ -6,7 +6,6 @@ import java.util.Map;
 import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.exceptions.OccupiedRoomException;
 import hotelmaster.pricing.PersonPriceDescriber;
-import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.pricing.StayTypePriceDescriber;
 import hotelmaster.structure.Hotel;
@@ -150,8 +149,8 @@ public class InactiveStayManager extends StayManager {
     public boolean addExtra(final StayExtraPriceDescriber stayExtra)
             throws MissingEntityException, IllegalStateException {
         this.checkState();
-        if (!Hotel.instance().getPriceView(RoomExtraPriceDescriber.class).contains(stayExtra)) {
-            throw new MissingEntityException(RoomExtraPriceDescriber.class);
+        if (!Hotel.instance().getPriceView(StayExtraPriceDescriber.class).contains(stayExtra)) {
+            throw new MissingEntityException(StayExtraPriceDescriber.class);
         }
         return ModifiableHotel.instance().getStays().addExtra(this.getStay(), stayExtra);
     }
@@ -170,8 +169,8 @@ public class InactiveStayManager extends StayManager {
     public boolean removeExtra(final StayExtraPriceDescriber stayExtra)
             throws MissingEntityException, IllegalStateException {
         this.checkState();
-        if (!Hotel.instance().getPriceView(RoomExtraPriceDescriber.class).contains(stayExtra)) {
-            throw new MissingEntityException(RoomExtraPriceDescriber.class);
+        if (!Hotel.instance().getPriceView(StayExtraPriceDescriber.class).contains(stayExtra)) {
+            throw new MissingEntityException(StayExtraPriceDescriber.class);
         }
         return ModifiableHotel.instance().getStays().removeExtra(this.getStay(), stayExtra);
     }
@@ -188,8 +187,8 @@ public class InactiveStayManager extends StayManager {
      */
     public void setType(final StayTypePriceDescriber stayType) throws MissingEntityException, IllegalStateException {
         this.checkState();
-        if (!Hotel.instance().getPriceView(RoomExtraPriceDescriber.class).contains(stayType)) {
-            throw new MissingEntityException(RoomExtraPriceDescriber.class);
+        if (!Hotel.instance().getPriceView(StayTypePriceDescriber.class).contains(stayType)) {
+            throw new MissingEntityException(StayTypePriceDescriber.class);
         }
         ModifiableHotel.instance().getStays().setType(this.getStay(), stayType);
     }

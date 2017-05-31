@@ -3,6 +3,7 @@ package hotelmaster.reservations;
 import java.time.LocalDate;
 
 import hotelmaster.exceptions.OccupiedRoomException;
+import hotelmaster.structure.Hotel;
 import hotelmaster.structure.ModifiableHotel;
 import hotelmaster.utility.time.FixedPeriod;
 
@@ -13,7 +14,6 @@ public class StayManager {
 
     private final ModifiableStay stay;
     private final StayState managedState;
-    private boolean closed;
 
     StayManager(final Stay stay, final StayState managedState) throws IllegalArgumentException {
         if (stay == null) {
@@ -36,11 +36,11 @@ public class StayManager {
      * Removes all references of this stay in the hotel and closes the stay.
      */
     protected void closeStay() {
-        if (this.closed) {
+        if (this.stay.getState().equals(StayState.CLOSED)) {
             return;
         }
+        this.stay.setState(StayState.CLOSED);
         ModifiableHotel.instance().getStays().remove(this.stay);
-        this.closed = true;
     }
 
     /**
@@ -58,8 +58,9 @@ public class StayManager {
          * (which might be conflicting) for each occupation 5. check if the
          * other stay's dates conflict with the new dates
          */
-        if (this.stay.getOccupationsView().stream().map(occupation -> occupation.getRoom())
-                .anyMatch(room -> room.isOccupiedOn(newDuration))) {
+        if (Hotel.instance().getStayView().stream().anyMatch(otherStay -> !otherStay.equals(stay)
+                && otherStay.getDates().overlaps(newDuration)
+                && stay.getOccupations().stream().anyMatch(occ -> otherStay.getOccupationsView().contains(occ)))) {
             throw new OccupiedRoomException("One or more rooms are occupied during the new period of time");
         }
     }
@@ -71,7 +72,7 @@ public class StayManager {
      *             the stay is not in the expected state
      */
     protected void checkState() throws IllegalStateException {
-        if (this.stay.getState() != this.managedState || this.closed) {
+        if (this.stay.getState() != this.managedState || this.stay.getState().equals(StayState.CLOSED)) {
             throw new IllegalStateException("Invalid stay state");
         }
     }
@@ -88,9 +89,15 @@ public class StayManager {
      *             one or more rooms are occupied by another stay in the period
      *             of time between the old end date and the new end date of this
      *             stay
+     * @throws IllegalStateException
+     *             the stay is closed
      */
-    public void setEnd(final LocalDate endDate) throws IllegalArgumentException, OccupiedRoomException {
+    public void setEnd(final LocalDate endDate)
+            throws IllegalArgumentException, OccupiedRoomException, IllegalStateException {
+        checkState();
         checkConflicts(FixedPeriod.of(this.stay.getDates().getBeginning(), endDate));
+        ModifiableHotel.instance().getStays().setDates(this.getStay(),
+                FixedPeriod.of(this.getStay().getDates().getBeginning(), endDate));
     }
 
     /**

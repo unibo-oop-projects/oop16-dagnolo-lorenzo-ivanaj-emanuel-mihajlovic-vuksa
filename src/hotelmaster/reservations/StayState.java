@@ -11,5 +11,11 @@ public enum StayState {
     /**
      * The stay is inactive. (today is before the stay's beginning)
      */
-    INACTIVE
+    INACTIVE,
+
+    /**
+     * The stay is closed. A stay with this StayState value should no longer be
+     * used.
+     */
+    CLOSED
 }

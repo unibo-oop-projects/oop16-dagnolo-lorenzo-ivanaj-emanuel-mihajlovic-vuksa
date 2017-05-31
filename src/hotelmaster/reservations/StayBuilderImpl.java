@@ -23,7 +23,7 @@ import hotelmaster.utility.time.FixedPeriod;
  * checking whether entities such as Price Describers exist/are active in the
  * hotel or not. Exposes protected methods to set its fields for its subclasses.
  */
-public class StayBuilderImpl implements StayBuilder, StayBuilderFirstStep, StayBuilderSecondStep {
+public class StayBuilderImpl implements StayBuilderFirstStep, StayBuilderSecondStep {
 
     private StayTypePriceDescriber type;
     private final Set<StayExtraPriceDescriber> extras;
@@ -76,7 +76,6 @@ public class StayBuilderImpl implements StayBuilder, StayBuilderFirstStep, StayB
     public StayBuilder setDates(final FixedPeriod dates) throws IllegalStateException, IllegalArgumentException {
         firstStepCheck();
         if (dates.getBeginning().isBefore(LocalDate.now())) {
-            System.out.println(dates);
             throw new IllegalArgumentException("The stay cannot begin before today.");
         }
         this.dates = dates;

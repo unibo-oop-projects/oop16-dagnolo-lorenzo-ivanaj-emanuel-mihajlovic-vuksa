@@ -128,6 +128,7 @@ public class StayCollectionImpl implements StayCollection {
 
     @Override
     public synchronized boolean removeExtra(final Stay stay, final StayExtraPriceDescriber extra) {
+        System.out.println("in StayCollection.removeExtra");
         if (this.stays.contains(stay)
                 && ((ModifiableStay) this.stays.stream().filter(s -> s.equals(stay)).findFirst().get()).getExtras()
                         .remove(extra)) {
