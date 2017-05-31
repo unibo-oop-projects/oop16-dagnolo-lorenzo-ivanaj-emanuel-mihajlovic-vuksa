@@ -14,6 +14,8 @@ import org.junit.Test;
 
 import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.exceptions.OccupiedRoomException;
+import hotelmaster.exceptions.PriceDescriberRemovalException;
+import hotelmaster.exceptions.RoomRemovalException;
 import hotelmaster.pricing.PersonPriceDescriber;
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.pricing.StayTypePriceDescriber;
@@ -42,7 +44,11 @@ public class StayTest extends DataSourceTest {
      * If there are no rooms, creates the rooms.
      */
     @Test
-    @SuppressWarnings("PMD.NcssMethodCount")
+    @SuppressWarnings("PMD.NcssMethodCount") // the singleton pattern forces to
+                                             // put every stay-related test in
+                                             // one method, since the order in
+                                             // which the stays are called is
+                                             // arbitrary
     public void createStay() {
         final PersonPriceDescriber person;
         final StayTypePriceDescriber type;
@@ -173,6 +179,39 @@ public class StayTest extends DataSourceTest {
             inactiveManager.setBeginning(LocalDate.now().plusDays(1));
             fail("Shouldn't be able to set the date, the stay should be active");
         } catch (Exception e) {
+            // all good
+        }
+        try {
+            HotelManager.create()
+                    .removeFloor(created.getOccupationsView().iterator().next().getRoom().getID().getFloor());
+            fail("Should throw RoomRemovalException");
+        } catch (RoomRemovalException e1) {
+            // all good
+        } catch (IllegalArgumentException e1) {
+            fail("Should throw RoomRemovalException");
+        }
+        try {
+            HotelManager.create().removePriceDescriber(type);
+            fail("Shouldn't remove PriceDescribers in use");
+        } catch (PriceDescriberRemovalException e1) {
+            // all good
+        }
+        try {
+            HotelManager.create().removePriceDescriber(person);
+            fail("Shouldn't remove PriceDescribers in use");
+        } catch (PriceDescriberRemovalException e1) {
+            // all good
+        }
+        try {
+            HotelManager.create().removePriceDescriber(addedExtra);
+            fail("Shouldn't remove PriceDescribers in use");
+        } catch (PriceDescriberRemovalException e1) {
+            // all good
+        }
+        try {
+            HotelManager.create().removePriceDescriber(notAddedExtra);
+            fail("Shouldn't remove PriceDescribers in use");
+        } catch (PriceDescriberRemovalException e1) {
             // all good
         }
         baseManager = created.getStayManager();

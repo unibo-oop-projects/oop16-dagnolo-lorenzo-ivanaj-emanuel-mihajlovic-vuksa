@@ -2,13 +2,15 @@ package hotelmaster.reservations;
 
 import java.util.Set;
 
+import hotelmaster.database.factory.DataFactory;
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.pricing.StayTypePriceDescriber;
+import hotelmaster.structure.Hotel;
 import hotelmaster.structure.HotelCollection;
 import hotelmaster.utility.time.FixedPeriod;
 
 /**
- * A collection of stays.
+ * A collection of stays, bound to the {@link Hotel}'s {@link DataFactory}.
  */
 public interface StayCollection extends HotelCollection<Stay>, Set<Stay> {
 

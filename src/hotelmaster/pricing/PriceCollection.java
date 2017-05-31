@@ -1,10 +1,12 @@
 package hotelmaster.pricing;
 
+import hotelmaster.database.factory.DataFactory;
+import hotelmaster.structure.Hotel;
 import hotelmaster.structure.HotelCollection;
 import hotelmaster.utility.collections.TypeSetMap;
 
 /**
- * A manager for a number of prices which allows setting a price's value.
+ * A collection of prices, bound to the {@link Hotel}'s {@link DataFactory}.
  */
 public interface PriceCollection extends HotelCollection<PriceDescriber>, TypeSetMap<PriceDescriber> {
 
@@ -18,6 +20,11 @@ public interface PriceCollection extends HotelCollection<PriceDescriber>, TypeSe
      * @return true if the collection has been modified
      */
     boolean setPrice(PriceDescriber price, double newValue);
+
+    @Override
+    default void clear() {
+        HotelCollection.super.clear();
+    }
 
     /**
      * Instances a new collection of prices.
