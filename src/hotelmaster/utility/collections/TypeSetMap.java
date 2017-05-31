@@ -10,7 +10,7 @@ import java.util.Set;
  * @param <T>
  *            the upper bound type for the collection
  */
-public interface TypeSetMap<T> extends Collection<T> {
+public interface TypeSetMap<T> extends Set<T> {
 
     /**
      * Returns all the elements of a certain type in the collection.

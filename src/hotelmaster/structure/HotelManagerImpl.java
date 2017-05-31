@@ -103,18 +103,18 @@ public class HotelManagerImpl implements HotelManager {
             throw new IllegalArgumentException("The floor must be a positive integer or 0");
         }
         if (Hotel.instance().getRoomView().stream().filter(room -> room.getID().getFloor() == floorToRemove)
-                .anyMatch(room -> room.hasOccupations())) {
+                .anyMatch(room -> {
+                    return room.hasOccupations();
+                })) {
             throw new RoomRemovalException("Cannot remove floor " + floorToRemove);
         }
-        ModifiableHotel.instance().getRooms().removeIf(room -> room.getID().getFloor() == floorToRemove);
+        ModifiableHotel.instance().removeFloor(floorToRemove);
         return 0;
     }
 
     @Override
     public int removeFloors(final int amount) throws RoomRemovalException {
         int toRemove = amount;
-        // gets the rooms on the floors to remove and checks if they have any
-        // stays
         while (toRemove > 0) {
             final int floorToRemove = Hotel.instance().getFloorView().size() - toRemove;
             if (Hotel.instance().getRoomView().stream()
@@ -174,6 +174,9 @@ public class HotelManagerImpl implements HotelManager {
         }
         if (!Hotel.instance().getRoomView().contains(room)) {
             throw new MissingEntityException(Room.class);
+        }
+        if (room.hasOccupations()) {
+            throw new IllegalArgumentException("Cannot update room: it has stays linked to it.");
         }
         if (template.getRoomType().isPresent()) {
             ModifiableHotel.instance().getRooms().setType(room, template.getRoomType().get());

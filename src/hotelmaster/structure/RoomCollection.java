@@ -1,11 +1,12 @@
 package hotelmaster.structure;
 
+import hotelmaster.database.factory.DataFactory;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
 import hotelmaster.utility.collections.TriggeringSet;
 
 /**
- * A collection of rooms.
+ * A collection of rooms, bound to the {@link Hotel}'s {@link DataFactory}.
  */
 public interface RoomCollection extends HotelCollection<Room>, TriggeringSet<Room> {
 
