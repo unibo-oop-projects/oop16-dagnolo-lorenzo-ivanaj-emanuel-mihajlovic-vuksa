@@ -1,5 +1,8 @@
 package hotelmaster.test;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
@@ -10,15 +13,19 @@ import java.util.Map;
 import org.junit.Test;
 
 import hotelmaster.exceptions.MissingEntityException;
+import hotelmaster.exceptions.OccupiedRoomException;
 import hotelmaster.pricing.PersonPriceDescriber;
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.pricing.StayTypePriceDescriber;
+import hotelmaster.reservations.ActiveStayManager;
 import hotelmaster.reservations.Client;
+import hotelmaster.reservations.InactiveStayManager;
 import hotelmaster.reservations.Stay;
 import hotelmaster.reservations.StayBuilder;
 import hotelmaster.reservations.StayBuilderFirstStep;
 import hotelmaster.reservations.StayBuilderSecondStep;
 import hotelmaster.reservations.StayManager;
+import hotelmaster.reservations.StayState;
 import hotelmaster.structure.Hotel;
 import hotelmaster.structure.HotelManager;
 import hotelmaster.structure.Room;
@@ -28,13 +35,14 @@ import hotelmaster.utility.time.FixedPeriod;
  * Tests related to {@link Stay}s, {@link StayBuilder}s and
  * {@link StayManager}s.
  */
-@SuppressWarnings("PMD.EmptyCatchBlock")
+@SuppressWarnings({ "PMD.EmptyCatchBlock", "PMD.AvoidDuplicateLiterals" })
 public class StayTest extends DataSourceTest {
 
     /**
      * If there are no rooms, creates the rooms.
      */
     @Test
+    @SuppressWarnings("PMD.NcssMethodCount")
     public void createStay() {
         final PersonPriceDescriber person;
         final StayTypePriceDescriber type;
@@ -62,10 +70,10 @@ public class StayTest extends DataSourceTest {
         HotelManager.create().addPriceDescriber(notAddedExtra);
         final StayBuilderFirstStep firstStep = StayBuilder.create();
         final Map<PersonPriceDescriber, Integer> people = new HashMap<>();
-        final Room room = TestHelper.createAndGetRoom();
         people.put(person, 1);
-        firstStep.setClient(Client.create("dummy", "dummy", Hotel.instance().getDocuments().iterator().next(),
-                "1234567890", "phoneNumber"));
+        final Client client = Client.create("dummy", "dummy", Hotel.instance().getDocuments().iterator().next(),
+                "1234567890", "phoneNumber");
+        firstStep.setClient(client);
         try {
             firstStep.setDates(FixedPeriod.of(LocalDate.now().minusDays(2), LocalDate.now().plusDays(2)));
             fail("Shouldn't be able to create a stay beginning earlier than today");
@@ -108,21 +116,93 @@ public class StayTest extends DataSourceTest {
         } catch (IllegalStateException e) {
             fail("The stay type should be missing");
         }
-        final StayBuilderSecondStep secondStep;
+        StayBuilderSecondStep secondStep = null;
+        final Room room = TestHelper.createAndGetRoom();
         try {
             secondStep = firstStep.getSecondStep();
         } catch (IllegalArgumentException e) {
             e.printStackTrace();
         } catch (IllegalStateException e) {
             e.printStackTrace();
-            try {
-                firstStep.addExtra(notAddedExtra);
-                fail("The builder should be out of phase 1");
-            } catch (MissingEntityException e1) {
-                fail("The stay extra is in the hotel");
-            } catch (IllegalStateException e1) {
-                // all good
-            }
+        }
+        try {
+            firstStep.addExtra(notAddedExtra);
+            fail("The builder should be out of phase 1");
+        } catch (MissingEntityException e) {
+            fail("The stay extra is in the hotel");
+        } catch (IllegalStateException e) {
+            // all good
+        }
+        try {
+            secondStep.addRoom(room, people);
+        } catch (Exception e) {
+            fail("Should have added successfully");
+        }
+        assertFalse("Should not yet contain the created stay",
+                Hotel.instance().getStayView().stream().anyMatch(stay -> stay.getClient().equals(client)));
+        secondStep.complete();
+        assertTrue("Should contain the created stay",
+                Hotel.instance().getStayView().stream().anyMatch(stay -> stay.getClient().equals(client)));
+        final Stay created = Hotel.instance().getStayView().stream().filter(stay -> stay.getClient().equals(client))
+                .findFirst().get();
+        assertSame("Stay should be inactive", created.getState(), StayState.INACTIVE);
+        StayManager baseManager = created.getStayManager();
+        assertTrue("StayManager should be of sub-interface InactiveStayManager, since the stay is inactive",
+                baseManager instanceof InactiveStayManager);
+        final InactiveStayManager inactiveManager = (InactiveStayManager) baseManager;
+        try {
+            assertFalse(inactiveManager.addExtra(addedExtra));
+        } catch (Exception e) {
+            fail("The extra exists in the hotel");
+        }
+        try {
+            assertTrue(inactiveManager.addExtra(notAddedExtra));
+        } catch (Exception e) {
+            fail("The extra exists in the hotel");
+        }
+        assertTrue("Should contain the added stay extra", Hotel.instance().getStayView().stream()
+                .anyMatch(stay -> stay.getClient().equals(client) && stay.getExtrasView().contains(notAddedExtra)));
+        try {
+            inactiveManager.setBeginning(LocalDate.now());
+        } catch (Exception e) {
+            fail("Should be able to set the date");
+        }
+        inactiveManager.checkin();
+        assertSame("Stay should be active", created.getState(), StayState.ACTIVE);
+        try {
+            inactiveManager.setBeginning(LocalDate.now().plusDays(1));
+            fail("Shouldn't be able to set the date, the stay should be active");
+        } catch (Exception e) {
+            // all good
+        }
+        baseManager = created.getStayManager();
+        assertTrue("StayManager should be of sub-interface ActiveStayManager, since the stay is active",
+                baseManager instanceof ActiveStayManager);
+        final ActiveStayManager activeManager = (ActiveStayManager) baseManager;
+        LocalDate newEnd = LocalDate.now().minusDays(3);
+        try {
+            activeManager.setEnd(newEnd);
+            fail("Set end date cannot be before today");
+        } catch (IllegalArgumentException e) {
+            // all good
+        } catch (OccupiedRoomException e) {
+            fail("Room should be free");
+        }
+        newEnd = LocalDate.now().plusDays(10);
+        try {
+            activeManager.setEnd(newEnd);
+        } catch (Exception e) {
+            fail("Should be possible to set the end date to a future date");
+        }
+        assertEquals("Date should be equal to the one just set", LocalDate.now().plusDays(10),
+                created.getDates().getEnd());
+        activeManager.checkout();
+        try {
+            activeManager.setEnd(newEnd.plusDays(3));
+        } catch (IllegalArgumentException | OccupiedRoomException e) {
+            fail("Should throw IllegalStateException");
+        } catch (IllegalStateException e) {
+            // all good
         }
     }
 }

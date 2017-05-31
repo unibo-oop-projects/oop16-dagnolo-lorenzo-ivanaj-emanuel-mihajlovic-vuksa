@@ -102,15 +102,17 @@ public class StayImpl implements ModifiableStay {
         this.state = state;
     }
 
+
+    @Override
+    public String toString() {
+        return this.client.toString() + " : " + this.dates + " : " + this.occupations.toString();
+    }
+
     @Override
     public int hashCode() {
         final int prime = 31;
         int result = 1;
         result = prime * result + ((client == null) ? 0 : client.hashCode());
-        result = prime * result + ((dates == null) ? 0 : dates.hashCode());
-        result = prime * result + ((extras == null) ? 0 : extras.hashCode());
-        result = prime * result + ((occupations == null) ? 0 : occupations.hashCode());
-        result = prime * result + ((type == null) ? 0 : type.hashCode());
         return result;
     }
 
@@ -131,34 +133,6 @@ public class StayImpl implements ModifiableStay {
                 return false;
             }
         } else if (!client.equals(other.client)) {
-            return false;
-        }
-        if (dates == null) {
-            if (other.dates != null) {
-                return false;
-            }
-        } else if (!dates.equals(other.dates)) {
-            return false;
-        }
-        if (extras == null) {
-            if (other.extras != null) {
-                return false;
-            }
-        } else if (!extras.equals(other.extras)) {
-            return false;
-        }
-        if (occupations == null) {
-            if (other.occupations != null) {
-                return false;
-            }
-        } else if (!occupations.equals(other.occupations)) {
-            return false;
-        }
-        if (type == null) {
-            if (other.type != null) {
-                return false;
-            }
-        } else if (!type.equals(other.type)) {
             return false;
         }
         return true;
