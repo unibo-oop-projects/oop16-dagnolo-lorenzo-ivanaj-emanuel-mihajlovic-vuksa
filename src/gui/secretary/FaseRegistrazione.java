@@ -294,7 +294,12 @@ public class FaseRegistrazione {
                                         .filter(document -> document.getDescription().equals(this.document)).findAny()
                                         .get(),
                                 this.docNumber, this.telNumber));
-                        this.staybuilder.setDates(FixedPeriod.of(this.ing, this.ex));
+                        try {
+                            this.staybuilder.setDates(FixedPeriod.of(this.ing, this.ex));
+                        } catch (Exception e) {
+                            JOptionPane.showMessageDialog(this.frame,
+                                    "Qualcosa e andato stortooooo, riprova per favore");
+                        }
                         this.staybuilder.setType(Hotel.instance().getPriceView(StayTypePriceDescriber.class).stream()
                                 .filter(type -> type.getDescription().equals(this.boardType)).findAny().get());
                         this.frame.setVisible(false);
