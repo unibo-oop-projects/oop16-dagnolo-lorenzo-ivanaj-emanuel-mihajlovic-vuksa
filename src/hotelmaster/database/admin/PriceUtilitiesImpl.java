@@ -5,6 +5,7 @@ import java.util.Map;
 
 import hotelmaster.exceptions.PriceDescriberRemovalException;
 import hotelmaster.exceptions.UnmodifiablePriceDescriberException;
+import hotelmaster.pricing.PersonPriceDescriber;
 import hotelmaster.pricing.PriceDescriber;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
@@ -28,6 +29,7 @@ public class PriceUtilitiesImpl implements PriceUtilities {
             LOGIC.put(SeasonPriceDescriber.class, new Season());
             LOGIC.put(StayTypePriceDescriber.class, new StayType());
             LOGIC.put(StayExtraPriceDescriber.class, new StayExtra());
+            LOGIC.put(PersonPriceDescriber.class, new PersonPrice());
         }
     }
 
