@@ -31,7 +31,7 @@ public interface StayBuilderSecondStep extends StayBuilder {
      * @throws OccupiedRoomException
      *             the room is occupied during the set dates
      */
-    StayBuilder addRoom(Room room, Map<PersonPriceDescriber, Integer> people)
+    StayBuilderSecondStep addRoom(Room room, Map<PersonPriceDescriber, Integer> people)
             throws MissingEntityException, IllegalArgumentException, IllegalStateException, OccupiedRoomException;
 
     /**

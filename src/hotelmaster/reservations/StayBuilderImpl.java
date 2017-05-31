@@ -41,7 +41,7 @@ public class StayBuilderImpl implements StayBuilderFirstStep, StayBuilderSecondS
     }
 
     @Override
-    public StayBuilder addRoom(final Room room, final Map<PersonPriceDescriber, Integer> people)
+    public StayBuilderSecondStep addRoom(final Room room, final Map<PersonPriceDescriber, Integer> people)
             throws MissingEntityException, IllegalStateException, OccupiedRoomException {
         secondStepCheck();
         if (Hotel.instance().getStayView().stream().filter(stay -> stay.getDates().overlaps(this.dates)).anyMatch(
@@ -112,6 +112,9 @@ public class StayBuilderImpl implements StayBuilderFirstStep, StayBuilderSecondS
     @Override
     public void complete() throws IllegalStateException {
         finalizedCheck();
+        if (this.occupations.isEmpty()) {
+            throw new IllegalStateException("Cannot create stay with no rooms");
+        }
         final ModifiableStay stay = ModifiableStay.create();
         /*
          * Translates all of the key-value pairs in the map "occupations" to

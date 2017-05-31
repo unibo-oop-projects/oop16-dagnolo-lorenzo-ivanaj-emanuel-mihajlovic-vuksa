@@ -140,6 +140,12 @@ public class StayTest extends DataSourceTest {
             // all good
         }
         try {
+            secondStep.complete();
+            fail("Cannot finalize with no rooms");
+        } catch (IllegalStateException e) {
+            // all good
+        }
+        try {
             secondStep.addRoom(room, people);
         } catch (Exception e) {
             fail("Should have added successfully");
