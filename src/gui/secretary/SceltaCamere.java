@@ -19,10 +19,9 @@ import javax.swing.JPanel;
 
 import hotelmaster.pricing.PersonPriceDescriber;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
-import hotelmaster.reservations.StayBuilder;
+import hotelmaster.reservations.StayBuilderSecondStep;
 import hotelmaster.structure.Hotel;
 import hotelmaster.structure.Room;
-import jdk.nashorn.internal.runtime.regexp.joni.Option;
 
 /**
  * 
@@ -34,6 +33,7 @@ public class SceltaCamere {
     private List<JButton> button;
     private JButton indietro;
     private JButton esci;
+    private JButton conferma;
     private JCheckBox filtri;
     private JPanel pannelloFiltri;
     private JPanel pannelloBottoni;
@@ -41,12 +41,13 @@ public class SceltaCamere {
     private Optional<String> tipo;
     private List<String> suppl;
     private Map<Room, Map<PersonPriceDescriber, Integer>> stanzeselezionate;
-    private StayBuilder staybuilder;
+    private StayBuilderSecondStep staybuilder;
 
+    // CHECKSTYLE:OFF: MagicNumber
     /**
      * 
      * */
-    public SceltaCamere(final StayBuilder staybuilder) {
+    public SceltaCamere(final StayBuilderSecondStep staybuilder) {
         this.staybuilder = staybuilder;
         this.frame = new JFrame("Hotel Master");
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -65,6 +66,7 @@ public class SceltaCamere {
         });
         this.esci = new JButton("Esci");
         this.indietro = new JButton("Indietro");
+        this.conferma = new JButton("Conferma");
         this.esci.addActionListener(b -> {
             int risp = JOptionPane.showConfirmDialog(this.frame, "Sei sicuro di volere uscire?", "Uscita",
                     JOptionPane.YES_OPTION);
@@ -81,9 +83,13 @@ public class SceltaCamere {
                 new FaseRegistrazione();
             }
         });
+        this.conferma.addActionListener(e -> {
+            staybuilder.complete();
+        });
         setFilters(tipo, suppl, new HashMap<>());
         this.southPanel.add(this.indietro);
         this.southPanel.add(this.esci);
+        this.southPanel.add(this.conferma);
         this.pannelloFiltri.add(this.filtri);
         this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
         this.frame.getContentPane().add(this.pannelloFiltri, BorderLayout.NORTH);
@@ -106,14 +112,25 @@ public class SceltaCamere {
             final Map<PersonPriceDescriber, Integer> persone) {
         this.pannelloBottoni.removeAll();
         button.clear();
-        List<RoomExtraPriceDescriber> supplementiStanza = Hotel.instance().getPriceView(RoomExtraPriceDescriber.class)
+        /*List<RoomExtraPriceDescriber> supplementiStanza = Hotel.instance().getPriceView(RoomExtraPriceDescriber.class)
                 .stream().filter(sup -> suppl.contains(sup.getDescription())).collect(Collectors.toList());
-        List<Room> stanze = Hotel.instance().getRoomView().stream()
-                .filter(stanza -> (tipo.isPresent() ? stanza.getType().getDescription().equals(tipo.get()) : true)
-                        && !stanza.isOccupiedOn(staybuilder.getDates().get())
-                        && stanza.getExtrasView().containsAll(supplementiStanza) && persone.values().stream()
-                                .mapToInt(Integer::intValue).sum() <= stanza.getType().getMaxPeople())
-                .collect(Collectors.toList());
+        System.out.println("ciaoooo");
+        List<Room> stanze = Hotel.instance().getRoomView().stream().filter(stanza -> {
+            System.out.println("SOTTO");
+            if (tipo.isPresent() && !stanza.getType().getDescription().equals(tipo.get())) {
+                return false;
+            }
+            if (stanza.isOccupiedOn(staybuilder.getDates().get())) {
+                return false;
+            }
+            if (!stanza.getExtrasView().containsAll(supplementiStanza)) {
+                return false;
+            }
+            if (persone.values().stream().mapToInt(Integer::intValue).sum() > stanza.getType().getMaxPeople()) {
+                return false;
+            }
+            return true;
+        }).sorted().collect(Collectors.toList());
         for (Room stanza : stanze) {
             JButton b = new JButton(stanza.getID().getFullID());
             button.add(b);
@@ -132,6 +149,6 @@ public class SceltaCamere {
                 }
             });
             this.pannelloBottoni.add(b);
-        }
+        }*/
     }
 }
