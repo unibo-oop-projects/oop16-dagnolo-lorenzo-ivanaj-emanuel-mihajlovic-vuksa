@@ -293,38 +293,28 @@ public class FaseRegistrazione {
                                         .filter(document -> document.getDescription().equals(this.document)).findAny()
                                         .get(),
                                 this.docNumber, this.telNumber));
+                        try{
                         this.staybuilder.setDates(FixedPeriod.of(this.ing, this.ex));
-                        try {
-                            this.staybuilder.setType(Hotel.instance().getPriceView(StayTypePriceDescriber.class)
-                                    .stream().filter(type -> type.getDescription().equals(this.boardType)).findAny()
-                                    .get());
-                        } catch (MissingEntityException e) {
-                            e.printStackTrace();
-                        } catch (IllegalStateException e) {
-                            e.printStackTrace();
+                        }catch(Exception e){
+                            JOptionPane.showMessageDialog(this.frame, "Qualcosa e andato stortooooo, riprova per favore");
                         }
+                        this.staybuilder.setType(Hotel.instance().getPriceView(StayTypePriceDescriber.class).stream()
+                                .filter(type -> type.getDescription().equals(this.boardType)).findAny().get());
+                        this.frame.setVisible(false);
+                        this.frame.dispose();
+                        new SceltaCamere(this.staybuilder);
                         for (StayExtraPriceDescriber extra : Hotel.instance()
                                 .getPriceView(StayExtraPriceDescriber.class).stream()
                                 .filter(extra -> extras.contains(extra.getDescription()))
                                 .collect(Collectors.toList())) {
-                            try {
-                                this.staybuilder.addExtra(extra);
-                            } catch (MissingEntityException e1) {
-                                e1.printStackTrace();
-                            } catch (IllegalStateException e1) {
-                                e1.printStackTrace();
-                            }
+                            this.staybuilder.addExtra(extra);
                         }
-
                     }
                 }
             } catch (Exception e) {
                 e.printStackTrace();
                 JOptionPane.showMessageDialog(this.frame, "Qualcosa e andato storto, riprova per favore");
             }
-            this.frame.setVisible(false);
-            this.frame.dispose();
-            new SceltaCamere(this.staybuilder);
         });
         this.esci.addActionListener(a -> {
             this.frame.setVisible(false);
