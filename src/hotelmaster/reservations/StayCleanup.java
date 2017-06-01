@@ -25,7 +25,7 @@ public interface StayCleanup {
     static void call() {
         final Collection<Stay> toRemove = Hotel.instance().getStayView().stream()
                 .filter(stay -> stay.getState() == StayState.INACTIVE
-                        && stay.getDates().getBeginning().isAfter(LocalDate.now()))
+                        && stay.getDates().getBeginning().isBefore(LocalDate.now()))
                 .collect(Collectors.toSet());
         for (final Stay stay : toRemove) {
             final StayManager manager = stay.getStayManager();

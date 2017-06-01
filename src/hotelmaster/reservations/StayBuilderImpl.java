@@ -63,7 +63,7 @@ public class StayBuilderImpl implements StayBuilderFirstStep, StayBuilderSecondS
     }
 
     @Override
-    public StayBuilder setClient(final Client client) throws IllegalStateException, IllegalArgumentException {
+    public StayBuilderFirstStep setClient(final Client client) throws IllegalStateException, IllegalArgumentException {
         firstStepCheck();
         if (Hotel.instance().getClientView().contains(client)) {
             throw new IllegalArgumentException("The given client already has a stay");
@@ -73,7 +73,8 @@ public class StayBuilderImpl implements StayBuilderFirstStep, StayBuilderSecondS
     }
 
     @Override
-    public StayBuilder setDates(final FixedPeriod dates) throws IllegalStateException, IllegalArgumentException {
+    public StayBuilderFirstStep setDates(final FixedPeriod dates)
+            throws IllegalStateException, IllegalArgumentException {
         firstStepCheck();
         if (dates.getBeginning().isBefore(LocalDate.now())) {
             throw new IllegalArgumentException("The stay cannot begin before today.");
@@ -88,7 +89,7 @@ public class StayBuilderImpl implements StayBuilderFirstStep, StayBuilderSecondS
     }
 
     @Override
-    public StayBuilder setType(final StayTypePriceDescriber stayType)
+    public StayBuilderFirstStep setType(final StayTypePriceDescriber stayType)
             throws MissingEntityException, IllegalStateException {
         firstStepCheck();
         if (!Hotel.instance().hasPriceDescriber(stayType)) {
@@ -99,7 +100,7 @@ public class StayBuilderImpl implements StayBuilderFirstStep, StayBuilderSecondS
     }
 
     @Override
-    public StayBuilder addExtra(final StayExtraPriceDescriber stayExtra)
+    public StayBuilderFirstStep addExtra(final StayExtraPriceDescriber stayExtra)
             throws MissingEntityException, IllegalStateException {
         firstStepCheck();
         if (!Hotel.instance().hasPriceDescriber(stayExtra)) {

@@ -23,7 +23,7 @@ public interface StayBuilderFirstStep extends StayBuilder {
      * @throws IllegalArgumentException
      *             the Hotel already has a stay for the given client
      */
-    StayBuilder setClient(Client client) throws IllegalStateException, IllegalArgumentException;
+    StayBuilderFirstStep setClient(Client client) throws IllegalStateException, IllegalArgumentException;
 
     /**
      * Sets the beginning and end dates of this Stay.
@@ -36,7 +36,7 @@ public interface StayBuilderFirstStep extends StayBuilder {
      * @throws IllegalArgumentException
      *             the dates are invalid
      */
-    StayBuilder setDates(FixedPeriod dates) throws IllegalStateException, IllegalArgumentException;
+    StayBuilderFirstStep setDates(FixedPeriod dates) throws IllegalStateException, IllegalArgumentException;
 
     /**
      * Sets the type of this Stay.
@@ -49,7 +49,7 @@ public interface StayBuilderFirstStep extends StayBuilder {
      * @throws IllegalStateException
      *             the StayBuilder is already past step 1
      */
-    StayBuilder setType(StayTypePriceDescriber stayType) throws MissingEntityException, IllegalStateException;
+    StayBuilderFirstStep setType(StayTypePriceDescriber stayType) throws MissingEntityException, IllegalStateException;
 
     /**
      * Adds a stay extra to the already added extras.
@@ -62,7 +62,7 @@ public interface StayBuilderFirstStep extends StayBuilder {
      * @throws IllegalStateException
      *             the StayBuilder is already past step 1
      */
-    StayBuilder addExtra(StayExtraPriceDescriber stayExtra) throws MissingEntityException, IllegalStateException;
+    StayBuilderFirstStep addExtra(StayExtraPriceDescriber stayExtra) throws MissingEntityException, IllegalStateException;
 
     /**
      * Retrieves the second-step staybuilder. The first step functionalities can
