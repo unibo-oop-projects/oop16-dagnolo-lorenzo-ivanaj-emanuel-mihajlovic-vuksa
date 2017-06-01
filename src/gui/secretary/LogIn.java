@@ -17,8 +17,6 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
-import javax.swing.UIManager;
-import javax.swing.UnsupportedLookAndFeelException;
 
 import com.google.common.base.Optional;
 
@@ -60,7 +58,7 @@ public class LogIn {
      */
     public LogIn() {
         this.frame = new JFrame("Login");
-        this.frame.setSize(500, 300);
+        this.frame.setSize(700, 500);
         this.frame.setMinimumSize(new Dimension(200, 400));
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.frame.setLocationRelativeTo(null);
@@ -95,6 +93,7 @@ public class LogIn {
         this.pannelloDati.add(this.labelUtente, this.grid);
         this.text = new JTextField(20);
         this.text.setBackground(Color.yellow);
+        this.text.setPreferredSize(new Dimension(50, 30));
         this.grid.gridx = 1;
         this.grid.gridy = 0;
         this.grid.insets = new Insets(10, 10, 10, 10);
@@ -105,6 +104,7 @@ public class LogIn {
         this.grid.insets = new Insets(10, 10, 10, 10);
         this.pannelloDati.add(this.labelPw, this.grid);
         this.pass = new JPasswordField(20);
+        this.pass.setPreferredSize(new Dimension(50, 30));
         this.pass.setBackground(Color.yellow);
         this.grid.gridx = 1;
         this.grid.gridy = 1;
@@ -128,7 +128,6 @@ public class LogIn {
                     this.frame.dispose();
                 default:
                 }
-
             } else {
                 JOptionPane.showMessageDialog(frame, "Opsss, qualcosa e andato storto, riprova per favore",
                         "Errore login", JOptionPane.ERROR_MESSAGE);
@@ -142,12 +141,13 @@ public class LogIn {
     }
 
     public static void main(final String[] args) {
-        try {
-            UIManager.setLookAndFeel("com.jtattoo.plaf.mint.MintLookAndFeel");
-        } catch (ClassNotFoundException | InstantiationException | IllegalAccessException
-                | UnsupportedLookAndFeelException e) {
-            e.printStackTrace();
-        }
+        /*
+         * try {
+         * UIManager.setLookAndFeel("com.jtattoo.plaf.mint.MintLookAndFeel"); }
+         * catch (ClassNotFoundException | InstantiationException |
+         * IllegalAccessException | UnsupportedLookAndFeelException e) {
+         * e.printStackTrace(); }
+         */
         Hotel.instance().setDataSource(new DatabaseFactory());
         new LogIn();
     }
