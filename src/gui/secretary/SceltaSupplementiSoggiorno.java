@@ -5,8 +5,9 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Image;
 import java.awt.Toolkit;
+import java.util.HashMap;
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Map;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -30,7 +31,7 @@ public class SceltaSupplementiSoggiorno {
     private JPanel panel;
     private JPanel southPanel;
     private Dimension screenSize;
-    private List<JCheckBox> checkBox;
+    private Map<JLabel, JCheckBox> checkBox = new HashMap<>();
     private JButton ok;
     private JButton indietro;
     private Image backIcon;
@@ -52,14 +53,14 @@ public class SceltaSupplementiSoggiorno {
         this.panel.setBackground(Color.cyan);
         this.southPanel = new JPanel();
         this.southPanel.setBackground(Color.CYAN);
-        this.checkBox = Hotel.instance().getPriceView(StayExtraPriceDescriber.class).stream().map((stayExtra) -> {
+        Hotel.instance().getPriceView(StayExtraPriceDescriber.class).stream().forEach(e -> {
             JCheckBox tmp = new JCheckBox();
-            JLabel label = new JLabel(stayExtra.getDescription());
+            JLabel label = new JLabel(e.getDescription());
+            checkBox.put(label, tmp);
             this.panel.add(label);
             this.panel.add(tmp);
             tmp.setBackground(Color.CYAN);
-            return tmp;
-        }).collect(Collectors.toList());
+        });
         this.backIcon = new ImageIcon(this.getClass().getResource("/icons/back.png")).getImage();
         this.okIcon = new ImageIcon(this.getClass().getResource("/icons/ok.png")).getImage();
         this.ok = new JButton("");
@@ -69,10 +70,15 @@ public class SceltaSupplementiSoggiorno {
         this.ok.addActionListener(e -> {
             int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare?", "Conferma", JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
-                extras.addAll(this.checkBox.stream().filter(check -> check.isSelected())
-                        .map(check -> check.getText().toString()).collect(Collectors.toList()));
+                this.checkBox.entrySet().stream().forEach(t -> {
+                    if (t.getValue().isSelected()) {
+                        extras.add(t.getKey().getText());
+                    }
+                });
+
                 this.frame.setVisible(false);
                 this.frame.dispose();
+
             }
         });
         this.indietro.addActionListener(e -> {
