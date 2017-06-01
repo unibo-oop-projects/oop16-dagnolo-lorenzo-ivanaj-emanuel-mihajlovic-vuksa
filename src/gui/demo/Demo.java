@@ -11,7 +11,7 @@ import gui.secretary.LogIn;
 
 /**
  * 
- * Here appear the loading frame
+ * Here appear the loading frame.
  *
  */
 public class Demo {
@@ -31,7 +31,7 @@ public class Demo {
         this.window.setVisible(true);
         try {
             new LogIn();
-            Thread.sleep(2000);
+            Thread.sleep(5000);
             ;
         } catch (InterruptedException e) {
 
