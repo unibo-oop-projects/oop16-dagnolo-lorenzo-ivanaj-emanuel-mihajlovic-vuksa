@@ -156,7 +156,7 @@ public class DemoVersion {
         stay2.setDates(FixedPeriod.of(LocalDate.of(2017, 06, 15), LocalDate.of(2017, 06, 30)));
         stay3.setDates(FixedPeriod.of(LocalDate.of(2017, 07, 17), LocalDate.of(2017, 07, 22)));
         stay4.setDates(FixedPeriod.of(LocalDate.of(2017, 07, 01), LocalDate.of(2017, 07, 8)));
-        stay5.setDates(FixedPeriod.of(LocalDate.of(2017, 05, 31), LocalDate.of(2017, 06, 14)));
+        stay5.setDates(FixedPeriod.of(LocalDate.of(2017, 05, 31), LocalDate.of(2017, 06, 8)));
 
         stay1.setType(completa);
         stay2.setType(allInclusive);
