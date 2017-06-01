@@ -17,6 +17,9 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
+import gui.secretary.mainview.SceltaOpzione;
+import hotelmaster.exceptions.MissingEntityException;
+import hotelmaster.exceptions.OccupiedRoomException;
 import hotelmaster.pricing.PersonPriceDescriber;
 import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.reservations.StayBuilderSecondStep;
@@ -80,11 +83,41 @@ public class SceltaCamere {
                     JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
                 this.frame.setVisible(false);
+                this.frame.dispose();
                 new FaseRegistrazione();
             }
         });
         this.conferma.addActionListener(e -> {
+            int risp = JOptionPane.showConfirmDialog(this.frame,
+                    "Sei sicuro di voler confermare la prenotazione di questa/e camera/e?", "Conferma",
+                    JOptionPane.YES_OPTION);
+            if (risp == JOptionPane.YES_OPTION) {
+
+            for (Room r : stanzeselezionate.keySet()) {
+                try {
+                    staybuilder.addRoom(r, stanzeselezionate.get(r));
+                } catch (MissingEntityException e1) {
+                    e1.printStackTrace();
+                } catch (IllegalArgumentException e1) {
+                    e1.printStackTrace();
+                } catch (IllegalStateException e1) {
+                    e1.printStackTrace();
+                } catch (OccupiedRoomException e1) {
+                    e1.printStackTrace();
+                }
+            }
             staybuilder.complete();
+            Hotel.instance().getStayView().stream().forEach(c -> {
+                System.out.println(c.getClient());
+                c.getExtrasView().stream().forEach( b-> {
+                    System.out.println(b.getDescription());
+                });
+            });
+            
+            this.frame.setVisible(false);
+            this.frame.dispose();
+            new SceltaOpzione();
+            }
         });
         setFilters(tipo, suppl, new HashMap<>());
         this.southPanel.add(this.indietro);
@@ -111,13 +144,15 @@ public class SceltaCamere {
     public void setFilters(final Optional<String> tipo, final List<String> suppl,
             final Map<PersonPriceDescriber, Integer> persone) {
         this.pannelloBottoni.removeAll();
+        this.pannelloBottoni.revalidate();
+        this.pannelloBottoni.repaint();
         button.clear();
-        /*List<RoomExtraPriceDescriber> supplementiStanza = Hotel.instance().getPriceView(RoomExtraPriceDescriber.class)
+        List<RoomExtraPriceDescriber> supplementiStanza = Hotel.instance().getPriceView(RoomExtraPriceDescriber.class)
                 .stream().filter(sup -> suppl.contains(sup.getDescription())).collect(Collectors.toList());
-        System.out.println("ciaoooo");
         List<Room> stanze = Hotel.instance().getRoomView().stream().filter(stanza -> {
-            System.out.println("SOTTO");
+
             if (tipo.isPresent() && !stanza.getType().getDescription().equals(tipo.get())) {
+                System.out.println(stanza.toString() + " eliminata per tipo");
                 return false;
             }
             if (stanza.isOccupiedOn(staybuilder.getDates().get())) {
@@ -131,24 +166,30 @@ public class SceltaCamere {
             }
             return true;
         }).sorted().collect(Collectors.toList());
+
         for (Room stanza : stanze) {
-            JButton b = new JButton(stanza.getID().getFullID());
-            button.add(b);
-            b.setBackground(Color.GREEN);
+           
+            JButton b = new JButton(stanza.getID().getFullID() + " " + stanza.getType());
+            b.setBackground(Color.GREEN); 
+            if (this.stanzeselezionate.containsKey(stanza)) {
+                b.setBackground(Color.red);
+                b.setEnabled(false);
+            }
             b.addActionListener(a -> {
-                if (this.stanzeselezionate.keySet().contains(stanza)) {
-                    this.stanzeselezionate.remove(stanza);
+                if (persone.entrySet().stream().mapToInt(p -> p.getValue()).sum() == 0) {
+                    JOptionPane.showMessageDialog(this.frame, "Seleziona il numero  delle delle persone nella camera tramite i filtri");
                 } else {
                     int risp = JOptionPane.showConfirmDialog(this.frame,
-                            "Sei sicuro di voler registrare la camera " + b.getText() + "?", "Conferma",
+                            "Sei sicuro di voler aggiungere la camera " + b.getText() + "? ", "Conferma",
                             JOptionPane.YES_OPTION);
                     if (risp == JOptionPane.YES_OPTION) {
                         b.setBackground(Color.RED);
+                        b.setEnabled(false);
                         this.stanzeselezionate.put(stanza, persone);
                     }
                 }
             });
             this.pannelloBottoni.add(b);
-        }*/
+        }
     }
 }
