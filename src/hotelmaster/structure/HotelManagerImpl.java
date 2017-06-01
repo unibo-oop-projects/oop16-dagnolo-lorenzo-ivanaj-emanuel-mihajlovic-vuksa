@@ -46,18 +46,18 @@ public class HotelManagerImpl implements HotelManager {
                     .filter(room -> room.getExtrasView().contains(roomExtra)).collect(Collectors.toList())) {
                 ModifiableHotel.instance().getRooms().removeExtra(room, (RoomExtraPriceDescriber) roomExtra);
             }
-            return ModifiableHotel.instance().getPriceManager().remove(roomExtra);
+            return ModifiableHotel.instance().getPrices().remove(roomExtra);
         });
         PRICE_REMOVAL.put(RoomTypePriceDescriber.class,
-                roomType -> ModifiableHotel.instance().getPriceManager().remove(roomType));
+                roomType -> ModifiableHotel.instance().getPrices().remove(roomType));
         PRICE_REMOVAL.put(StayExtraPriceDescriber.class,
-                stayExtra -> ModifiableHotel.instance().getPriceManager().remove(stayExtra));
+                stayExtra -> ModifiableHotel.instance().getPrices().remove(stayExtra));
         PRICE_REMOVAL.put(StayTypePriceDescriber.class,
-                stayType -> ModifiableHotel.instance().getPriceManager().remove(stayType));
+                stayType -> ModifiableHotel.instance().getPrices().remove(stayType));
         PRICE_REMOVAL.put(PersonPriceDescriber.class,
-                person -> ModifiableHotel.instance().getPriceManager().remove(person));
+                person -> ModifiableHotel.instance().getPrices().remove(person));
         PRICE_REMOVAL.put(SeasonPriceDescriber.class,
-                season -> ModifiableHotel.instance().getPriceManager().remove(season));
+                season -> ModifiableHotel.instance().getPrices().remove(season));
     }
 
     HotelManagerImpl() {
@@ -68,17 +68,17 @@ public class HotelManagerImpl implements HotelManager {
 
     @Override
     public <T extends PriceDescriber> boolean addPriceDescriber(final T priceDescriber) {
-        return ModifiableHotel.instance().getPriceManager().add(priceDescriber);
+        return ModifiableHotel.instance().getPrices().add(priceDescriber);
     }
 
     @Override
     public <T extends PriceDescriber> boolean setPriceDescriber(final T priceDescriber, final double value) {
-        final Optional<T> foundPrice = ModifiableHotel.instance().getPriceManager().getOfInstance(priceDescriber)
+        final Optional<T> foundPrice = ModifiableHotel.instance().getPrices().getOfInstance(priceDescriber)
                 .stream().filter(price -> price.getClass().equals(priceDescriber.getClass())
                         && price.getDescription().equals(priceDescriber.getDescription()))
                 .findAny();
         if (foundPrice.isPresent()) {
-            ModifiableHotel.instance().getPriceManager().setPrice(priceDescriber, value);
+            ModifiableHotel.instance().getPrices().setPrice(priceDescriber, value);
         }
         return true;
     }

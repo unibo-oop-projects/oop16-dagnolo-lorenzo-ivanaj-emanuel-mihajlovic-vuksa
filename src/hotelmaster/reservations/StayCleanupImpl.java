@@ -6,7 +6,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
-import hotelmaster.structure.ModifiableHotel;
+import hotelmaster.structure.Hotel;
 
 /**
  * A basic implementation of StayCleanup.
@@ -20,7 +20,7 @@ public class StayCleanupImpl implements StayCleanup {
         scheduler = Executors.newScheduledThreadPool(1);
         scheduler.schedule(() -> {
             StayCleanup.call();
-            ModifiableHotel.instance().activateStayCleanupTimer(callTime);
+            Hotel.instance().setStayCleanup(callTime);
         }, delay, TimeUnit.MINUTES);
     }
 

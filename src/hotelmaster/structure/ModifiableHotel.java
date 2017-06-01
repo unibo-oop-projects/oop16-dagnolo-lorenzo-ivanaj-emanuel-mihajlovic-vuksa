@@ -1,7 +1,5 @@
 package hotelmaster.structure;
 
-import java.time.LocalTime;
-
 import hotelmaster.database.factory.DataFactory;
 import hotelmaster.pricing.PriceCollection;
 import hotelmaster.reservations.StayCollection;
@@ -57,7 +55,7 @@ public interface ModifiableHotel extends Hotel {
      * 
      * @return the {@link PriceCollection}
      */
-    PriceCollection getPriceManager();
+    PriceCollection getPrices();
 
     /**
      * Returns a modifiable list of all the rooms in the hotel. The list does
@@ -75,14 +73,6 @@ public interface ModifiableHotel extends Hotel {
      * @return the set of stays
      */
     StayCollection getStays();
-
-    /**
-     * Activates a stay cleanup with the given time.
-     * 
-     * @param callTime
-     *            the time at which to clean the stays
-     */
-    void activateStayCleanupTimer(LocalTime callTime);
 
     /**
      * Returns the {@link DataFactory} used by the hotel.

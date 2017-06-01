@@ -44,7 +44,6 @@ public class HotelImpl implements ModifiableHotel {
 
     HotelImpl() {
         this.floors = new HashMap<>();
-
     }
 
     private void loadData() {
@@ -58,6 +57,7 @@ public class HotelImpl implements ModifiableHotel {
                     .mapToInt(room -> room.getID().getNumberOnFloor()).max().orElse(0));
         }
         triggerBinding();
+        StayCleanup.call();
     }
 
     private void triggerBinding() {
@@ -97,7 +97,7 @@ public class HotelImpl implements ModifiableHotel {
 
     @Override
     public <T extends PriceDescriber> Set<T> getPriceView(final Class<T> priceType) {
-        return this.prices.get(priceType);
+        return ImmutableSet.copyOf(this.prices.get(priceType));
     }
 
     @Override
@@ -164,7 +164,7 @@ public class HotelImpl implements ModifiableHotel {
     }
 
     @Override
-    public PriceCollection getPriceManager() {
+    public PriceCollection getPrices() {
         return this.prices;
     }
 
@@ -179,14 +179,6 @@ public class HotelImpl implements ModifiableHotel {
     }
 
     @Override
-    public void activateStayCleanupTimer(final LocalTime callTime) {
-        if (this.stayCleanup != null) {
-            this.stayCleanup.abort();
-        }
-        this.stayCleanup = StayCleanup.create(callTime);
-    }
-
-    @Override
     public DataFactory getData() {
         return this.data;
     }
@@ -198,6 +190,14 @@ public class HotelImpl implements ModifiableHotel {
         }
         this.data = data;
         this.loadData();
+    }
+
+    @Override
+    public void setStayCleanup(final LocalTime callTime) {
+        if (this.stayCleanup != null) {
+            this.stayCleanup.abort();
+        }
+        this.stayCleanup = StayCleanup.create(callTime);
     }
 
     /**

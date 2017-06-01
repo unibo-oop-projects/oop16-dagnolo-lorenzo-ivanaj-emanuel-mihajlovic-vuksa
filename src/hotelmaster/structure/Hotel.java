@@ -1,5 +1,6 @@
 package hotelmaster.structure;
 
+import java.time.LocalTime;
 import java.util.Map;
 import java.util.Set;
 
@@ -87,6 +88,14 @@ public interface Hotel {
      *             the hotel is already in use
      */
     void setDataSource(DataFactory data) throws IllegalStateException;
+
+    /**
+     * Sets the stay cleanup function to the given time.
+     * 
+     * @param callTime
+     *            the time when the cleanup will be called
+     */
+    void setStayCleanup(LocalTime callTime);
 
     /**
      * Returns the singleton instance of the hotel, accordingly loaded.
