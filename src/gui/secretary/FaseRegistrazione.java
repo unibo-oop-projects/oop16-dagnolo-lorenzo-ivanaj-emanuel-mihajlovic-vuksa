@@ -226,6 +226,7 @@ public class FaseRegistrazione {
         this.checkSupp.setBackground(Color.cyan);
         this.checkSupp.addActionListener(e -> {
             new SceltaSupplementiSoggiorno(extras);
+            System.out.println(extras);
             this.checkSupp.setSelected(false);
         });
         this.grid.gridx = 3;
@@ -308,6 +309,7 @@ public class FaseRegistrazione {
                                 .getPriceView(StayExtraPriceDescriber.class).stream()
                                 .filter(extra -> extras.contains(extra.getDescription()))
                                 .collect(Collectors.toList())) {
+                            System.out.println(extra.getDescription());
                             this.staybuilder.addExtra(extra);
                         }
                         new SceltaCamere(this.staybuilder.getSecondStep());
