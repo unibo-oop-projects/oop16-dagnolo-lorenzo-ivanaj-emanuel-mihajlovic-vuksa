@@ -19,7 +19,7 @@ import gui.secretary.entryday.ModificaDataIngresso;
 import gui.secretary.exitdate.NewData;
 import gui.secretary.mainview.SceltaOpzione;
 import gui.secretary.modifyboardtype.ModificaTipoPensione;
-import gui.secretary.modifyboardtype.ModifyBoardType;
+import gui.secretary.modifypassword.ModificaPassword;
 import gui.secretary.modifypersonsinroom.AddRemovePerson;
 import gui.secretary.staysupplement.AddStaySupplement;
 
@@ -33,7 +33,6 @@ public class Modifica {
     private JFrame frame;
     private JPanel panel;
     private JPanel southPanel;
-    private JCheckBox checkSeleziona;
     private JCheckBox checkModificaSogg;
     private JCheckBox checkConfermaPrenotazione;
     private JCheckBox checkModificaIng;
@@ -41,6 +40,7 @@ public class Modifica {
     private JCheckBox checkAddInRoom;
     private JCheckBox checkChiudiPrenotazione;
     private JCheckBox checkAddSoggiorno;
+    private JCheckBox checkPassword;
     private JButton indietro;
     private JButton ok;
     private Image backIcon;
@@ -111,6 +111,13 @@ public class Modifica {
             this.frame.dispose();
             new AddRemovePerson("Modifica persone in stanza");
         });
+        this.checkPassword = new JCheckBox("Modifica Password");
+        this.checkPassword.setBackground(Color.cyan);
+        this.checkPassword.addActionListener(e -> {
+            this.frame.setVisible(false);
+            this.frame.dispose();
+            new ModificaPassword();
+        });
 
         this.panel.add(checkModificaIng);
         this.panel.add(checkModificaSogg);
@@ -119,6 +126,7 @@ public class Modifica {
         this.panel.add(checkBoardType);
         this.panel.add(checkAddSoggiorno);
         this.panel.add(checkAddInRoom);
+        this.panel.add(checkPassword);
 
         this.backIcon = new ImageIcon(this.getClass().getResource("/icons/back.png")).getImage();
         this.okIcon = new ImageIcon(this.getClass().getResource("/icons/ok.png")).getImage();
