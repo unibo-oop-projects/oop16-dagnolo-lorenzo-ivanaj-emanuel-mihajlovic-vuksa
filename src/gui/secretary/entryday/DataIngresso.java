@@ -27,8 +27,7 @@ import com.toedter.calendar.JDateChooser;
 import gui.secretary.mainview.SceltaOpzione;
 import hotelmaster.exceptions.OccupiedRoomException;
 import hotelmaster.reservations.InactiveStayManager;
-import hotelmaster.reservations.StayManager;
-import hotelmaster.structure.Hotel;
+import hotelmaster.reservations.Stay;
 
 //CHECKSTYLE:OFF: MagicNumber
 /**
@@ -66,8 +65,7 @@ public class DataIngresso {
      * @param doc
      *            is the number of a specific document.
      */
-    public DataIngresso(final String doc) {
-        this.documento = doc;
+    public DataIngresso(final Stay stay) {
         this.frame = new JFrame("Modifica durata soggiorno");
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.panel = new JPanel(new GridBagLayout());
@@ -92,9 +90,7 @@ public class DataIngresso {
         this.grid.insets = new Insets(10, 10, 10, 10);
         this.panel.add(this.label, this.grid);
 
-        this.labelInfo = new JLabel("" + Hotel.instance().getStayView().stream()
-                .filter(soggiorno -> soggiorno.getClient().getDocument().equals(this.documento)).findFirst().get()
-                .getDates().getBeginning().toString());
+        this.labelInfo = new JLabel("" + stay.getDates().getBeginning().toString());
 
         this.grid.gridx = 1;
         this.grid.gridy = 0;
@@ -130,27 +126,18 @@ public class DataIngresso {
                     this.mm = Integer.parseInt(this.nuovomm.format(this.cal.getDate()));
                     this.aa = Integer.parseInt(this.nuovoaa.format(this.cal.getDate()));
                     this.local = LocalDate.of(this.aa, Month.of(this.mm), this.gg);
-                    StayManager sogg = Hotel.instance().getStayView().stream()
-                            .filter(soggiorno -> soggiorno.getClient().getDocument().equals(this.documento)).findFirst()
-                            .get().getStayManager();
-                    if (sogg instanceof InactiveStayManager) {
-                        InactiveStayManager manager = (InactiveStayManager) sogg;
-                        try {
-                            manager.setBeginning(this.local);
-                        } catch (IllegalArgumentException e) {
-                            JOptionPane.showMessageDialog(frame, "Scegli una data valida", "Errore data",
-                                    JOptionPane.ERROR_MESSAGE);
-                        } catch (OccupiedRoomException e) {
-                            JOptionPane.showMessageDialog(frame, "Stanza occupata", "Errore data",
-                                    JOptionPane.ERROR_MESSAGE);
-                        } catch (IllegalStateException e) {
-                            JOptionPane.showMessageDialog(frame, "Soggiorno gia registrato", "Errore data",
-                                    JOptionPane.ERROR_MESSAGE);
-                        }
-                    } else {
-                        this.frame.setVisible(false);
-                        this.frame.dispose();
-                        new SceltaOpzione();
+                    InactiveStayManager manager = (InactiveStayManager) stay.getStayManager();
+                    try {
+                        manager.setBeginning(this.local);
+                    } catch (IllegalArgumentException e) {
+                        JOptionPane.showMessageDialog(frame, "Scegli una data valida", "Errore data",
+                                JOptionPane.ERROR_MESSAGE);
+                    } catch (OccupiedRoomException e) {
+                        JOptionPane.showMessageDialog(frame, "Stanza occupata", "Errore data",
+                                JOptionPane.ERROR_MESSAGE);
+                    } catch (IllegalStateException e) {
+                        JOptionPane.showMessageDialog(frame, "Soggiorno gia registrato", "Errore data",
+                                JOptionPane.ERROR_MESSAGE);
                     }
                 } catch (NullPointerException e) {
                     JOptionPane.showMessageDialog(frame, "Inserisci una data", "Errore data",
@@ -159,7 +146,9 @@ public class DataIngresso {
             }
 
         });
-        this.indietro.addActionListener(b -> {
+        this.indietro.addActionListener(b ->
+
+        {
             int risp = JOptionPane.showConfirmDialog(this.frame, "Tornare indietro?", "", JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
                 this.frame.setVisible(false);
@@ -181,9 +170,5 @@ public class DataIngresso {
         this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
         this.frame.setResizable(false);
         this.frame.setVisible(true);
-    }
-
-    public static void main(String[] args) {
-        new DataIngresso("");
     }
 }

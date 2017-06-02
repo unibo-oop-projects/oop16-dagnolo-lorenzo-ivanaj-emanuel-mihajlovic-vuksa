@@ -16,7 +16,7 @@ import javax.swing.JPanel;
 
 import gui.secretary.mainview.SceltaOpzione;
 import hotelmaster.reservations.ActiveStayManager;
-import hotelmaster.structure.Hotel;
+import hotelmaster.reservations.Stay;
 
 //CHECKSTYLE:OFF: MagicNumber
 /**
@@ -37,10 +37,8 @@ public class Pagamento {
     private Image okIcon;
     private Image exitIcon;
     private Image confirmIcon;
-    private String document;
 
-    public Pagamento(final String document) {
-        this.document = document;
+    public Pagamento(final Stay stay) {
         this.frame = new JFrame("Pagamento");
         this.panel = new JPanel();
         this.panel.setBackground(Color.CYAN);
@@ -57,9 +55,7 @@ public class Pagamento {
         this.okIcon = new ImageIcon(this.getClass().getResource("/icons/cash.png")).getImage();
         this.confirmIcon = new ImageIcon(this.getClass().getResource("/icons/ok.png")).getImage();
         this.exitIcon = new ImageIcon(this.getClass().getResource("/icons/exit.png")).getImage();
-        this.labelPagamento = new JLabel(Double.toString(Hotel.instance().getStayView().stream()
-                .filter(sogg -> sogg.getClient().getDocument().equals(this.document)).findFirst().get()
-                .getTotalPrice()));
+        this.labelPagamento = new JLabel(Double.toString(stay.getTotalPrice()));
         this.labelPagamento.setFont(font);
         this.panel.add(this.labelPagamento);
         this.conferma = new JButton("");
@@ -72,9 +68,12 @@ public class Pagamento {
             int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi confermare il pagamento ?", "Conferma",
                     JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
-                ((ActiveStayManager) Hotel.instance().getStayView().stream()
-                        .filter(stay -> stay.getClient().getDocument().equals(document)).findFirst().get()
-                        .getStayManager()).checkout();
+                try {
+                    ((ActiveStayManager) stay.getStayManager()).checkout();
+                } catch (IllegalStateException e) {
+                    JOptionPane.showMessageDialog(this.frame, "La data di fine del soggiorno non è quella odierna",
+                            "Errore", JOptionPane.ERROR_MESSAGE);
+                }
                 this.frame.setVisible(false);
                 this.frame.dispose();
                 new SceltaOpzione();

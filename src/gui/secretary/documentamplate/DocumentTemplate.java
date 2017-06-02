@@ -21,7 +21,8 @@ import javax.swing.JTextField;
 
 import gui.secretary.Modifica;
 import gui.secretary.mainview.SceltaOpzione;
-import hotelmaster.reservations.Client;
+import hotelmaster.reservations.Stay;
+import hotelmaster.reservations.StayState;
 import hotelmaster.structure.Hotel;
 
 /**
@@ -44,20 +45,22 @@ public abstract class DocumentTemplate {
     private Image exit;
     private Image backIcon;
     private GridBagConstraints grid;
+    private StayState expectedState;
 
     // CHECKSTYLE:OFF: MagicNumber
     /**
      * when the secretary insert the number of document, if that document exist,
      * then will open a new frame.
      */
-    public abstract void nextOperations(final String document);
+    public abstract void nextOperations(final Stay stay);
 
     /**
      * 
      * @param testo
      *            is the text of the frame
      */
-    public DocumentTemplate(final String testo) {
+    public DocumentTemplate(final String testo, StayState expectedState) {
+        this.expectedState = expectedState;
         this.frame = new JFrame(testo);
         this.frame.setSize(new Dimension(900, 200));
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -107,17 +110,19 @@ public abstract class DocumentTemplate {
                         JOptionPane.YES_OPTION);
                 if (risp == JOptionPane.YES_OPTION) {
                     this.risp = this.text.getText().toString();
-                    System.out.println("inputed: " + this.risp);
-                    System.out.println(Hotel.instance().getClientView());
-                    System.out.println(Hotel.instance().getStayView());
-                    Optional<Client> opt = Hotel.instance().getClientView().stream()
-                            .filter(client -> client.getDocument().equals(this.risp)).findAny();
-                    System.out.println(opt.isPresent());
+                    Optional<Stay> opt = Hotel.instance().getStayView().stream()
+                            .filter(stay -> stay.getClient().getDocument().equals(this.risp)).findAny();
                     if (opt.isPresent()) {
-                        this.frame.setVisible(false);
-                        this.nextOperations(this.risp);
+                        if (opt.get().getState().equals(this.expectedState) || this.expectedState == null) {
+                            this.frame.setVisible(false);
+                            this.nextOperations(opt.get());
+                        } else {
+                            JOptionPane.showMessageDialog(frame, "Il soggiorno non è nello stato previsto", "Errore",
+                                    JOptionPane.ERROR_MESSAGE);
+                        }
                     } else {
-                        JOptionPane.showMessageDialog(frame, "Errore", "Errore", JOptionPane.ERROR_MESSAGE);
+                        JOptionPane.showMessageDialog(frame, "Il documento non è associato ad alcun soggiorno",
+                                "Errore", JOptionPane.ERROR_MESSAGE);
                     }
                 }
             }
@@ -129,10 +134,6 @@ public abstract class DocumentTemplate {
         this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
         this.frame.setResizable(false);
         this.frame.setVisible(true);
-    }
-
-    public static void main(final String[] args) {
-
     }
 
 }

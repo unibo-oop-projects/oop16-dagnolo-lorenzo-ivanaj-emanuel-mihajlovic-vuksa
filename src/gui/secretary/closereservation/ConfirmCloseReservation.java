@@ -1,6 +1,8 @@
 package gui.secretary.closereservation;
 
 import gui.secretary.documentamplate.DocumentTemplate;
+import hotelmaster.reservations.Stay;
+import hotelmaster.reservations.StayState;
 
 /**
  * 
@@ -14,12 +16,12 @@ public class ConfirmCloseReservation extends DocumentTemplate {
      * @param testo is the label text
      */
     public ConfirmCloseReservation(final String testo) {
-        super(testo);
+        super(testo, StayState.INACTIVE);
     }
 
     @Override
-    public void nextOperations(final String documento) {
-        new SelectCloseReservation(documento);
+    public void nextOperations(final Stay stay) {
+        new SelectCloseReservation(stay);
     }
 
 }

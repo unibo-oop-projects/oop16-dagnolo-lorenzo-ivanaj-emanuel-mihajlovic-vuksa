@@ -24,9 +24,8 @@ public class InactiveStayManager extends StayManager {
     }
 
     /**
-     * Activates the {@link Stay}. If the beginning date is not today's date, it
-     * is set to today's date. This operation invalidates this object, since the
-     * {@link Stay} becomes active.
+     * Activates the {@link Stay}. This operation invalidates this object, since
+     * the {@link Stay} becomes active.
      * 
      * @throws IllegalStateException
      *             the {@link Stay} relevant to this {@link InactiveStayManager}
@@ -107,16 +106,18 @@ public class InactiveStayManager extends StayManager {
         if (!Hotel.instance().getPriceView(PersonPriceDescriber.class).containsAll(people.keySet())) {
             throw new MissingEntityException(PersonPriceDescriber.class);
         }
+        if (people.values().stream().mapToInt(Integer::intValue).sum() <= 0) {
+            throw new IllegalArgumentException("Invalid amount of people");
+        }
         if (this.getStay().getOccupationsView().stream().anyMatch(occ -> occ.getRoom().equals(room))) {
-            this.getStay().getOccupations().stream().filter(occ -> occ.getRoom().equals(room)).findFirst().get()
-                    .setPeople(people);
-            return true;
+            return ModifiableHotel.instance().getStays().setOccupation(this.getStay(),
+                    ModifiableOccupation.create(this.getStay(), room, people));
         }
         if (room.isOccupiedOn(this.getStay().getDates())) {
             throw new OccupiedRoomException("The given stay is occupied during the dates");
         }
-        return this.getStay().getOccupations().add(ModifiableOccupation.create(this.getStay(),
-                Hotel.instance().getRoomView().stream().filter(r -> r.equals(room)).findFirst().get(), people));
+        return ModifiableHotel.instance().getStays().setOccupation(this.getStay(),
+                ModifiableOccupation.create(this.getStay(), room, people));
     }
 
     /**

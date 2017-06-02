@@ -1,6 +1,8 @@
 package gui.secretary.confirmreservation;
 
 import gui.secretary.documentamplate.DocumentTemplate;
+import hotelmaster.reservations.Stay;
+import hotelmaster.reservations.StayState;
 
 //CHECKSTYLE:OFF
 /**
@@ -15,11 +17,11 @@ public class ConfermaPrenotazione extends DocumentTemplate {
      *            is the text of label
      */
     public ConfermaPrenotazione(final String testo) {
-        super(testo);
+        super(testo, StayState.INACTIVE);
     }
 
     @Override
-    public void nextOperations(final String documento) {
-        new ViewReservation(documento);
+    public void nextOperations(final Stay stay) {
+        new ViewReservation(stay);
     }
 }

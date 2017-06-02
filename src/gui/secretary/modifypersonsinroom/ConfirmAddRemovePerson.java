@@ -23,7 +23,7 @@ import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.exceptions.OccupiedRoomException;
 import hotelmaster.pricing.PersonPriceDescriber;
 import hotelmaster.reservations.InactiveStayManager;
-import hotelmaster.reservations.StayManager;
+import hotelmaster.reservations.Stay;
 import hotelmaster.structure.Hotel;
 import hotelmaster.structure.Room;
 
@@ -51,7 +51,7 @@ public class ConfirmAddRemovePerson {
      * @param document
      *            is the number of document.
      */
-    public ConfirmAddRemovePerson(final String document) {
+    public ConfirmAddRemovePerson(final Stay stay) {
         this.personeselezionate = new HashMap<>();
         this.frame = new JFrame();
         this.frame.setSize(new Dimension(500, 500));
@@ -70,9 +70,8 @@ public class ConfirmAddRemovePerson {
         this.conferma.setIcon(new ImageIcon(this.ok));
         this.esci = new JButton("");
 
-        for (Room stanza : Hotel.instance().getStayView().stream()
-                .filter(sogg -> sogg.getClient().getDocument().equals(document)).findFirst().get().getOccupationsView()
-                .stream().map(occupazione -> occupazione.getRoom()).collect(Collectors.toList())) {
+        for (Room stanza : stay.getOccupationsView().stream().map(occupazione -> occupazione.getRoom())
+                .collect(Collectors.toList())) {
             this.stanze.put(stanza.getID().getFullID(), stanza);
         }
         this.combo = new JComboBox<>(this.stanze.keySet().toArray(new String[0]));
@@ -81,6 +80,7 @@ public class ConfirmAddRemovePerson {
             JLabel tipopersone = new JLabel(persona.getDescription());
             this.panel.add(tipopersone);
             JTextField numpersone = new JTextField(5);
+            numpersone.setText("0");
             this.panel.add(numpersone);
             this.personeselezionate.put(numpersone, persona);
         }
@@ -88,52 +88,42 @@ public class ConfirmAddRemovePerson {
             int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi confermare la prenotazione?", "Conferma",
                     JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
-                Map<PersonPriceDescriber, Integer> personeincamera = new HashMap<>();
-                for (JTextField numero : this.personeselezionate.keySet()) {
-                    int numpersone = Integer.parseInt(numero.getText().toString());
-                    if (numpersone > 0) {
-                        personeincamera.put(this.personeselezionate.get(numero), numpersone);
+                final Map<PersonPriceDescriber, Integer> personeinstanza = new HashMap<>();
+                try {
+                    for (final JTextField num : personeselezionate.keySet()) {
+                        final int numero = Integer.parseInt(num.getText().toString());
+                        if (numero > 0) {
+                            personeinstanza.put(personeselezionate.get(num), numero);
+                        }
                     }
-                }
-                StayManager sogg = Hotel.instance().getStayView().stream()
-                        .filter(soggiorno -> soggiorno.getClient().getDocument().equals(document)).findFirst().get()
-                        .getStayManager();
-                if (sogg instanceof InactiveStayManager) {
-                    try {
-                        ((InactiveStayManager) sogg).addRoom(stanze.get(combo.getSelectedItem().toString()),
-                                personeincamera);
-                    } catch (MissingEntityException e1) {
-                        JOptionPane.showMessageDialog(this.frame, "Camera non trovata");
-                    } catch (OccupiedRoomException e1) {
-                        e1.printStackTrace();
-                    } catch (IllegalStateException e1) {
-                        e1.printStackTrace();
-                    } catch (IllegalArgumentException e1) {
-                        JOptionPane.showMessageDialog(this.frame, "Errore nell'inserimento di una camera");
-                    }
+                    System.out.println(personeinstanza);
+                    System.out.println(((InactiveStayManager) stay.getStayManager())
+                            .addRoom(stanze.get(combo.getSelectedItem().toString()), personeinstanza));
+                } catch (IllegalArgumentException e1) {
+                    JOptionPane.showMessageDialog(this.frame, "Si possono inserire solo numeri positivi");
+                } catch (MissingEntityException e1) {
+                    JOptionPane.showMessageDialog(this.frame, "Camera non trovata");
+                } catch (OccupiedRoomException e1) {
+                    e1.printStackTrace();
+                } catch (IllegalStateException e1) {
+                    e1.printStackTrace();
                 }
             }
         });
-        this.esci.addActionListener(e -> {
+        this.esci.addActionListener(e ->
+
+        {
             this.frame.setVisible(false);
             this.frame.dispose();
             new SceltaOpzione();
         });
+        this.panel.add(combo);
         this.southPanel.add(this.esci);
         this.southPanel.add(this.conferma);
         this.frame.getContentPane().add(this.panel);
         this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
         this.frame.setResizable(false);
         this.frame.setVisible(true);
-    }
-
-    /**
-     * 
-     * @param args
-     */
-    public static void main(final String[] args) {
-        new ConfirmAddRemovePerson("");
-
     }
 
 }

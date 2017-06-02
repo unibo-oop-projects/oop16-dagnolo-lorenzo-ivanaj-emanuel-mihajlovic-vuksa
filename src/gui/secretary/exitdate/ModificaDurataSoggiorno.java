@@ -24,6 +24,7 @@ import com.toedter.calendar.JDateChooser;
 import gui.secretary.LogIn;
 import gui.secretary.mainview.SceltaOpzione;
 import hotelmaster.exceptions.OccupiedRoomException;
+import hotelmaster.reservations.Stay;
 import hotelmaster.reservations.StayManager;
 import hotelmaster.structure.Hotel;
 
@@ -53,15 +54,13 @@ public class ModificaDurataSoggiorno {
     private LocalDate local;
     private JLabel labelPrevisione;
     private JLabel labelNuovaData;
-    private String numDoc;
     private JLabel labelInfo;
 
     /**
      * 
      * @param documento
      */
-    public ModificaDurataSoggiorno(final String documento) {
-        this.numDoc = documento;
+    public ModificaDurataSoggiorno(final Stay stay) {
         this.frame = new JFrame("Modifica durata soggiorno");
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.panel = new JPanel();
@@ -79,9 +78,7 @@ public class ModificaDurataSoggiorno {
                 (this.screenSize.height / 2) - (this.frame.getHeight() / 2));
         this.okIcon = new ImageIcon(this.getClass().getResource("/icons/ok.png")).getImage();
         this.exitIcon = new ImageIcon(this.getClass().getResource("/icons/exit.png")).getImage();
-        this.labelInfo = new JLabel("" + Hotel.instance().getStayView().stream()
-                .filter(soggiorno -> soggiorno.getClient().getDocument().equals(numDoc)).findFirst().get().getDates()
-                .getEnd());
+        this.labelInfo = new JLabel("" + stay.getDates().getEnd());
         this.labelPrevisione = new JLabel("Data prevista di uscita");
         this.labelNuovaData = new JLabel("Scegli nuova data");
         this.cal = new JDateChooser();
@@ -106,16 +103,14 @@ public class ModificaDurataSoggiorno {
                     this.mm = Integer.parseInt(this.nuovomm.format(this.cal.getDate()));
                     this.aa = Integer.parseInt(this.nuovoaa.format(this.cal.getDate()));
                     this.local = LocalDate.of(this.aa, Month.of(this.mm), this.gg);
-                    StayManager manager = Hotel.instance().getStayView().stream()
-                            .filter(stay -> stay.getClient().getDocument().equals(this.numDoc)).findFirst().get()
-                            .getStayManager();
+                    StayManager manager = stay.getStayManager();
                     try {
                         manager.setEnd(this.local);
                     } catch (IllegalArgumentException e) {
                         JOptionPane.showMessageDialog(frame, "Inserisci una data valida", "Errore data",
                                 JOptionPane.ERROR_MESSAGE);
                     } catch (OccupiedRoomException e) {
-                        JOptionPane.showMessageDialog(frame, "La stanza è occupata in questo periodo", "Errore data",
+                        JOptionPane.showMessageDialog(frame, "La stanza ï¿½ occupata in questo periodo", "Errore data",
                                 JOptionPane.ERROR_MESSAGE);
                     }
                     this.frame.setVisible(false);
@@ -145,9 +140,5 @@ public class ModificaDurataSoggiorno {
         this.frame.getContentPane().add(this.northPanel, BorderLayout.NORTH);
         this.frame.setResizable(false);
         this.frame.setVisible(true);
-    }
-
-    public static void main(final String[] args) {
-        new ModificaDurataSoggiorno("ciao");
     }
 }

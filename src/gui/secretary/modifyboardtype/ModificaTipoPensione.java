@@ -1,6 +1,8 @@
 package gui.secretary.modifyboardtype;
 
 import gui.secretary.documentamplate.DocumentTemplate;
+import hotelmaster.reservations.Stay;
+import hotelmaster.reservations.StayState;
 
 /**
  * 
@@ -14,12 +16,12 @@ public class ModificaTipoPensione extends DocumentTemplate {
      *            is the text of label
      */
     public ModificaTipoPensione(final String testo) {
-        super(testo);
+        super(testo, StayState.INACTIVE);
     }
 
     @Override
-    public void nextOperations(final String document) {
-        new ModifyBoardType(document);
+    public void nextOperations(final Stay stay) {
+        new ModifyBoardType(stay);
 
     }
 

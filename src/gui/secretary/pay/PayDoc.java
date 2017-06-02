@@ -1,6 +1,8 @@
 package gui.secretary.pay;
 
 import gui.secretary.documentamplate.DocumentTemplate;
+import hotelmaster.reservations.Stay;
+import hotelmaster.reservations.StayState;
 
 /**
  * 
@@ -14,11 +16,11 @@ public class PayDoc extends DocumentTemplate {
      *            is the text of label
      */
     public PayDoc(final String testo) {
-        super(testo);
+        super(testo, StayState.ACTIVE);
     }
 
     @Override
-    public void nextOperations(final String document) {
-        new Pagamento(document);
+    public void nextOperations(final Stay stay) {
+        new Pagamento(stay);
     }
 }

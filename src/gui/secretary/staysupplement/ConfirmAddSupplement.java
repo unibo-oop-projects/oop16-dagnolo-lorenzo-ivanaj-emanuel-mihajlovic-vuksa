@@ -7,17 +7,18 @@ import java.awt.Toolkit;
 import java.util.HashMap;
 import java.util.Map;
 
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
+import gui.secretary.Modifica;
 import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.reservations.InactiveStayManager;
 import hotelmaster.reservations.Stay;
-import hotelmaster.reservations.StayManager;
 import hotelmaster.structure.Hotel;
 
 /**
@@ -40,7 +41,7 @@ public class ConfirmAddSupplement {
      *            document is the number of a specific document that has a
      *            specific person who has different rooms
      */
-    public ConfirmAddSupplement(final String document) {
+    public ConfirmAddSupplement(final Stay stay) {
         this.frame = new JFrame();
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.frame.setSize(700, 600);
@@ -52,8 +53,7 @@ public class ConfirmAddSupplement {
         this.southPanel = new JPanel();
         this.southPanel.setBackground(Color.CYAN);
         this.map = new HashMap<>();
-        this.soggiorno = Hotel.instance().getStayView().stream()
-                .filter(sogg -> sogg.getClient().getDocument().equals(document)).findFirst().get();
+        this.soggiorno = stay;
         for (StayExtraPriceDescriber sogg : Hotel.instance().getPriceView(StayExtraPriceDescriber.class)) {
             JCheckBox check = new JCheckBox(sogg.getDescription());
             check.setBackground(Color.cyan);
@@ -62,44 +62,41 @@ public class ConfirmAddSupplement {
             map.put(check, sogg);
         }
         this.conferma = new JButton("");
+        conferma.setIcon(new ImageIcon(this.getClass().getResource("/icons/ok.png")));
         this.conferma.addActionListener(e -> {
-            StayManager manager = soggiorno.getStayManager();
-            if (manager instanceof InactiveStayManager) {
-                for (JCheckBox check : map.keySet()) {
+            InactiveStayManager manager = (InactiveStayManager) soggiorno.getStayManager();
+            for (JCheckBox check : map.keySet()) {
+                try {
                     if (check.isSelected()) {
-                        try {
-                            ((InactiveStayManager) manager).addExtra(map.get(check));
-                        } catch (MissingEntityException e1) {
-                            JOptionPane.showMessageDialog(this.frame, "Supplemento non trovato");
-                        } catch (IllegalStateException e1) {
-                            JOptionPane.showMessageDialog(this.frame, "Errore");
-                        }
+                        ((InactiveStayManager) manager).addExtra(map.get(check));
                     } else {
-                        try {
-                            ((InactiveStayManager) manager).removeExtra(map.get(check));
-                        } catch (MissingEntityException e1) {
-                            JOptionPane.showMessageDialog(this.frame, "Extra non trovato");
-                        } catch (IllegalStateException e1) {
-                            JOptionPane.showMessageDialog(this.frame, "Errore");
-                        }
+                        ((InactiveStayManager) manager).removeExtra(map.get(check));
                     }
+                } catch (MissingEntityException e1) {
+                    JOptionPane.showMessageDialog(this.frame, "Supplemento non trovato");
+                } catch (IllegalStateException e1) {
+                    JOptionPane.showMessageDialog(this.frame, "Errore");
                 }
 
             }
+            JOptionPane.showMessageDialog(this.frame, "Soggiorno aggiornato", "Info", JOptionPane.PLAIN_MESSAGE);
         });
+
+        final JButton cancella = new JButton("");
+        cancella.setIcon(new ImageIcon(this.getClass().getResource("/icons/back.png")));
+        cancella.addActionListener(e -> {
+            this.frame.dispose();
+            new Modifica();
+        });
+        cancella.setVisible(true);
+        southPanel.add(cancella);
+
+        southPanel.add(conferma);
+        this.conferma.setVisible(true);
         this.frame.getContentPane().add(this.panel);
         this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
         this.frame.setResizable(false);
         this.frame.setVisible(true);
-    }
-
-    /**
-     * 
-     * @param args
-     */
-    public static void main(final String[] args) {
-        new ConfirmAddSupplement("");
-
     }
 
 }

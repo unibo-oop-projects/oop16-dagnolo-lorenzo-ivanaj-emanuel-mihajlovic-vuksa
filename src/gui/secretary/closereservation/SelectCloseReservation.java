@@ -44,8 +44,7 @@ public class SelectCloseReservation {
      * @param documento
      *            number of a document of a client
      */
-    public SelectCloseReservation(String documento) {
-        this.doc = documento;
+    public SelectCloseReservation(Stay stay) {
         this.frame = new JFrame();
         this.frame.setSize(new Dimension(600, 500));
         this.panel = new JPanel();
@@ -56,9 +55,7 @@ public class SelectCloseReservation {
         this.frame.setLocation((screenSize.width / 2) - (this.frame.getWidth() / 2),
                 (this.screenSize.height / 2) - (this.frame.getHeight() / 2));
         this.font = new Font("Baskerville", Font.HANGING_BASELINE, 30);
-        for (Occupation occupazione : Hotel.instance().getStayView().stream()
-                .filter(stay -> stay.getClient().getDocument().equals(this.doc)).findFirst().get()
-                .getOccupationsView()) {
+        for (Occupation occupazione : stay.getOccupationsView()) {
             JLabel label = new JLabel(occupazione.getRoom().getID().getFullID());
             label.setFont(font);
             this.panel.add(label);
@@ -76,9 +73,7 @@ public class SelectCloseReservation {
             int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi annullare la prenotazione?", "Conferma",
                     JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
-                Stay soggiorno = Hotel.instance().getStayView().stream()
-                        .filter(sogg -> sogg.getClient().getDocument().equals(this.doc)).findFirst().get();
-                ((InactiveStayManager) soggiorno.getStayManager()).cancel();
+                ((InactiveStayManager) stay.getStayManager()).cancel();
                 this.frame.setVisible(false);
                 this.frame.dispose();
                 new SceltaOpzione();

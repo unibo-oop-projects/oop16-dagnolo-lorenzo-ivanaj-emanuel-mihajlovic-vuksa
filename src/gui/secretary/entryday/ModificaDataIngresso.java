@@ -1,6 +1,8 @@
 package gui.secretary.entryday;
 
 import gui.secretary.documentamplate.DocumentTemplate;
+import hotelmaster.reservations.Stay;
+import hotelmaster.reservations.StayState;
 
 /**
  * 
@@ -14,12 +16,12 @@ public class ModificaDataIngresso extends DocumentTemplate {
      *            is the label text
      */
     public ModificaDataIngresso(final String testo) {
-        super(testo);
+        super(testo, StayState.INACTIVE);
     }
 
     @Override
-    public void nextOperations(final String documento) {
-        new DataIngresso(documento);
+    public void nextOperations(final Stay stay) {
+        new DataIngresso(stay);
 
     }
 }

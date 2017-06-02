@@ -18,7 +18,6 @@ import gui.secretary.mainview.SceltaOpzione;
 import hotelmaster.reservations.InactiveStayManager;
 import hotelmaster.reservations.Occupation;
 import hotelmaster.reservations.Stay;
-import hotelmaster.structure.Hotel;
 
 /**
  * 
@@ -36,6 +35,7 @@ public class ViewReservation {
     private JButton esci;
     private String doc;
     private Font font;
+
     // CHECKSTYLE:OFF: MagicNumber
     /**
      * Show all rooms that a person has reserved.
@@ -43,8 +43,7 @@ public class ViewReservation {
      * @param documento
      *            number of a document of a client
      */
-    public ViewReservation(final String documento) {
-        this.doc = documento;
+    public ViewReservation(final Stay stay) {
         this.frame = new JFrame();
         this.frame.setSize(new Dimension(600, 500));
         this.panel = new JPanel();
@@ -54,9 +53,7 @@ public class ViewReservation {
         this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         this.frame.setLocation((screenSize.width / 2) - (this.frame.getWidth() / 2),
                 (this.screenSize.height / 2) - (this.frame.getHeight() / 2));
-        for (Occupation occupazione : Hotel.instance().getStayView().stream()
-                .filter(stay -> stay.getClient().getDocument().equals(this.doc)).findFirst().get()
-                .getOccupationsView()) {
+        for (Occupation occupazione : stay.getOccupationsView()) {
             JLabel label = new JLabel(occupazione.getRoom().getID().getFullID());
             label.setFont(this.font);
             this.panel.add(label);
@@ -74,9 +71,13 @@ public class ViewReservation {
             int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi confermare la prenotazione?", "Conferma",
                     JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
-                Stay soggiorno = Hotel.instance().getStayView().stream()
-                        .filter(sogg -> sogg.getClient().getDocument().equals(this.doc)).findFirst().get();
-                ((InactiveStayManager) soggiorno.getStayManager()).checkin();
+                try {
+                    ((InactiveStayManager) stay.getStayManager()).checkin();
+                } catch (IllegalStateException e1) {
+                    JOptionPane.showMessageDialog(this.frame,
+                            "Impossibile confermare la prenotazione: non inizia oggi", "Errore",
+                            JOptionPane.ERROR_MESSAGE);
+                }
                 this.frame.setVisible(false);
                 this.frame.dispose();
                 new SceltaOpzione();

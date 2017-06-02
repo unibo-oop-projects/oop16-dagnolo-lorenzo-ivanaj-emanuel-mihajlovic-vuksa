@@ -16,8 +16,7 @@ public class ActiveStayManager extends StayManager {
 
     /**
      * Concludes the {@link Stay}, removing it from the {@link Hotel} and
-     * returning its total cost. If the end date is not today's date, it is set
-     * to today's date and the price is calculated as such.
+     * returning its total cost. 
      * 
      * @throws IllegalStateException
      *             the stay is not active

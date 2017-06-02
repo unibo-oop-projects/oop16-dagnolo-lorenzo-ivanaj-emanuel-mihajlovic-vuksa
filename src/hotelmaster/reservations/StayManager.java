@@ -28,7 +28,7 @@ public class StayManager {
      * 
      * @return the stay
      */
-    protected ModifiableStay getStay() {
+    protected Stay getStay() {
         return this.stay;
     }
 

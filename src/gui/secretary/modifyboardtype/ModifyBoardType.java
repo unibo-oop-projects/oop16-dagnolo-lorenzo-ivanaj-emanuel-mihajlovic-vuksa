@@ -18,6 +18,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
+import gui.secretary.documentamplate.DocumentTemplate;
 import gui.secretary.mainview.SceltaOpzione;
 import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.pricing.StayTypePriceDescriber;
@@ -45,7 +46,6 @@ public class ModifyBoardType {
     private JComboBox<String> combo;
     private String[] str;
     private JLabel labelType;
-    private String numDoc;
     private String scelta;
 
     /**
@@ -53,9 +53,8 @@ public class ModifyBoardType {
      * @param doc
      *            is the number of a specific document number.
      */
-    public ModifyBoardType(final String doc) {
+    public ModifyBoardType(final Stay stay) {
         this.frame = new JFrame();
-        this.numDoc = doc;
         this.frame.setSize(new Dimension(500, 500));
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -66,8 +65,7 @@ public class ModifyBoardType {
         this.southPanel = new JPanel();
         this.str = Hotel.instance().getPriceView(StayTypePriceDescriber.class).stream()
                 .map(type -> type.getDescription()).collect(Collectors.toList()).toArray(new String[0]);
-        this.labelType = new JLabel("Pensione attuale   " + Hotel.instance().getPriceView(StayTypePriceDescriber.class)
-                .stream().filter(type -> type.getDescription().equals(this.numDoc)).findFirst().get());
+        this.labelType = new JLabel("Pensione attuale   " + stay.getType().getDescription());
         this.grid.gridx = 0;
         this.grid.gridy = 0;
         this.grid.insets = new Insets(10, 10, 10, 10);
@@ -94,9 +92,8 @@ public class ModifyBoardType {
             try {
                 StayTypePriceDescriber nuovotipo = Hotel.instance().getPriceView(StayTypePriceDescriber.class).stream()
                         .filter(tipo -> tipo.getDescription().equals(this.scelta)).findFirst().get();
-                Stay sogg = Hotel.instance().getStayView().stream()
-                        .filter(soggiorno -> soggiorno.getClient().getDocument().equals(numDoc)).findFirst().get();
-                ((InactiveStayManager) sogg.getStayManager()).setType(nuovotipo);
+                ((InactiveStayManager) stay.getStayManager()).setType(nuovotipo);
+                JOptionPane.showMessageDialog(this.frame, "Tipo di pensione modificato");
             } catch (MissingEntityException e1) {
                 JOptionPane.showMessageDialog(this.frame, "Pensione non trovata");
             } catch (IllegalStateException e1) {

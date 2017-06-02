@@ -187,8 +187,7 @@ public class StayCollectionImpl implements StayCollection {
             if (foundStay.getOccupations().contains(occupation)) {
                 foundStay.getOccupations().stream().filter(occ -> occ.equals(occupation)).findFirst().get()
                         .setPeople(occupation.getPeopleView());
-                ModifiableHotel.instance().getData().getModifiableReservation().removeRoomOccupation(foundStay,
-                        occupation);
+                ModifiableHotel.instance().getData().getModifiableReservation().modifyPeople(foundStay, occupation);
                 return true;
             }
         }

@@ -1,6 +1,8 @@
 package gui.secretary.modifypersonsinroom;
 
 import gui.secretary.documentamplate.DocumentTemplate;
+import hotelmaster.reservations.Stay;
+import hotelmaster.reservations.StayState;
 
 /**
  * 
@@ -14,12 +16,12 @@ public class AddRemovePerson extends DocumentTemplate {
      *            is the text of label
      */
     public AddRemovePerson(final String testo) {
-        super(testo);
+        super(testo, StayState.INACTIVE);
         // TODO Auto-generated constructor stub
     }
 
     @Override
-    public void nextOperations(final String document) {
-        new ConfirmAddRemovePerson(document);
+    public void nextOperations(final Stay stay) {
+        new ConfirmAddRemovePerson(stay);
     }
 }

@@ -1,6 +1,8 @@
 package gui.secretary.staysupplement;
 
 import gui.secretary.documentamplate.DocumentTemplate;
+import hotelmaster.reservations.Stay;
+import hotelmaster.reservations.StayState;
 
 /**
  * 
@@ -14,11 +16,11 @@ public class AddStaySupplement extends DocumentTemplate {
      *            is the texxt of label
      */
     public AddStaySupplement(final String testo) {
-        super(testo);
+        super(testo, StayState.INACTIVE);
     }
 
     @Override
-    public void nextOperations(final String document) {
-        new ConfirmAddSupplement(document);
+    public void nextOperations(final Stay stay) {
+        new ConfirmAddSupplement(stay);
     }
 }
