@@ -51,11 +51,6 @@ public class RoomCollectionImpl implements RoomCollection {
     }
 
     @Override
-    public void clear() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
     public boolean contains(final Object o) {
         return this.rooms.contains(o);
     }
@@ -113,7 +108,10 @@ public class RoomCollectionImpl implements RoomCollection {
     @Override
     public boolean setType(final Room room, final RoomTypePriceDescriber type) {
         if (this.rooms.contains(room)) {
-            ((ModifiableRoom) this.rooms.stream().filter(r -> room.equals(r)).findFirst().get()).setType(type);
+            final ModifiableRoom found = (ModifiableRoom) this.rooms.stream().filter(r -> room.equals(r)).findFirst()
+                    .get();
+            found.setType(type);
+            ModifiableHotel.instance().getData().getRooms().modifyTypeOfRoom(found);
             return true;
         }
         return false;

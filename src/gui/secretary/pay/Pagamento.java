@@ -15,6 +15,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 import gui.secretary.mainview.SceltaOpzione;
+import hotelmaster.reservations.ActiveStayManager;
 import hotelmaster.structure.Hotel;
 
 //CHECKSTYLE:OFF: MagicNumber
@@ -71,6 +72,9 @@ public class Pagamento {
             int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi confermare il pagamento ?", "Conferma",
                     JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
+                ((ActiveStayManager) Hotel.instance().getStayView().stream()
+                        .filter(stay -> stay.getClient().getDocument().equals(document)).findFirst().get()
+                        .getStayManager()).checkout();
                 this.frame.setVisible(false);
                 this.frame.dispose();
                 new SceltaOpzione();

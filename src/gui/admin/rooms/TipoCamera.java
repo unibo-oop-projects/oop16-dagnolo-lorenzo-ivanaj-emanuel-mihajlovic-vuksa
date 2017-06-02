@@ -16,10 +16,12 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
+import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
 
 import gui.admin.mainview.Scelte;
 import hotelmaster.exceptions.MissingEntityException;
@@ -112,7 +114,30 @@ public class TipoCamera {
                     this.room.setRoomType(Hotel.instance().getPriceView(RoomTypePriceDescriber.class).stream()
                             .filter(type -> type.getDescription().equals(combo.getSelectedItem().toString()))
                             .findFirst().get());
-                    HotelManager.create().addRooms(this.piano, this.numCamere, this.room);
+
+                    final JDialog dialog = new JDialog(this.frame);
+                    final JOptionPane optionPane = new JOptionPane("Creazione camere in corso, attendere prego...",
+                            JOptionPane.INFORMATION_MESSAGE, JOptionPane.DEFAULT_OPTION, null, new Object[] {}, null);
+                    dialog.setTitle("Creazione camere");
+                    dialog.setModal(true);
+
+                    dialog.setContentPane(optionPane);
+
+                    dialog.setDefaultCloseOperation(JDialog.DO_NOTHING_ON_CLOSE);
+                    dialog.pack();
+                    dialog.setLocationRelativeTo(this.frame);
+                    dialog.setResizable(false);
+                    SwingUtilities.invokeLater(() -> {
+                        try {
+                            HotelManager.create().addRooms(this.piano, this.numCamere, this.room);
+                        } catch (MissingEntityException e) {
+                            e.printStackTrace();
+                        } catch (IllegalArgumentException e) {
+                            e.printStackTrace();
+                        }
+                        dialog.dispose();
+                    });
+                    dialog.setVisible(true);
                 } catch (NoSuchElementException e) {
                     JOptionPane.showMessageDialog(frame, "Hai inserito un numero di camera o piano sbagliato",
                             "Errore creazione supplemento camera", JOptionPane.ERROR_MESSAGE);

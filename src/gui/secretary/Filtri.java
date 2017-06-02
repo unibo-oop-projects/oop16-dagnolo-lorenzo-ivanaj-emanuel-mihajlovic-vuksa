@@ -6,14 +6,13 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Image;
 import java.awt.Toolkit;
-import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -48,6 +47,8 @@ public class Filtri {
     private JPanel northPanel;
     private Map<JTextField, PersonPriceDescriber> personeselezionate;
     private Image okIcon;
+
+    private static final String NO_SELECTION = "---";
 
     /**
      * 
@@ -86,8 +87,11 @@ public class Filtri {
         }
         this.okIcon = new ImageIcon(this.getClass().getResource("/icons/ok.png")).getImage();
         this.labelTipoCamera = new JLabel("Scegli tipo di camera da filtrare");
-        this.combo = new JComboBox<>(Hotel.instance().getPriceView(RoomTypePriceDescriber.class).stream()
-                .map(type -> type.getDescription()).toArray(String[]::new));
+        final List<String> roomTypes = new ArrayList<>();
+        roomTypes.add(NO_SELECTION);
+        roomTypes.addAll(Hotel.instance().getPriceView(RoomTypePriceDescriber.class).stream()
+                .map(type -> type.getDescription()).collect(Collectors.toList()));
+        this.combo = new JComboBox<>(roomTypes.toArray(new String[roomTypes.size()]));
         for (PersonPriceDescriber persona : Hotel.instance().getPriceView(PersonPriceDescriber.class)) {
             JLabel tipopersone = new JLabel(persona.getDescription());
             this.panel.add(tipopersone);
@@ -100,29 +104,32 @@ public class Filtri {
         this.conferma = new JButton("");
         this.conferma.setIcon(new ImageIcon(this.okIcon));
         this.conferma.addActionListener(e -> {
-            int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare ?", "Conferma", JOptionPane.YES_OPTION);
-            if (risp == JOptionPane.YES_OPTION) {
-                try {
-                    Map<PersonPriceDescriber, Integer> personeinstanza = new HashMap<>();
-                    for (JTextField num : personeselezionate.keySet()) {
 
-                        int numero = Integer.parseInt(num.getText().toString());
-
-                        if (numero > 0) {
-                            personeinstanza.put(personeselezionate.get(num), numero);
-
-                        }
+            try {
+                final Map<PersonPriceDescriber, Integer> personeinstanza = new HashMap<>();
+                for (final JTextField num : personeselezionate.keySet()) {
+                    final int numero = Integer.parseInt(num.getText().toString());
+                    if (numero > 0) {
+                        personeinstanza.put(personeselezionate.get(num), numero);
                     }
-                    final int people = personeinstanza.values().stream().mapToInt(Integer::intValue).sum();  
+                }
+                final int people = personeinstanza.values().stream().mapToInt(Integer::intValue).sum();
+                if (people < 1) {
+                    throw new IllegalArgumentException();
+                }
+                final int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare ?", "Conferma",
+                        JOptionPane.YES_OPTION);
+                if (risp == JOptionPane.YES_OPTION) {
                     scelta.setFilters(
-                            this.combo.getSelectedItem().toString().length() == 0 ? Optional.empty()
+                            this.combo.getSelectedItem().toString().equals(NO_SELECTION) ? Optional.empty()
                                     : Optional.of(this.combo.getSelectedItem().toString()),
                             this.selezione, personeinstanza);
                     this.frame.setVisible(false);
                     this.frame.dispose();
-                } catch (Exception e1) {
-                    JOptionPane.showMessageDialog(this.frame, "Errore");
                 }
+            } catch (IllegalArgumentException e1) {
+                JOptionPane.showMessageDialog(this.frame, "Si deve inserire un numero positivo di persone", "Errore",
+                        JOptionPane.OK_OPTION);
             }
         });
         this.southPanel.add(conferma);

@@ -52,11 +52,6 @@ public class StayCollectionImpl implements StayCollection {
     }
 
     @Override
-    public void clear() {
-        throw new UnsupportedOperationException("Clearing a stay collection is not allowed.");
-    }
-
-    @Override
     public synchronized boolean contains(final Object o) {
         return this.stays.contains(o);
     }

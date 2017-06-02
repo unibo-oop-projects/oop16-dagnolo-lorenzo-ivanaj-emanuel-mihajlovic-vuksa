@@ -92,11 +92,6 @@ public class PriceCollectionImpl implements PriceCollection {
     }
 
     @Override
-    public void clear() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
     public boolean contains(final Object o) {
         return this.prices.contains(o);
     }
