@@ -22,6 +22,7 @@ import hotelmaster.reservations.ModifiableOccupation;
 import hotelmaster.reservations.ModifiableStay;
 import hotelmaster.structure.ModifiableRoom;
 import hotelmaster.utility.time.FixedPeriod;
+
 //CHECKSTYLE:OFF: MagicNumber
 /**
  * Demo version.
@@ -52,31 +53,31 @@ public class DemoVersion {
     private final StayTypePriceDescriber pernottamento;
     private final StayTypePriceDescriber allInclusive;
 
-    PersonPriceDescriber adulto;
-    PersonPriceDescriber bambino;
-    PersonPriceDescriber ragazzo;
+    private final PersonPriceDescriber adulto;
+    private final PersonPriceDescriber bambino;
+    private final PersonPriceDescriber ragazzo;
 
-    private ModifiableRoom room11;
-    private ModifiableRoom room12;
-    private ModifiableRoom room13;
-    private ModifiableRoom room14;
-    private ModifiableRoom room21;
-    private ModifiableRoom room22;
-    private ModifiableRoom room23;
-    private ModifiableRoom room24;
-    private ModifiableRoom room25;
+    private final ModifiableRoom room11;
+    private final ModifiableRoom room12;
+    private final ModifiableRoom room13;
+    private final ModifiableRoom room14;
+    private final ModifiableRoom room21;
+    private final ModifiableRoom room22;
+    private final ModifiableRoom room23;
+    private final ModifiableRoom room24;
+    private final ModifiableRoom room25;
 
-    private ModifiableStay stay1;
-    private ModifiableStay stay2;
-    private ModifiableStay stay3;
-    private ModifiableStay stay4;
-    private ModifiableStay stay5;
+    private final ModifiableStay stay1;
+    private final ModifiableStay stay2;
+    private final ModifiableStay stay3;
+    private final ModifiableStay stay4;
+    private final ModifiableStay stay5;
 
-    private Client c1;
-    private Client c2;
-    private Client c3;
-    private Client c4;
-    private Client c5;
+    private final Client c1;
+    private final Client c2;
+    private final Client c3;
+    private final Client c4;
+    private final Client c5;
 
     /**
      * 
@@ -156,7 +157,7 @@ public class DemoVersion {
         stay2.setDates(FixedPeriod.of(LocalDate.of(2017, 06, 15), LocalDate.of(2017, 06, 30)));
         stay3.setDates(FixedPeriod.of(LocalDate.of(2017, 07, 17), LocalDate.of(2017, 07, 22)));
         stay4.setDates(FixedPeriod.of(LocalDate.of(2017, 07, 01), LocalDate.of(2017, 07, 8)));
-        stay5.setDates(FixedPeriod.of(LocalDate.of(2017, 05, 31), LocalDate.of(2017, 06, 8)));
+        stay5.setDates(FixedPeriod.of(LocalDate.of(2017, 06, 18), LocalDate.of(2017, 06, 28)));
 
         stay1.setType(completa);
         stay2.setType(allInclusive);
@@ -182,6 +183,12 @@ public class DemoVersion {
         stay4.getOccupations().add(ModifiableOccupation.create(stay4, room14, map));
         map.put(ragazzo, 1);
         stay5.getOccupations().add(ModifiableOccupation.create(stay4, room11, map));
+        
+        complete();
+
+    }
+
+    protected void complete() {
         this.createAdminAccount();
         this.createUserAccount();
         this.createDocuments();
@@ -193,6 +200,23 @@ public class DemoVersion {
         this.createPersonPriceDescribers();
         this.createRooms();
         this.createStays();
+        this.oldStaysLoader(LocalDate.of(2016, 06, 30),LocalDate.of(2016, 07, 10),1000,4);
+        this.oldStaysLoader(LocalDate.of(2016, 07, 18),LocalDate.of(2016, 07, 23),800,3);
+        this.oldStaysLoader(LocalDate.of(2016, 9, 18),LocalDate.of(2016, 9, 25),500,4);
+        this.oldStaysLoader(LocalDate.of(2016, 8, 9),LocalDate.of(2016, 8,15),1500,5);
+    }
+    
+    protected void oldStaysLoader(LocalDate dataInizio, LocalDate dataFine, double ricavo, int numeroPersone) {
+         String query = "INSERT INTO Storico (dataInizio, dataFine, ricavo, numeroPersone) VALUES (?,?,?,?)";
+         try {
+            manager.prepareQuery(query).date(1, dataInizio)
+                                        .date(2, dataFine )
+                                        .price(3, ricavo)
+                                        .integer(4, numeroPersone)
+                                        .update();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
     protected void createDocuments() {
@@ -294,5 +318,5 @@ public class DemoVersion {
             e.printStackTrace();
         }
     }
-//CHECKSTYLE:ON: MagicNumber
+    // CHECKSTYLE:ON: MagicNumber
 }
