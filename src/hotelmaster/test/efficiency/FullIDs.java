@@ -57,7 +57,7 @@ public class FullIDs {
     @Test
     public void getFullIDs() {
         for (final Room r : Hotel.instance().getRoomView()) {
-            System.out.println(r.getID().getFullID());
+            r.getID().getFullID();
         }
     }
 }

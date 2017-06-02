@@ -15,6 +15,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 import gui.secretary.Modifica;
+import gui.secretary.mainview.SceltaOpzione;
 import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.reservations.InactiveStayManager;
@@ -65,21 +66,23 @@ public class ConfirmAddSupplement {
         conferma.setIcon(new ImageIcon(this.getClass().getResource("/icons/ok.png")));
         this.conferma.addActionListener(e -> {
             InactiveStayManager manager = (InactiveStayManager) soggiorno.getStayManager();
-            for (JCheckBox check : map.keySet()) {
-                try {
+            try {
+                for (JCheckBox check : map.keySet()) {
                     if (check.isSelected()) {
                         ((InactiveStayManager) manager).addExtra(map.get(check));
                     } else {
                         ((InactiveStayManager) manager).removeExtra(map.get(check));
                     }
-                } catch (MissingEntityException e1) {
-                    JOptionPane.showMessageDialog(this.frame, "Supplemento non trovato");
-                } catch (IllegalStateException e1) {
-                    JOptionPane.showMessageDialog(this.frame, "Errore");
                 }
-
+            } catch (MissingEntityException e1) {
+                JOptionPane.showMessageDialog(this.frame, "Supplemento non trovato");
+            } catch (IllegalStateException e1) {
+                JOptionPane.showMessageDialog(this.frame, "Errore");
             }
             JOptionPane.showMessageDialog(this.frame, "Soggiorno aggiornato", "Info", JOptionPane.PLAIN_MESSAGE);
+            this.frame.setVisible(false);
+            this.frame.dispose();
+            new SceltaOpzione();
         });
 
         final JButton cancella = new JButton("");
@@ -94,6 +97,7 @@ public class ConfirmAddSupplement {
         southPanel.add(conferma);
         this.conferma.setVisible(true);
         this.frame.getContentPane().add(this.panel);
+        this.southPanel.add(conferma);
         this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
         this.frame.setResizable(false);
         this.frame.setVisible(true);
