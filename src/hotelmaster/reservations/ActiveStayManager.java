@@ -1,5 +1,7 @@
 package hotelmaster.reservations;
 
+import java.time.LocalDate;
+
 import hotelmaster.structure.Hotel;
 
 /**
@@ -24,6 +26,9 @@ public class ActiveStayManager extends StayManager {
      */
     public double checkout() throws IllegalStateException {
         this.checkState();
+        if (!this.getStay().getDates().getEnd().equals(LocalDate.now())) {
+            throw new IllegalStateException("Cannot checkout the stay: it does not end today.");
+        }
         final double total = this.getStay().getTotalPrice();
         this.closeStay();
         return total;

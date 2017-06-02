@@ -93,30 +93,30 @@ public class SceltaCamere {
                     JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
 
-            for (Room r : stanzeselezionate.keySet()) {
-                try {
-                    staybuilder.addRoom(r, stanzeselezionate.get(r));
-                } catch (MissingEntityException e1) {
-                    e1.printStackTrace();
-                } catch (IllegalArgumentException e1) {
-                    e1.printStackTrace();
-                } catch (IllegalStateException e1) {
-                    e1.printStackTrace();
-                } catch (OccupiedRoomException e1) {
-                    e1.printStackTrace();
+                for (Room r : stanzeselezionate.keySet()) {
+                    try {
+                        staybuilder.addRoom(r, stanzeselezionate.get(r));
+                    } catch (MissingEntityException e1) {
+                        e1.printStackTrace();
+                    } catch (IllegalArgumentException e1) {
+                        e1.printStackTrace();
+                    } catch (IllegalStateException e1) {
+                        e1.printStackTrace();
+                    } catch (OccupiedRoomException e1) {
+                        e1.printStackTrace();
+                    }
                 }
-            }
-            staybuilder.complete();
-            Hotel.instance().getStayView().stream().forEach(c -> {
-                System.out.println(c.getClient());
-                c.getExtrasView().stream().forEach( b-> {
-                    System.out.println(b.getDescription());
+                staybuilder.complete();
+                Hotel.instance().getStayView().stream().forEach(c -> {
+                    System.out.println(c.getClient());
+                    c.getExtrasView().stream().forEach(b -> {
+                        System.out.println(b.getDescription());
+                    });
                 });
-            });
-            
-            this.frame.setVisible(false);
-            this.frame.dispose();
-            new SceltaOpzione();
+
+                this.frame.setVisible(false);
+                this.frame.dispose();
+                new SceltaOpzione();
             }
         });
         setFilters(tipo, suppl, new HashMap<>());
@@ -168,16 +168,17 @@ public class SceltaCamere {
         }).sorted().collect(Collectors.toList());
 
         for (Room stanza : stanze) {
-           
+
             JButton b = new JButton(stanza.getID().getFullID() + " " + stanza.getType());
-            b.setBackground(Color.GREEN); 
+            b.setBackground(Color.GREEN);
             if (this.stanzeselezionate.containsKey(stanza)) {
                 b.setBackground(Color.red);
                 b.setEnabled(false);
             }
             b.addActionListener(a -> {
                 if (persone.entrySet().stream().mapToInt(p -> p.getValue()).sum() == 0) {
-                    JOptionPane.showMessageDialog(this.frame, "Seleziona il numero  delle delle persone nella camera tramite i filtri");
+                    JOptionPane.showMessageDialog(this.frame,
+                            "Seleziona il numero  delle delle persone nella camera tramite i filtri");
                 } else {
                     int risp = JOptionPane.showConfirmDialog(this.frame,
                             "Sei sicuro di voler aggiungere la camera " + b.getText() + "? ", "Conferma",

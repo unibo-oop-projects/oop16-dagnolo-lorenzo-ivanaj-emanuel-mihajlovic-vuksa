@@ -204,23 +204,4 @@ public class HotelManagerTest extends DataSourceTest {
         assertTrue("The snapshot and the hotel's rooms must be the same",
                 Hotel.instance().getRoomView().containsAll(roomSnapshot));
     }
-
-    /**
-     * 
-     */
-    @Test
-    public void updateRoom() {
-        // CHECKSTYLE:OFF: checkstyle:magicnumber
-        final HotelManager hotelManager = HotelManager.create();
-        final Room room = TestHelper.createAndGetRoom();
-        final RoomTemplate template = RoomTemplate.create();
-        final int amountOfRooms = Hotel.instance().getRoomView().size();
-        try {
-            hotelManager.updateRoom(room, template);
-        } catch (MissingEntityException e) {
-            fail("Failed updating the room with the new template");
-        }
-        assertEquals(amountOfRooms, Hotel.instance().getRoomView().size());
-        // CHECKSTYLE:ON: checkstyle:magicnumber
-    }
 }

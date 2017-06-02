@@ -130,7 +130,7 @@ public class HotelManagerImpl implements HotelManager {
     public void addRooms(final int floor, final int amount, final RoomTemplate template)
             throws MissingEntityException, IllegalArgumentException {
         if (amount <= 0 || floor < 0 || !template.getRoomType().isPresent()
-                || Hotel.instance().getFloorView().size() <= floor) {
+                || !Hotel.instance().getFloorView().containsKey(floor)) {
             throw new IllegalArgumentException("Invalid argument for function HotelManager#addRooms");
         }
         if (template.getRoomExtras().stream().anyMatch(extra -> !Hotel.instance().hasPriceDescriber(extra))) {

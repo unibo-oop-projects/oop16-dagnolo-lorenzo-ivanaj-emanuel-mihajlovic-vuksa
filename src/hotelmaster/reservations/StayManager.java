@@ -95,6 +95,9 @@ public class StayManager {
     public void setEnd(final LocalDate endDate)
             throws IllegalArgumentException, OccupiedRoomException, IllegalStateException {
         checkState();
+        if (endDate.equals(this.getStay().getDates().getBeginning())) {
+            throw new IllegalArgumentException("A stay cannot begin and end on the same day");
+        }
         checkConflicts(FixedPeriod.of(this.stay.getDates().getBeginning(), endDate));
         ModifiableHotel.instance().getStays().setDates(this.getStay(),
                 FixedPeriod.of(this.getStay().getDates().getBeginning(), endDate));

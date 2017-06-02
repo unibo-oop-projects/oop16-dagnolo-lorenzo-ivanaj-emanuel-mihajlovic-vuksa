@@ -78,7 +78,7 @@ public class SelectCloseReservation {
             if (risp == JOptionPane.YES_OPTION) {
                 Stay soggiorno = Hotel.instance().getStayView().stream()
                         .filter(sogg -> sogg.getClient().getDocument().equals(this.doc)).findFirst().get();
-                ((InactiveStayManager) soggiorno.getStayManager()).checkin();
+                ((InactiveStayManager) soggiorno.getStayManager()).cancel();
                 this.frame.setVisible(false);
                 this.frame.dispose();
                 new SceltaOpzione();

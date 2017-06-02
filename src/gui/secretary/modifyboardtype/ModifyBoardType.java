@@ -24,6 +24,7 @@ import hotelmaster.pricing.StayTypePriceDescriber;
 import hotelmaster.reservations.InactiveStayManager;
 import hotelmaster.reservations.Stay;
 import hotelmaster.structure.Hotel;
+
 //CHECKSTYLE:OFF: MagicNumber
 /**
  * 
@@ -49,7 +50,8 @@ public class ModifyBoardType {
 
     /**
      * 
-     * @param doc is the number of a specific document number.
+     * @param doc
+     *            is the number of a specific document number.
      */
     public ModifyBoardType(final String doc) {
         this.frame = new JFrame();
@@ -89,11 +91,11 @@ public class ModifyBoardType {
         this.annulla.setIcon(new ImageIcon(this.backIcon));
         this.conferma.addActionListener(e -> {
             this.scelta = this.combo.getSelectedItem().toString();
-            StayTypePriceDescriber nuovotipo = Hotel.instance().getPriceView(StayTypePriceDescriber.class).stream()
-                    .filter(tipo -> tipo.getDescription().equals(this.scelta)).findFirst().get();
-            Stay sogg = Hotel.instance().getStayView().stream()
-                    .filter(soggiorno -> soggiorno.getClient().getDocument().equals(numDoc)).findFirst().get();
             try {
+                StayTypePriceDescriber nuovotipo = Hotel.instance().getPriceView(StayTypePriceDescriber.class).stream()
+                        .filter(tipo -> tipo.getDescription().equals(this.scelta)).findFirst().get();
+                Stay sogg = Hotel.instance().getStayView().stream()
+                        .filter(soggiorno -> soggiorno.getClient().getDocument().equals(numDoc)).findFirst().get();
                 ((InactiveStayManager) sogg.getStayManager()).setType(nuovotipo);
             } catch (MissingEntityException e1) {
                 JOptionPane.showMessageDialog(this.frame, "Pensione non trovata");

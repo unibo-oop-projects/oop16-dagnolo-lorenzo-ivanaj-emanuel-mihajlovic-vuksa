@@ -6,6 +6,8 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Image;
 import java.awt.Toolkit;
+import java.awt.event.WindowEvent;
+import java.awt.event.WindowListener;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -56,7 +58,7 @@ public class Filtri {
         this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         this.frame.setLocation((screenSize.width / 2) - (this.frame.getWidth() / 2),
                 (this.screenSize.height / 2) - (this.frame.getHeight() / 2));
-        this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         this.personeselezionate = new HashMap<>();
         this.panel = new JPanel();
         this.panel.setBackground(Color.CYAN);
@@ -75,7 +77,6 @@ public class Filtri {
             check.addActionListener(e -> {
                 if (check.isSelected()) {
                     this.selezione.add(str);
-                    System.out.println(this.selezione);
                 } else if (!check.isSelected()) {
                     this.selezione.remove(str);
                 }
@@ -91,6 +92,7 @@ public class Filtri {
             JLabel tipopersone = new JLabel(persona.getDescription());
             this.panel.add(tipopersone);
             JTextField numpersone = new JTextField(5);
+            numpersone.setText("0");
             numpersone.setBackground(Color.YELLOW);
             this.panel.add(numpersone);
             personeselezionate.put(numpersone, persona);
@@ -100,24 +102,26 @@ public class Filtri {
         this.conferma.addActionListener(e -> {
             int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare ?", "Conferma", JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
-                Map<PersonPriceDescriber, Integer> personeinstanza = new HashMap<>();
-                for (JTextField num : personeselezionate.keySet()) {
-                    try {
+                try {
+                    Map<PersonPriceDescriber, Integer> personeinstanza = new HashMap<>();
+                    for (JTextField num : personeselezionate.keySet()) {
+
                         int numero = Integer.parseInt(num.getText().toString());
 
                         if (numero > 0) {
                             personeinstanza.put(personeselezionate.get(num), numero);
-                            this.frame.setVisible(false);
-                            this.frame.dispose();
-                        }
 
-                        scelta.setFilters(
-                                this.combo.getSelectedItem().toString().length() == 0 ? Optional.empty()
-                                        : Optional.of(this.combo.getSelectedItem().toString()),
-                                this.selezione, personeinstanza);
-                    } catch (Exception e1) {
-                        JOptionPane.showMessageDialog(this.frame, "Errore");
+                        }
                     }
+                    final int people = personeinstanza.values().stream().mapToInt(Integer::intValue).sum();  
+                    scelta.setFilters(
+                            this.combo.getSelectedItem().toString().length() == 0 ? Optional.empty()
+                                    : Optional.of(this.combo.getSelectedItem().toString()),
+                            this.selezione, personeinstanza);
+                    this.frame.setVisible(false);
+                    this.frame.dispose();
+                } catch (Exception e1) {
+                    JOptionPane.showMessageDialog(this.frame, "Errore");
                 }
             }
         });

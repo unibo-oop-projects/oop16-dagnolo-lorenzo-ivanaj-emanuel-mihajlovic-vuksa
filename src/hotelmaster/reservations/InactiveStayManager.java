@@ -34,6 +34,9 @@ public class InactiveStayManager extends StayManager {
      */
     public void checkin() throws IllegalStateException {
         this.checkState();
+        if (!LocalDate.now().equals(this.getStay().getDates().getBeginning())) {
+            throw new IllegalStateException("Cannot checkin stay: it does not begin today");
+        }
         ModifiableHotel.instance().getStays().activate(this.getStay());
     }
 

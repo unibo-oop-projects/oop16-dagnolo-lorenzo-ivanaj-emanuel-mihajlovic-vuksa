@@ -241,7 +241,24 @@ public class StayTest extends DataSourceTest {
         }
         assertEquals("Date should be equal to the one just set", LocalDate.now().plusDays(10),
                 created.getDates().getEnd());
-        activeManager.checkout();
+
+        try {
+            activeManager.setEnd(LocalDate.now());
+            fail("Should have failed");
+        } catch (IllegalArgumentException e1) {
+            // all good
+        } catch (OccupiedRoomException e1) {
+            fail("Should have failed");
+        } catch (IllegalStateException e1) {
+            fail("Should have failed");
+        }
+        try {
+            activeManager.checkout();
+            fail("Cannot end a stay which does not end today");
+        } catch (Exception e) {
+            // all good
+        }
+
         try {
             activeManager.setEnd(newEnd.plusDays(3));
         } catch (IllegalArgumentException | OccupiedRoomException e) {

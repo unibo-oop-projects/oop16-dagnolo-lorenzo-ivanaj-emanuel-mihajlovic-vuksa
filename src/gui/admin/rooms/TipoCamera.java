@@ -10,6 +10,7 @@ import java.awt.Insets;
 import java.awt.Toolkit;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.NoSuchElementException;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -107,29 +108,30 @@ public class TipoCamera {
         this.conferma.addActionListener(a -> {
             int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare?", "Conferma", JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
-                if (listBox.keySet().stream().filter(checkbox -> checkbox.isSelected()).count() == 1) {
-                    try {
-                        this.room.setRoomType(listBox.get(
-                                listBox.keySet().stream().filter(checkbox -> checkbox.isSelected()).findAny().get()));
-                    } catch (MissingEntityException e) {
-                        e.printStackTrace();
-                    }
-                } 
                 try {
+                    this.room.setRoomType(Hotel.instance().getPriceView(RoomTypePriceDescriber.class).stream()
+                            .filter(type -> type.getDescription().equals(combo.getSelectedItem().toString()))
+                            .findFirst().get());
                     HotelManager.create().addRooms(this.piano, this.numCamere, this.room);
+                } catch (NoSuchElementException e) {
+                    JOptionPane.showMessageDialog(frame, "Hai inserito un numero di camera o piano sbagliato",
+                            "Errore creazione supplemento camera", JOptionPane.ERROR_MESSAGE);
                 } catch (MissingEntityException e) {
                     e.printStackTrace();
                 } catch (IllegalArgumentException e) {
                     e.printStackTrace();
                     JOptionPane.showMessageDialog(frame, "Hai inserito un numero di camera o piano sbagliato",
                             "Errore creazione supplemento camera", JOptionPane.ERROR_MESSAGE);
+                } finally {
                     this.frame.setVisible(false);
                     this.frame.dispose();
                     new CreaCamera();
                 }
             }
         });
-        this.annulla.addActionListener(b -> {
+        this.annulla.addActionListener(b ->
+
+        {
             new AggiuntaInterni(this.numCamere, this.piano);
             this.frame.setVisible(false);
             this.frame.dispose();

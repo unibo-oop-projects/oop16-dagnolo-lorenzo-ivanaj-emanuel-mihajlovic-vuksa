@@ -124,7 +124,11 @@ public class HotelImpl implements ModifiableHotel {
     public int addFloors(final int amount) {
         int toAdd = amount;
         while (toAdd > 0) {
-            this.floors.put(this.floors.size(), 0);
+            int i = 0;
+            while (this.floors.containsKey(i)) {
+                i++;
+            }
+            this.floors.put(i, 0);
             toAdd--;
         }
         return this.floors.size();

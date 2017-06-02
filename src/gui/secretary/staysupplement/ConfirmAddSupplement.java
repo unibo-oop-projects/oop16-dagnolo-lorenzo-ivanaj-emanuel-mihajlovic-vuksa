@@ -58,7 +58,7 @@ public class ConfirmAddSupplement {
             JCheckBox check = new JCheckBox(sogg.getDescription());
             check.setBackground(Color.cyan);
             this.panel.add(check);
-            check.setSelected(soggiorno.getExtrasView().contains(sogg.getDescription()));
+            check.setSelected(soggiorno.getExtrasView().contains(sogg));
             map.put(check, sogg);
         }
         this.conferma = new JButton("");
