@@ -66,7 +66,7 @@ public class Statistica {
      * 
      */
     public Statistica() {
-        this.frame = new JFrame("Statistica");
+        this.frame = new JFrame("Ricavo totale ottenuto");
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.frame.setSize(new Dimension(500, 400));
         this.nuovogg = new SimpleDateFormat("dd");
@@ -105,7 +105,10 @@ public class Statistica {
         this.a.setFont(new Font("Tahoma", Font.PLAIN, 15));
         this.a.setPreferredSize(new Dimension(130, 20));
         this.conferma.addActionListener(e -> {
-            try {
+            this.labelPanel.removeAll();
+            this.labelPanel.revalidate();
+            this.labelPanel.repaint();
+            try { 
                 this.ggDa = Integer.parseInt(this.nuovogg.format(this.da.getDate()));
                 this.mmDa = Integer.parseInt(this.nuovomm.format(this.da.getDate()));
                 this.aaDa = Integer.parseInt(this.nuovoaa.format(this.da.getDate()));

@@ -21,7 +21,7 @@ public class OldStayManager implements OldStays {
     @Override
     public void saveClosedStay(final Stay stay) {
 
-        final String query = "INSERT INTO Storico (dataInzio, dataFine, ricavo, numeroPersone) VALUES " + "(?,?,?,?)";
+        final String query = "INSERT INTO Storico (dataInizio, dataFine, ricavo, numeroPersone) VALUES " + "(?,?,?,?)";
             try {
                 manager.prepareQuery(query).date(1, stay.getDates().getBeginning())
                                            .date(2, stay.getDates().getEnd())

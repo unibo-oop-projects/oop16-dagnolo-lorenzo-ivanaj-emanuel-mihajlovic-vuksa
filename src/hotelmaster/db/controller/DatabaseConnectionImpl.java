@@ -49,7 +49,7 @@ public final class DatabaseConnectionImpl implements DatabaseConnection {
      * @return the Singleton of this class.
      */
     public static DatabaseConnectionImpl getSingleton() {
-        if (db==null) {
+        if (db == null) {
             db = new DatabaseConnectionImpl();
         }
         return db;

@@ -17,6 +17,7 @@ import gui.secretary.FaseRegistrazione;
 import gui.secretary.LogIn;
 import gui.secretary.Modifica;
 import gui.secretary.pay.Pagamento;
+import gui.secretary.pay.PayDoc;
 
 //CHECKSTYLE:OFF: MagicNumber
 /**
@@ -86,7 +87,7 @@ public class SceltaOpzione {
         this.pagamento.addActionListener(d -> {
             this.frame.setVisible(false);
             this.frame.dispose();
-            new Pagamento("Pagamento");
+            new PayDoc("Pagamento");
         });
         this.esci.addActionListener(e -> {
             int risp = JOptionPane.showConfirmDialog(this.frame, "Sei sicuro di volere uscire?", "Uscita",

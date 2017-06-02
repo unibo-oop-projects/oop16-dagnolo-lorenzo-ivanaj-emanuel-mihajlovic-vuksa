@@ -53,7 +53,7 @@ public class CreaCamera {
     public CreaCamera() {
         this.frame = new JFrame("Hotel Master - Crea camera");
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.frame.setSize(700, 200);
+        this.frame.setSize(900, 200);
         this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         this.frame.setLocation((screenSize.width / 2) - (this.frame.getWidth() / 2),
                 (this.screenSize.height / 2) - (this.frame.getHeight() / 2));

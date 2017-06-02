@@ -60,7 +60,7 @@ public abstract class DocumentTemplate {
      */
     public DocumentTemplate(final String testo) {
         this.frame = new JFrame(testo);
-        this.frame.setSize(new Dimension(650, 200));
+        this.frame.setSize(new Dimension(900, 200));
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         this.frame.setLocation((this.screenSize.width / 2) - (this.frame.getWidth() / 2),

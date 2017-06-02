@@ -18,6 +18,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import gui.admin.mainview.Scelte;
+import gui.admin.rooms.SingolaModificaExtraCamera;
 import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.pricing.RoomTypePriceDescriber;
 import hotelmaster.structure.Hotel;
@@ -96,9 +97,9 @@ public class ModificaTipoCamera {
         this.panel.add(this.descrizione, this.grid);
         this.conferma.addActionListener(b -> {
             try {
-                int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare?", "Uscita", JOptionPane.YES_OPTION);
+                int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare?", "Conferma", JOptionPane.YES_OPTION);
                 if (risp == JOptionPane.YES_OPTION) {
-                    this.rispSupp = (String) this.descrizione.getSelectedItem();
+                    this.rispSupp = this.descrizione.getSelectedItem().toString();
                     try {
                         this.template.setRoomType(Hotel.instance().getPriceView(RoomTypePriceDescriber.class).stream()
                                 .filter(sogg -> sogg.getDescription().equals(this.rispSupp)).findFirst().get());
@@ -107,9 +108,11 @@ public class ModificaTipoCamera {
                         e.printStackTrace();
                     }
                     this.frame.setVisible(false);
+                    this.frame.dispose();
+                    new SingolaModificaExtraCamera();
                 }
             } catch (Exception e) {
-                JOptionPane.showMessageDialog(frame, "Qualcosa e andato storto, riprova per favore", "Errore",
+                JOptionPane.showMessageDialog(frame, "Attualmente questa camera non può essere modificata", "Errore",
                         JOptionPane.ERROR_MESSAGE);
 
             }

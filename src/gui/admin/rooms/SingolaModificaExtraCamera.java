@@ -136,6 +136,8 @@ public class SingolaModificaExtraCamera {
                         }
                     }
                 }
+                this.frame.setVisible(false);
+                this.frame.dispose();
                 new ModificaTipoCamera(this.room, template);
             }
         });

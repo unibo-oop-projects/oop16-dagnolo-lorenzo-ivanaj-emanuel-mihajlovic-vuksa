@@ -95,7 +95,8 @@ public class RimuoviPiano {
         this.esci.setIcon(new ImageIcon(this.exitIcon));
         this.conferma.addActionListener(a -> {
             try {
-                if (this.text.getText().length() == 0 || max < Integer.parseInt(this.text.getText())) {
+                if (this.text.getText().length() == 0 || max < Integer.parseInt(this.text.getText()) ||
+                        Integer.parseInt(this.text.getText()) == 0 ) {
                     JOptionPane.showMessageDialog(this.frame, "Inserisci un numero di piano valido", "Errore",
                             JOptionPane.ERROR_MESSAGE);
                 } else {
