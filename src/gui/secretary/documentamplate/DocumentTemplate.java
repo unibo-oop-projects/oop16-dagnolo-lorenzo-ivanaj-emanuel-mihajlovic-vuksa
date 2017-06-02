@@ -22,7 +22,6 @@ import javax.swing.JTextField;
 import gui.secretary.Modifica;
 import gui.secretary.mainview.SceltaOpzione;
 import hotelmaster.reservations.Client;
-import hotelmaster.reservations.StayState;
 import hotelmaster.structure.Hotel;
 
 /**
@@ -107,12 +106,14 @@ public abstract class DocumentTemplate {
                 int risp = JOptionPane.showConfirmDialog(this.frame, "Sei sicuro di voler procedere?", "Conferma",
                         JOptionPane.YES_OPTION);
                 if (risp == JOptionPane.YES_OPTION) {
-                    this.risp = this.text.getText();
+                    this.risp = this.text.getText().toString();
+                    System.out.println("inputed: " + this.risp);
+                    System.out.println(Hotel.instance().getClientView());
+                    System.out.println(Hotel.instance().getStayView());
                     Optional<Client> opt = Hotel.instance().getClientView().stream()
                             .filter(client -> client.getDocument().equals(this.risp)).findAny();
-                    if (opt.isPresent() && Hotel.instance().getStayView().stream().filter(
-                            stay -> stay.getClient().equals(opt.get()) && stay.getState().equals(StayState.INACTIVE))
-                            .count() == 1) {
+                    System.out.println(opt.isPresent());
+                    if (opt.isPresent()) {
                         this.frame.setVisible(false);
                         this.nextOperations(this.risp);
                     } else {

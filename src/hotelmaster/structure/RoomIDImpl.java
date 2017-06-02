@@ -1,5 +1,7 @@
 package hotelmaster.structure;
 
+import java.util.Comparator;
+
 /**
  * Basic implementation of {@link RoomID}.
  */
@@ -8,6 +10,8 @@ public class RoomIDImpl implements RoomID {
     private final int floor;
     private final int numberOnFloor;
     private static final char ROOM_FLOOR_SEPARATOR = ':';
+    private static final Comparator<RoomID> COMPARATOR = Comparator.comparing((RoomID id) -> id.getFloor())
+            .thenComparing(id -> id.getNumberOnFloor());
 
     RoomIDImpl(final int floor, final int numberOnFloor) throws IllegalArgumentException {
         if (floor < 0 || numberOnFloor < 0) {
@@ -77,7 +81,7 @@ public class RoomIDImpl implements RoomID {
 
     @Override
     public int compareTo(final RoomID other) {
-        return this.toString().compareTo(other.toString());
+        return COMPARATOR.compare(this, other);
     }
 
     @Override

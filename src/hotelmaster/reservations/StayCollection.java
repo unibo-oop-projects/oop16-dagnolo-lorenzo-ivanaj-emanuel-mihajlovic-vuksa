@@ -99,7 +99,6 @@ public interface StayCollection extends HotelCollection<Stay>, Set<Stay> {
 
     @Override
     default void clear() {
-        // TODO Auto-generated method stub
         HotelCollection.super.clear();
     }
 

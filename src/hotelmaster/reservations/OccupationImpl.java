@@ -88,7 +88,7 @@ public class OccupationImpl implements ModifiableOccupation {
     @Override
     public String toString() {
         final StringBuilder builder = new StringBuilder();
-        builder.append("Room ").append(this.room.getID().getFullID()).append(": {");
+        builder.append("Room ").append(this.room.getID()).append(": {");
         for (final PersonPriceDescriber person : this.people.keySet()) {
             builder.append('[').append(person.getDescription()).append(" (").append(this.people.get(person))
                     .append(")] ");

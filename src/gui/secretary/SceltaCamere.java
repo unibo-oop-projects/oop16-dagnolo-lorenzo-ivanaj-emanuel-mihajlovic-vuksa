@@ -5,6 +5,7 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -166,7 +167,7 @@ public class SceltaCamere {
             }
             return true;
         }).sorted().collect(Collectors.toList());
-
+        Collections.sort(stanze);
         for (Room stanza : stanze) {
 
             JButton b = new JButton(stanza.getID().getFullID() + " " + stanza.getType());
