@@ -45,7 +45,6 @@ public abstract class PriceOperation {
     private Image backIcon;
     private Image exitIcon;
     private String scelta;
-    private Double prezzoScelto;
 
     /**
      * 
@@ -69,7 +68,7 @@ public abstract class PriceOperation {
      */
     public PriceOperation(final String descrizione) {
         this.frame = new JFrame();
-        this.frame.setSize(new Dimension(400, 300));
+        this.frame.setSize(new Dimension(700, 350));
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         this.frame.setLocation((this.screenSize.width / 2) - (this.frame.getWidth() / 2),
@@ -82,7 +81,7 @@ public abstract class PriceOperation {
         this.southPanel = new JPanel();
         this.southPanel.setBackground(Color.cyan);
         this.grid = new GridBagConstraints();
-        this.labelScelta = new JLabel("" + descrizione);
+        this.labelScelta = new JLabel(descrizione);
         this.grid.gridx = 0;
         this.grid.gridy = 0;
         this.grid.insets = new Insets(10, 10, 10, 10);
@@ -111,34 +110,35 @@ public abstract class PriceOperation {
         this.esci = new JButton("");
         this.esci.setIcon(new ImageIcon(this.exitIcon));
         this.conferma.addActionListener(e -> {
-            if (this.textPrezzo.getText().isEmpty() || Integer.parseInt(this.textPrezzo.getText().toString()) < 0) {
-                JOptionPane.showMessageDialog(this.frame, "Inserisci un prezzo valido", "Errore inserimento",
-                        JOptionPane.ERROR_MESSAGE);
-            } else {
+            try {
+                double prezzo = Double.parseDouble(this.textPrezzo.getText());
                 int risp = JOptionPane.showConfirmDialog(this.frame, "Modificare "
                         + this.sceltaDescrizione.getSelectedItem() + " al prezzo " + this.textPrezzo.getText() + " ?",
                         "Modifica Prezzo", JOptionPane.YES_OPTION);
                 if (risp == JOptionPane.YES_OPTION) {
                     try {
-                        this.scelta = (String) this.sceltaDescrizione.getSelectedItem();
-                        this.prezzoScelto = Double.parseDouble(this.textPrezzo.getText().toString());
-                        this.sendPrice(this.prezzoScelto, this.scelta);
+                        this.scelta = this.sceltaDescrizione.getSelectedItem().toString();
+                        this.sendPrice(prezzo, this.scelta);
+                        JOptionPane.showMessageDialog(this.frame,
+                                "Il prezzo è stato modificato con successo");
+                        this.textPrezzo.setText("");
                     } catch (Exception e1) {
                         JOptionPane.showMessageDialog(this.frame,
-                                "Non e stato possibile modificare il prezzo, riprova per favore", "Errore inserimento",
+                                "Non è stato possibile modificare il prezzo ", "Errore inserimento",
                                 JOptionPane.ERROR_MESSAGE);
                     }
                 }
+
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(this.frame, "Inserisci un prezzo valido", "Errore inserimento",
+                        JOptionPane.ERROR_MESSAGE);
             }
+
         });
         this.indietro.addActionListener(e -> {
-            int risp = JOptionPane.showConfirmDialog(this.frame, "Tornare indietro?", "Indietro",
-                    JOptionPane.YES_OPTION);
-            if (risp == JOptionPane.YES_OPTION) {
                 this.frame.setVisible(false);
                 this.frame.dispose();
                 new ModificaPrezzo();
-            }
         });
         this.esci.addActionListener(e -> {
             int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi uscire?", "Uscita", JOptionPane.YES_OPTION);

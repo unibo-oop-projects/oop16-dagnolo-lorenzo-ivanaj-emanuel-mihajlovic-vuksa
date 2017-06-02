@@ -15,7 +15,7 @@ public abstract class Utility<T> {
     public Utility() { }
 
     /**
-     * Get all the available instances of T.
+     * Get all the available instances of T mapped with the data source.
      * 
      * @return a set of {@link T}
      */

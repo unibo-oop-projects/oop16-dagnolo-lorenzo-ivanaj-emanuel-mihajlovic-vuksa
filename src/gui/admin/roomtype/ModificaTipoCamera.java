@@ -17,9 +17,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.JTextField;
-
-import gui.admin.mainview.Modify;
+import gui.admin.mainview.Scelte;
 import hotelmaster.exceptions.MissingEntityException;
 import hotelmaster.pricing.RoomTypePriceDescriber;
 import hotelmaster.structure.Hotel;
@@ -38,8 +36,6 @@ public class ModificaTipoCamera {
     private JPanel southPanel;
     private JComboBox<String> descrizione;
     private JLabel labelDescrizione;
-    private JLabel labelCamera;
-    private JTextField textCamera;
     private JButton conferma;
     private JButton annulla;
     private GridBagConstraints grid;
@@ -60,7 +56,7 @@ public class ModificaTipoCamera {
         this.template = template;
         this.frame = new JFrame("Tipo Camera");
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.frame.setSize(new Dimension(300, 300));
+        this.frame.setSize(new Dimension(600, 600));
         this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         this.frame.setLocation((screenSize.width / 2) - (this.frame.getWidth() / 2),
                 (this.screenSize.height / 2) - (this.frame.getHeight() / 2));
@@ -81,17 +77,12 @@ public class ModificaTipoCamera {
         this.conferma.setIcon(new ImageIcon(this.okIcon));
         this.annulla.setIcon(new ImageIcon(this.backIcon));
         this.grid = new GridBagConstraints();
-        this.labelCamera = new JLabel("Inserisci numero camera");
         this.grid.gridx = 0;
         this.grid.gridy = 0;
         this.grid.insets = new Insets(10, 10, 10, 10);
-        this.panel.add(this.labelCamera, this.grid);
-        this.textCamera = new JTextField(5);
-        this.textCamera.setBackground(Color.YELLOW);
         this.grid.gridx = 1;
         this.grid.gridy = 0;
         this.grid.insets = new Insets(10, 10, 10, 10);
-        this.panel.add(this.textCamera, this.grid);
         this.labelDescrizione = new JLabel("Scegli tipo di camera");
         this.grid.gridx = 0;
         this.grid.gridy = 1;
@@ -105,24 +96,17 @@ public class ModificaTipoCamera {
         this.panel.add(this.descrizione, this.grid);
         this.conferma.addActionListener(b -> {
             try {
-                if (this.textCamera.getText().length() == 0) {
-                    JOptionPane.showMessageDialog(frame, "Inserisci un numero di camera", "Errore registrazione",
-                            JOptionPane.ERROR_MESSAGE);
-
-                    int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare?", "Uscita",
-                            JOptionPane.YES_OPTION);
-                    if (risp == JOptionPane.YES_OPTION) {
-                        this.rispSupp = (String) this.descrizione.getSelectedItem();
-                        try {
-                            this.template.setRoomType(Hotel.instance().getPriceView(RoomTypePriceDescriber.class)
-                                    .stream().filter(sogg -> sogg.getDescription().equals(this.rispSupp)).findFirst()
-                                    .get());
-                            HotelManager.create().updateRoom(room, template);
-                        } catch (MissingEntityException e) {
-                            e.printStackTrace();
-                        }
-                        this.frame.setVisible(false);
+                int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare?", "Uscita", JOptionPane.YES_OPTION);
+                if (risp == JOptionPane.YES_OPTION) {
+                    this.rispSupp = (String) this.descrizione.getSelectedItem();
+                    try {
+                        this.template.setRoomType(Hotel.instance().getPriceView(RoomTypePriceDescriber.class).stream()
+                                .filter(sogg -> sogg.getDescription().equals(this.rispSupp)).findFirst().get());
+                        HotelManager.create().updateRoom(room, template);
+                    } catch (MissingEntityException e) {
+                        e.printStackTrace();
                     }
+                    this.frame.setVisible(false);
                 }
             } catch (Exception e) {
                 JOptionPane.showMessageDialog(frame, "Qualcosa e andato storto, riprova per favore", "Errore",
@@ -133,7 +117,7 @@ public class ModificaTipoCamera {
         this.annulla.addActionListener(a -> {
             this.frame.setVisible(false);
             this.frame.dispose();
-            new Modify();
+            new Scelte();
         });
         this.southPanel.add(this.annulla);
         this.southPanel.add(this.conferma);

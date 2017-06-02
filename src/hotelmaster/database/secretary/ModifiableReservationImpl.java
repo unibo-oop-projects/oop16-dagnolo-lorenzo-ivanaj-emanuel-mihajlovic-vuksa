@@ -90,7 +90,8 @@ public class ModifiableReservationImpl implements ModifiableReservation {
 
     @Override
     public void removeRoomOccupation(final Stay stay, final ModifiableOccupation occ)  {
-        final String query = "DELETE FROM CameraPrenotata WHERE codCamera = ? AND codPiano = ? AND codCliente = ?";
+        final String query = "DELETE FROM CameraPrenotata WHERE codCamera = ? "
+                           + "AND codPiano = ? AND codCliente = ?";
         try {
             manager.prepareQuery(query).integer(1, occ.getRoom().getID().getNumberOnFloor())
                                        .integer(2, occ.getRoom().getID().getFloor())

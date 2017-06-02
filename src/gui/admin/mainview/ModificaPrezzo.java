@@ -10,7 +10,6 @@ import java.awt.Toolkit;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 import gui.admin.GuiFactory;
@@ -88,12 +87,9 @@ public class ModificaPrezzo {
         this.indietro = new JButton("");
         this.indietro.setIcon(new ImageIcon(this.backIcon));
         this.indietro.addActionListener(e -> {
-            int risp = JOptionPane.showConfirmDialog(this.frame, "Tornare indietro?", "Indietro",
-                    JOptionPane.YES_OPTION);
-            if (risp == JOptionPane.YES_OPTION) {
                 this.frame.setVisible(false);
+                this.frame.dispose();
                 new Scelte();
-            }
         });
         this.panel.add(this.supplementoCamera);
         this.panel.add(this.supplementoSoggionro);

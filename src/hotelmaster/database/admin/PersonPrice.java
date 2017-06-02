@@ -29,7 +29,7 @@ public class PersonPrice extends BasicPriceDescriberOperation {
             manager.prepareQuery(query).string(1, person.getDescription())
                                        .price(2, person.getPrice())
                                        .update();
-        } catch (SQLException e) {
+        } catch (final SQLException e) {
             throw new IllegalArgumentException("This person price already exists", e);
         }
     }

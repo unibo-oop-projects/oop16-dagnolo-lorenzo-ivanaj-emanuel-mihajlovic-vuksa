@@ -50,7 +50,7 @@ public class CreaPiano {
      */
     public CreaPiano() {
         this.frame = new JFrame("Hotel Master - Modifica");
-        this.frame.setSize(new Dimension(350, 300));
+        this.frame.setSize(new Dimension(600, 400));
         this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         this.frame.setLocation((screenSize.width / 2) - (this.frame.getWidth() / 2),
                 (this.screenSize.height / 2) - (this.frame.getHeight() / 2));

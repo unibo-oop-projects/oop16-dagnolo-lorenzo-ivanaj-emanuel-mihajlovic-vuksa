@@ -56,7 +56,7 @@ public class CreazioneTipoCamera {
     public CreazioneTipoCamera() {
         this.frame = new JFrame("Creazione tipo per camera");
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.frame.setSize(new Dimension(600, 300));
+        this.frame.setSize(new Dimension(700, 350));
         this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         this.frame.setLocation((screenSize.width / 2) - (this.frame.getWidth() / 2),
                 (this.screenSize.height / 2) - (this.frame.getHeight() / 2));
@@ -104,7 +104,7 @@ public class CreazioneTipoCamera {
         this.grid.gridy = 2;
         this.grid.insets = new Insets(10, 10, 10, 10);
         this.panel.add(this.textNumeroMaxPersone, this.grid);
-        this.labelPersonaMancante = new JLabel("Inserisci prezzo per ogni persona mancante");
+        this.labelPersonaMancante = new JLabel("Inserisci prezzo per ogni persona mancante (1 = 100%)");
         this.grid.gridx = 0;
         this.grid.gridy = 3;
         this.grid.insets = new Insets(10, 10, 10, 10);
@@ -128,7 +128,7 @@ public class CreazioneTipoCamera {
                 } else if (this.textDescrizione.getText().length() == 0 || this.textPrezzo.getText().length() == 0
                         || this.textNumeroMaxPersone.getText().length() == 0
                         || this.textPrezzoPersoneMancanti.getText().length() == 0) {
-                    JOptionPane.showMessageDialog(frame, "Qualcosa è andato storto, riprova per favore",
+                    JOptionPane.showMessageDialog(frame, "Qualcosa Ã¨ andato storto, riprova per favore",
                             "Errore creazione supplemento camera", JOptionPane.ERROR_MESSAGE);
                 } else {
                     int risp = JOptionPane.showConfirmDialog(this.frame,
@@ -143,14 +143,14 @@ public class CreazioneTipoCamera {
                             JOptionPane.showMessageDialog(frame,
                                     "Creazione di " + this.rispTipo + " eseguita con successo!");
                         } else {
-                            JOptionPane.showMessageDialog(frame, "Qualcosa è andato storto, riprova per favore",
+                            JOptionPane.showMessageDialog(frame, "Qualcosa Ã¨ andato storto, riprova per favore",
                                     "Errore creazione supplemento camera", JOptionPane.ERROR_MESSAGE);
                         }
                     }
 
                 }
             } catch (Exception e) {
-                JOptionPane.showMessageDialog(frame, "Qualcosa è andato storto, riprova per favore",
+                JOptionPane.showMessageDialog(frame, "Qualcosa Ã¨ andato storto, riprova per favore",
                         "Errore creazione supplemento camera", JOptionPane.ERROR_MESSAGE);
             }
         });

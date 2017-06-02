@@ -117,7 +117,7 @@ public class Statistica {
                 this.fp = FixedPeriod.of(this.localDa, this.localA);
                 this.valoreTotale = this.staticsDay.getTotalEarnings(this.fp);
                 this.labelPanel.setVisible(true);
-                this.labelTotale = new JLabel(Double.toString(this.valoreTotale) + " €");
+                this.labelTotale = new JLabel(Double.toString(this.valoreTotale) + "â‚¬");
                 this.labelTotale.setFont(font);
                 this.labelPanel.add(this.labelTotale);
             } catch (IllegalArgumentException e1) {
@@ -147,9 +147,4 @@ public class Statistica {
         this.frame.setVisible(true);
 
     }
-
-    public static void main(final String[] args) {
-        new Statistica();
-    }
-
 }

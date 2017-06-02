@@ -12,7 +12,7 @@ import org.sqlite.SQLiteConfig;
  */
 public final class DatabaseConnectionImpl implements DatabaseConnection {
 
-    private static DatabaseConnectionImpl db;
+    private static DatabaseConnectionImpl db = new DatabaseConnectionImpl();
     private Connection conn = null;
     private static boolean isCreatingDB = false;
     private final String url = "jdbc:sqlite:";
@@ -49,7 +49,7 @@ public final class DatabaseConnectionImpl implements DatabaseConnection {
      * @return the Singleton of this class.
      */
     public static DatabaseConnectionImpl getSingleton() {
-        if (db == null) {
+        if (db==null) {
             db = new DatabaseConnectionImpl();
         }
         return db;
@@ -75,7 +75,7 @@ public final class DatabaseConnectionImpl implements DatabaseConnection {
         }
     }
     
-    public static void main(String...args) {
+    public static void main (final String...args){
         new DatabaseConnectionImpl();
     }
 

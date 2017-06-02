@@ -12,8 +12,8 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 import gui.admin.GuiFactory;
-import gui.admin.Statistica;
-import gui.admin.Storico;
+import gui.admin.account.ModificaAccount;
+import gui.admin.rooms.SingolaModificaExtraCamera;
 import gui.secretary.LogIn;
 
 //CHECKSTYLE:OFF: MagicNumber
@@ -31,7 +31,7 @@ public class Scelte {
     private JButton cancella;
     private JButton modificaPrezzo;
     private JButton modifica;
-    private JButton storico;
+    private JButton account;
     private JButton statistica;
     private JButton esci;
 
@@ -52,8 +52,8 @@ public class Scelte {
         this.cancella = GuiFactory.createButton("Cancella");
         this.modificaPrezzo = GuiFactory.createButton("Modifica Prezzo");
         this.modifica = GuiFactory.createButton("Modifica Camera");
-        this.storico = GuiFactory.createButton("Storico");
-        this.statistica = GuiFactory.createButton("Statistica");
+        this.account = GuiFactory.createButton("Modifica Account");
+        this.statistica = GuiFactory.createButton("Statistiche Hotel");
         this.crea.addActionListener(a -> {
             this.frame.setVisible(false);
             this.frame.dispose();
@@ -67,30 +67,31 @@ public class Scelte {
         this.modifica.addActionListener(c -> {
             this.frame.setVisible(false);
             this.frame.dispose();
-            new Modify();
+            new SingolaModificaExtraCamera();
         });
         this.modificaPrezzo.addActionListener(d -> {
             this.frame.setVisible(false);
             this.frame.dispose();
             new ModificaPrezzo();
         });
-        this.storico.addActionListener(e -> {
+        this.account.addActionListener(e -> {
             this.frame.setVisible(false);
             this.frame.dispose();
-            new Storico();
+            new ModificaAccount();
         });
         this.statistica.addActionListener(f -> {
             this.frame.setVisible(false);
             this.frame.dispose();
-            new Statistica();
+            new Modify();
         });
-        this.esci = new JButton("Esci");
+        this.esci = new JButton("Logout");
         this.esci.setBackground(Color.orange);
         this.esci.addActionListener(e -> {
             int risp = JOptionPane.showConfirmDialog(this.frame, "Sei sicuro di volere uscire?", "Uscita",
                     JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
                 this.frame.setVisible(false);
+                this.frame.dispose();
                 new LogIn();
             }
         });
@@ -100,7 +101,7 @@ public class Scelte {
         this.panel.add(this.cancella);
         this.panel.add(this.modifica);
         this.panel.add(this.modificaPrezzo);
-        this.panel.add(this.storico);
+        this.panel.add(this.account);
         this.panel.add(this.statistica);
         this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
         this.frame.getContentPane().add(this.panel);

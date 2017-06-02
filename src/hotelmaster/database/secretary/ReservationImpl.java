@@ -31,10 +31,13 @@ public class ReservationImpl implements Reservation {
     @Override
     public void registerStay(final Stay stay) throws GuestException {
         final String cliente = "INSERT INTO Cliente(idDocumento, nominativo, residenza, "
-                + "codTipoDocumento, telefono) VALUES (?,?,?, (SELECT idTipoDoc " + "FROM TipoDocumento "
-                + "WHERE descrizione = ?), ?)";
+                               + "codTipoDocumento, telefono) "
+                               + "VALUES (?,?,?, (SELECT idTipoDoc " + 
+                                                 "FROM TipoDocumento "
+                                                + "WHERE descrizione = ?), "
+                               + "?)";
         final String soggiorno = "INSERT INTO Soggiorno (codCliente, dataArrivo, dataPartenza, stato, codPensione) "
-                + "VALUES(?,?,?,0,?)";
+                                + "VALUES(?,?,?,0,?)";
         try {
             manager.prepareQuery(cliente).string(1, stay.getClient().getDocument())
             .string(2, stay.getClient().getNominative())

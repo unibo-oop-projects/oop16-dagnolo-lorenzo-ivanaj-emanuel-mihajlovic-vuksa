@@ -53,7 +53,7 @@ public class RimuoviPiano {
      */
     public RimuoviPiano() {
         this.frame = new JFrame("Hotel Master - Modifica");
-        this.frame.setSize(new Dimension(500, 300));
+        this.frame.setSize(new Dimension(800, 300));
         this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         this.frame.setLocation((screenSize.width / 2) - (this.frame.getWidth() / 2),
                 (this.screenSize.height / 2) - (this.frame.getHeight() / 2));

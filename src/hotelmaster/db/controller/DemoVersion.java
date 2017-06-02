@@ -109,15 +109,15 @@ public class DemoVersion {
         bambino = new PersonPriceDescriber("Bambino 5-10", 0.3);
         ragazzo = new PersonPriceDescriber("Ragazzo 10-14", 0.7);
 
-        room11 = ModifiableRoom.create(1, 1);
-        room12 = ModifiableRoom.create(1, 2);
-        room13 = ModifiableRoom.create(1, 3);
-        room14 = ModifiableRoom.create(1, 4);
-        room21 = ModifiableRoom.create(2, 1);
-        room22 = ModifiableRoom.create(2, 2);
-        room23 = ModifiableRoom.create(2, 3);
-        room24 = ModifiableRoom.create(2, 4);
-        room25 = ModifiableRoom.create(2, 5);
+        room11 = ModifiableRoom.create(0, 1);
+        room12 = ModifiableRoom.create(0, 2);
+        room13 = ModifiableRoom.create(0, 3);
+        room14 = ModifiableRoom.create(0, 4);
+        room21 = ModifiableRoom.create(1, 1);
+        room22 = ModifiableRoom.create(1, 2);
+        room23 = ModifiableRoom.create(1, 3);
+        room24 = ModifiableRoom.create(1, 4);
+        room25 = ModifiableRoom.create(1, 5);
 
         room11.setType(doppia);
         room11.getExtras().add(this.balcone);

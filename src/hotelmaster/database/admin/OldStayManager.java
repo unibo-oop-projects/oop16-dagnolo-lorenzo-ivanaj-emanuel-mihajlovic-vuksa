@@ -18,10 +18,6 @@ public class OldStayManager implements OldStays {
         this.manager = new QueryManagerImpl();
     }
 
-    /**
-     * Save the main data of a closed stay.
-     * @param stay the stay
-     */
     @Override
     public void saveClosedStay(final Stay stay) {
 

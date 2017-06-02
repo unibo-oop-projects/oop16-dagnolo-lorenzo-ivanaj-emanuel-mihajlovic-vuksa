@@ -55,7 +55,7 @@ public class CreaPensione {
     public CreaPensione() {
         this.frame = new JFrame("Modifica - Tipo pensione");
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.frame.setSize(new Dimension(500, 250));
+        this.frame.setSize(new Dimension(700, 350));
         this.ok = new ImageIcon(this.getClass().getResource("/icons/ok.png")).getImage();
         this.exit = new ImageIcon(this.getClass().getResource("/icons/exit.png")).getImage();
         this.backIcon = new ImageIcon(this.getClass().getResource("/icons/back.png")).getImage();
@@ -105,7 +105,7 @@ public class CreaPensione {
                             "Errore", JOptionPane.ERROR_MESSAGE);
                 } else if (this.textPrezzoSoggiorno.getText().length() == 0
                         || this.textTipoSoggiorno.getText().length() == 0) {
-                    JOptionPane.showMessageDialog(frame, "Qualcosa è andato storto, riprova per favore", "Errore",
+                    JOptionPane.showMessageDialog(frame, "Qualcosa ï¿½ andato storto, riprova per favore", "Errore",
                             JOptionPane.ERROR_MESSAGE);
                 } else {
                     int risp = JOptionPane.showConfirmDialog(
@@ -120,7 +120,7 @@ public class CreaPensione {
                         if (val) {
                             JOptionPane.showMessageDialog(this.frame, "Creazione eseguita con successo");
                         } else {
-                            JOptionPane.showMessageDialog(frame, "Qualcosa è andato storto, riprova per favore",
+                            JOptionPane.showMessageDialog(frame, "Qualcosa ï¿½ andato storto, riprova per favore",
                                     "Errore", JOptionPane.ERROR_MESSAGE);
                         }
                     }

@@ -6,6 +6,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
+import hotelmaster.db.controller.QueryManager;
 import hotelmaster.db.controller.QueryManagerImpl;
 import hotelmaster.pricing.RoomTypePriceDescriber;
 
@@ -14,7 +15,7 @@ import hotelmaster.pricing.RoomTypePriceDescriber;
  */
 public class RoomTypeUtilities extends PriceDescriberUtility<RoomTypePriceDescriber> {
 
-    private final QueryManagerImpl manager;
+    private final QueryManager manager;
     /**
      * 
      */

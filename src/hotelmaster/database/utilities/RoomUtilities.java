@@ -72,12 +72,15 @@ public class RoomUtilities extends Utility<ModifiableRoom> {
         final String query = "SELECT ExtraCamera.descrizione, ExtraCamera.prezzo "
                 + "FROM Camera, ExtraCamera, CameraSupplemento "
                 + "WHERE ExtraCamera.idExtra = CameraSupplemento.codExtra "
-                + "AND Camera.numero = CameraSupplemento.codCamera " + "AND Camera.piano = CameraSupplemento.codPiano "
+                + "AND Camera.numero = CameraSupplemento.codCamera " 
+                + "AND Camera.piano = CameraSupplemento.codPiano "
                 + "AND numero = ? " + "AND piano = ?";
         Set<RoomExtraPriceDescriber> extras = new HashSet<>();
         ResultSet rs;
         try {
-            rs = manager.prepareQuery(query).integer(1, number).integer(2, floor).selectPrepared();
+            rs = manager.prepareQuery(query).integer(1, number)
+                                            .integer(2, floor)
+                                            .selectPrepared();
             while (rs.next()) {
                 extras.add(new RoomExtraPriceDescriber(rs.getString(1), rs.getDouble(2)));
             }

@@ -20,7 +20,6 @@ import javax.swing.JTextField;
 
 import com.google.common.base.Optional;
 
-import gui.admin.mainview.Modify;
 import gui.admin.mainview.Scelte;
 import hotelmaster.database.login.LoginManager;
 import hotelmaster.database.login.LoginManagerImpl;
@@ -41,12 +40,10 @@ public class ModificaAccount {
     private JLabel labelNew;
     private JButton conferma;
     private JButton annulla;
-    private JButton esci;
     private GridBagConstraints grid;
     private LoginManager loginManager;
     private Dimension screenSize;
     private Image ok;
-    private Image exit;
     private Image backIcon;
     private String user;
     private String oldpw;
@@ -64,12 +61,9 @@ public class ModificaAccount {
         this.frame.setLocation((this.screenSize.width / 2) - (this.frame.getWidth() / 2),
                 (this.screenSize.height / 2) - (this.frame.getHeight() / 2));
         this.ok = new ImageIcon(this.getClass().getResource("/icons/ok.png")).getImage();
-        this.exit = new ImageIcon(this.getClass().getResource("/icons/exit.png")).getImage();
         this.backIcon = new ImageIcon(this.getClass().getResource("/icons/back.png")).getImage();
         this.conferma = new JButton("");
         this.conferma.setIcon(new ImageIcon(this.ok));
-        this.esci = new JButton("");
-        this.esci.setIcon(new ImageIcon(this.exit));
         this.annulla = new JButton("");
         this.annulla.setIcon(new ImageIcon(this.backIcon));
         this.panel = new JPanel(new GridBagLayout());
@@ -111,7 +105,6 @@ public class ModificaAccount {
         this.grid.insets = new Insets(10, 10, 10, 10);
         this.panel.add(this.newPw, this.grid);
         this.southPanel.add(this.annulla);
-        this.southPanel.add(this.esci);
         this.southPanel.add(this.conferma);
         this.conferma.addActionListener(a -> {
             int risp = JOptionPane.showConfirmDialog(this.frame, "Confermare ?", "Conferma", JOptionPane.YES_OPTION);
@@ -126,22 +119,17 @@ public class ModificaAccount {
 
                 } else {
                     JOptionPane.showMessageDialog(this.frame,
-                            "Qualcosa è andato storto nella modifica della password, riprova per favore",
+                            "Qualcosa Ã¨ andato storto nella modifica della password, riprova per favore",
                             "Errore modifica password", JOptionPane.ERROR_MESSAGE);
                 }
             }
         });
         this.annulla.addActionListener(e -> {
             this.frame.setVisible(false);
-            new Modify();
+            this.frame.dispose();
+            new Scelte();
         });
-        this.esci.addActionListener(f -> {
-            int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi uscire ?", "Conferma", JOptionPane.YES_OPTION);
-            if (risp == JOptionPane.YES_OPTION) {
-                this.frame.setVisible(false);
-                new Scelte();
-            }
-        });
+        
         this.frame.getContentPane().add(this.panel);
         this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
         this.frame.setResizable(false);

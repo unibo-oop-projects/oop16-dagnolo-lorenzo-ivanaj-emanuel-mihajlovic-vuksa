@@ -18,7 +18,6 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-import gui.admin.mainview.Modify;
 import gui.admin.mainview.Scelte;
 import gui.admin.roomtype.ModificaTipoCamera;
 import hotelmaster.exceptions.MissingEntityException;
@@ -44,12 +43,9 @@ public class SingolaModificaExtraCamera {
     private JLabel label2;
     private JButton conferma;
     private JButton completa;
-    private JButton indietro;
     private JButton esci;
     private Dimension screenSize;
-    private Integer risp;
     private Image okIcon;
-    private Image backIcon;
     private Image exitIcon;
     private List<JCheckBox> checkBox;
     private Room room;
@@ -60,11 +56,10 @@ public class SingolaModificaExtraCamera {
      */
     public SingolaModificaExtraCamera() {
         this.frame = new JFrame("Modifica singola camera");
-        this.frame.setSize(600, 400);
+        this.frame.setSize(800, 600);
         this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         this.frame.setLocation((screenSize.width / 2) - (this.frame.getWidth() / 2),
                 (this.screenSize.height / 2) - (this.frame.getHeight() / 2));
-        this.risp = 0;
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.panel = new JPanel();
         this.panel.setBackground(Color.cyan);
@@ -80,25 +75,22 @@ public class SingolaModificaExtraCamera {
         this.text2 = new JTextField(3);
         this.text2.setBackground(Color.yellow);
         this.okIcon = new ImageIcon(this.getClass().getResource("/icons/ok.png")).getImage();
-        this.backIcon = new ImageIcon(this.getClass().getResource("/icons/back.png")).getImage();
         this.exitIcon = new ImageIcon(this.getClass().getResource("/icons/exit.png")).getImage();
         this.conferma = new JButton("Conferma");
         this.completa = new JButton("");
         this.completa.setIcon(new ImageIcon(this.okIcon));
         this.completa.setEnabled(false);
-        this.indietro = new JButton("");
-        this.indietro.setIcon(new ImageIcon(this.backIcon));
         this.esci = new JButton("");
         this.esci.setIcon(new ImageIcon(this.exitIcon));
         this.conferma.addActionListener(b -> {
             try {
-                int floor = Integer.parseInt(this.text.getText().toString());
-                int number = Integer.parseInt(this.text2.getText().toString());
+                int floor = Integer.parseInt(this.text2.getText().toString());
+                int number = Integer.parseInt(this.text.getText().toString());
                 if (this.text.getText().length() == 0 || this.text2.getText().length() == 0) {
                     JOptionPane.showMessageDialog(frame, "Riprova", "Errore", JOptionPane.ERROR_MESSAGE);
                 } else {
                     int risp = JOptionPane.showConfirmDialog(this.frame,
-                            "Vuoi modificare la camera " + this.risp + " ?", "Conferma", JOptionPane.YES_OPTION);
+                            "Vuoi modificare la camera " + number +" al piano " + floor + " ?", "Conferma", JOptionPane.YES_OPTION);
                     if (risp == JOptionPane.YES_OPTION) {
                         Optional<Room> foundRoom = Hotel.instance().getRoomView().stream().filter(
                                 room -> room.getID().getFloor() == floor && room.getID().getNumberOnFloor() == number)
@@ -127,7 +119,7 @@ public class SingolaModificaExtraCamera {
         });
         this.completa.addActionListener(c -> {
             int risp = JOptionPane.showConfirmDialog(this.frame,
-                    "Vuoi confermare le modifiche della camera " + this.risp + " ?", "Conferma",
+                    "Vuoi confermare le modifiche della camera ?", "Conferma",
                     JOptionPane.YES_OPTION);
             if (risp == JOptionPane.YES_OPTION) {
                 RoomTemplate template = RoomTemplate.create();
@@ -147,11 +139,6 @@ public class SingolaModificaExtraCamera {
                 new ModificaTipoCamera(this.room, template);
             }
         });
-        this.indietro.addActionListener(b -> {
-            this.frame.setVisible(false);
-            this.frame.dispose();
-            new Modify();
-        });
         this.esci.addActionListener(c -> {
             int risp = JOptionPane.showConfirmDialog(this.frame, "Vuoi confermare di uscire ?", "Conferma",
                     JOptionPane.YES_OPTION);
@@ -167,7 +154,6 @@ public class SingolaModificaExtraCamera {
         this.northPanel.add(this.label2);
         this.northPanel.add(this.text2);
         this.northPanel.add(this.conferma);
-        this.southPanel.add(this.indietro);
         this.southPanel.add(this.esci);
         this.southPanel.add(this.completa);
         this.frame.getContentPane().add(this.northPanel, BorderLayout.NORTH);

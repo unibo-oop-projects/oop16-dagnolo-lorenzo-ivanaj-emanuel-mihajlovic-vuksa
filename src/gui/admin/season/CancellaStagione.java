@@ -5,7 +5,6 @@ import java.util.Optional;
 import gui.admin.template.DeleteOperation;
 import hotelmaster.exceptions.PriceDescriberRemovalException;
 import hotelmaster.pricing.SeasonPriceDescriber;
-import hotelmaster.pricing.StayTypePriceDescriber;
 import hotelmaster.structure.Hotel;
 import hotelmaster.structure.HotelManager;
 
@@ -35,7 +34,7 @@ public class CancellaStagione extends DeleteOperation {
 
     @Override
     public void sendData() throws PriceDescriberRemovalException {
-        Optional<StayTypePriceDescriber> opt = Hotel.instance().getPriceView(StayTypePriceDescriber.class).stream()
+        Optional<SeasonPriceDescriber> opt = Hotel.instance().getPriceView(SeasonPriceDescriber.class).stream()
                 .filter(stay -> stay.getDescription().equals(this.getElementoScelto())).findFirst();
         HotelManager.create().removePriceDescriber(opt.get());
     }

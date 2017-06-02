@@ -23,102 +23,73 @@ import hotelmaster.database.utilities.StayTypeUtilities;
  */
 public class DatabaseFactory implements DataFactory {
 
-    private final PriceUtilities prices;
-    private final Rooms rooms;
-    private final BasicReservationUtilities reservations;
-    private final RoomExtraUtilities roomExtraUtilities;
-    private final RoomTypeUtilities roomTypeUtilities;
-    private final StayTypeUtilities stayTypeUtilities;
-    private final StayExtraUtilities stayExtraUtilities;
-    private final SeasonUtilities seasonUtilities;
-    private final DocumentUtilities documentUtilities;
-    private final PersonPriceUtilities personPriceUtilities;
-    private final RoomUtilities roomUtilities;
-    private final ModifiableReservation modifiableReservation;
-    private final Reservation reservation;
     /**
      * 
      */
-    public DatabaseFactory() {
-        this.prices = new PriceUtilitiesImpl();
-        this.rooms = new RoomsImpl();
-        this.reservations = new ReservationUtilities();
-        this.roomExtraUtilities = new RoomExtraUtilities();
-        this.roomTypeUtilities = new RoomTypeUtilities();
-        this.stayTypeUtilities = new StayTypeUtilities();
-        this.stayExtraUtilities = new StayExtraUtilities();
-        this.seasonUtilities = new SeasonUtilities();
-        this.documentUtilities = new DocumentUtilities();
-        this.personPriceUtilities = new PersonPriceUtilities();
-        this.roomUtilities = new RoomUtilities();
-        this.modifiableReservation = new ModifiableReservationImpl();
-        this.reservation = new ReservationImpl();
-    }
+    public DatabaseFactory() { }
 
     @Override
     public PriceUtilities getPrices() {
-        return prices;
+        return new PriceUtilitiesImpl();
     }
 
     @Override
     public Rooms getRooms() {
-        return rooms;
+        return new RoomsImpl();
     }
 
     @Override
     public BasicReservationUtilities getReservations() {
-        return reservations;
+        return new ReservationUtilities();
     }
 
     @Override
     public RoomExtraUtilities getRoomExtraUtilities() {
-        return roomExtraUtilities;
+        return new RoomExtraUtilities();
     }
 
     @Override
     public RoomTypeUtilities getRoomTypeUtilities() {
-        return roomTypeUtilities;
+        return new RoomTypeUtilities();
     }
 
     @Override
     public StayTypeUtilities getStayTypeUtilities() {
-        return stayTypeUtilities;
+        return new StayTypeUtilities();
     }
 
     @Override
     public StayExtraUtilities getStayExtraUtilities() {
-        return stayExtraUtilities;
+        return new StayExtraUtilities();
     }
 
     @Override
     public SeasonUtilities getSeasonUtilities() {
-        return seasonUtilities;
+        return new SeasonUtilities();
     }
 
     @Override
     public DocumentUtilities getDocumentUtilities() {
-        return documentUtilities;
+        return new DocumentUtilities();
     }
 
     @Override
     public PersonPriceUtilities getPersonPriceUtilities() {
-        return personPriceUtilities;
+        return new PersonPriceUtilities();
     }
 
     @Override
     public RoomUtilities getRoomUtilities() {
-        return roomUtilities;
+        return new RoomUtilities();
     }
 
     @Override
     public ModifiableReservation getModifiableReservation() {
-        return modifiableReservation;
+        return new ModifiableReservationImpl();
     }
 
     @Override
     public Reservation getReservation() {
-        return reservation;
+        return new ReservationImpl();
     }
-
-
 }

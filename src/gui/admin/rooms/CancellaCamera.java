@@ -58,12 +58,14 @@ public class CancellaCamera {
             button.add(b);
             if (!stanza.hasOccupations()) {
                 b.addActionListener(a -> {
-                    b.setBackground(Color.RED);
-                    this.listaSelezione.add(b.getText());
+                    if (!listaSelezione.contains(b.getText())) {
+                        this.listaSelezione.add(b.getText());
+                    }
                     b.setBackground(Color.GREEN);
                 });
             } else {
                 b.setBackground(Color.RED);
+                b.setEnabled(false);
             }
             this.pannelloBottoni.add(b);
         }
@@ -85,22 +87,27 @@ public class CancellaCamera {
             new Cancella();
         });
         this.conferma.addActionListener(d -> {
-            int risp = JOptionPane.showConfirmDialog(this.frame,
-                    "Sei sicuro di volere cancellare le camere " + this.listaSelezione + " ?", "Conferma",
-                    JOptionPane.YES_OPTION);
-            if (risp == JOptionPane.YES_OPTION) {
-                for (String stanza : listaSelezione) {
-                    Optional<Room> opt = Hotel.instance().getRoomView().stream()
-                            .filter(r -> r.getID().getFullID().equals(stanza)).findFirst();
-                    if (opt.isPresent()) {
-                        try {
-                            HotelManager.create().removeRoom(opt.get());
-                        } catch (RoomRemovalException | IllegalArgumentException e1) {
-                            JOptionPane.showMessageDialog(this.frame,
-                                    "Non si può cancellare in questo momento la camera", "Errore momentaneo",
-                                    JOptionPane.ERROR_MESSAGE);
+            if (!listaSelezione.isEmpty()) {
+                int risp = JOptionPane.showConfirmDialog(this.frame,
+                        "Sei sicuro di volere cancellare le camere " + this.listaSelezione + " ?", "Conferma",
+                        JOptionPane.YES_OPTION);
+                if (risp == JOptionPane.YES_OPTION) {
+                    for (String stanza : listaSelezione) {
+                        Optional<Room> opt = Hotel.instance().getRoomView().stream()
+                                .filter(r -> r.getID().getFullID().equals(stanza)).findFirst();
+                        if (opt.isPresent()) {
+                            try {
+                                HotelManager.create().removeRoom(opt.get());
+                            } catch (RoomRemovalException | IllegalArgumentException e1) {
+                                JOptionPane.showMessageDialog(this.frame,
+                                        "Non si puÃ² cancellare in questo momento la camera", "Errore momentaneo",
+                                        JOptionPane.ERROR_MESSAGE);
+                            }
                         }
                     }
+                    this.frame.setVisible(false);
+                    this.frame.dispose();
+                    new CancellaCamera();
                 }
             }
         });

@@ -141,13 +141,6 @@ public class LogIn {
     }
 
     public static void main(final String[] args) {
-        /*
-         * try {
-         * UIManager.setLookAndFeel("com.jtattoo.plaf.mint.MintLookAndFeel"); }
-         * catch (ClassNotFoundException | InstantiationException |
-         * IllegalAccessException | UnsupportedLookAndFeelException e) {
-         * e.printStackTrace(); }
-         */
         Hotel.instance().setDataSource(new DatabaseFactory());
         new LogIn();
     }

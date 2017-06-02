@@ -56,7 +56,7 @@ public class CreaSupplementoSoggiorno {
     public CreaSupplementoSoggiorno() {
         this.frame = new JFrame("Creazione di un supplemento soggiorno");
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.frame.setSize(new Dimension(500, 250));
+        this.frame.setSize(new Dimension(700, 350));
         this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         this.frame.setLocation((this.screenSize.width / 2) - (this.frame.getWidth() / 2),
                 (this.screenSize.height / 2) - (this.frame.getHeight() / 2));
@@ -124,7 +124,7 @@ public class CreaSupplementoSoggiorno {
                             JOptionPane.showMessageDialog(frame,
                                     "Creazione di " + this.supplemento + " eseguita con successo!");
                         } else {
-                            JOptionPane.showMessageDialog(frame, "Qualcosa è andato storto, riprova per favore",
+                            JOptionPane.showMessageDialog(frame, "Qualcosa ï¿½ andato storto, riprova per favore",
                                     "Errore creazione supplemento camera", JOptionPane.ERROR_MESSAGE);
                         }
                     }
