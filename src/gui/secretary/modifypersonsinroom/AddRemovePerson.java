@@ -5,7 +5,7 @@ import gui.secretary.documentamplate.DocumentTemplate;
 /**
  * 
  * here the secretary can add or remove person in a specific room.
- *
+ * This functionality hasn't been implemented yet.
  */
 public class AddRemovePerson extends DocumentTemplate {
     /**

@@ -18,9 +18,9 @@ import gui.secretary.confirmreservation.ConfermaPrenotazione;
 import gui.secretary.entryday.ModificaDataIngresso;
 import gui.secretary.exitdate.NewData;
 import gui.secretary.mainview.SceltaOpzione;
+import gui.secretary.modifyboardtype.ModificaTipoPensione;
 import gui.secretary.modifyboardtype.ModifyBoardType;
 import gui.secretary.modifypassword.ModificaPassword;
-import gui.secretary.modifypersonsinroom.AddRemovePerson;
 import gui.secretary.staysupplement.AddStaySupplement;
 
 //CHECKSTYLE:OFF
@@ -39,8 +39,6 @@ public class Modifica {
     private JCheckBox checkConfermaPrenotazione;
     private JCheckBox checkModificaIng;
     private JCheckBox checkBoardType;
-    private JCheckBox checkAddInRoom;
-    private JCheckBox checkRemoveInRoom;
     private JCheckBox checkChiudiPrenotazione;
     private JCheckBox checkAddSoggiorno;
     private JButton indietro;
@@ -54,6 +52,7 @@ public class Modifica {
      */
     public Modifica() {
         this.frame = new JFrame("Modifica");
+        frame.pack();
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.frame.setSize(new Dimension(700, 500));
         this.screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -98,21 +97,7 @@ public class Modifica {
         this.checkBoardType.addActionListener(e -> {
             this.frame.setVisible(false);
             this.frame.dispose();
-            new ModifyBoardType("Modifica tipo pensione");
-        });
-        this.checkAddInRoom = new JCheckBox("Aggiungi persone in stanza");
-        this.checkAddInRoom.setBackground(Color.cyan);
-        this.checkAddInRoom.addActionListener(e -> {
-            this.frame.setVisible(false);
-            this.frame.dispose();
-            new AddRemovePerson("Aggiungi persone in stanza");
-        });
-        this.checkRemoveInRoom = new JCheckBox("Rimuovi persone in stanza");
-        this.checkRemoveInRoom.setBackground(Color.cyan);
-        this.checkRemoveInRoom.addActionListener(e -> {
-            this.frame.setVisible(false);
-            this.frame.dispose();
-            new AddRemovePerson("Rimuovi persone in stanza");
+            new ModificaTipoPensione("Modifica tipo pensione");
         });
         this.checkChiudiPrenotazione = new JCheckBox("Chiudi Prenotazione");
         this.checkChiudiPrenotazione.setBackground(Color.CYAN);
@@ -121,7 +106,7 @@ public class Modifica {
             this.frame.dispose();
             new ConfirmCloseReservation("Chiudi prenotazione");
         });
-        this.checkAddSoggiorno = new JCheckBox("Aggiungi supplemento soggiorno");
+        this.checkAddSoggiorno = new JCheckBox("Modifica supplemento soggiorno di una prenotazione");
         this.checkAddSoggiorno.setBackground(Color.CYAN);
         this.checkAddSoggiorno.addActionListener(e -> {
             this.frame.setVisible(false);
@@ -139,14 +124,14 @@ public class Modifica {
         this.panel.add(this.checkModificaIng);
         this.panel.add(this.checkConfermaPrenotazione);
         this.panel.add(this.checkChiudiPrenotazione);
-        this.panel.add(this.checkAddInRoom);
-        this.panel.add(this.checkRemoveInRoom);
         this.panel.add(this.checkAddSoggiorno);
         this.panel.add(this.checkPassword);
+        this.panel.add(this.checkBoardType);
         this.southPanel.add(this.indietro);
         this.southPanel.add(this.ok);
         this.indietro.addActionListener(b -> {
             this.frame.setVisible(false);
+            this.frame.dispose();
             new SceltaOpzione();
         });
         this.frame.getContentPane().add(this.panel);
