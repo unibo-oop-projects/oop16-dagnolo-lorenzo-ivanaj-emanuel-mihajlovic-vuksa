@@ -30,6 +30,7 @@ import javax.swing.JTextField;
 
 import com.toedter.calendar.JDateChooser;
 
+import gui.secretary.mainview.SceltaOpzione;
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.pricing.StayTypePriceDescriber;
 import hotelmaster.reservations.Client;
@@ -317,7 +318,7 @@ public class FaseRegistrazione {
         this.esci.addActionListener(a -> {
             this.frame.setVisible(false);
             this.frame.dispose();
-            new LogIn();
+            new SceltaOpzione();
         });
 
         this.frame.getContentPane().add(this.sud, BorderLayout.SOUTH);
