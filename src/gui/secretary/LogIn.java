@@ -22,10 +22,9 @@ import com.google.common.base.Optional;
 
 import gui.admin.mainview.Scelte;
 import gui.secretary.mainview.SceltaOpzione;
-import hotelmaster.database.factory.DatabaseFactory;
 import hotelmaster.database.login.LoginManager;
 import hotelmaster.database.login.LoginManagerImpl;
-import hotelmaster.structure.Hotel;
+
 
 //CHECKSTYLE:OFF
 /**
@@ -138,10 +137,5 @@ public class LogIn {
         this.frame.getContentPane().add(this.southPanel, BorderLayout.SOUTH);
         this.frame.setResizable(false);
         this.frame.setVisible(true);
-    }
-
-    public static void main(final String[] args) {
-        Hotel.instance().setDataSource(new DatabaseFactory());
-        new LogIn();
     }
 }
