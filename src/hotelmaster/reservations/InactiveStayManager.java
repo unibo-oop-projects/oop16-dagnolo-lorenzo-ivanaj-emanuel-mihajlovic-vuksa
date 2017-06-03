@@ -106,7 +106,8 @@ public class InactiveStayManager extends StayManager {
         if (!Hotel.instance().getPriceView(PersonPriceDescriber.class).containsAll(people.keySet())) {
             throw new MissingEntityException(PersonPriceDescriber.class);
         }
-        if (people.values().stream().mapToInt(Integer::intValue).sum() <= 0) {
+        if (people.values().stream().mapToInt(Integer::intValue).sum() <= 0
+                || people.values().stream().mapToInt(Integer::intValue).sum() > room.getType().getMaxPeople()) {
             throw new IllegalArgumentException("Invalid amount of people");
         }
         if (this.getStay().getOccupationsView().stream().anyMatch(occ -> occ.getRoom().equals(room))) {
