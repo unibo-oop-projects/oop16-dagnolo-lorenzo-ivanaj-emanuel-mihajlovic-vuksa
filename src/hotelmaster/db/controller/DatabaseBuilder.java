@@ -6,7 +6,10 @@ public class DatabaseBuilder {
 
     private final QueryManager manager;
 
-    DatabaseBuilder() {
+    /**
+     * 
+     */
+    public DatabaseBuilder() {
         this.manager = new QueryManagerImpl();
     }
 
@@ -148,7 +151,7 @@ public class DatabaseBuilder {
     /**
      * Performs all the queries to create the tables.
      */
-    protected void createDatabase() {
+    public void createDatabase() {
         this.createAccountTable();
         this.createRoomExtraTable();
         this.createStayTypeTable(); 

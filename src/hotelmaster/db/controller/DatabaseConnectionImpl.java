@@ -12,33 +12,34 @@ import org.sqlite.SQLiteConfig;
  */
 public final class DatabaseConnectionImpl implements DatabaseConnection {
 
-    private static DatabaseConnectionImpl db = new DatabaseConnectionImpl();
+    private static DatabaseConnectionImpl db;
     private Connection conn = null;
-    private static boolean isCreatingDB = false;
-    private final String url = "jdbc:sqlite:";
-    private final String dbName = "hotelmaster.db";
-    private final String driver = "org.sqlite.JDBC";
-    private final String dbPath = System.getProperty("user.home") + File.separator + dbName;
-    private final File f = new File(dbPath);
+    private static final String URL = "jdbc:sqlite:";
+    private static final String DB_NAME = "hotelmaster.db";
+    private static final String DRIVER = "org.sqlite.JDBC";
+    private static final String DB_PATH = System.getProperty("user.home") + File.separator + DB_NAME;
+    private static final File FILE = new File(DB_PATH);
 
     /**
-     * Solution to enable foreign keys for the dbms that we are going to
-     * use: code taken by
+     * 
+     * @return true if database has already been created
+     */
+    public static boolean isDatabaseLoaded() {
+        return FILE.exists();
+    }
+
+    /**
+     * Solution to enable foreign keys for the dbms that we are going to use:
+     * code taken by
      * http://code-know-how.blogspot.it/2011/10/how-to-enable-foreign-keys-in-sqlite3.html
      */
     private DatabaseConnectionImpl() {
-        if (!f.exists() && !isCreatingDB) {
-            System.out.println("Database " + this.dbName + " doesn't exist, it will be created in" + this.dbPath);
-            isCreatingDB = true;
-            new DatabaseBuilder().createDatabase();
-            new DemoVersion();
-        }
         try {
-            Class.forName(driver).newInstance();
+            Class.forName(DRIVER).newInstance();
             SQLiteConfig config = new SQLiteConfig();
             config.enforceForeignKeys(true);
-            this.conn = DriverManager.getConnection(url + dbPath, config.toProperties());
-            System.out.println("Connection to the database " + dbName + " established");
+            this.conn = DriverManager.getConnection(URL + DB_PATH, config.toProperties());
+            System.out.println("Connection to the database " + DB_NAME + " established");
 
         } catch (Exception e) {
             System.err.println(e.getMessage());
@@ -73,10 +74,6 @@ public final class DatabaseConnectionImpl implements DatabaseConnection {
         } catch (SQLException e) {
             e.printStackTrace();
         }
-    }
-    
-    public static void main (final String...args){
-        new DatabaseConnectionImpl();
     }
 
 }

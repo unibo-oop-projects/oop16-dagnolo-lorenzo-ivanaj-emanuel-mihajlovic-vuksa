@@ -82,7 +82,7 @@ public class DemoVersion {
     /**
      * 
      */
-    protected DemoVersion() {
+    public DemoVersion() {
         this.manager = new QueryManagerImpl();
 
         passaporto = new DocumentType("Passaporto", 9);
@@ -183,12 +183,12 @@ public class DemoVersion {
         stay4.getOccupations().add(ModifiableOccupation.create(stay4, room14, map));
         map.put(ragazzo, 1);
         stay5.getOccupations().add(ModifiableOccupation.create(stay4, room11, map));
-        
-        complete();
-
     }
-
-    protected void complete() {
+    
+    /**
+     * Complete the database creation (demo version).
+     */
+    public void complete() {
         this.createAdminAccount();
         this.createUserAccount();
         this.createDocuments();
@@ -206,7 +206,15 @@ public class DemoVersion {
         this.oldStaysLoader(LocalDate.of(2016, 8, 9),LocalDate.of(2016, 8,15),1500,5);
     }
     
-    protected void oldStaysLoader(LocalDate dataInizio, LocalDate dataFine, double ricavo, int numeroPersone) {
+    /**
+     * Basic database creation (empty version).
+     */
+    public void basicComplete() {
+        this.createAdminAccount();
+        this.createDocuments();
+    }
+    
+    private void oldStaysLoader(LocalDate dataInizio, LocalDate dataFine, double ricavo, int numeroPersone) {
          String query = "INSERT INTO Storico (dataInizio, dataFine, ricavo, numeroPersone) VALUES (?,?,?,?)";
          try {
             manager.prepareQuery(query).date(1, dataInizio)
@@ -219,7 +227,7 @@ public class DemoVersion {
         }
     }
 
-    protected void createDocuments() {
+    private void createDocuments() {
         final String query = "INSERT INTO TipoDocumento (descrizione,numeroCaratteri) VALUES (?, ?)";
         try {
             manager.prepareQuery(query).string(1, "Passaporto").integer(2, 9).update();
@@ -230,7 +238,7 @@ public class DemoVersion {
         }
     }
 
-    protected void createAdminAccount() {
+    private void createAdminAccount() {
         final String query = "INSERT INTO Account (tipo, username, password) " + "VALUES (?,?,?)";
         try {
             manager.prepareQuery(query).integer(1, 0).string(2, "admin").string(3, "admin").update();
@@ -239,7 +247,7 @@ public class DemoVersion {
         }
     }
 
-    protected void createUserAccount() {
+    private void createUserAccount() {
         try {
             new AccountManagerImpl().addUserAccount("secretary", "secretary");
         } catch (AccountException e) {
@@ -247,39 +255,39 @@ public class DemoVersion {
         }
     }
 
-    protected void createRoomExtraPriceDescribers() {
+    private void createRoomExtraPriceDescribers() {
         new DatabaseFactory().getPrices().create(vistaMare);
         new DatabaseFactory().getPrices().create(balcone);
     }
 
-    protected void createStayExtraPriceDescribers() {
+    private void createStayExtraPriceDescribers() {
         new DatabaseFactory().getPrices().create(parcheggio);
         new DatabaseFactory().getPrices().create(colazione);
         new DatabaseFactory().getPrices().create(animali);
         new DatabaseFactory().getPrices().create(piscina);
     }
 
-    protected void createRoomTypePriceDescribers() {
+    private void createRoomTypePriceDescribers() {
         new DatabaseFactory().getPrices().create(singola);
         new DatabaseFactory().getPrices().create(doppia);
         new DatabaseFactory().getPrices().create(matrimoniale);
         new DatabaseFactory().getPrices().create(familiare);
     }
 
-    protected void createStayTypePriceDescribers() {
+    private void createStayTypePriceDescribers() {
         new DatabaseFactory().getPrices().create(completa);
         new DatabaseFactory().getPrices().create(mezza);
         new DatabaseFactory().getPrices().create(pernottamento);
         new DatabaseFactory().getPrices().create(allInclusive);
     }
 
-    protected void createPersonPriceDescribers() {
+    private void createPersonPriceDescribers() {
         new DatabaseFactory().getPrices().create(adulto);
         new DatabaseFactory().getPrices().create(bambino);
         new DatabaseFactory().getPrices().create(ragazzo);
     }
 
-    protected void createSesonPriceDescribers() {
+    private void createSesonPriceDescribers() {
         new DatabaseFactory().getPrices().create(new SeasonPriceDescriber("Estate 2017", 1.5,
                 FixedPeriod.of(LocalDate.of(2017, 05, 01), LocalDate.of(2017, 9, 15))));
         new DatabaseFactory().getPrices().create(new SeasonPriceDescriber("Autunno 2017", 1,
@@ -290,7 +298,7 @@ public class DemoVersion {
                 FixedPeriod.of(LocalDate.of(2018, 03, 22), LocalDate.of(2018, 05, 30))));
     }
 
-    public void createRooms() {
+    private void createRooms() {
 
         try {
             new DatabaseFactory().getRooms().createRoom(room11);
@@ -307,7 +315,7 @@ public class DemoVersion {
         }
     }
 
-    protected void createStays() {
+    private void createStays() {
         try {
             new DatabaseFactory().getReservation().registerStay(stay1);
             new DatabaseFactory().getReservation().registerStay(stay2);
