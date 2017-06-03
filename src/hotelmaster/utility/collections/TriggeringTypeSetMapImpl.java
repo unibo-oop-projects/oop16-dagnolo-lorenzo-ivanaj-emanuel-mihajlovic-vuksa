@@ -1,5 +1,9 @@
 package hotelmaster.utility.collections;
 
+import java.util.Set;
+
+import com.google.common.collect.ImmutableSet;
+
 /**
  * Basic implementation of {@link TriggeringTypeSetMap} which relies on
  * {@link TypeSetMapImpl}.
@@ -39,6 +43,11 @@ public class TriggeringTypeSetMapImpl<T> extends TypeSetMapImpl<T> implements Tr
             return true;
         }
         return false;
+    }
+
+    @Override
+    public <S extends T> Set<S> get(final Class<S> elementType) {
+        return ImmutableSet.copyOf(super.get(elementType));
     }
 
     @Override
