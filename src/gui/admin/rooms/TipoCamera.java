@@ -30,7 +30,7 @@ import hotelmaster.structure.Hotel;
 import hotelmaster.structure.HotelManager;
 import hotelmaster.structure.RoomTemplate;
 
-//CHECKSTYLE:OFF: MagicNumber
+//: MagicNumber
 /**
  * 
  * here the admin can choose the type of a room/rooms that he want to create.

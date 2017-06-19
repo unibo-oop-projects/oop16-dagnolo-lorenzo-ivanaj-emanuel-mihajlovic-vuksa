@@ -22,7 +22,7 @@ import gui.admin.mainview.Scelte;
 import hotelmaster.pricing.StayTypePriceDescriber;
 import hotelmaster.structure.HotelManager;
 
-//CHECKSTYLE:OFF: MagicNumber
+//: MagicNumber
 /**
  * 
  * Here the admin can create a new board type

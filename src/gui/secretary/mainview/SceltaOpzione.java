@@ -19,7 +19,7 @@ import gui.secretary.Modifica;
 import gui.secretary.pay.Pagamento;
 import gui.secretary.pay.PayDoc;
 
-//CHECKSTYLE:OFF: MagicNumber
+//: MagicNumber
 /**
  * 
  * 

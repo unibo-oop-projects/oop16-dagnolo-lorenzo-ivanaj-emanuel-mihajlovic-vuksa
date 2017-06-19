@@ -12,7 +12,7 @@ import hotelmaster.db.controller.DatabaseBuilder;
 import hotelmaster.db.controller.DatabaseConnectionImpl;
 import hotelmaster.db.controller.DemoVersion;
 import hotelmaster.structure.Hotel;
-//CHECKSTYLE:OFF: MagicNumbers
+//: MagicNumbers
 /**
  * The class that contains the main method, used to start the application
  */

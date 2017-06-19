@@ -4,7 +4,7 @@ import gui.secretary.documentamplate.DocumentTemplate;
 import hotelmaster.reservations.Stay;
 import hotelmaster.reservations.StayState;
 
-//CHECKSTYLE:OFF
+//
 /**
  * 
  * the secretary confirm a specific reservation.

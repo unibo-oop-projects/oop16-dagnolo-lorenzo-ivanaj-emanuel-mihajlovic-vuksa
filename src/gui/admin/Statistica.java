@@ -26,7 +26,7 @@ import hotelmaster.database.utilities.StatisticUtilities;
 import hotelmaster.database.utilities.StatisticUtilitiesImpl;
 import hotelmaster.utility.time.FixedPeriod;
 
-//CHECKSTYLE:OFF: MagicNumber
+//: MagicNumber
 /**
  * 
  * Statistics for admin.

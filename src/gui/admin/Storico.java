@@ -14,7 +14,7 @@ import gui.admin.mainview.Scelte;
 import hotelmaster.database.utilities.StatisticUtilitiesImpl;
 import net.proteanit.sql.DbUtils;
 
-//CHECKSTYLE:OFF: MagicNumber
+//: MagicNumber
 /**
  * 
  * here the admin can show the statics.

@@ -24,7 +24,7 @@ import hotelmaster.exceptions.RoomRemovalException;
 import hotelmaster.structure.Hotel;
 import hotelmaster.structure.HotelManager;
 
-//CHECKSTYLE:OFF: MagicNumber
+//: MagicNumber
 /**
  * 
  * Here the admin can delete a floor or more floors

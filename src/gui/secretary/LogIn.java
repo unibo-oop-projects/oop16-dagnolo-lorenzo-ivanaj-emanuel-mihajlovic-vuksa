@@ -26,7 +26,7 @@ import hotelmaster.database.login.LoginManager;
 import hotelmaster.database.login.LoginManagerImpl;
 
 
-//CHECKSTYLE:OFF
+//
 /**
  * Gui login, here, the secretary and admin can validate their account.
  *

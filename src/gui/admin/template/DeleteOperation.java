@@ -22,7 +22,7 @@ import gui.admin.mainview.Cancella;
 import gui.admin.mainview.Scelte;
 import hotelmaster.exceptions.PriceDescriberRemovalException;
 
-//CHECKSTYLE:OFF: MagicNumber
+//: MagicNumber
 /**
  * 
  * This is a template method for all classes that use the delete operation.

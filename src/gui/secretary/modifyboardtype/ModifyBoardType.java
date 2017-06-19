@@ -26,7 +26,7 @@ import hotelmaster.reservations.InactiveStayManager;
 import hotelmaster.reservations.Stay;
 import hotelmaster.structure.Hotel;
 
-//CHECKSTYLE:OFF: MagicNumber
+//: MagicNumber
 /**
  * 
  * here the secretary, can modify a board type.

@@ -24,7 +24,7 @@ import gui.admin.mainview.Scelte;
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.structure.HotelManager;
 
-//CHECKSTYLE:OFF: MagicNumber
+//: MagicNumber
 /**
  * 
  * here the admin can create a specific stay extra.

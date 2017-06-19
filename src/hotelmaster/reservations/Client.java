@@ -63,8 +63,6 @@ public interface Client extends Comparable<Client>, HotelEntity {
      *             length must be the same as the documentType.getFieldLength()
      *             value
      */
-    @SuppressWarnings("PMD.UseObjectForClearerAPI") // this is the containing
-                                                    // object.
     static Client create(final String nominative, final String country, final DocumentType documentType,
             final String document, final String phoneNumber) throws IllegalArgumentException {
         return new ClientImpl(nominative, country, documentType, document, phoneNumber);

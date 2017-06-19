@@ -28,7 +28,7 @@ import hotelmaster.reservations.Stay;
 import hotelmaster.reservations.StayManager;
 import hotelmaster.structure.Hotel;
 
-//CHECKSTYLE:OFF
+//
 /**
  * 
  * emanu.

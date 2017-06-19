@@ -25,7 +25,6 @@ import hotelmaster.structure.RoomTemplate;
 /**
  * Tests related to room price describers.
  */
-@SuppressWarnings({ "PMD.EmptyCatchBlock", "PMD.AvoidDuplicateLiterals" })
 public class HotelManagerTest extends DataSourceTest {
 
     /**

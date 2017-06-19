@@ -18,7 +18,7 @@ import gui.secretary.mainview.SceltaOpzione;
 import hotelmaster.reservations.ActiveStayManager;
 import hotelmaster.reservations.Stay;
 
-//CHECKSTYLE:OFF: MagicNumber
+//: MagicNumber
 /**
  * 
  * here the secretary will read the price that a specific person will pay.

@@ -23,7 +23,7 @@ import hotelmaster.reservations.ModifiableStay;
 import hotelmaster.structure.ModifiableRoom;
 import hotelmaster.utility.time.FixedPeriod;
 
-//CHECKSTYLE:OFF: MagicNumber
+//: MagicNumber
 /**
  * Demo version.
  */

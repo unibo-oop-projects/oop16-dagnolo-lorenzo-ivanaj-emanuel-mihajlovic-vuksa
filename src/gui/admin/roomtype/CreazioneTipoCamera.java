@@ -21,7 +21,7 @@ import gui.admin.mainview.Crea;
 import hotelmaster.pricing.RoomTypePriceDescriber;
 import hotelmaster.structure.HotelManager;
 
-//CHECKSTYLE:OFF: MagicNumber
+//: MagicNumber
 /**
  * 
  * here the admin can create a specific room type.

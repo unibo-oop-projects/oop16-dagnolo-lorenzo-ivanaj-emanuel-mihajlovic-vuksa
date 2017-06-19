@@ -8,7 +8,6 @@ import hotelmaster.pricing.PersonPriceDescriber;
 import hotelmaster.structure.Hotel;
 import hotelmaster.structure.HotelManager;
 
-//CHECKSTYLE:OFF: MagicNumber
 /**
  * 
  * Here the admin can delete a specific person.

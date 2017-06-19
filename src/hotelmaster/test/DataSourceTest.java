@@ -10,7 +10,6 @@ import hotelmaster.structure.Hotel;
  * 
  */
 
-@SuppressWarnings("PMD")
 @Ignore
 public class DataSourceTest {
 

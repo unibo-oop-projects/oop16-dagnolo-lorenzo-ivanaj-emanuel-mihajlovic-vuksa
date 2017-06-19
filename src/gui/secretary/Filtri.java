@@ -29,7 +29,7 @@ import hotelmaster.pricing.RoomExtraPriceDescriber;
 import hotelmaster.pricing.RoomTypePriceDescriber;
 import hotelmaster.structure.Hotel;
 
-//CHECKSTYLE:OFF
+//
 /**
  * 
  * here, the secretary can find a specific room using filters.

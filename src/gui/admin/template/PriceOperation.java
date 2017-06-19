@@ -21,7 +21,7 @@ import javax.swing.JTextField;
 import gui.admin.mainview.ModificaPrezzo;
 import gui.admin.mainview.Scelte;
 
-//CHECKSTYLE:OFF: MagicNumber
+//: MagicNumber
 /**
  * 
  * Here the admin can modify all prices of all classes that implements this

@@ -56,7 +56,7 @@ public class ReservationUtilities implements BasicReservationUtilities {
         });
         return (stays.isEmpty() ? Collections.emptySet() : Collections.unmodifiableSet(stays));
     }
-    //CHECKSTYLE:OFF: MagicNumber
+    //: MagicNumber
     @Override
     public Set<Client> getClients() {
         Set<Client> clients = new HashSet<>();

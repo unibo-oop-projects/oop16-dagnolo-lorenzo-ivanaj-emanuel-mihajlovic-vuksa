@@ -30,7 +30,7 @@ import hotelmaster.pricing.SeasonPriceDescriber;
 import hotelmaster.structure.HotelManager;
 import hotelmaster.utility.time.FixedPeriod;
 
-//CHECKSTYLE:OFF: MagicNumber
+//: MagicNumber
 /**
  * 
  * here the admin can create a specific season.

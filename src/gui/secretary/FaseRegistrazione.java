@@ -39,7 +39,7 @@ import hotelmaster.reservations.StayBuilderFirstStep;
 import hotelmaster.structure.Hotel;
 import hotelmaster.utility.time.FixedPeriod;
 
-//CHECKSTYLE:OFF
+//
 /**
  * 
  * here the secreteray will do the booking of a specic person/family.

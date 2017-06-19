@@ -29,7 +29,7 @@ import hotelmaster.exceptions.OccupiedRoomException;
 import hotelmaster.reservations.InactiveStayManager;
 import hotelmaster.reservations.Stay;
 
-//CHECKSTYLE:OFF: MagicNumber
+//: MagicNumber
 /**
  * 
  * Here the secretary can modify the entry day.

@@ -22,7 +22,7 @@ import gui.admin.mainview.Scelte;
 import hotelmaster.pricing.PersonPriceDescriber;
 import hotelmaster.structure.HotelManager;
 
-//CHECKSTYLE:OFF: MagicNumber
+//: MagicNumber
 /**
  * 
  * here the admin can create a specific person.
@@ -100,7 +100,7 @@ public class CreazionePersone {
         this.grid.gridy = 1;
         this.grid.insets = new Insets(10, 10, 10, 10);
         this.panel.add(this.textPrezzo, this.grid);
-        this.labelDa = new JLabel("Inserisci età DA");
+        this.labelDa = new JLabel("Inserisci etï¿½ DA");
         this.grid.gridx = 0;
         this.grid.gridy = 2;
         this.grid.insets = new Insets(10, 10, 10, 10);
@@ -111,7 +111,7 @@ public class CreazionePersone {
         this.grid.gridy = 2;
         this.grid.insets = new Insets(10, 10, 10, 10);
         this.panel.add(this.textDa, this.grid);
-        this.labelA = new JLabel("Inserisci età A");
+        this.labelA = new JLabel("Inserisci etï¿½ A");
         this.grid.gridx = 0;
         this.grid.gridy = 3;
         this.grid.insets = new Insets(10, 10, 10, 10);

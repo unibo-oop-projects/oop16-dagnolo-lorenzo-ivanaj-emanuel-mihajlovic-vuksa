@@ -14,7 +14,6 @@ import hotelmaster.structure.RoomTemplate;
 /**
  * Utilities for testing purposes.
  */
-@SuppressWarnings("PMD.EmptyCatchBlocks")
 public final class TestHelper {
 
     private TestHelper() {
@@ -28,7 +27,6 @@ public final class TestHelper {
      * @return the created room
      */
     public static Room createAndGetRoom() {
-        // CHECKSTYLE:OFF: checkstyle:magicnumber
         final HotelManager hotelManager = HotelManager.create();
         final Room room;
         final RoomExtraPriceDescriber extraToAdd;

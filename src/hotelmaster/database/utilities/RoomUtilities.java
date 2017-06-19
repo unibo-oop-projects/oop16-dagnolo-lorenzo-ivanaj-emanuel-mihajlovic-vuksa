@@ -25,7 +25,7 @@ public class RoomUtilities extends Utility<ModifiableRoom> {
     public RoomUtilities() {
         this.manager = new QueryManagerImpl();
     }
-   //CHECKSTYLE:OFF: MagicNumber
+   //: MagicNumber
     @Override
     public Set<ModifiableRoom> getAll() {
         final String query = "SELECT numero, piano, TipoCamera.descrizione, TipoCamera.prezzo, "

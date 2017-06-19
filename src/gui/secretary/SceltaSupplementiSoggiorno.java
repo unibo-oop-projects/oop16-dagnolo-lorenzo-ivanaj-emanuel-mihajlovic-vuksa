@@ -20,7 +20,7 @@ import javax.swing.JPanel;
 import hotelmaster.pricing.StayExtraPriceDescriber;
 import hotelmaster.structure.Hotel;
 
-//CHECKSTYLE:OFF
+//
 /**
  * 
  * here the secretary can choose the supplement of a room.

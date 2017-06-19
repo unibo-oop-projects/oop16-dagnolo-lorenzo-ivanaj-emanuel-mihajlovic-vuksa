@@ -27,7 +27,7 @@ public class ReservationImpl implements Reservation {
     public ReservationImpl() {
         this.manager = new QueryManagerImpl();
     }
-    //CHECKSTYLE:OFF: MagicNumber
+    //: MagicNumber
     @Override
     public void registerStay(final Stay stay) throws GuestException {
         final String cliente = "INSERT INTO Cliente(idDocumento, nominativo, residenza, "
@@ -93,7 +93,7 @@ public class ReservationImpl implements Reservation {
             }
         }
     }
-    //CHECKSTYLE:OFF: MagicNumber
+    //: MagicNumber
     /**
      * Set a room occupation to a stay.
      * @param stay the stay to be created.

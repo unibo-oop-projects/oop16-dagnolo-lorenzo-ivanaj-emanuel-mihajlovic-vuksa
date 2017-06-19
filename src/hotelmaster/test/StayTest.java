@@ -37,18 +37,12 @@ import hotelmaster.utility.time.FixedPeriod;
  * Tests related to {@link Stay}s, {@link StayBuilder}s and
  * {@link StayManager}s.
  */
-@SuppressWarnings({ "PMD.EmptyCatchBlock", "PMD.AvoidDuplicateLiterals" })
 public class StayTest extends DataSourceTest {
 
     /**
      * If there are no rooms, creates the rooms.
      */
     @Test
-    @SuppressWarnings("PMD.NcssMethodCount") // the singleton pattern forces to
-                                             // put every stay-related test in
-                                             // one method, since the order in
-                                             // which the stays are called is
-                                             // arbitrary
     public void createStay() {
         final PersonPriceDescriber person;
         final StayTypePriceDescriber type;

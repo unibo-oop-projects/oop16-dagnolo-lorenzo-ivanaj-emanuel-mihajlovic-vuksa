@@ -26,7 +26,7 @@ import hotelmaster.structure.Hotel;
 import hotelmaster.structure.Room;
 import hotelmaster.structure.RoomTemplate;
 
-//CHECKSTYLE:OFF: MagicNumber
+//: MagicNumber
 /**
  * 
  * here the admin can modify the extra in a specific single room.

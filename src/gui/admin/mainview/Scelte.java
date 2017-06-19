@@ -16,7 +16,7 @@ import gui.admin.account.ModificaAccount;
 import gui.admin.rooms.SingolaModificaExtraCamera;
 import gui.secretary.LogIn;
 
-//CHECKSTYLE:OFF: MagicNumber
+//: MagicNumber
 /**
  * 
  * Here the admin can choose an operation from some buttons

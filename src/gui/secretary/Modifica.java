@@ -23,7 +23,7 @@ import gui.secretary.modifypassword.ModificaPassword;
 import gui.secretary.modifypersonsinroom.AddRemovePerson;
 import gui.secretary.staysupplement.AddStaySupplement;
 
-//CHECKSTYLE:OFF
+//
 /**
  * 
  * Here, the secretary can modify something using the checkbox.

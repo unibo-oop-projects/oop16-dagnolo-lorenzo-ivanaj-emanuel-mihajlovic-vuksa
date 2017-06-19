@@ -26,7 +26,7 @@ import hotelmaster.database.login.AccountLevel;
 import hotelmaster.database.login.LoginManager;
 import hotelmaster.database.login.LoginManagerImpl;
 
-//CHECKSTYLE:OFF: MagicNumber.
+//: MagicNumber.
 /**
  * 
  * here the secretary can modify his password.
@@ -125,7 +125,7 @@ public class ModificaPassword {
 
                 } else {
                     JOptionPane.showMessageDialog(this.frame,
-                            "Qualcosa è andato storto nella modifica della password, riprova per favore",
+                            "Qualcosa ï¿½ andato storto nella modifica della password, riprova per favore",
                             "Errore modifica password", JOptionPane.ERROR_MESSAGE);
                 }
             }

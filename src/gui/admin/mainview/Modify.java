@@ -15,7 +15,7 @@ import javax.swing.JPanel;
 import gui.admin.Statistica;
 import gui.admin.Storico;
 
-//CHECKSTYLE:OFF: MagicNumber
+//: MagicNumber
 /**
  * 
  * Here the admin can choose an option from the checkbox.

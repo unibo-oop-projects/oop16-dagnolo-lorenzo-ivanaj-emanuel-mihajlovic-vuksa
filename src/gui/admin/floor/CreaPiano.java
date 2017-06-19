@@ -22,7 +22,7 @@ import gui.admin.mainview.Scelte;
 import hotelmaster.structure.Hotel;
 import hotelmaster.structure.HotelManager;
 
-//CHECKSTYLE:OFF: MagicNumber
+//: MagicNumber
 /**
  * 
  * Here the admin can create a floor or more floors
