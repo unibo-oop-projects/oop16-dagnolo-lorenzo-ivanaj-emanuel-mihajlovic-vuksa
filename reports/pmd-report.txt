@@ -1,0 +1,1083 @@
+src/gui/admin/GuiFactory.java:13:	All methods are static.  Consider using a utility class instead. Alternatively, you could add a private constructor or make the class abstract to silence this warning.
+src/gui/admin/GuiFactory.java:21:	Local variable 'button1' could be declared final
+src/gui/admin/Statistica.java:36:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/Statistica.java:37:	Perhaps 'panel' could be replaced by a local variable.
+src/gui/admin/Statistica.java:37:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/Statistica.java:38:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/admin/Statistica.java:38:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/Statistica.java:39:	Private field 'da' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/Statistica.java:40:	Private field 'a' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/Statistica.java:41:	Perhaps 'labelDa' could be replaced by a local variable.
+src/gui/admin/Statistica.java:41:	Private field 'labelDa' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/Statistica.java:42:	Perhaps 'labelA' could be replaced by a local variable.
+src/gui/admin/Statistica.java:42:	Private field 'labelA' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/Statistica.java:43:	Private field 'nuovogg' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/Statistica.java:44:	Private field 'nuovomm' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/Statistica.java:45:	Private field 'nuovoaa' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/Statistica.java:54:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/admin/Statistica.java:54:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/Statistica.java:55:	Perhaps 'conferma' could be replaced by a local variable.
+src/gui/admin/Statistica.java:55:	Private field 'conferma' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/Statistica.java:56:	Perhaps 'esci' could be replaced by a local variable.
+src/gui/admin/Statistica.java:56:	Private field 'esci' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/Statistica.java:57:	Perhaps 'okIcon' could be replaced by a local variable.
+src/gui/admin/Statistica.java:57:	Private field 'okIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/Statistica.java:58:	Perhaps 'exitIcon' could be replaced by a local variable.
+src/gui/admin/Statistica.java:58:	Private field 'exitIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/Statistica.java:59:	Private field 'labelPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/Statistica.java:72:	When instantiating a SimpleDateFormat object, specify a Locale
+src/gui/admin/Statistica.java:73:	When instantiating a SimpleDateFormat object, specify a Locale
+src/gui/admin/Statistica.java:74:	When instantiating a SimpleDateFormat object, specify a Locale
+src/gui/admin/Statistica.java:83:	Local variable 'font' could be declared final
+src/gui/admin/Storico.java:25:	Perhaps 'esci' could be replaced by a local variable.
+src/gui/admin/Storico.java:25:	Private field 'esci' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/Storico.java:26:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/admin/Storico.java:26:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/Storico.java:48:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/gui/admin/Storico.java:53:	Local variable 'sp' could be declared final
+src/gui/admin/account/CancellaAccount.java:14:	Perhaps 'accountmanager' could be replaced by a local variable.
+src/gui/admin/account/CancellaAccount.java:15:	Perhaps 'array' could be replaced by a local variable.
+src/gui/admin/account/CancellaAccount.java:32:	Returning 'array' may expose an internal array.
+src/gui/admin/account/CancellaAccount.java:37:	Local variable 'account' could be declared final
+src/gui/admin/account/ModificaAccount.java:31:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/ModificaAccount.java:32:	Perhaps 'panel' could be replaced by a local variable.
+src/gui/admin/account/ModificaAccount.java:32:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/ModificaAccount.java:33:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/admin/account/ModificaAccount.java:33:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/ModificaAccount.java:34:	Private field 'userMail' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/ModificaAccount.java:35:	Private field 'oldPw' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/ModificaAccount.java:36:	Private field 'newPw' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/ModificaAccount.java:37:	Perhaps 'labelMail' could be replaced by a local variable.
+src/gui/admin/account/ModificaAccount.java:37:	Private field 'labelMail' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/ModificaAccount.java:38:	Perhaps 'labelOld' could be replaced by a local variable.
+src/gui/admin/account/ModificaAccount.java:38:	Private field 'labelOld' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/ModificaAccount.java:39:	Perhaps 'labelNew' could be replaced by a local variable.
+src/gui/admin/account/ModificaAccount.java:39:	Private field 'labelNew' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/ModificaAccount.java:40:	Perhaps 'conferma' could be replaced by a local variable.
+src/gui/admin/account/ModificaAccount.java:40:	Private field 'conferma' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/ModificaAccount.java:41:	Perhaps 'annulla' could be replaced by a local variable.
+src/gui/admin/account/ModificaAccount.java:41:	Private field 'annulla' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/ModificaAccount.java:42:	Perhaps 'grid' could be replaced by a local variable.
+src/gui/admin/account/ModificaAccount.java:42:	Private field 'grid' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/ModificaAccount.java:43:	Private field 'loginManager' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/ModificaAccount.java:44:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/admin/account/ModificaAccount.java:44:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/ModificaAccount.java:45:	Perhaps 'ok' could be replaced by a local variable.
+src/gui/admin/account/ModificaAccount.java:45:	Private field 'ok' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/ModificaAccount.java:46:	Perhaps 'backIcon' could be replaced by a local variable.
+src/gui/admin/account/ModificaAccount.java:46:	Private field 'backIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/ModificaAccount.java:109:	Local variable 'risp' could be declared final
+src/gui/admin/account/ModificaAccount.java:112:	Avoid instantiating String objects; this is usually unnecessary.
+src/gui/admin/account/ModificaAccount.java:113:	Avoid instantiating String objects; this is usually unnecessary.
+src/gui/admin/account/ModificaAccount.java:114:	Local variable 'opt' could be declared final
+src/gui/admin/account/NewAccount.java:31:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/NewAccount.java:32:	Perhaps 'panel' could be replaced by a local variable.
+src/gui/admin/account/NewAccount.java:32:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/NewAccount.java:33:	Perhaps 'southpanel' could be replaced by a local variable.
+src/gui/admin/account/NewAccount.java:33:	Private field 'southpanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/NewAccount.java:34:	Perhaps 'centerPanel' could be replaced by a local variable.
+src/gui/admin/account/NewAccount.java:34:	Private field 'centerPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/NewAccount.java:35:	Perhaps 'conferma' could be replaced by a local variable.
+src/gui/admin/account/NewAccount.java:35:	Private field 'conferma' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/NewAccount.java:36:	Perhaps 'indietro' could be replaced by a local variable.
+src/gui/admin/account/NewAccount.java:36:	Private field 'indietro' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/NewAccount.java:37:	Perhaps 'esci' could be replaced by a local variable.
+src/gui/admin/account/NewAccount.java:37:	Private field 'esci' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/NewAccount.java:38:	Private field 'textMail' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/NewAccount.java:39:	Private field 'textPw' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/NewAccount.java:40:	Perhaps 'labelMail' could be replaced by a local variable.
+src/gui/admin/account/NewAccount.java:40:	Private field 'labelMail' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/NewAccount.java:41:	Perhaps 'labelPw' could be replaced by a local variable.
+src/gui/admin/account/NewAccount.java:41:	Private field 'labelPw' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/NewAccount.java:42:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/admin/account/NewAccount.java:42:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/NewAccount.java:45:	Perhaps 'adduser' could be replaced by a local variable.
+src/gui/admin/account/NewAccount.java:45:	Private field 'adduser' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/NewAccount.java:46:	Perhaps 'backIcon' could be replaced by a local variable.
+src/gui/admin/account/NewAccount.java:46:	Private field 'backIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/NewAccount.java:47:	Perhaps 'exitIcon' could be replaced by a local variable.
+src/gui/admin/account/NewAccount.java:47:	Private field 'exitIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/NewAccount.java:48:	Private field 'accountmanager' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/account/NewAccount.java:88:	Local variable 'risp' could be declared final
+src/gui/admin/account/NewAccount.java:108:	Local variable 'risp' could be declared final
+src/gui/admin/boardtype/CreaPensione.java:32:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/boardtype/CreaPensione.java:33:	Perhaps 'panel' could be replaced by a local variable.
+src/gui/admin/boardtype/CreaPensione.java:33:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/boardtype/CreaPensione.java:34:	Perhaps 'secondPanel' could be replaced by a local variable.
+src/gui/admin/boardtype/CreaPensione.java:34:	Private field 'secondPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/boardtype/CreaPensione.java:35:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/admin/boardtype/CreaPensione.java:35:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/boardtype/CreaPensione.java:36:	Perhaps 'secondSouthPanel' could be replaced by a local variable.
+src/gui/admin/boardtype/CreaPensione.java:36:	Private field 'secondSouthPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/boardtype/CreaPensione.java:37:	Perhaps 'labelTipoSoggiorno' could be replaced by a local variable.
+src/gui/admin/boardtype/CreaPensione.java:37:	Private field 'labelTipoSoggiorno' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/boardtype/CreaPensione.java:38:	Perhaps 'labelPrezzoSoggiorno' could be replaced by a local variable.
+src/gui/admin/boardtype/CreaPensione.java:38:	Private field 'labelPrezzoSoggiorno' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/boardtype/CreaPensione.java:39:	Private field 'textTipoSoggiorno' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/boardtype/CreaPensione.java:40:	Private field 'textPrezzoSoggiorno' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/boardtype/CreaPensione.java:41:	Perhaps 'conferma' could be replaced by a local variable.
+src/gui/admin/boardtype/CreaPensione.java:41:	Private field 'conferma' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/boardtype/CreaPensione.java:42:	Perhaps 'annulla' could be replaced by a local variable.
+src/gui/admin/boardtype/CreaPensione.java:42:	Private field 'annulla' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/boardtype/CreaPensione.java:43:	Perhaps 'indietro' could be replaced by a local variable.
+src/gui/admin/boardtype/CreaPensione.java:43:	Private field 'indietro' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/boardtype/CreaPensione.java:46:	Perhaps 'grid' could be replaced by a local variable.
+src/gui/admin/boardtype/CreaPensione.java:46:	Private field 'grid' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/boardtype/CreaPensione.java:47:	Perhaps 'ok' could be replaced by a local variable.
+src/gui/admin/boardtype/CreaPensione.java:47:	Private field 'ok' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/boardtype/CreaPensione.java:48:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/admin/boardtype/CreaPensione.java:48:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/boardtype/CreaPensione.java:49:	Perhaps 'exit' could be replaced by a local variable.
+src/gui/admin/boardtype/CreaPensione.java:49:	Private field 'exit' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/boardtype/CreaPensione.java:50:	Perhaps 'backIcon' could be replaced by a local variable.
+src/gui/admin/boardtype/CreaPensione.java:50:	Private field 'backIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/boardtype/CreaPensione.java:105:	The String literal "Errore" appears 5 times in this file; the first occurrence is on line 105
+src/gui/admin/boardtype/CreaPensione.java:111:	Local variable 'risp' could be declared final
+src/gui/admin/boardtype/CreaPensione.java:118:	Local variable 'val' could be declared final
+src/gui/admin/floor/CreaPiano.java:32:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/CreaPiano.java:33:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/CreaPiano.java:34:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/admin/floor/CreaPiano.java:34:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/CreaPiano.java:35:	Perhaps 'label' could be replaced by a local variable.
+src/gui/admin/floor/CreaPiano.java:35:	Private field 'label' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/CreaPiano.java:36:	Private field 'labelNumPiani' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/CreaPiano.java:37:	Private field 'text' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/CreaPiano.java:38:	Perhaps 'indietro' could be replaced by a local variable.
+src/gui/admin/floor/CreaPiano.java:38:	Private field 'indietro' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/CreaPiano.java:39:	Perhaps 'esci' could be replaced by a local variable.
+src/gui/admin/floor/CreaPiano.java:39:	Private field 'esci' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/CreaPiano.java:40:	Perhaps 'conferma' could be replaced by a local variable.
+src/gui/admin/floor/CreaPiano.java:40:	Private field 'conferma' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/CreaPiano.java:42:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/admin/floor/CreaPiano.java:42:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/CreaPiano.java:43:	Private field 'grid' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/CreaPiano.java:44:	Perhaps 'backIcon' could be replaced by a local variable.
+src/gui/admin/floor/CreaPiano.java:44:	Private field 'backIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/CreaPiano.java:45:	Perhaps 'exitIcon' could be replaced by a local variable.
+src/gui/admin/floor/CreaPiano.java:45:	Private field 'exitIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/CreaPiano.java:46:	Perhaps 'okIcon' could be replaced by a local variable.
+src/gui/admin/floor/CreaPiano.java:46:	Private field 'okIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/CreaPiano.java:94:	Local variable 'risp' could be declared final
+src/gui/admin/floor/CreaPiano.java:120:	Local variable 'risp' could be declared final
+src/gui/admin/floor/RimuoviPiano.java:34:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/RimuoviPiano.java:35:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/RimuoviPiano.java:36:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/admin/floor/RimuoviPiano.java:36:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/RimuoviPiano.java:37:	Perhaps 'label' could be replaced by a local variable.
+src/gui/admin/floor/RimuoviPiano.java:37:	Private field 'label' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/RimuoviPiano.java:38:	Private field 'labelNumPiani' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/RimuoviPiano.java:39:	Private field 'text' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/RimuoviPiano.java:40:	Perhaps 'indietro' could be replaced by a local variable.
+src/gui/admin/floor/RimuoviPiano.java:40:	Private field 'indietro' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/RimuoviPiano.java:41:	Perhaps 'esci' could be replaced by a local variable.
+src/gui/admin/floor/RimuoviPiano.java:41:	Private field 'esci' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/RimuoviPiano.java:42:	Perhaps 'conferma' could be replaced by a local variable.
+src/gui/admin/floor/RimuoviPiano.java:42:	Private field 'conferma' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/RimuoviPiano.java:44:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/admin/floor/RimuoviPiano.java:44:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/RimuoviPiano.java:45:	Private field 'grid' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/RimuoviPiano.java:46:	Perhaps 'backIcon' could be replaced by a local variable.
+src/gui/admin/floor/RimuoviPiano.java:46:	Private field 'backIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/RimuoviPiano.java:47:	Perhaps 'exitIcon' could be replaced by a local variable.
+src/gui/admin/floor/RimuoviPiano.java:47:	Private field 'exitIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/RimuoviPiano.java:48:	Perhaps 'okIcon' could be replaced by a local variable.
+src/gui/admin/floor/RimuoviPiano.java:48:	Private field 'okIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/RimuoviPiano.java:49:	Perhaps 'font' could be replaced by a local variable.
+src/gui/admin/floor/RimuoviPiano.java:49:	Private field 'font' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/floor/RimuoviPiano.java:73:	Local variable 'max' could be declared final
+src/gui/admin/floor/RimuoviPiano.java:103:	Local variable 'risp' could be declared final
+src/gui/admin/mainview/ModificaPrezzo.java:29:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/ModificaPrezzo.java:30:	Perhaps 'panel' could be replaced by a local variable.
+src/gui/admin/mainview/ModificaPrezzo.java:30:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/ModificaPrezzo.java:31:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/admin/mainview/ModificaPrezzo.java:31:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/ModificaPrezzo.java:32:	Perhaps 'supplementoSoggionro' could be replaced by a local variable.
+src/gui/admin/mainview/ModificaPrezzo.java:32:	Private field 'supplementoSoggionro' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/ModificaPrezzo.java:33:	Perhaps 'supplementoCamera' could be replaced by a local variable.
+src/gui/admin/mainview/ModificaPrezzo.java:33:	Private field 'supplementoCamera' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/ModificaPrezzo.java:34:	Perhaps 'tipoPersona' could be replaced by a local variable.
+src/gui/admin/mainview/ModificaPrezzo.java:34:	Private field 'tipoPersona' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/ModificaPrezzo.java:35:	Perhaps 'tipoCamera' could be replaced by a local variable.
+src/gui/admin/mainview/ModificaPrezzo.java:35:	Private field 'tipoCamera' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/ModificaPrezzo.java:36:	Perhaps 'stagione' could be replaced by a local variable.
+src/gui/admin/mainview/ModificaPrezzo.java:36:	Private field 'stagione' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/ModificaPrezzo.java:37:	Perhaps 'pensione' could be replaced by a local variable.
+src/gui/admin/mainview/ModificaPrezzo.java:37:	Private field 'pensione' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/ModificaPrezzo.java:38:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/admin/mainview/ModificaPrezzo.java:38:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/ModificaPrezzo.java:39:	Perhaps 'indietro' could be replaced by a local variable.
+src/gui/admin/mainview/ModificaPrezzo.java:39:	Private field 'indietro' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/ModificaPrezzo.java:40:	Perhaps 'backIcon' could be replaced by a local variable.
+src/gui/admin/mainview/ModificaPrezzo.java:40:	Private field 'backIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/Modify.java:25:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/Modify.java:26:	Perhaps 'panel' could be replaced by a local variable.
+src/gui/admin/mainview/Modify.java:26:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/Modify.java:27:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/admin/mainview/Modify.java:27:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/Modify.java:28:	Perhaps 'statistiche' could be replaced by a local variable.
+src/gui/admin/mainview/Modify.java:28:	Private field 'statistiche' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/Modify.java:29:	Perhaps 'storico' could be replaced by a local variable.
+src/gui/admin/mainview/Modify.java:29:	Private field 'storico' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/Modify.java:30:	Perhaps 'indietro' could be replaced by a local variable.
+src/gui/admin/mainview/Modify.java:30:	Private field 'indietro' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/Modify.java:31:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/admin/mainview/Modify.java:31:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/Modify.java:32:	Perhaps 'backIcon' could be replaced by a local variable.
+src/gui/admin/mainview/Modify.java:32:	Private field 'backIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/Modify.java:80:	Parameter 'args' is not assigned and could be declared final
+src/gui/admin/mainview/Scelte.java:26:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/Scelte.java:27:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/admin/mainview/Scelte.java:27:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/Scelte.java:28:	Perhaps 'panel' could be replaced by a local variable.
+src/gui/admin/mainview/Scelte.java:28:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/Scelte.java:29:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/admin/mainview/Scelte.java:29:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/Scelte.java:30:	Perhaps 'crea' could be replaced by a local variable.
+src/gui/admin/mainview/Scelte.java:30:	Private field 'crea' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/Scelte.java:31:	Perhaps 'cancella' could be replaced by a local variable.
+src/gui/admin/mainview/Scelte.java:31:	Private field 'cancella' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/Scelte.java:32:	Perhaps 'modificaPrezzo' could be replaced by a local variable.
+src/gui/admin/mainview/Scelte.java:32:	Private field 'modificaPrezzo' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/Scelte.java:33:	Perhaps 'modifica' could be replaced by a local variable.
+src/gui/admin/mainview/Scelte.java:33:	Private field 'modifica' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/Scelte.java:34:	Perhaps 'account' could be replaced by a local variable.
+src/gui/admin/mainview/Scelte.java:34:	Private field 'account' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/Scelte.java:35:	Perhaps 'statistica' could be replaced by a local variable.
+src/gui/admin/mainview/Scelte.java:35:	Private field 'statistica' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/Scelte.java:36:	Perhaps 'esci' could be replaced by a local variable.
+src/gui/admin/mainview/Scelte.java:36:	Private field 'esci' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/mainview/Scelte.java:90:	Local variable 'risp' could be declared final
+src/gui/admin/mainview/Scelte.java:110:	Parameter 'args' is not assigned and could be declared final
+src/gui/admin/person/CancellaPersona.java:31:	Local variable 'array' could be declared final
+src/gui/admin/person/CancellaPersona.java:33:	Consider simply returning the value vs storing it in local variable 'array'
+src/gui/admin/person/CancellaPersona.java:38:	Local variable 'opt' could be declared final
+src/gui/admin/person/CreazionePersone.java:32:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/person/CreazionePersone.java:33:	Perhaps 'panel' could be replaced by a local variable.
+src/gui/admin/person/CreazionePersone.java:33:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/person/CreazionePersone.java:34:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/admin/person/CreazionePersone.java:34:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/person/CreazionePersone.java:35:	Private field 'text' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/person/CreazionePersone.java:36:	Private field 'textPrezzo' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/person/CreazionePersone.java:37:	Private field 'textDa' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/person/CreazionePersone.java:38:	Private field 'textA' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/person/CreazionePersone.java:39:	Perhaps 'label' could be replaced by a local variable.
+src/gui/admin/person/CreazionePersone.java:39:	Private field 'label' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/person/CreazionePersone.java:40:	Perhaps 'labelPrezzo' could be replaced by a local variable.
+src/gui/admin/person/CreazionePersone.java:40:	Private field 'labelPrezzo' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/person/CreazionePersone.java:41:	Perhaps 'labelDa' could be replaced by a local variable.
+src/gui/admin/person/CreazionePersone.java:41:	Private field 'labelDa' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/person/CreazionePersone.java:42:	Perhaps 'labelA' could be replaced by a local variable.
+src/gui/admin/person/CreazionePersone.java:42:	Private field 'labelA' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/person/CreazionePersone.java:43:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/admin/person/CreazionePersone.java:43:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/person/CreazionePersone.java:44:	Perhaps 'conferma' could be replaced by a local variable.
+src/gui/admin/person/CreazionePersone.java:44:	Private field 'conferma' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/person/CreazionePersone.java:45:	Perhaps 'annulla' could be replaced by a local variable.
+src/gui/admin/person/CreazionePersone.java:45:	Private field 'annulla' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/person/CreazionePersone.java:46:	Perhaps 'esci' could be replaced by a local variable.
+src/gui/admin/person/CreazionePersone.java:46:	Private field 'esci' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/person/CreazionePersone.java:47:	Perhaps 'ok' could be replaced by a local variable.
+src/gui/admin/person/CreazionePersone.java:47:	Private field 'ok' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/person/CreazionePersone.java:48:	Perhaps 'exit' could be replaced by a local variable.
+src/gui/admin/person/CreazionePersone.java:48:	Private field 'exit' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/person/CreazionePersone.java:49:	Perhaps 'backIcon' could be replaced by a local variable.
+src/gui/admin/person/CreazionePersone.java:49:	Private field 'backIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/person/CreazionePersone.java:54:	Perhaps 'grid' could be replaced by a local variable.
+src/gui/admin/person/CreazionePersone.java:54:	Private field 'grid' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/person/CreazionePersone.java:138:	Local variable 'risp' could be declared final
+src/gui/admin/person/CreazionePersone.java:143:	Local variable 'val' could be declared final
+src/gui/admin/person/CreazionePersone.java:160:	Local variable 'risp' could be declared final
+src/gui/admin/person/CreazionePersone.java:169:	Local variable 'risp' could be declared final
+src/gui/admin/prices/PricePerson.java:23:	Parameter 'descrizione' is not assigned and could be declared final
+src/gui/admin/prices/PricePerson.java:29:	Local variable 'array' could be declared final
+src/gui/admin/prices/PricePerson.java:31:	Consider simply returning the value vs storing it in local variable 'array'
+src/gui/admin/prices/PricePerson.java:35:	Parameter 'name' is not assigned and could be declared final
+src/gui/admin/prices/PricePerson.java:35:	Parameter 'price' is not assigned and could be declared final
+src/gui/admin/prices/PricePerson.java:36:	Local variable 'opt' could be declared final
+src/gui/admin/roomextra/CreaSupplementoCamera.java:32:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:33:	Perhaps 'panel' could be replaced by a local variable.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:33:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:34:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:34:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:35:	Private field 'textDescrizione' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:36:	Private field 'textPrezzo' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:37:	Perhaps 'labelDescrizione' could be replaced by a local variable.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:37:	Private field 'labelDescrizione' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:38:	Perhaps 'labelPrezzo' could be replaced by a local variable.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:38:	Private field 'labelPrezzo' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:39:	Perhaps 'conferma' could be replaced by a local variable.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:39:	Private field 'conferma' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:40:	Perhaps 'annulla' could be replaced by a local variable.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:40:	Private field 'annulla' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:41:	Perhaps 'esci' could be replaced by a local variable.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:41:	Private field 'esci' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:42:	Perhaps 'grid' could be replaced by a local variable.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:42:	Private field 'grid' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:43:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:43:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:44:	Perhaps 'okIcon' could be replaced by a local variable.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:44:	Private field 'okIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:45:	Perhaps 'backIcon' could be replaced by a local variable.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:45:	Private field 'backIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:49:	Perhaps 'exitIcon' could be replaced by a local variable.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:49:	Private field 'exitIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomextra/CreaSupplementoCamera.java:103:	Local variable 'risp' could be declared final
+src/gui/admin/roomextra/CreaSupplementoCamera.java:112:	Local variable 'val' could be declared final
+src/gui/admin/rooms/AggiuntaInterni.java:33:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/AggiuntaInterni.java:34:	Perhaps 'panel' could be replaced by a local variable.
+src/gui/admin/rooms/AggiuntaInterni.java:34:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/AggiuntaInterni.java:35:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/admin/rooms/AggiuntaInterni.java:35:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/AggiuntaInterni.java:36:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/admin/rooms/AggiuntaInterni.java:36:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/AggiuntaInterni.java:37:	Private field 'numCamere' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/AggiuntaInterni.java:38:	Private field 'piano' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/AggiuntaInterni.java:39:	Perhaps 'conferma' could be replaced by a local variable.
+src/gui/admin/rooms/AggiuntaInterni.java:39:	Private field 'conferma' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/AggiuntaInterni.java:40:	Perhaps 'annulla' could be replaced by a local variable.
+src/gui/admin/rooms/AggiuntaInterni.java:40:	Private field 'annulla' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/AggiuntaInterni.java:41:	Perhaps 'esci' could be replaced by a local variable.
+src/gui/admin/rooms/AggiuntaInterni.java:41:	Private field 'esci' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/AggiuntaInterni.java:42:	Perhaps 'okIcon' could be replaced by a local variable.
+src/gui/admin/rooms/AggiuntaInterni.java:42:	Private field 'okIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/AggiuntaInterni.java:43:	Perhaps 'backIcon' could be replaced by a local variable.
+src/gui/admin/rooms/AggiuntaInterni.java:43:	Private field 'backIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/AggiuntaInterni.java:44:	Perhaps 'exitIcon' could be replaced by a local variable.
+src/gui/admin/rooms/AggiuntaInterni.java:44:	Private field 'exitIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/AggiuntaInterni.java:45:	Private field 'checkBox' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/AggiuntaInterni.java:72:	Local variable 'tmp' could be declared final
+src/gui/admin/rooms/AggiuntaInterni.java:86:	Local variable 'risp' could be declared final
+src/gui/admin/rooms/AggiuntaInterni.java:88:	Local variable 'template' could be declared final
+src/gui/admin/rooms/AggiuntaInterni.java:92:	Local variable 'opt' could be declared final
+src/gui/admin/rooms/AggiuntaInterni.java:98:	Avoid printStackTrace(); use a logger call instead.
+src/gui/admin/rooms/AggiuntaInterni.java:109:	Local variable 'risp' could be declared final
+src/gui/admin/rooms/AggiuntaInterni.java:118:	Local variable 'risp' could be declared final
+src/gui/admin/rooms/CancellaCamera.java:32:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/CancellaCamera.java:33:	Perhaps 'button' could be replaced by a local variable.
+src/gui/admin/rooms/CancellaCamera.java:33:	Private field 'button' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/CancellaCamera.java:34:	Perhaps 'indietro' could be replaced by a local variable.
+src/gui/admin/rooms/CancellaCamera.java:34:	Private field 'indietro' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/CancellaCamera.java:35:	Perhaps 'esci' could be replaced by a local variable.
+src/gui/admin/rooms/CancellaCamera.java:35:	Private field 'esci' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/CancellaCamera.java:36:	Perhaps 'conferma' could be replaced by a local variable.
+src/gui/admin/rooms/CancellaCamera.java:36:	Private field 'conferma' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/CancellaCamera.java:37:	Perhaps 'piani' could be replaced by a local variable.
+src/gui/admin/rooms/CancellaCamera.java:37:	Private field 'piani' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/CancellaCamera.java:38:	Perhaps 'pannelloFiltri' could be replaced by a local variable.
+src/gui/admin/rooms/CancellaCamera.java:38:	Private field 'pannelloFiltri' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/CancellaCamera.java:39:	Perhaps 'pannelloBottoni' could be replaced by a local variable.
+src/gui/admin/rooms/CancellaCamera.java:39:	Private field 'pannelloBottoni' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/CancellaCamera.java:40:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/admin/rooms/CancellaCamera.java:40:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/CancellaCamera.java:41:	Perhaps 'label' could be replaced by a local variable.
+src/gui/admin/rooms/CancellaCamera.java:41:	Private field 'label' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/CancellaCamera.java:42:	Perhaps 'strPiani' could be replaced by a local variable.
+src/gui/admin/rooms/CancellaCamera.java:42:	Private field 'strPiani' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/CancellaCamera.java:43:	Private field 'listaSelezione' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/CancellaCamera.java:57:	Local variable 'b' could be declared final
+src/gui/admin/rooms/CancellaCamera.java:91:	Local variable 'risp' could be declared final
+src/gui/admin/rooms/CancellaCamera.java:95:	Local variable 'stanza' could be declared final
+src/gui/admin/rooms/CancellaCamera.java:96:	Local variable 'opt' could be declared final
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:36:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:37:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:38:	Perhaps 'northPanel' could be replaced by a local variable.
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:38:	Private field 'northPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:39:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:39:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:40:	Private field 'text' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:41:	Private field 'text2' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:42:	Perhaps 'label' could be replaced by a local variable.
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:42:	Private field 'label' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:43:	Perhaps 'label2' could be replaced by a local variable.
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:43:	Private field 'label2' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:44:	Perhaps 'conferma' could be replaced by a local variable.
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:44:	Private field 'conferma' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:45:	Private field 'completa' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:46:	Perhaps 'esci' could be replaced by a local variable.
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:46:	Private field 'esci' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:47:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:47:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:48:	Perhaps 'okIcon' could be replaced by a local variable.
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:48:	Private field 'okIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:49:	Perhaps 'exitIcon' could be replaced by a local variable.
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:49:	Private field 'exitIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:79:	The String literal "Conferma" appears 4 times in this file; the first occurrence is on line 79
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:87:	Local variable 'floor' could be declared final
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:88:	Local variable 'number' could be declared final
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:92:	Local variable 'risp' could be declared final
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:95:	Local variable 'foundRoom' could be declared final
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:107:	Local variable 'tmp' could be declared final
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:121:	Local variable 'risp' could be declared final
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:125:	Local variable 'template' could be declared final
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:126:	Local variable 'extra' could be declared final
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:133:	Avoid printStackTrace(); use a logger call instead.
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:135:	Avoid printStackTrace(); use a logger call instead.
+src/gui/admin/rooms/SingolaModificaExtraCamera.java:145:	Local variable 'risp' could be declared final
+src/gui/admin/rooms/TipoCamera.java:40:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/TipoCamera.java:41:	Perhaps 'panel' could be replaced by a local variable.
+src/gui/admin/rooms/TipoCamera.java:41:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/TipoCamera.java:42:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/admin/rooms/TipoCamera.java:42:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/TipoCamera.java:43:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/admin/rooms/TipoCamera.java:43:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/TipoCamera.java:44:	Private field 'numCamere' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/TipoCamera.java:45:	Private field 'piano' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/TipoCamera.java:46:	Perhaps 'conferma' could be replaced by a local variable.
+src/gui/admin/rooms/TipoCamera.java:46:	Private field 'conferma' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/TipoCamera.java:47:	Perhaps 'annulla' could be replaced by a local variable.
+src/gui/admin/rooms/TipoCamera.java:47:	Private field 'annulla' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/TipoCamera.java:48:	Perhaps 'esci' could be replaced by a local variable.
+src/gui/admin/rooms/TipoCamera.java:48:	Private field 'esci' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/TipoCamera.java:49:	Perhaps 'okIcon' could be replaced by a local variable.
+src/gui/admin/rooms/TipoCamera.java:49:	Private field 'okIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/TipoCamera.java:50:	Perhaps 'backIcon' could be replaced by a local variable.
+src/gui/admin/rooms/TipoCamera.java:50:	Private field 'backIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/TipoCamera.java:51:	Perhaps 'exitIcon' could be replaced by a local variable.
+src/gui/admin/rooms/TipoCamera.java:51:	Private field 'exitIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/TipoCamera.java:52:	Perhaps 'piani' could be replaced by a local variable.
+src/gui/admin/rooms/TipoCamera.java:52:	Private field 'piani' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/TipoCamera.java:53:	Perhaps 'camere' could be replaced by a local variable.
+src/gui/admin/rooms/TipoCamera.java:53:	Private field 'camere' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/TipoCamera.java:54:	Private field 'room' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/TipoCamera.java:55:	Perhaps 'label' could be replaced by a local variable.
+src/gui/admin/rooms/TipoCamera.java:55:	Private field 'label' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/TipoCamera.java:56:	Perhaps 'grid' could be replaced by a local variable.
+src/gui/admin/rooms/TipoCamera.java:56:	Private field 'grid' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/TipoCamera.java:57:	Private field 'combo' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/TipoCamera.java:58:	Perhaps 'array' could be replaced by a local variable.
+src/gui/admin/rooms/TipoCamera.java:58:	Private field 'array' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/TipoCamera.java:59:	Avoid unused private fields such as 'listBox'.
+src/gui/admin/rooms/TipoCamera.java:59:	Perhaps 'listBox' could be replaced by a local variable.
+src/gui/admin/rooms/TipoCamera.java:59:	Private field 'listBox' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/rooms/TipoCamera.java:111:	Local variable 'risp' could be declared final
+src/gui/admin/rooms/TipoCamera.java:134:	Avoid printStackTrace(); use a logger call instead.
+src/gui/admin/rooms/TipoCamera.java:136:	Avoid printStackTrace(); use a logger call instead.
+src/gui/admin/rooms/TipoCamera.java:145:	Avoid printStackTrace(); use a logger call instead.
+src/gui/admin/rooms/TipoCamera.java:147:	Avoid printStackTrace(); use a logger call instead.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:31:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:32:	Perhaps 'panel' could be replaced by a local variable.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:32:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:33:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:33:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:34:	Private field 'textDescrizione' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:35:	Private field 'textPrezzo' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:36:	Private field 'textPrezzoPersoneMancanti' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:37:	Private field 'textNumeroMaxPersone' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:38:	Perhaps 'labelDescrizione' could be replaced by a local variable.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:38:	Private field 'labelDescrizione' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:39:	Perhaps 'labelPersonaMancante' could be replaced by a local variable.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:39:	Private field 'labelPersonaMancante' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:40:	Perhaps 'labelPrezzo' could be replaced by a local variable.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:40:	Private field 'labelPrezzo' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:41:	Perhaps 'labelMaxPersone' could be replaced by a local variable.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:41:	Private field 'labelMaxPersone' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:42:	Perhaps 'conferma' could be replaced by a local variable.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:42:	Private field 'conferma' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:43:	Perhaps 'annulla' could be replaced by a local variable.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:43:	Private field 'annulla' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:44:	Perhaps 'grid' could be replaced by a local variable.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:44:	Private field 'grid' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:45:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:45:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:46:	Perhaps 'okIcon' could be replaced by a local variable.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:46:	Private field 'okIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:47:	Perhaps 'backIcon' could be replaced by a local variable.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:47:	Private field 'backIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/roomtype/CreazioneTipoCamera.java:134:	Local variable 'risp' could be declared final
+src/gui/admin/roomtype/CreazioneTipoCamera.java:140:	Local variable 'val' could be declared final
+src/gui/admin/roomtype/CreazioneTipoCamera.java:158:	Local variable 'risp' could be declared final
+src/gui/admin/season/CreaStagione.java:40:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/season/CreaStagione.java:41:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/admin/season/CreaStagione.java:41:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/season/CreaStagione.java:42:	Perhaps 'panel' could be replaced by a local variable.
+src/gui/admin/season/CreaStagione.java:42:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/season/CreaStagione.java:43:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/admin/season/CreaStagione.java:43:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/season/CreaStagione.java:44:	Perhaps 'crea' could be replaced by a local variable.
+src/gui/admin/season/CreaStagione.java:44:	Private field 'crea' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/season/CreaStagione.java:45:	Perhaps 'cancella' could be replaced by a local variable.
+src/gui/admin/season/CreaStagione.java:45:	Private field 'cancella' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/season/CreaStagione.java:46:	Perhaps 'esci' could be replaced by a local variable.
+src/gui/admin/season/CreaStagione.java:46:	Private field 'esci' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/season/CreaStagione.java:47:	Private field 'dateStart' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/season/CreaStagione.java:48:	Private field 'dateEnd' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/season/CreaStagione.java:49:	Private field 'dataGgInizio' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/season/CreaStagione.java:50:	Private field 'dataMmInizio' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/season/CreaStagione.java:51:	Private field 'dataAaInizio' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/season/CreaStagione.java:52:	Private field 'dataGgFine' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/season/CreaStagione.java:53:	Private field 'dataMmFine' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/season/CreaStagione.java:54:	Private field 'dataAaFine' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/season/CreaStagione.java:55:	Private field 'textDescrizione' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/season/CreaStagione.java:56:	Private field 'textPrezzo' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/season/CreaStagione.java:57:	Perhaps 'labelDescrizione' could be replaced by a local variable.
+src/gui/admin/season/CreaStagione.java:57:	Private field 'labelDescrizione' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/season/CreaStagione.java:58:	Perhaps 'labelPrezzo' could be replaced by a local variable.
+src/gui/admin/season/CreaStagione.java:58:	Private field 'labelPrezzo' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/season/CreaStagione.java:59:	Perhaps 'labelInizio' could be replaced by a local variable.
+src/gui/admin/season/CreaStagione.java:59:	Private field 'labelInizio' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/season/CreaStagione.java:60:	Perhaps 'labelFine' could be replaced by a local variable.
+src/gui/admin/season/CreaStagione.java:60:	Private field 'labelFine' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/season/CreaStagione.java:61:	Perhaps 'grid' could be replaced by a local variable.
+src/gui/admin/season/CreaStagione.java:61:	Private field 'grid' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/season/CreaStagione.java:68:	Perhaps 'ok' could be replaced by a local variable.
+src/gui/admin/season/CreaStagione.java:68:	Private field 'ok' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/season/CreaStagione.java:69:	Perhaps 'exit' could be replaced by a local variable.
+src/gui/admin/season/CreaStagione.java:69:	Private field 'exit' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/season/CreaStagione.java:70:	Perhaps 'backIcon' could be replaced by a local variable.
+src/gui/admin/season/CreaStagione.java:70:	Private field 'backIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/season/CreaStagione.java:94:	When instantiating a SimpleDateFormat object, specify a Locale
+src/gui/admin/season/CreaStagione.java:95:	When instantiating a SimpleDateFormat object, specify a Locale
+src/gui/admin/season/CreaStagione.java:96:	When instantiating a SimpleDateFormat object, specify a Locale
+src/gui/admin/season/CreaStagione.java:97:	When instantiating a SimpleDateFormat object, specify a Locale
+src/gui/admin/season/CreaStagione.java:98:	When instantiating a SimpleDateFormat object, specify a Locale
+src/gui/admin/season/CreaStagione.java:99:	When instantiating a SimpleDateFormat object, specify a Locale
+src/gui/admin/season/CreaStagione.java:168:	Local variable 'risp' could be declared final
+src/gui/admin/season/CreaStagione.java:183:	Local variable 'val' could be declared final
+src/gui/admin/season/CreaStagione.java:192:	Avoid printStackTrace(); use a logger call instead.
+src/gui/admin/season/CreaStagione.java:215:	Parameter 'args' is not assigned and could be declared final
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:34:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:35:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:35:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:36:	Perhaps 'panel' could be replaced by a local variable.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:36:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:37:	Private field 'textDescrizione' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:38:	Private field 'textPrezzo' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:39:	Private field 'aPersona' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:40:	Perhaps 'grid' could be replaced by a local variable.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:40:	Private field 'grid' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:41:	Perhaps 'labelDescrizione' could be replaced by a local variable.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:41:	Private field 'labelDescrizione' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:42:	Perhaps 'labelPrezzo' could be replaced by a local variable.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:42:	Private field 'labelPrezzo' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:43:	Perhaps 'crea' could be replaced by a local variable.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:43:	Private field 'crea' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:44:	Perhaps 'annulla' could be replaced by a local variable.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:44:	Private field 'annulla' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:45:	Perhaps 'esci' could be replaced by a local variable.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:45:	Private field 'esci' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:46:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:46:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:47:	Perhaps 'okIcon' could be replaced by a local variable.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:47:	Private field 'okIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:48:	Perhaps 'backIcon' could be replaced by a local variable.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:48:	Private field 'backIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:49:	Perhaps 'exitIcon' could be replaced by a local variable.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:49:	Private field 'exitIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:115:	Local variable 'risp' could be declared final
+src/gui/admin/stayextra/CreaSupplementoSoggiorno.java:121:	Local variable 'val' could be declared final
+src/gui/admin/template/DeleteOperation.java:32:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/DeleteOperation.java:33:	Perhaps 'panel' could be replaced by a local variable.
+src/gui/admin/template/DeleteOperation.java:33:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/DeleteOperation.java:34:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/admin/template/DeleteOperation.java:34:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/DeleteOperation.java:35:	Private field 'combo' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/DeleteOperation.java:36:	Perhaps 'label' could be replaced by a local variable.
+src/gui/admin/template/DeleteOperation.java:36:	Private field 'label' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/DeleteOperation.java:37:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/admin/template/DeleteOperation.java:37:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/DeleteOperation.java:38:	Perhaps 'conferma' could be replaced by a local variable.
+src/gui/admin/template/DeleteOperation.java:38:	Private field 'conferma' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/DeleteOperation.java:39:	Perhaps 'annulla' could be replaced by a local variable.
+src/gui/admin/template/DeleteOperation.java:39:	Private field 'annulla' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/DeleteOperation.java:40:	Perhaps 'esci' could be replaced by a local variable.
+src/gui/admin/template/DeleteOperation.java:40:	Private field 'esci' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/DeleteOperation.java:41:	Perhaps 'ok' could be replaced by a local variable.
+src/gui/admin/template/DeleteOperation.java:41:	Private field 'ok' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/DeleteOperation.java:42:	Perhaps 'exit' could be replaced by a local variable.
+src/gui/admin/template/DeleteOperation.java:42:	Private field 'exit' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/DeleteOperation.java:43:	Perhaps 'backIcon' could be replaced by a local variable.
+src/gui/admin/template/DeleteOperation.java:43:	Private field 'backIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/DeleteOperation.java:44:	Perhaps 'grid' could be replaced by a local variable.
+src/gui/admin/template/DeleteOperation.java:44:	Private field 'grid' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/DeleteOperation.java:45:	Perhaps 'font' could be replaced by a local variable.
+src/gui/admin/template/DeleteOperation.java:45:	Private field 'font' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/DeleteOperation.java:104:	Local variable 'risp' could be declared final
+src/gui/admin/template/DeleteOperation.java:118:	Local variable 'risp' could be declared final
+src/gui/admin/template/DeleteOperation.java:127:	Local variable 'risp' could be declared final
+src/gui/admin/template/Operations.java:23:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/Operations.java:24:	Perhaps 'panel' could be replaced by a local variable.
+src/gui/admin/template/Operations.java:24:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/Operations.java:25:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/admin/template/Operations.java:25:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/Operations.java:26:	Field camera has the same name as a method
+src/gui/admin/template/Operations.java:26:	Private field 'camera' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/Operations.java:27:	Field piano has the same name as a method
+src/gui/admin/template/Operations.java:27:	Private field 'piano' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/Operations.java:28:	Field account has the same name as a method
+src/gui/admin/template/Operations.java:28:	Private field 'account' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/Operations.java:29:	Field supplementoSoggiorno has the same name as a method
+src/gui/admin/template/Operations.java:29:	Private field 'supplementoSoggiorno' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/Operations.java:30:	Field supplementoCamera has the same name as a method
+src/gui/admin/template/Operations.java:30:	Private field 'supplementoCamera' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/Operations.java:31:	Field tipoCamera has the same name as a method
+src/gui/admin/template/Operations.java:31:	Private field 'tipoCamera' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/Operations.java:32:	Field tipoPensione has the same name as a method
+src/gui/admin/template/Operations.java:32:	Private field 'tipoPensione' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/Operations.java:33:	Field persone has the same name as a method
+src/gui/admin/template/Operations.java:33:	Private field 'persone' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/Operations.java:34:	Field stagione has the same name as a method
+src/gui/admin/template/Operations.java:34:	Private field 'stagione' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/Operations.java:35:	Field esci has the same name as a method
+src/gui/admin/template/Operations.java:35:	Private field 'esci' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/Operations.java:36:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/admin/template/Operations.java:36:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/PriceOperation.java:32:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/PriceOperation.java:33:	Perhaps 'panel' could be replaced by a local variable.
+src/gui/admin/template/PriceOperation.java:33:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/PriceOperation.java:34:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/admin/template/PriceOperation.java:34:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/PriceOperation.java:35:	Perhaps 'labelScelta' could be replaced by a local variable.
+src/gui/admin/template/PriceOperation.java:35:	Private field 'labelScelta' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/PriceOperation.java:36:	Perhaps 'prezzo' could be replaced by a local variable.
+src/gui/admin/template/PriceOperation.java:36:	Private field 'prezzo' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/PriceOperation.java:37:	Private field 'sceltaDescrizione' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/PriceOperation.java:38:	Private field 'textPrezzo' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/PriceOperation.java:39:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/admin/template/PriceOperation.java:39:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/PriceOperation.java:40:	Perhaps 'grid' could be replaced by a local variable.
+src/gui/admin/template/PriceOperation.java:40:	Private field 'grid' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/PriceOperation.java:41:	Perhaps 'conferma' could be replaced by a local variable.
+src/gui/admin/template/PriceOperation.java:41:	Private field 'conferma' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/PriceOperation.java:42:	Perhaps 'esci' could be replaced by a local variable.
+src/gui/admin/template/PriceOperation.java:42:	Private field 'esci' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/PriceOperation.java:43:	Perhaps 'indietro' could be replaced by a local variable.
+src/gui/admin/template/PriceOperation.java:43:	Private field 'indietro' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/PriceOperation.java:44:	Perhaps 'okIcon' could be replaced by a local variable.
+src/gui/admin/template/PriceOperation.java:44:	Private field 'okIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/PriceOperation.java:45:	Perhaps 'backIcon' could be replaced by a local variable.
+src/gui/admin/template/PriceOperation.java:45:	Private field 'backIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/PriceOperation.java:46:	Perhaps 'exitIcon' could be replaced by a local variable.
+src/gui/admin/template/PriceOperation.java:46:	Private field 'exitIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/admin/template/PriceOperation.java:114:	Local variable 'prezzo' could be declared final
+src/gui/admin/template/PriceOperation.java:115:	Local variable 'risp' could be declared final
+src/gui/admin/template/PriceOperation.java:144:	Local variable 'risp' could be declared final
+src/gui/secretary/FaseRegistrazione.java:49:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:50:	Perhaps 'pannelloPrenotazione' could be replaced by a local variable.
+src/gui/secretary/FaseRegistrazione.java:50:	Private field 'pannelloPrenotazione' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:51:	Perhaps 'sud' could be replaced by a local variable.
+src/gui/secretary/FaseRegistrazione.java:51:	Private field 'sud' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:52:	Perhaps 'nord' could be replaced by a local variable.
+src/gui/secretary/FaseRegistrazione.java:52:	Private field 'nord' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:53:	Perhaps 'labelNome' could be replaced by a local variable.
+src/gui/secretary/FaseRegistrazione.java:53:	Private field 'labelNome' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:54:	Perhaps 'labelCognome' could be replaced by a local variable.
+src/gui/secretary/FaseRegistrazione.java:54:	Private field 'labelCognome' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:55:	Perhaps 'labelLuogo' could be replaced by a local variable.
+src/gui/secretary/FaseRegistrazione.java:55:	Private field 'labelLuogo' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:56:	Perhaps 'labelDocumento' could be replaced by a local variable.
+src/gui/secretary/FaseRegistrazione.java:56:	Private field 'labelDocumento' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:57:	Perhaps 'labelNumeroDocumento' could be replaced by a local variable.
+src/gui/secretary/FaseRegistrazione.java:57:	Private field 'labelNumeroDocumento' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:58:	Perhaps 'labelTelefono' could be replaced by a local variable.
+src/gui/secretary/FaseRegistrazione.java:58:	Private field 'labelTelefono' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:59:	Perhaps 'tipoDiSoggiorno' could be replaced by a local variable.
+src/gui/secretary/FaseRegistrazione.java:59:	Private field 'tipoDiSoggiorno' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:60:	Perhaps 'titolo' could be replaced by a local variable.
+src/gui/secretary/FaseRegistrazione.java:60:	Private field 'titolo' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:61:	Perhaps 'uscita' could be replaced by a local variable.
+src/gui/secretary/FaseRegistrazione.java:61:	Private field 'uscita' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:62:	Perhaps 'gg' could be replaced by a local variable.
+src/gui/secretary/FaseRegistrazione.java:62:	Private field 'gg' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:63:	Perhaps 'continua' could be replaced by a local variable.
+src/gui/secretary/FaseRegistrazione.java:63:	Private field 'continua' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:64:	Perhaps 'esci' could be replaced by a local variable.
+src/gui/secretary/FaseRegistrazione.java:64:	Private field 'esci' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:65:	Private field 'nome' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:66:	Private field 'cognome' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:67:	Private field 'documento' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:68:	Private field 'numeroDocumento' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:69:	Private field 'telefono' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:77:	Perhaps 'grid' could be replaced by a local variable.
+src/gui/secretary/FaseRegistrazione.java:77:	Private field 'grid' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:78:	Perhaps 'font' could be replaced by a local variable.
+src/gui/secretary/FaseRegistrazione.java:78:	Private field 'font' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:79:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/secretary/FaseRegistrazione.java:79:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:80:	Private field 'dateEnter' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:81:	Private field 'dateExit' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:82:	Private field 'dataGgIngresso' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:83:	Private field 'dataMmIngresso' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:84:	Private field 'dataAaIngresso' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:85:	Private field 'dataGgUscita' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:86:	Private field 'dataMmUscita' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:87:	Private field 'dataAaUscita' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:96:	Private field 'staybuilder' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:97:	Perhaps 'isoCountry' could be replaced by a local variable.
+src/gui/secretary/FaseRegistrazione.java:97:	Private field 'isoCountry' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:98:	Perhaps 'countries' could be replaced by a local variable.
+src/gui/secretary/FaseRegistrazione.java:98:	Private field 'countries' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:99:	Private field 'paese' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:100:	Private field 'checkSupp' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:101:	Private field 'extras' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:102:	Private field 'tipoSoggiorno' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/FaseRegistrazione.java:107:	The constructor with 0 parameters has an NCSS line count of 164
+src/gui/secretary/FaseRegistrazione.java:128:	Local variable 'code' could be declared final
+src/gui/secretary/FaseRegistrazione.java:129:	Local variable 'country' could be declared final
+src/gui/secretary/FaseRegistrazione.java:132:	When instantiating a SimpleDateFormat object, specify a Locale
+src/gui/secretary/FaseRegistrazione.java:133:	When instantiating a SimpleDateFormat object, specify a Locale
+src/gui/secretary/FaseRegistrazione.java:134:	When instantiating a SimpleDateFormat object, specify a Locale
+src/gui/secretary/FaseRegistrazione.java:135:	When instantiating a SimpleDateFormat object, specify a Locale
+src/gui/secretary/FaseRegistrazione.java:136:	When instantiating a SimpleDateFormat object, specify a Locale
+src/gui/secretary/FaseRegistrazione.java:137:	When instantiating a SimpleDateFormat object, specify a Locale
+src/gui/secretary/FaseRegistrazione.java:274:	Local variable 'risp' could be declared final
+src/gui/secretary/FaseRegistrazione.java:294:	Do not add empty strings
+src/gui/secretary/FaseRegistrazione.java:304:	Local variable 'extra' could be declared final
+src/gui/secretary/FaseRegistrazione.java:335:	Parameter 'args' is not assigned and could be declared final
+src/gui/secretary/Filtri.java:39:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/Filtri.java:40:	Perhaps 'panel' could be replaced by a local variable.
+src/gui/secretary/Filtri.java:40:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/Filtri.java:41:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/secretary/Filtri.java:41:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/Filtri.java:42:	Perhaps 'labelTipoCamera' could be replaced by a local variable.
+src/gui/secretary/Filtri.java:42:	Private field 'labelTipoCamera' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/Filtri.java:43:	Private field 'selezione' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/Filtri.java:44:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/secretary/Filtri.java:44:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/Filtri.java:45:	Perhaps 'conferma' could be replaced by a local variable.
+src/gui/secretary/Filtri.java:45:	Private field 'conferma' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/Filtri.java:46:	Private field 'combo' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/Filtri.java:47:	Perhaps 'northPanel' could be replaced by a local variable.
+src/gui/secretary/Filtri.java:47:	Private field 'northPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/Filtri.java:48:	Private field 'personeselezionate' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/Filtri.java:49:	Perhaps 'okIcon' could be replaced by a local variable.
+src/gui/secretary/Filtri.java:49:	Private field 'okIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/Filtri.java:70:	Local variable 'extra' could be declared final
+src/gui/secretary/Filtri.java:72:	Local variable 'set' could be declared final
+src/gui/secretary/Filtri.java:73:	Local variable 'room' could be declared final
+src/gui/secretary/Filtri.java:76:	Local variable 'str' could be declared final
+src/gui/secretary/Filtri.java:77:	Local variable 'check' could be declared final
+src/gui/secretary/Filtri.java:95:	Local variable 'persona' could be declared final
+src/gui/secretary/Filtri.java:96:	Local variable 'tipopersone' could be declared final
+src/gui/secretary/Filtri.java:98:	Local variable 'numpersone' could be declared final
+src/gui/secretary/LogIn.java:35:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/LogIn.java:36:	Perhaps 'northPanel' could be replaced by a local variable.
+src/gui/secretary/LogIn.java:36:	Private field 'northPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/LogIn.java:37:	Perhaps 'pannelloDati' could be replaced by a local variable.
+src/gui/secretary/LogIn.java:37:	Private field 'pannelloDati' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/LogIn.java:38:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/secretary/LogIn.java:38:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/LogIn.java:39:	Perhaps 'log' could be replaced by a local variable.
+src/gui/secretary/LogIn.java:39:	Private field 'log' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/LogIn.java:40:	Private field 'text' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/LogIn.java:41:	Private field 'pass' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/LogIn.java:42:	Perhaps 'labelUtente' could be replaced by a local variable.
+src/gui/secretary/LogIn.java:42:	Private field 'labelUtente' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/LogIn.java:43:	Perhaps 'labelPw' could be replaced by a local variable.
+src/gui/secretary/LogIn.java:43:	Private field 'labelPw' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/LogIn.java:44:	Perhaps 'titolo' could be replaced by a local variable.
+src/gui/secretary/LogIn.java:44:	Private field 'titolo' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/LogIn.java:45:	Perhaps 'icona' could be replaced by a local variable.
+src/gui/secretary/LogIn.java:45:	Private field 'icona' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/LogIn.java:46:	Private field 'rispMail' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/LogIn.java:47:	Private field 'password' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/LogIn.java:48:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/secretary/LogIn.java:48:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/LogIn.java:49:	Perhaps 'logg' could be replaced by a local variable.
+src/gui/secretary/LogIn.java:49:	Private field 'logg' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/LogIn.java:50:	Private field 'loginmanager' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/LogIn.java:51:	Private field 'account' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/LogIn.java:52:	Perhaps 'grid' could be replaced by a local variable.
+src/gui/secretary/LogIn.java:52:	Private field 'grid' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/LogIn.java:53:	Perhaps 'font' could be replaced by a local variable.
+src/gui/secretary/LogIn.java:53:	Private field 'font' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/LogIn.java:113:	Avoid instantiating String objects; this is usually unnecessary.
+src/gui/secretary/Modifica.java:33:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/Modifica.java:34:	Perhaps 'panel' could be replaced by a local variable.
+src/gui/secretary/Modifica.java:34:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/Modifica.java:35:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/secretary/Modifica.java:35:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/Modifica.java:36:	Perhaps 'checkModificaSogg' could be replaced by a local variable.
+src/gui/secretary/Modifica.java:36:	Private field 'checkModificaSogg' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/Modifica.java:37:	Perhaps 'checkConfermaPrenotazione' could be replaced by a local variable.
+src/gui/secretary/Modifica.java:37:	Private field 'checkConfermaPrenotazione' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/Modifica.java:38:	Perhaps 'checkModificaIng' could be replaced by a local variable.
+src/gui/secretary/Modifica.java:38:	Private field 'checkModificaIng' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/Modifica.java:39:	Perhaps 'checkBoardType' could be replaced by a local variable.
+src/gui/secretary/Modifica.java:39:	Private field 'checkBoardType' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/Modifica.java:40:	Perhaps 'checkAddInRoom' could be replaced by a local variable.
+src/gui/secretary/Modifica.java:40:	Private field 'checkAddInRoom' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/Modifica.java:41:	Perhaps 'checkChiudiPrenotazione' could be replaced by a local variable.
+src/gui/secretary/Modifica.java:41:	Private field 'checkChiudiPrenotazione' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/Modifica.java:42:	Perhaps 'checkAddSoggiorno' could be replaced by a local variable.
+src/gui/secretary/Modifica.java:42:	Private field 'checkAddSoggiorno' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/Modifica.java:43:	Perhaps 'checkPassword' could be replaced by a local variable.
+src/gui/secretary/Modifica.java:43:	Private field 'checkPassword' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/Modifica.java:44:	Perhaps 'indietro' could be replaced by a local variable.
+src/gui/secretary/Modifica.java:44:	Private field 'indietro' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/Modifica.java:45:	Perhaps 'ok' could be replaced by a local variable.
+src/gui/secretary/Modifica.java:45:	Private field 'ok' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/Modifica.java:46:	Perhaps 'backIcon' could be replaced by a local variable.
+src/gui/secretary/Modifica.java:46:	Private field 'backIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/Modifica.java:47:	Perhaps 'okIcon' could be replaced by a local variable.
+src/gui/secretary/Modifica.java:47:	Private field 'okIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/Modifica.java:48:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/secretary/Modifica.java:48:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/SceltaSupplementiSoggiorno.java:30:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/SceltaSupplementiSoggiorno.java:31:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/SceltaSupplementiSoggiorno.java:32:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/secretary/SceltaSupplementiSoggiorno.java:32:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/SceltaSupplementiSoggiorno.java:33:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/secretary/SceltaSupplementiSoggiorno.java:33:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/SceltaSupplementiSoggiorno.java:34:	Private field 'checkBox' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/SceltaSupplementiSoggiorno.java:35:	Perhaps 'ok' could be replaced by a local variable.
+src/gui/secretary/SceltaSupplementiSoggiorno.java:35:	Private field 'ok' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/SceltaSupplementiSoggiorno.java:36:	Perhaps 'indietro' could be replaced by a local variable.
+src/gui/secretary/SceltaSupplementiSoggiorno.java:36:	Private field 'indietro' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/SceltaSupplementiSoggiorno.java:37:	Perhaps 'backIcon' could be replaced by a local variable.
+src/gui/secretary/SceltaSupplementiSoggiorno.java:37:	Private field 'backIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/SceltaSupplementiSoggiorno.java:38:	Perhaps 'okIcon' could be replaced by a local variable.
+src/gui/secretary/SceltaSupplementiSoggiorno.java:38:	Private field 'okIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/SceltaSupplementiSoggiorno.java:57:	Local variable 'tmp' could be declared final
+src/gui/secretary/SceltaSupplementiSoggiorno.java:58:	Local variable 'label' could be declared final
+src/gui/secretary/SceltaSupplementiSoggiorno.java:71:	Local variable 'risp' could be declared final
+src/gui/secretary/entryday/DataIngresso.java:39:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/entryday/DataIngresso.java:40:	Perhaps 'panel' could be replaced by a local variable.
+src/gui/secretary/entryday/DataIngresso.java:40:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/entryday/DataIngresso.java:41:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/secretary/entryday/DataIngresso.java:41:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/entryday/DataIngresso.java:42:	Perhaps 'indietro' could be replaced by a local variable.
+src/gui/secretary/entryday/DataIngresso.java:42:	Private field 'indietro' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/entryday/DataIngresso.java:43:	Perhaps 'ok' could be replaced by a local variable.
+src/gui/secretary/entryday/DataIngresso.java:43:	Private field 'ok' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/entryday/DataIngresso.java:44:	Perhaps 'esci' could be replaced by a local variable.
+src/gui/secretary/entryday/DataIngresso.java:44:	Private field 'esci' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/entryday/DataIngresso.java:45:	Perhaps 'backIcon' could be replaced by a local variable.
+src/gui/secretary/entryday/DataIngresso.java:45:	Private field 'backIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/entryday/DataIngresso.java:46:	Perhaps 'okIcon' could be replaced by a local variable.
+src/gui/secretary/entryday/DataIngresso.java:46:	Private field 'okIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/entryday/DataIngresso.java:47:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/secretary/entryday/DataIngresso.java:47:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/entryday/DataIngresso.java:48:	Perhaps 'label' could be replaced by a local variable.
+src/gui/secretary/entryday/DataIngresso.java:48:	Private field 'label' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/entryday/DataIngresso.java:49:	Perhaps 'labelInfo' could be replaced by a local variable.
+src/gui/secretary/entryday/DataIngresso.java:49:	Private field 'labelInfo' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/entryday/DataIngresso.java:50:	Perhaps 'label2' could be replaced by a local variable.
+src/gui/secretary/entryday/DataIngresso.java:50:	Private field 'label2' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/entryday/DataIngresso.java:51:	Perhaps 'exitIcon' could be replaced by a local variable.
+src/gui/secretary/entryday/DataIngresso.java:51:	Private field 'exitIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/entryday/DataIngresso.java:52:	Private field 'cal' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/entryday/DataIngresso.java:53:	Private field 'nuovogg' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/entryday/DataIngresso.java:54:	Private field 'nuovomm' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/entryday/DataIngresso.java:55:	Private field 'nuovoaa' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/entryday/DataIngresso.java:60:	Perhaps 'grid' could be replaced by a local variable.
+src/gui/secretary/entryday/DataIngresso.java:60:	Private field 'grid' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/entryday/DataIngresso.java:61:	Avoid unused private fields such as 'documento'.
+src/gui/secretary/entryday/DataIngresso.java:79:	When instantiating a SimpleDateFormat object, specify a Locale
+src/gui/secretary/entryday/DataIngresso.java:80:	When instantiating a SimpleDateFormat object, specify a Locale
+src/gui/secretary/entryday/DataIngresso.java:81:	When instantiating a SimpleDateFormat object, specify a Locale
+src/gui/secretary/entryday/DataIngresso.java:93:	Do not add empty strings
+src/gui/secretary/entryday/DataIngresso.java:121:	Local variable 'risp' could be declared final
+src/gui/secretary/entryday/DataIngresso.java:129:	Local variable 'manager' could be declared final
+src/gui/secretary/entryday/DataIngresso.java:133:	The String literal "Errore data" appears 4 times in this file; the first occurrence is on line 133
+src/gui/secretary/entryday/DataIngresso.java:142:	Avoid catching NullPointerException; consider removing the cause of the NPE.
+src/gui/secretary/entryday/DataIngresso.java:152:	Local variable 'risp' could be declared final
+src/gui/secretary/entryday/DataIngresso.java:159:	Local variable 'risp' could be declared final
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:29:	Avoid unused imports such as 'hotelmaster.structure.Hotel'
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:38:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:39:	Perhaps 'panel' could be replaced by a local variable.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:39:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:40:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:40:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:41:	Perhaps 'northPanel' could be replaced by a local variable.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:41:	Private field 'northPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:42:	Perhaps 'ok' could be replaced by a local variable.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:42:	Private field 'ok' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:43:	Perhaps 'esci' could be replaced by a local variable.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:43:	Private field 'esci' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:44:	Perhaps 'okIcon' could be replaced by a local variable.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:44:	Private field 'okIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:45:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:45:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:46:	Perhaps 'exitIcon' could be replaced by a local variable.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:46:	Private field 'exitIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:47:	Private field 'cal' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:48:	Private field 'nuovogg' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:49:	Private field 'nuovomm' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:50:	Private field 'nuovoaa' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:55:	Perhaps 'labelPrevisione' could be replaced by a local variable.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:55:	Private field 'labelPrevisione' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:56:	Perhaps 'labelNuovaData' could be replaced by a local variable.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:56:	Private field 'labelNuovaData' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:57:	Perhaps 'labelInfo' could be replaced by a local variable.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:57:	Private field 'labelInfo' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:74:	When instantiating a SimpleDateFormat object, specify a Locale
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:75:	When instantiating a SimpleDateFormat object, specify a Locale
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:76:	When instantiating a SimpleDateFormat object, specify a Locale
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:81:	Do not add empty strings
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:98:	Local variable 'risp' could be declared final
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:106:	Local variable 'manager' could be declared final
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:118:	Avoid catching NullPointerException; consider removing the cause of the NPE.
+src/gui/secretary/exitdate/ModificaDurataSoggiorno.java:125:	Local variable 'risp' could be declared final
+src/gui/secretary/mainview/SceltaOpzione.java:19:	Avoid unused imports such as 'gui.secretary.pay.Pagamento'
+src/gui/secretary/mainview/SceltaOpzione.java:29:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/mainview/SceltaOpzione.java:30:	Perhaps 'panel' could be replaced by a local variable.
+src/gui/secretary/mainview/SceltaOpzione.java:30:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/mainview/SceltaOpzione.java:31:	Perhaps 'prenotazione' could be replaced by a local variable.
+src/gui/secretary/mainview/SceltaOpzione.java:31:	Private field 'prenotazione' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/mainview/SceltaOpzione.java:32:	Perhaps 'modifica' could be replaced by a local variable.
+src/gui/secretary/mainview/SceltaOpzione.java:32:	Private field 'modifica' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/mainview/SceltaOpzione.java:33:	Perhaps 'pagamento' could be replaced by a local variable.
+src/gui/secretary/mainview/SceltaOpzione.java:33:	Private field 'pagamento' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/mainview/SceltaOpzione.java:34:	Perhaps 'esci' could be replaced by a local variable.
+src/gui/secretary/mainview/SceltaOpzione.java:34:	Private field 'esci' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/mainview/SceltaOpzione.java:35:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/secretary/mainview/SceltaOpzione.java:35:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/mainview/SceltaOpzione.java:36:	Perhaps 'modifyIcon' could be replaced by a local variable.
+src/gui/secretary/mainview/SceltaOpzione.java:36:	Private field 'modifyIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/mainview/SceltaOpzione.java:37:	Perhaps 'payIcon' could be replaced by a local variable.
+src/gui/secretary/mainview/SceltaOpzione.java:37:	Private field 'payIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/mainview/SceltaOpzione.java:38:	Perhaps 'bookingIcon' could be replaced by a local variable.
+src/gui/secretary/mainview/SceltaOpzione.java:38:	Private field 'bookingIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/mainview/SceltaOpzione.java:39:	Perhaps 'exitIcon' could be replaced by a local variable.
+src/gui/secretary/mainview/SceltaOpzione.java:39:	Private field 'exitIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/mainview/SceltaOpzione.java:53:	Local variable 'font' could be declared final
+src/gui/secretary/mainview/SceltaOpzione.java:93:	Local variable 'risp' could be declared final
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:21:	Avoid unused imports such as 'gui.secretary.documentamplate.DocumentTemplate'
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:36:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:37:	Perhaps 'panel' could be replaced by a local variable.
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:37:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:38:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:38:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:39:	Perhaps 'label' could be replaced by a local variable.
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:39:	Private field 'label' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:40:	Perhaps 'conferma' could be replaced by a local variable.
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:40:	Private field 'conferma' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:41:	Perhaps 'annulla' could be replaced by a local variable.
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:41:	Private field 'annulla' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:42:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:42:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:43:	Perhaps 'ok' could be replaced by a local variable.
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:43:	Private field 'ok' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:44:	Perhaps 'backIcon' could be replaced by a local variable.
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:44:	Private field 'backIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:45:	Perhaps 'grid' could be replaced by a local variable.
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:45:	Private field 'grid' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:46:	Private field 'combo' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:47:	Perhaps 'str' could be replaced by a local variable.
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:47:	Private field 'str' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:48:	Perhaps 'labelType' could be replaced by a local variable.
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:48:	Private field 'labelType' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:49:	Private field 'scelta' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifyboardtype/ModifyBoardType.java:93:	Local variable 'nuovotipo' could be declared final
+src/gui/secretary/modifypassword/ModificaPassword.java:36:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifypassword/ModificaPassword.java:37:	Perhaps 'panel' could be replaced by a local variable.
+src/gui/secretary/modifypassword/ModificaPassword.java:37:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifypassword/ModificaPassword.java:38:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/secretary/modifypassword/ModificaPassword.java:38:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifypassword/ModificaPassword.java:39:	Private field 'userMail' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifypassword/ModificaPassword.java:40:	Private field 'oldPw' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifypassword/ModificaPassword.java:41:	Private field 'newPw' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifypassword/ModificaPassword.java:42:	Perhaps 'labelMail' could be replaced by a local variable.
+src/gui/secretary/modifypassword/ModificaPassword.java:42:	Private field 'labelMail' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifypassword/ModificaPassword.java:43:	Perhaps 'labelOld' could be replaced by a local variable.
+src/gui/secretary/modifypassword/ModificaPassword.java:43:	Private field 'labelOld' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifypassword/ModificaPassword.java:44:	Perhaps 'labelNew' could be replaced by a local variable.
+src/gui/secretary/modifypassword/ModificaPassword.java:44:	Private field 'labelNew' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifypassword/ModificaPassword.java:45:	Perhaps 'conferma' could be replaced by a local variable.
+src/gui/secretary/modifypassword/ModificaPassword.java:45:	Private field 'conferma' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifypassword/ModificaPassword.java:46:	Perhaps 'annulla' could be replaced by a local variable.
+src/gui/secretary/modifypassword/ModificaPassword.java:46:	Private field 'annulla' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifypassword/ModificaPassword.java:47:	Perhaps 'esci' could be replaced by a local variable.
+src/gui/secretary/modifypassword/ModificaPassword.java:47:	Private field 'esci' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifypassword/ModificaPassword.java:48:	Perhaps 'grid' could be replaced by a local variable.
+src/gui/secretary/modifypassword/ModificaPassword.java:48:	Private field 'grid' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifypassword/ModificaPassword.java:49:	Private field 'loginManager' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifypassword/ModificaPassword.java:50:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/secretary/modifypassword/ModificaPassword.java:50:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifypassword/ModificaPassword.java:51:	Perhaps 'ok' could be replaced by a local variable.
+src/gui/secretary/modifypassword/ModificaPassword.java:51:	Private field 'ok' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifypassword/ModificaPassword.java:52:	Perhaps 'exit' could be replaced by a local variable.
+src/gui/secretary/modifypassword/ModificaPassword.java:52:	Private field 'exit' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifypassword/ModificaPassword.java:53:	Perhaps 'backIcon' could be replaced by a local variable.
+src/gui/secretary/modifypassword/ModificaPassword.java:53:	Private field 'backIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/modifypassword/ModificaPassword.java:117:	Local variable 'risp' could be declared final
+src/gui/secretary/modifypassword/ModificaPassword.java:120:	Avoid instantiating String objects; this is usually unnecessary.
+src/gui/secretary/modifypassword/ModificaPassword.java:121:	Avoid instantiating String objects; this is usually unnecessary.
+src/gui/secretary/modifypassword/ModificaPassword.java:122:	Local variable 'opt' could be declared final
+src/gui/secretary/pay/Pagamento.java:28:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/pay/Pagamento.java:29:	Perhaps 'panel' could be replaced by a local variable.
+src/gui/secretary/pay/Pagamento.java:29:	Private field 'panel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/pay/Pagamento.java:30:	Perhaps 'southPanel' could be replaced by a local variable.
+src/gui/secretary/pay/Pagamento.java:30:	Private field 'southPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/pay/Pagamento.java:31:	Perhaps 'northPanel' could be replaced by a local variable.
+src/gui/secretary/pay/Pagamento.java:31:	Private field 'northPanel' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/pay/Pagamento.java:32:	Perhaps 'conferma' could be replaced by a local variable.
+src/gui/secretary/pay/Pagamento.java:32:	Private field 'conferma' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/pay/Pagamento.java:33:	Perhaps 'ok' could be replaced by a local variable.
+src/gui/secretary/pay/Pagamento.java:33:	Private field 'ok' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/pay/Pagamento.java:34:	Perhaps 'annulla' could be replaced by a local variable.
+src/gui/secretary/pay/Pagamento.java:34:	Private field 'annulla' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/pay/Pagamento.java:35:	Perhaps 'labelPagamento' could be replaced by a local variable.
+src/gui/secretary/pay/Pagamento.java:35:	Private field 'labelPagamento' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/pay/Pagamento.java:36:	Perhaps 'screenSize' could be replaced by a local variable.
+src/gui/secretary/pay/Pagamento.java:36:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/pay/Pagamento.java:37:	Perhaps 'okIcon' could be replaced by a local variable.
+src/gui/secretary/pay/Pagamento.java:37:	Private field 'okIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/pay/Pagamento.java:38:	Perhaps 'exitIcon' could be replaced by a local variable.
+src/gui/secretary/pay/Pagamento.java:38:	Private field 'exitIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/pay/Pagamento.java:39:	Perhaps 'confirmIcon' could be replaced by a local variable.
+src/gui/secretary/pay/Pagamento.java:39:	Private field 'confirmIcon' could be made final; it is only initialized in the declaration or constructor.
+src/gui/secretary/pay/Pagamento.java:54:	Local variable 'font' could be declared final
+src/gui/secretary/pay/Pagamento.java:68:	Local variable 'risp' could be declared final
+src/gui/secretary/pay/Pagamento.java:83:	Local variable 'risp' could be declared final
+src/hotelmaster/database/secretary/ReservationImpl.java:70:	Avoid printStackTrace(); use a logger call instead.
+src/hotelmaster/database/secretary/ReservationImpl.java:86:	Local variable 'extras' could be declared final
+src/hotelmaster/database/secretary/ReservationImpl.java:92:	Avoid printStackTrace(); use a logger call instead.
+src/hotelmaster/database/secretary/ReservationImpl.java:104:	Local variable 'occ' could be declared final
+src/hotelmaster/database/secretary/ReservationImpl.java:105:	Local variable 'people' could be declared final
+src/hotelmaster/database/secretary/ReservationImpl.java:114:	Avoid printStackTrace(); use a logger call instead.
+src/hotelmaster/database/utilities/ReservationUtilities.java:44:	Local variable 'stays' could be declared final
+src/hotelmaster/database/utilities/ReservationUtilities.java:46:	Local variable 'stay' could be declared final
+src/hotelmaster/database/utilities/ReservationUtilities.java:62:	Local variable 'clients' could be declared final
+src/hotelmaster/database/utilities/ReservationUtilities.java:70:	Ensure that resources like this ResultSet object are closed after use
+src/hotelmaster/database/utilities/ReservationUtilities.java:70:	Local variable 'rs' could be declared final
+src/hotelmaster/database/utilities/ReservationUtilities.java:78:	Avoid printStackTrace(); use a logger call instead.
+src/hotelmaster/database/utilities/ReservationUtilities.java:87:	Local variable 'people' could be declared final
+src/hotelmaster/database/utilities/ReservationUtilities.java:95:	Ensure that resources like this ResultSet object are closed after use
+src/hotelmaster/database/utilities/ReservationUtilities.java:106:	Avoid printStackTrace(); use a logger call instead.
+src/hotelmaster/database/utilities/ReservationUtilities.java:113:	Local variable 'rooms' could be declared final
+src/hotelmaster/database/utilities/ReservationUtilities.java:124:	Ensure that resources like this ResultSet object are closed after use
+src/hotelmaster/database/utilities/ReservationUtilities.java:126:	Local variable 'r' could be declared final
+src/hotelmaster/database/utilities/ReservationUtilities.java:133:	Avoid printStackTrace(); use a logger call instead.
+src/hotelmaster/database/utilities/ReservationUtilities.java:140:	Local variable 'extras' could be declared final
+src/hotelmaster/database/utilities/ReservationUtilities.java:146:	Ensure that resources like this ResultSet object are closed after use
+src/hotelmaster/database/utilities/ReservationUtilities.java:156:	Avoid printStackTrace(); use a logger call instead.
+src/hotelmaster/database/utilities/ReservationUtilities.java:169:	Ensure that resources like this ResultSet object are closed after use
+src/hotelmaster/database/utilities/ReservationUtilities.java:177:	Avoid printStackTrace(); use a logger call instead.
+src/hotelmaster/database/utilities/ReservationUtilities.java:185:	Local variable 'extras' could be declared final
+src/hotelmaster/database/utilities/ReservationUtilities.java:192:	Ensure that resources like this ResultSet object are closed after use
+src/hotelmaster/database/utilities/ReservationUtilities.java:201:	Avoid printStackTrace(); use a logger call instead.
+src/hotelmaster/database/utilities/ReservationUtilities.java:215:	Ensure that resources like this ResultSet object are closed after use
+src/hotelmaster/database/utilities/ReservationUtilities.java:215:	Local variable 'rs' could be declared final
+src/hotelmaster/database/utilities/ReservationUtilities.java:223:	Avoid printStackTrace(); use a logger call instead.
+src/hotelmaster/database/utilities/RoomUtilities.java:36:	Ensure that resources like this ResultSet object are closed after use
+src/hotelmaster/database/utilities/RoomUtilities.java:37:	Local variable 'rooms' could be declared final
+src/hotelmaster/database/utilities/RoomUtilities.java:43:	Local variable 'newRoom' could be declared final
+src/hotelmaster/database/utilities/RoomUtilities.java:47:	Local variable 'room' could be declared final
+src/hotelmaster/database/utilities/RoomUtilities.java:56:	Avoid printStackTrace(); use a logger call instead.
+src/hotelmaster/database/utilities/RoomUtilities.java:78:	Local variable 'extras' could be declared final
+src/hotelmaster/database/utilities/RoomUtilities.java:79:	Ensure that resources like this ResultSet object are closed after use
+src/hotelmaster/database/utilities/RoomUtilities.java:89:	Avoid printStackTrace(); use a logger call instead.
+src/hotelmaster/db/controller/DemoVersion.java:34:	Perhaps 'passaporto' could be replaced by a local variable.
+src/hotelmaster/db/controller/DemoVersion.java:35:	Perhaps 'patente' could be replaced by a local variable.
+src/hotelmaster/db/controller/DemoVersion.java:36:	Perhaps 'carta' could be replaced by a local variable.
+src/hotelmaster/db/controller/DemoVersion.java:76:	Perhaps 'c1' could be replaced by a local variable.
+src/hotelmaster/db/controller/DemoVersion.java:77:	Perhaps 'c2' could be replaced by a local variable.
+src/hotelmaster/db/controller/DemoVersion.java:78:	Perhaps 'c3' could be replaced by a local variable.
+src/hotelmaster/db/controller/DemoVersion.java:79:	Perhaps 'c4' could be replaced by a local variable.
+src/hotelmaster/db/controller/DemoVersion.java:80:	Perhaps 'c5' could be replaced by a local variable.
+src/hotelmaster/db/controller/DemoVersion.java:174:	Local variable 'map' could be declared final
+src/hotelmaster/db/controller/DemoVersion.java:217:	Parameter 'dataFine' is not assigned and could be declared final
+src/hotelmaster/db/controller/DemoVersion.java:217:	Parameter 'dataInizio' is not assigned and could be declared final
+src/hotelmaster/db/controller/DemoVersion.java:217:	Parameter 'numeroPersone' is not assigned and could be declared final
+src/hotelmaster/db/controller/DemoVersion.java:217:	Parameter 'ricavo' is not assigned and could be declared final
+src/hotelmaster/db/controller/DemoVersion.java:218:	Local variable 'query' could be declared final
+src/hotelmaster/db/controller/DemoVersion.java:226:	Avoid printStackTrace(); use a logger call instead.
+src/hotelmaster/db/controller/DemoVersion.java:237:	Avoid printStackTrace(); use a logger call instead.
+src/hotelmaster/db/controller/DemoVersion.java:246:	Avoid printStackTrace(); use a logger call instead.
+src/hotelmaster/db/controller/DemoVersion.java:254:	Avoid printStackTrace(); use a logger call instead.
+src/hotelmaster/db/controller/DemoVersion.java:314:	Avoid printStackTrace(); use a logger call instead.
+src/hotelmaster/db/controller/DemoVersion.java:326:	Avoid printStackTrace(); use a logger call instead.
+src/hotelmaster/main/Main.java:21:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/hotelmaster/main/Main.java:43:	Local variable 'img' could be declared final
+src/hotelmaster/main/Main.java:47:	Local variable 'risp' could be declared final
